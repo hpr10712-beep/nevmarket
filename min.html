@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>HaloKita Admin</title>
+<style>
+:root{--bg:#0b1a12;--s1:#13261b;--s2:#1a3224;--tx:#eaf3e4;--sub:#9db0a1;--ln:rgba(255,255,255,.1);--acc:#c9f73a;--on:#0a2016;--wt:#f5b942;--ok:#7be08a;--no:#ff7a7a}
+@media(prefers-color-scheme:light){:root{--bg:#ecf2e0;--s1:#fff;--s2:#e3ebd5;--tx:#0a2016;--sub:#53665a;--ln:rgba(10,32,22,.12);--acc:#0a2016;--on:#c9f73a;--wt:#9a6200;--ok:#1d7a33;--no:#b3261e}}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-size:19px;font-weight:800;letter-spacing:-.02em}
+p,small{color:var(--sub);font-size:13.5px}
+.panel,.cd{background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+input{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;width:100%;outline:none}
+input:focus{border-color:var(--acc)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 14px;cursor:pointer;background:var(--s2);color:var(--tx)}
+button.pr{background:var(--acc);color:var(--on)}
+button.dg{background:transparent;color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.err{color:var(--no);font-size:13.5px;font-weight:600;overflow-wrap:anywhere}.err:empty{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.top button{padding:8px 12px;font-size:13.5px}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;padding:9px 6px;font-size:13.5px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
+.tabs button.on{background:var(--acc);color:var(--on);box-shadow:none}
+summary{font-weight:700;cursor:pointer}details[open] summary{margin-bottom:10px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}.hd b{font-size:15px;overflow-wrap:anywhere}
+.pill{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.pill.wt{color:var(--wt);background:color-mix(in srgb,var(--wt) 16%,transparent)}
+.pill.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.cd img{width:100%;max-height:240px;object-fit:cover;object-position:top;border-radius:12px;background:var(--s2);cursor:zoom-in}
+.nb{padding:12px;border-radius:12px;background:var(--s2);color:var(--sub);font-size:13.5px;text-align:center}
+.ac{display:flex;gap:8px}.ac button{flex:1}
+.em{text-align:center;padding:26px 10px}
+#lb{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+#ts{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 32px);text-align:center;z-index:10}
+#ts.on{opacity:1;transform:translate(-50%,0)}#ts.bad{background:var(--no);color:#fff}
+</style></head><body>
+<main id="lg" class="wrap" hidden>
+  <div class="panel">
+    <h1>HaloKita Admin</h1><p>Masuk dengan akun admin untuk mengonfirmasi pembayaran.</p>
+    <input id="em" type="email" placeholder="Email" autocomplete="username">
+    <input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password">
+    <div id="er" class="err" role="alert"></div>
+    <button id="lgo" class="pr" type="button">Masuk</button>
+    <button id="gg" type="button">Masuk dengan Google</button>
+  </div>
+</main>
+<main id="ap" class="wrap" hidden>
+  <div class="top"><h1>Pembayaran</h1><button id="out" type="button">Keluar</button></div>
+  <div class="tabs">
+    <button data-t="wait" class="on" type="button">Menunggu <b id="cw">0</b></button>
+    <button data-t="done" type="button">Dikonfirmasi <b id="cd">0</b></button>
+    <button data-t="all" type="button">Semua <b id="ca">0</b></button>
+  </div>
+  <input id="q" type="search" placeholder="Cari email" autocomplete="off">
+  <details class="panel"><summary>Beri akses manual</summary>
+    <input id="ae" type="email" placeholder="Email yang diberi akses" autocomplete="off">
+    <button id="add" class="pr" type="button">Beri akses</button>
+  </details>
+  <div id="ls" class="wrap"></div>
+  <button id="more" type="button" hidden>Tampilkan lebih banyak</button>
+</main>
+<div id="lb" hidden><img alt="Bukti transfer"></div>
+<div id="ts" role="status"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase, ref, get, set, update, remove, onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyBEPzUM9EresZ-yvphzDusVs7AUqdLuCNQ", authDomain: "mygame-68b24.firebaseapp.com", databaseURL: "https://mygame-68b24-default-rtdb.firebaseio.com", projectId: "mygame-68b24", storageBucket: "mygame-68b24.firebasestorage.app", messagingSenderId: "1003182873390", appId: "1:1003182873390:web:aabf3248f759cbc9d678bf" };
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const btn = (t, c, f) => { const b = el('button', c, t); b.type = 'button'; b.onclick = f; return b; };
+const key = e => e.trim().toLowerCase().replace(/[.#$\[\]\/]/g, ',');
+const show = v => { $('#lg').hidden = v != 'lg'; $('#ap').hidden = v != 'ap'; };
+const err = t => { $('#er').textContent = t || ''; };
+let tt = 0;
+const toast = (t, bad) => { const e = $('#ts'); e.textContent = t; e.className = 'on' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => { e.className = ''; }, 3000); };
+const msg = x => /PERMISSION_DENIED/.test((x?.code || '') + (x?.message || '')) ? 'Ditolak server. Pastikan akun ini admin dan aturan Firebase sudah dipasang.' : String(x?.code || '').startsWith('auth/') ? 'Email atau kata sandi salah' : 'Terjadi kesalahan, coba lagi';
+let all = [], tab = 'wait', q = '', lim = 30, off = null;
+const act = async (x, t) => {
+  if (t != 'ok' && !confirm(t == 'del' ? 'Tolak dan hapus permintaan ' + x.email + '?' : 'Cabut akses ' + x.email + '?')) return;
+  try {
+    if (t == 'ok') await update(ref(db, 'bayar/' + x.k), {ok: true});
+    else if (t == 'del') await remove(ref(db, 'bayar/' + x.k));
+    else await update(ref(db, 'bayar/' + x.k), {ok: null});
+    toast(t == 'ok' ? 'Dikonfirmasi: ' + x.email : t == 'del' ? 'Permintaan dihapus' : 'Akses dicabut');
+  } catch (e) { toast(msg(e), 1); }
+};
+const card = x => {
+  const c = el('article', 'cd'), h = el('div', 'hd'), a = el('div', 'ac');
+  h.append(el('b', '', x.email), el('span', 'pill ' + (x.ok ? 'ok' : 'wt'), x.ok ? 'Dikonfirmasi' : 'Menunggu'));
+  c.append(h, el('small', '', x.ts ? new Date(x.ts).toLocaleString('id-ID', {dateStyle: 'medium', timeStyle: 'short'}) : 'Waktu tidak tercatat'));
+  if (/^data:image\//.test(x.img)) { const i = new Image(); i.src = x.img; i.alt = 'Bukti transfer'; i.onclick = () => { $('#lb img').src = x.img; $('#lb').hidden = false; }; c.append(i); }
+  else c.append(el('div', 'nb', 'Tanpa bukti (diberi akses manual)'));
+  if (x.ok) a.append(btn('Cabut akses', 'dg', () => act(x, 'rev')));
+  else a.append(btn('Konfirmasi', 'pr', () => act(x, 'ok')), btn('Tolak', 'dg', () => act(x, 'del')));
+  c.append(a); return c;
+};
+const paint = () => {
+  const w = all.filter(x => !x.ok), d = all.filter(x => x.ok), s = q.trim().toLowerCase();
+  $('#cw').textContent = w.length; $('#cd').textContent = d.length; $('#ca').textContent = all.length;
+  const l = (tab == 'wait' ? w : tab == 'done' ? d : all).filter(x => !s || x.email.toLowerCase().includes(s)).sort((a, b) => b.ts - a.ts), box = $('#ls');
+  box.replaceChildren();
+  if (!l.length) box.append(el('p', 'em', s ? 'Tidak ada hasil' : tab == 'wait' ? 'Belum ada pembayaran yang menunggu' : tab == 'done' ? 'Belum ada yang dikonfirmasi' : 'Belum ada data'));
+  l.slice(0, lim).forEach(x => box.append(card(x)));
+  $('#more').hidden = l.length <= lim;
+};
+$$('.tabs button').forEach(b => { b.onclick = () => { tab = b.dataset.t; lim = 30; $$('.tabs button').forEach(x => x.classList.toggle('on', x == b)); paint(); }; });
+$('#q').oninput = e => { q = e.target.value; lim = 30; paint(); };
+$('#more').onclick = () => { lim += 30; paint(); };
+$('#lb').onclick = () => { $('#lb').hidden = true; $('#lb img').removeAttribute('src'); };
+$('#add').onclick = async () => {
+  const e = $('#ae').value.trim(); if (!/^\S+@\S+\.\S+$/.test(e)) return toast('Isi email yang valid', 1);
+  const r = ref(db, 'bayar/' + key(e));
+  try {
+    if ((await get(ref(db, 'bayar/' + key(e) + '/bukti'))).exists()) await update(r, {ok: true});
+    else await set(r, {email: e, bukti: '', ts: Date.now(), ok: true});
+    $('#ae').value = ''; toast('Akses diberikan: ' + e);
+  } catch (x) { toast(msg(x), 1); }
+};
+$('#lgo').onclick = async () => { err(''); try { await signInWithEmailAndPassword(auth, $('#em').value.trim(), $('#pw').value); } catch (x) { err(msg(x)); } };
+$('#gg').onclick = async () => { err(''); try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (x) { if (x?.code != 'auth/popup-closed-by-user') err(msg(x)); } };
+$('#out').onclick = () => signOut(auth);
+onAuthStateChanged(auth, async u => {
+  if (off) { off(); off = null; }
+  if (!u) return show('lg');
+  let adm = false; try { adm = (await get(ref(db, 'admins/' + u.uid))).val() === true; } catch {}
+  if (!adm) { err('Akun ini bukan admin. Isi admins/' + u.uid + ' dengan true di Firebase Console.'); await signOut(auth); return; }
+  show('ap');
+  off = onValue(ref(db, 'bayar'), s => {
+    all = []; s.forEach(c => { const v = c.val() || {}; all.push({k: c.key, email: String(v.email || c.key), ts: +v.ts || 0, ok: v.ok === true, img: typeof v.bukti == 'string' ? v.bukti : ''}); });
+    paint();
+  }, x => toast(msg(x), 1));
+});
+</script></body></html>
