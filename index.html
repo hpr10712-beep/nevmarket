@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jasa Website Lokal</title>
+<title>Jasa Pembuatan Website</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -24,6 +24,7 @@ input,select,textarea,button{width:100%;font:inherit;padding:11px;margin:5px 0;b
 button,.btn{background:var(--y);color:#1d1600;border:0;font-weight:800;cursor:pointer}
 .btn{display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;margin-top:8px}
 #qr{background:#fff;padding:12px;width:184px;margin:12px 0}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--g);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -34,21 +35,37 @@ import {getDatabase,ref,onValue,push,update,remove} from "https://www.gstatic.co
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 // GANTI TIGA BARIS INI
-const NAMA="Jasa Website Lokal", WA="6281234567890", ADMIN="emailkamu@gmail.com";
+const NAMA="Jasa Pembuatan Website", WA="6281234567890", ADMIN="emailkamu@gmail.com";
 
 const fb=initializeApp({apiKey:"AIzaSyBEPzUM9EresZ-yvphzDusVs7AUqdLuCNQ",authDomain:"mygame-68b24.firebaseapp.com",databaseURL:"https://mygame-68b24-default-rtdb.firebaseio.com",projectId:"mygame-68b24",appId:"1:1003182873390:web:aabf3248f759cbc9d678bf"});
 const db=getDatabase(fb), auth=getAuth(fb);
 
-// kunci: [judul, penjelasan, [[nama, harga, keterangan]]]
+// kunci: [judul, penjelasan, [[nama paket, harga, keterangan]]]
 const S={
-umkm:["Website UMKM","Untuk toko, warung, laundry, dan bengkel.",[["Halaman usaha","Tanya harga","Profil, daftar harga, peta, dan tombol WhatsApp"]]],
-menu:["Menu digital QR","Pelanggan kafe scan lalu pilih menu.",[["Nasi goreng","Rp18.000","Contoh menu"],["Es kopi susu","Rp15.000","Contoh menu"]]],
-booking:["Booking online","Barbershop, salon, dan rental.",[["Potong rambut","Rp25.000","Contoh, 1 jam"],["Sewa motor","Rp80.000","Contoh, per hari"]]],
-produk:["Produk digital","Template, undangan, poster, dan e-book.",[["Template undangan","Rp50.000","File dikirim setelah pembayaran dicek"]]],
-kursus:["Kursus online","Video, materi, dan kelas digital.",[["Kelas HTML dasar","Rp75.000","Akses dikirim setelah pembayaran dicek"]]],
-bio:["Bio link premium","Satu halaman untuk semua tautanmu.",[["Paket bio link","Tanya harga","Foto, tautan, dan kontak"]]],
-properti:["Katalog properti","Rumah, tanah, dan kontrakan.",[["Kontrakan 2 kamar","Rp900.000/bulan","Contoh, pusat kota"]]],
-loker:["Lowongan kerja","Info kerja dari usaha sekitar. Pelamar tidak dipungut biaya.",[["Penjaga toko","Gaji dibicarakan","Contoh lowongan"]]]
+landing:["Landing Page","Satu halaman fokus untuk promosi produk atau jasa.",[
+  ["Paket Landing Page","Rp750.000","1 halaman, tombol WhatsApp, SEO dasar, gratis revisi 2x"],
+  ["Landing Page + Domain .com","Rp950.000","Sudah termasuk domain .com dan hosting 1 tahun"]]],
+umkm:["Website UMKM","Untuk toko, warung, laundry, dan bengkel.",[
+  ["Paket Website UMKM","Rp1.500.000","Hingga 5 halaman: profil, produk, harga, peta, kontak"],
+  ["Toko online sederhana","Rp2.500.000","Katalog produk, keranjang, checkout via WhatsApp"]]],
+profil:["Company Profile","Untuk perusahaan, kantor, dan yayasan.",[
+  ["Paket Company Profile","Rp2.200.000","Hingga 8 halaman, desain profesional, email bisnis"],
+  ["Copywriting + edit foto","Rp600.000","Naskah halaman dan penyuntingan 20 foto produk"]]],
+menu:["Menu Digital QR","Kafe dan restoran: pelanggan scan QR lalu lihat menu.",[
+  ["Paket Menu Digital","Rp900.000","Halaman menu + QR code siap cetak untuk meja"],
+  ["Update menu bulanan","Rp150.000","Ganti harga dan daftar menu selama sebulan"]]],
+booking:["Website Booking","Barbershop, salon, klinik, dan rental.",[
+  ["Paket Booking Online","Rp2.000.000","Jadwal online, notifikasi WhatsApp, halaman admin"],
+  ["Tambah 1 layanan","Rp150.000","Tambah jenis layanan atau paket baru"]]],
+bio:["Bio Link Premium","Satu halaman untuk semua tautan dan kontakmu.",[
+  ["Paket Bio Link","Rp450.000","Foto, tautan sosial, kontak, desain rapi"],
+  ["Bio Link + domain sendiri","Rp700.000","Domain .com dan hosting 1 tahun"]]],
+katalog:["Katalog Produk","Katalog rapi untuk produk, properti, atau kendaraan.",[
+  ["Paket Katalog","Rp1.200.000","Filter kategori, galeri foto, tombol WhatsApp"],
+  ["Input 50 produk","Rp250.000","Admin kami memasukkan data produk Anda"]]],
+rawat:["Perawatan Website","Website lama diperbaiki, dipercepat, atau dirawat.",[
+  ["Perbaikan bug","Rp400.000","Error, tampilan rusak, dan form mati"],
+  ["Paket rawat bulanan","Rp300.000/bulan","Backup, update, cek keamanan, dan laporan"]]]
 };
 
 let items={},orders={},user=null,offI=null,offO=null;
@@ -62,7 +79,7 @@ function list(k){
   return (real.length?real:S[k][2]).filter(x=>x.join(" ").toLowerCase().includes(q));
 }
 function draw(k){
-  $("list").innerHTML=list(k).map(([n,p,d,u])=>`<div class="box"><b>${esc(n)}</b><p class="price">${esc(p)}</p><p>${esc(d)}</p>${/^https:\/\//.test(u)?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Buka tautan</a>`:""}</div>`).join("")||"<p>Tidak ada yang cocok. Coba kata lain.</p>";
+  $("list").innerHTML=list(k).map(([n,p,d,u])=>`<div class="box"><b>${esc(n)}</b><p class="price">${esc(p)}</p><p>${esc(d)}</p>${/^https:\/\//.test(u)?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Lihat contoh</a>`:""}</div>`).join("")||"<p>Tidak ada yang cocok. Coba kata lain.</p>";
   const sel=$("item"), old=sel.value;
   sel.innerHTML=list(k).map(x=>`<option>${esc(x[0])}</option>`).join("");
   if(old) sel.value=old;
@@ -72,19 +89,30 @@ function render(){
   const k=location.hash.slice(1);
   if(k==="admin") return admin();
   if(!S[k]){
-    $("app").innerHTML=`<h1>${esc(NAMA)}</h1><p>Website untuk usaha di sekitarmu. Pilih kebutuhanmu.</p>`+Object.entries(S).map(([key,v])=>`<a class="row" href="#${key}"><b>${v[0]}</b>${v[1]}</a>`).join("")+`<p><br><a href="#admin">Masuk admin</a></p>`;
+    $("app").innerHTML=`<span class="tag">Jasa Pembuatan Website</span>
+    <h1>${esc(NAMA)}</h1>
+    <p>Website profesional untuk usaha, brand, dan kebutuhan pribadimu. Harga jelas, pengerjaan rapi, langsung online.</p>
+    <a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent("Halo, saya mau tanya soal pembuatan website.")}" target="_blank" rel="noopener">Chat WhatsApp</a>
+    <h2>Pilih kebutuhanmu</h2>
+    ${Object.entries(S).map(([key,v])=>`<a class="row" href="#${key}"><b>${v[0]}</b>${v[1]}</a>`).join("")}
+    <h2>Cara kerja</h2>
+    <div class="box"><b>1. Konsultasi gratis</b><p>Ceritakan kebutuhanmu lewat WhatsApp. Kami bantu pilih paket yang pas.</p></div>
+    <div class="box"><b>2. DP 50% & mulai desain</b><p>Kami buat desain awal, kamu beri masukan sampai cocok.</p></div>
+    <div class="box"><b>3. Pengerjaan & revisi</b><p>Website dibangun, diisi konten, lalu revisi hingga siap.</p></div>
+    <div class="box"><b>4. Website online</b><p>Pelunasan, website dipasang di domain, dan kamu dapat panduan pemakaian.</p></div>
+    <p><br><a href="#admin">Masuk admin</a></p>`;
     return;
   }
   const hours=[...Array(12)].map((_,i)=>String(i+9).padStart(2,"0")+":00");
   $("app").innerHTML=`<a href="#">Semua layanan</a><h1>${S[k][0]}</h1><p>${S[k][1]}</p>
   ${k==="menu"?'<div id="qr"></div><p>Cetak QR ini untuk ditaruh di meja.</p>':""}
-  <input id="cari" placeholder="Cari nama, harga, atau lokasi"><div id="list"></div>
-  <h2>${k==="loker"?"Lamar":k==="booking"?"Pesan jadwal":"Pesan"}</h2>
+  <input id="cari" placeholder="Cari paket, harga, atau keterangan"><div id="list"></div>
+  <h2>${k==="booking"?"Pesan jadwal":"Pesan paket ini"}</h2>
   <form id="f"><select id="item" required></select>
   <input id="nama" placeholder="Nama" maxlength="60" required>
   <input id="hp" type="tel" placeholder="Nomor WhatsApp" maxlength="20" required>
   ${k==="booking"?`<input id="tgl" type="date" min="${new Date().toLocaleDateString("sv")}" required><select id="jam">${hours.map(h=>`<option>${h}</option>`).join("")}</select>`:""}
-  <textarea id="cat" placeholder="Catatan" maxlength="300"></textarea>
+  <textarea id="cat" placeholder="Catatan: contoh usaha, referensi desain, atau budget" maxlength="300"></textarea>
   <button>Kirim pesanan</button></form><div id="hasil" role="status"></div>`;
   draw(k);
   $("cari").oninput=()=>draw(k);
@@ -102,7 +130,7 @@ function render(){
     up["orders/"+id]=o;
     try{
       await update(ref(db,"jasa"),up);
-      const t=`Halo, saya ${o.nama}. Pesan ${o.item} ${o.waktu}. ${o.catatan}`;
+      const t=`Halo ${NAMA}, saya ${o.nama}. Saya mau pesan: ${o.item} (${S[k][0]}) ${o.waktu}. Catatan: ${o.catatan}`;
       $("hasil").innerHTML=`<div class="box">Pesanan tersimpan.<br><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Konfirmasi lewat WhatsApp</a></div>`;
       e.target.reset();
     }catch{
@@ -117,10 +145,10 @@ function admin(){
     $("in").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
     return;
   }
-  $("app").innerHTML=`<a href="#">Kembali</a><h1>Admin</h1><h2>Tambah isi layanan</h2>
+  $("app").innerHTML=`<a href="#">Kembali</a><h1>Admin</h1><h2>Tambah paket layanan</h2>
   <form id="a"><select id="s">${Object.entries(S).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("")}</select>
-  <input id="n" placeholder="Nama" required><input id="p" placeholder="Harga atau gaji" required><input id="d" placeholder="Keterangan atau lokasi"><input id="u" type="url" placeholder="Tautan https (opsional)"><button>Simpan</button></form>
-  <h2>Pesanan masuk</h2><div id="o"></div><h2>Isi tersimpan</h2><div id="i"></div><button id="out">Keluar</button>`;
+  <input id="n" placeholder="Nama paket" required><input id="p" placeholder="Harga" required><input id="d" placeholder="Keterangan"><input id="u" type="url" placeholder="Tautan https (opsional)"><button>Simpan</button></form>
+  <h2>Pesanan masuk</h2><div id="o"></div><h2>Paket tersimpan</h2><div id="i"></div><button id="out">Keluar</button>`;
   $("a").onsubmit=async e=>{
     e.preventDefault();
     try{
@@ -134,7 +162,7 @@ function admin(){
 function lists(){
   if(!$("o")) return;
   $("o").innerHTML=Object.entries(orders).reverse().map(([id,o])=>`<div class="box"><b>${esc(o.nama)}</b> (${esc(o.wa)})<p>${esc(o.s)}: ${esc(o.item)} ${esc(o.waktu)}</p><p>${esc(o.catatan)}</p><button data-o="${esc(id)}">Hapus</button></div>`).join("")||"<p>Belum ada pesanan.</p>";
-  $("i").innerHTML=Object.entries(items).flatMap(([s,v])=>Object.entries(v).map(([id,x])=>`<div class="box">${esc(x.n)} (${esc(s)})<button data-i="${esc(s+"/"+id)}">Hapus</button></div>`)).join("")||"<p>Belum ada isi. Yang tampil sekarang hanya contoh.</p>";
+  $("i").innerHTML=Object.entries(items).flatMap(([s,v])=>Object.entries(v).map(([id,x])=>`<div class="box">${esc(x.n)} (${esc(s)})<button data-i="${esc(s+"/"+id)}">Hapus</button></div>`)).join("")||"<p>Belum ada paket. Yang tampil sekarang hanya contoh.</p>";
 }
 $("app").onclick=e=>{
   const {o,i}=e.target.dataset;
