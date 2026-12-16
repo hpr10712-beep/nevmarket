@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jasa Pembuatan Website</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f8f5;--card:#fff;--ink:#0f241c;--mut:#5a7568;--line:#dfeae3;--g:#0f6b4f;--g2:#14926c;--y:#f2a900;--shadow:0 2px 12px rgba(15,107,79,.08);--shadow-lg:0 8px 32px rgba(15,107,79,.12);--r:16px}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1512;--card:#12211b;--ink:#e9f3ee;--mut:#94b0a2;--line:#213a2f;--g:#37c191;--g2:#4fd6a5;--shadow:0 2px 12px rgba(0,0,0,.3);--shadow-lg:0 8px 32px rgba(0,0,0,.4)}}
@@ -89,7 +89,6 @@ a{color:inherit;text-decoration:none}
 .faq details[open] summary::after{content:"−"}
 .faq .faq-body{padding:0 18px 16px;font-size:14px;color:var(--mut)}
 .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--g);padding:10px 0;margin-top:4px}
-.back::before{content:"←"}
 .page-hero{padding:20px 0 8px}
 .page-hero .svc-ico{width:52px;height:52px;font-size:26px;margin-bottom:14px}
 .page-hero h1{font-size:clamp(28px,6vw,36px)}
@@ -109,16 +108,77 @@ footer p{font-size:14px;margin-bottom:16px}
 .btn-danger{background:#e5484d;color:#fff}
 .btn-danger:hover{background:#d03b40}
 @media(max-width:600px){.trust{grid-template-columns:1fr 1fr}.trust-item:last-child{grid-column:1/-1}main{padding:0 14px 60px}}
+
+:root{--bg:#eef0ff;--card:#fff;--card2:#f5f6ff;--ink:#1b1f4b;--mut:#565b86;--line:#dde0fb;--g:#4250f0;--g2:#7180ff;--edge:#c3c8f5;--sh:#2b2f7755;--rim:#fff;--b1:#d3d9ff;--b2:#ffe0c7}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1128;--card:#232757;--card2:#191c40;--ink:#eef0ff;--mut:#adb2dd;--line:#343975;--g:#9aa5ff;--g2:#b4bcff;--edge:#07081a;--sh:#000a;--rim:#ffffff17;--b1:#262b6b;--b2:#3a2340}}
+body{background:radial-gradient(70% 40% at 0 0,var(--b1),transparent) fixed,radial-gradient(60% 40% at 100% 30%,var(--b2),transparent) fixed,var(--bg)}
+h1,h2,h3,.brand,.trust-num,.pkg-price{font-family:Fredoka,'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:0}
+h1{text-shadow:0 3px 0 var(--edge)}
+h2{display:flex;align-items:center;gap:12px}
+.sec-head h2{justify-content:center;margin-bottom:10px}
+.svc,.pkg,.trust-item,.step,.form-wrap,.admin-box,.order-card,.faq details{background:linear-gradient(160deg,var(--card),var(--card2));border:2px solid var(--rim);border-radius:22px;box-shadow:0 7px 0 var(--edge),0 22px 28px -14px var(--sh)}
+.services,.pkg-list,.steps,.faq{gap:20px}
+.trust{gap:14px}
+.svc,.pkg,.trust-item{transition:transform .15s,box-shadow .2s}
+.svc:hover,.pkg:hover,.trust-item:hover{transform:perspective(700px) rotateX(var(--rx,3deg)) rotateY(var(--ry,0deg)) translateY(-5px);box-shadow:0 11px 0 var(--edge),0 30px 34px -14px var(--sh);border-color:var(--g2)}
+.pkg.popular{border-color:var(--g);box-shadow:0 8px 0 var(--g),0 24px 32px -14px var(--sh)}
+.pkg-badge{text-transform:none;font-size:12px;background:linear-gradient(#c65a00,#a94a00);box-shadow:0 4px 0 #763300}
+.btn,.nav-cta{--be:#2b35a8;border-radius:16px;box-shadow:0 5px 0 var(--be),0 12px 16px -8px var(--sh);transition:transform .1s,box-shadow .1s}
+.nav-cta{display:inline-flex;align-items:center;gap:8px}
+.btn-primary,.nav-cta{background:linear-gradient(#5d6bfa,#3b48e0);color:#fff}
+.btn-wa{--be:#0a5c2a;background:linear-gradient(#178f45,#117638)}
+.btn-ghost{--be:var(--edge)}
+.btn-danger{--be:#8f1a1a;background:linear-gradient(#e04444,#c22a2a)}
+.btn:hover,.btn-primary:hover,.btn-wa:hover,.nav-cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--be),0 14px 18px -8px var(--sh)}
+.btn:active,.nav-cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--be)}
+.i3{--a:#8d9aff;--b:#4a58f5;--e:#2b35a8;position:relative;display:inline-grid;place-items:center;flex:none;width:50px;height:50px;border-radius:32%;background:linear-gradient(150deg,var(--a),var(--b) 70%);box-shadow:inset 0 2px 2px #ffffff90,inset 0 -4px 6px #0003,0 5px 0 var(--e),0 11px 14px -3px var(--sh)}
+.i3::after{content:"";position:absolute;left:14%;right:14%;top:7%;height:28%;border-radius:50%;background:linear-gradient(#fff8,#fff0)}
+.i3 svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 1px #0006)}
+.i3.o{--a:#ffc46b;--b:#f57c0c;--e:#b35605}.i3.m{--a:#5ee7bd;--b:#0ca678;--e:#076b4c}.i3.p{--a:#ff9cc0;--b:#e93d76;--e:#a71f52}.i3.s{--a:#7dd3fc;--b:#0891d1;--e:#05608c}.i3.u{--a:#c4a5ff;--b:#8250ee;--e:#5530b5}.i3.r{--a:#ff9b9b;--b:#e23b3b;--e:#981b1b}
+.i3.sm{width:27px;height:27px;border-radius:9px;box-shadow:inset 0 1px 1px #fff9,0 3px 0 var(--e)}
+.i3.sm svg{width:66%;height:66%}
+.i3.lg{width:78px;height:78px}
+.i3.lg svg{width:54%;height:54%}
+.brand .i3{width:34px;height:34px}
+.btn:not(.btn-ghost) .i3,.nav-cta .i3{background:#ffffff33;box-shadow:inset 0 1px 1px #fff9,0 2px 0 #0003}
+.svc{align-items:center}
+.pkg>.i3{margin-bottom:12px}
+.trust-item .i3{margin-bottom:12px}
+.field{margin-bottom:18px}
+.field label,.order-card .meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:9px}
+.field input,.field select,.field textarea{border-radius:14px;background:var(--card2);box-shadow:inset 0 3px 6px #1b1f4b22}
+.faq summary{justify-content:flex-start}
+.faq summary::after,.faq details[open] summary::after{margin-left:auto;flex:none;width:28px;height:28px;line-height:26px;text-align:center;border-radius:10px;background:linear-gradient(#5d6bfa,#3b48e0);color:#fff;box-shadow:0 3px 0 #2b35a8}
+.back{gap:10px;margin:14px 0}
+.footer-links a{display:inline-flex;align-items:center;gap:8px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.stage{position:relative;max-width:360px;margin:auto}
+.stage>.i3{position:absolute;animation:bob 3.5s ease-in-out infinite}
+.stage>.f1{left:3%;top:18%}.stage>.f2{right:3%;top:6%;animation-delay:-1s}.stage>.f3{left:9%;bottom:8%;animation-delay:-2s}.stage>.f4{right:6%;bottom:16%;animation-delay:-.5s}
+.mascot{display:block;width:190px;margin:auto;overflow:visible;filter:drop-shadow(0 12px 10px var(--sh))}
+.mascot.mini{width:100px;margin-bottom:10px}
+.ph .mascot{width:112px;margin:0}
+.bob{animation:bob 3s ease-in-out infinite}
+.wave{transform-origin:149px 136px;animation:wave 1.8s ease-in-out infinite}
+.eyes{transform-origin:100px 81px;animation:blink 4s infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@keyframes wave{50%{transform:rotate(-16deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bubble{position:relative;display:inline-block;margin:16px auto 20px;padding:12px 18px;border-radius:18px;background:var(--card);font-weight:700;font-size:14px;box-shadow:0 5px 0 var(--edge)}
+.bubble::before{content:"";position:absolute;top:-7px;left:calc(50% - 8px);width:16px;height:16px;background:var(--card);transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gW" cx=".35" cy=".25" r=".85"><stop stop-color="#fff"/><stop offset="1" stop-color="#b4beff"/></radialGradient><radialGradient id="gB" cx=".35" cy=".25" r=".85"><stop stop-color="#93a0ff"/><stop offset="1" stop-color="#3540cc"/></radialGradient><radialGradient id="gO" cx=".35" cy=".25" r=".85"><stop stop-color="#ffd08a"/><stop offset="1" stop-color="#f06a05"/></radialGradient></defs></svg>
 <div class="nav">
   <div class="nav-in">
-    <a class="brand" href="#"><span class="brand-dot">W</span>Jasa Website</a>
-    <a class="nav-cta" id="navCta" href="#">Pesan</a>
+    <a class="brand" href="#"><span class="i3 sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>Jasa Website</a>
+    <a class="nav-cta" id="navCta" href="#"><span class="i3 sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-12 7l-6 2 2-5a8 8 0 1 1 16-4zM8 11h.01M12 11h.01M16 11h.01"/></svg></span>Pesan</a>
   </div>
 </div>
 <main id="app">Memuat…</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import {getDatabase,ref,onValue,push,update,remove} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
@@ -130,29 +190,33 @@ const NAMA="Jasa Pembuatan Website", WA="6281234567890", ADMIN="emailkamu@gmail.
 const fb=initializeApp({apiKey:"AIzaSyBEPzUM9EresZ-yvphzDusVs7AUqdLuCNQ",authDomain:"mygame-68b24.firebaseapp.com",databaseURL:"https://mygame-68b24-default-rtdb.firebaseio.com",projectId:"mygame-68b24",appId:"1:1003182873390:web:aabf3248f759cbc9d678bf"});
 const db=getDatabase(fb), auth=getAuth(fb);
 
+const P={'rocket': 'M5 15c-2 1-2 5-2 5s4 0 5-2M9 13c2-6 6-9 12-10-1 6-4 10-10 12zM9 9H5l-2 4h5M13 17v4l4-2v-5', 'store': 'M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M5 13v7h14v-7M10 20v-4h4v4', 'building': 'M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2M8 16h2M17 13h.01M17 17h.01', 'cup': 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3', 'calendar': 'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M8 15l3 2 5-4', 'link': 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', 'list': 'M9 3h6v4H9zM9 5H5v16h14V5h-4M8 12h8M8 16h5', 'wrench': 'M15 4a5 5 0 0 0-6 7l-6 6 3 3 6-6a5 5 0 0 0 7-6l-3 3-3-1-1-3z', 'chat': 'M21 11a8 8 0 0 1-12 7l-6 2 2-5a8 8 0 1 1 16-4zM8 11h.01M12 11h.01M16 11h.01', 'box': 'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10', 'x': 'M6 6l12 12M18 6L6 18', 'check': 'M5 13l4 4L19 7', 'phone': 'M7 2h10v20H7zM11 18h2', 'clock': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l4 2', 'trash': 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14', 'right': 'M5 12h14M13 6l6 6-6 6', 'left': 'M19 12H5M11 6l-6 6 6 6', 'code': 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16', 'refresh': 'M20 11a8 8 0 0 0-14-5L3 9M3 4v5h5M4 13a8 8 0 0 0 14 5l3-3M21 20v-5h-5', 'shield': 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6', 'wallet': 'M3 7h18v13H3zM3 7l13-4v4M16 14h.01', 'brush': 'M15 4l5 5-10 10H5v-5zM13 6l5 5', 'user': 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21a8 8 0 0 1 16 0', 'question': 'M9 8a3 3 0 1 1 4 3c-1 .5-1 1-1 3M12 18h.01', 'eye': 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6', 'send': 'M22 2L11 13M22 2l-7 20-4-9-9-4z', 'star': 'M12 3l3 6 6 1-4.500 4.500 1 6.500-5.500-3-5.500 3 1-6.500L3 10l6-1z', 'globe': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18'};
+const ic=(n,c="v",z="")=>`<span class="i3 ${c} ${z}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg></span>`;
+const mascot=(z="")=>`<svg class="mascot ${z}" viewBox="0 0 200 210" role="img" aria-label="Maskot Webi"><ellipse cx="100" cy="200" rx="52" ry="8" fill="#1b1f4b" opacity=".18"/><g class="bob"><path d="M100 42V20" stroke="#3440c4" stroke-width="6"/><circle cx="100" cy="17" r="12" fill="url(#gO)"/><g class="wave"><rect x="138" y="126" width="22" height="62" rx="11" fill="url(#gB)" transform="rotate(-140 149 136)"/></g><rect x="38" y="126" width="22" height="50" rx="11" fill="url(#gB)" transform="rotate(20 49 134)"/><rect x="55" y="122" width="90" height="66" rx="28" fill="url(#gB)"/><circle cx="100" cy="157" r="14" fill="url(#gO)"/><circle cx="38" cy="84" r="13" fill="url(#gO)"/><circle cx="162" cy="84" r="13" fill="url(#gO)"/><rect x="38" y="40" width="124" height="92" rx="40" fill="url(#gW)"/><rect x="53" y="56" width="94" height="60" rx="26" fill="#1b1f4b"/><g class="eyes" fill="#6ff7e0"><ellipse cx="80" cy="81" rx="8" ry="11"/><ellipse cx="120" cy="81" rx="8" ry="11"/></g><path d="M85 99q15 12 30 0" fill="none" stroke="#6ff7e0" stroke-width="5" stroke-linecap="round"/><ellipse cx="70" cy="50" rx="18" ry="6" fill="#fff" opacity=".8" transform="rotate(-22 70 50)"/></g></svg>`;
+
 const S={
-landing:{t:"Landing Page",d:"Satu halaman fokus untuk promosi produk atau jasa.",ico:"🚀",p:[
+landing:{t:"Landing Page",d:"Satu halaman fokus untuk promosi produk atau jasa.",ico:"rocket",c:"o",p:[
   ["Paket Landing Page","Rp750.000","1 halaman, tombol WhatsApp, SEO dasar, gratis revisi 2x"],
   ["Landing Page + Domain .com","Rp950.000","Sudah termasuk domain .com dan hosting 1 tahun"]]},
-umkm:{t:"Website UMKM",d:"Untuk toko, warung, laundry, dan bengkel.",ico:"🏪",p:[
+umkm:{t:"Website UMKM",d:"Untuk toko, warung, laundry, dan bengkel.",ico:"store",c:"m",p:[
   ["Paket Website UMKM","Rp1.500.000","Hingga 5 halaman: profil, produk, harga, peta, kontak"],
   ["Toko online sederhana","Rp2.500.000","Katalog produk, keranjang, checkout via WhatsApp"]]},
-profil:{t:"Company Profile",d:"Untuk perusahaan, kantor, dan yayasan.",ico:"🏢",p:[
+profil:{t:"Company Profile",d:"Untuk perusahaan, kantor, dan yayasan.",ico:"building",c:"s",p:[
   ["Paket Company Profile","Rp2.200.000","Hingga 8 halaman, desain profesional, email bisnis"],
   ["Copywriting + edit foto","Rp600.000","Naskah halaman dan penyuntingan 20 foto produk"]]},
-menu:{t:"Menu Digital QR",d:"Kafe dan restoran: pelanggan scan QR lalu lihat menu.",ico:"☕",p:[
+menu:{t:"Menu Digital QR",d:"Kafe dan restoran: pelanggan scan QR lalu lihat menu.",ico:"cup",c:"p",p:[
   ["Paket Menu Digital","Rp900.000","Halaman menu + QR code siap cetak untuk meja"],
   ["Update menu bulanan","Rp150.000","Ganti harga dan daftar menu selama sebulan"]]},
-booking:{t:"Website Booking",d:"Barbershop, salon, klinik, dan rental.",ico:"📅",p:[
+booking:{t:"Website Booking",d:"Barbershop, salon, klinik, dan rental.",ico:"calendar",c:"u",p:[
   ["Paket Booking Online","Rp2.000.000","Jadwal online, notifikasi WhatsApp, halaman admin"],
   ["Tambah 1 layanan","Rp150.000","Tambah jenis layanan atau paket baru"]]},
-bio:{t:"Bio Link Premium",d:"Satu halaman untuk semua tautan dan kontakmu.",ico:"🔗",p:[
+bio:{t:"Bio Link Premium",d:"Satu halaman untuk semua tautan dan kontakmu.",ico:"link",c:"s",p:[
   ["Paket Bio Link","Rp450.000","Foto, tautan sosial, kontak, desain rapi"],
   ["Bio Link + domain sendiri","Rp700.000","Domain .com dan hosting 1 tahun"]]},
-katalog:{t:"Katalog Produk",d:"Katalog rapi untuk produk, properti, atau kendaraan.",ico:"📋",p:[
+katalog:{t:"Katalog Produk",d:"Katalog rapi untuk produk, properti, atau kendaraan.",ico:"list",c:"o",p:[
   ["Paket Katalog","Rp1.200.000","Filter kategori, galeri foto, tombol WhatsApp"],
   ["Input 50 produk","Rp250.000","Admin kami memasukkan data produk Anda"]]},
-rawat:{t:"Perawatan Website",d:"Website lama diperbaiki, dipercepat, atau dirawat.",ico:"🛠️",p:[
+rawat:{t:"Perawatan Website",d:"Website lama diperbaiki, dipercepat, atau dirawat.",ico:"wrench",c:"m",p:[
   ["Perbaikan bug","Rp400.000","Error, tampilan rusak, dan form mati"],
   ["Paket rawat bulanan","Rp300.000/bulan","Backup, update, cek keamanan, dan laporan"]]}
 };
@@ -178,7 +242,7 @@ function getPackages(k){
 function updateChip(){
   const sel=$("item"), chip=$("chip");
   if(!sel||!chip) return;
-  chip.innerHTML=sel.value?`<span class="selected-chip">📦 Paket dipilih: ${esc(sel.value)}</span>`:"";
+  chip.innerHTML=sel.value?`<span class="selected-chip">${ic("box","o","sm")} Paket dipilih: ${esc(sel.value)}</span>`:"";
 }
 function drawPkgs(list){
   const el=$("list");
@@ -193,12 +257,12 @@ function drawPkgs(list){
     const badge=top?'<span class="pkg-badge">Paling Lengkap</span>':'';
     return `<div class="pkg ${top?'popular':''}">
       ${badge}
-      <h3>${esc(n)}</h3>
+      ${ic(top?"star":"box",top?"o":"v")}<h3>${esc(n)}</h3>
       <div class="pkg-price">${esc(p)}</div>
       ${d?`<p class="pkg-desc">${esc(d)}</p>`:""}
       <div class="pkg-actions">
-        <button type="button" class="btn btn-primary" data-pkg="${esc(n)}">Pesan paket ini</button>
-        ${/^https:\/\//.test(u)?`<a class="btn btn-ghost" href="${esc(u)}" target="_blank" rel="noopener">Lihat contoh</a>`:""}
+        <button type="button" class="btn btn-primary" data-pkg="${esc(n)}">${ic("send","v","sm")}Pesan paket ini</button>
+        ${/^https:\/\//.test(u)?`<a class="btn btn-ghost" href="${esc(u)}" target="_blank" rel="noopener">${ic("eye","s","sm")}Lihat contoh</a>`:""}
       </div>
     </div>`;
   }).join("")||"<p>Belum ada paket.</p>";
@@ -222,59 +286,60 @@ function renderHome(){
     const list=getPackages(key);
     const min=minPrice(list);
     return `<a class="svc" href="#${key}">
-      <div class="svc-ico">${v.ico}</div>
+      ${ic(v.ico,v.c)}
       <div class="svc-body">
         <h3>${esc(v.t)}</h3>
         <p>${esc(v.d)}</p>
         <div class="svc-price">${min?"Mulai Rp "+min.toLocaleString("id-ID"):"Harga nego"}</div>
       </div>
-      <div class="svc-arrow">→</div>
+      ${ic("right","v","sm")}
     </a>`;
   }).join("");
   const wa=`https://wa.me/${WA}?text=${encodeURIComponent("Halo, saya mau konsultasi soal pembuatan website.")}`;
   $("app").innerHTML=`
     <section class="hero">
-      <span class="tag">Jasa Pembuatan Website</span>
+      <div class="stage">${mascot()}${ic("rocket","o","f1")}${ic("store","m","f2")}${ic("calendar","u","f3")}${ic("chat","p","f4")}</div>
+      <div class="bubble">Halo, saya Webi. Mau bikin website apa?</div>
       <h1>Website Profesional untuk Usahamu</h1>
       <p class="sub">Harga jelas, pengerjaan rapi, langsung online. Konsultasi gratis lewat WhatsApp.</p>
       <div class="hero-cta">
-        <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">💬 Konsultasi Gratis</a>
-        <button type="button" class="btn btn-ghost" data-scroll="#layanan">Lihat Paket</button>
+        <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${ic("chat","m","sm")}Konsultasi Gratis</a>
+        <button type="button" class="btn btn-ghost" data-scroll="#layanan">${ic("box","o","sm")}Lihat Paket</button>
       </div>
     </section>
     <div class="trust">
-      <div class="trust-item"><div class="trust-num">50+</div><div class="trust-lbl">Website selesai</div></div>
-      <div class="trust-item"><div class="trust-num">3-7</div><div class="trust-lbl">Hari pengerjaan</div></div>
-      <div class="trust-item"><div class="trust-num">2x</div><div class="trust-lbl">Revisi gratis</div></div>
+      <div class="trust-item">${ic("globe","m")}<div class="trust-num">50+</div><div class="trust-lbl">Website selesai</div></div>
+      <div class="trust-item">${ic("clock","o")}<div class="trust-num">3-7</div><div class="trust-lbl">Hari pengerjaan</div></div>
+      <div class="trust-item">${ic("refresh","s")}<div class="trust-num">2x</div><div class="trust-lbl">Revisi gratis</div></div>
     </div>
     <div class="sec-head" id="layanan">
-      <h2>Pilih layanan</h2>
+      <h2>${ic("box","o","")}Pilih layanan</h2>
       <p>Mulai dari landing page sederhana sampai website booking lengkap.</p>
     </div>
     <div class="services">${cards}</div>
     <div class="sec-head">
-      <h2>Cara kerja</h2>
+      <h2>${ic("refresh","m","")}Cara kerja</h2>
       <p>Prosesnya simpel, kamu tinggal duduk santai.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="step-num">1</div><div class="step-body"><h3>Konsultasi gratis</h3><p>Ceritakan kebutuhanmu lewat WhatsApp. Kami bantu pilih paket yang pas.</p></div></div>
-      <div class="step"><div class="step-num">2</div><div class="step-body"><h3>DP 50% & mulai desain</h3><p>Kami buat desain awal, kamu beri masukan sampai cocok.</p></div></div>
-      <div class="step"><div class="step-num">3</div><div class="step-body"><h3>Pengerjaan & revisi</h3><p>Website dibangun, diisi konten, lalu revisi hingga siap.</p></div></div>
-      <div class="step"><div class="step-num">4</div><div class="step-body"><h3>Website online</h3><p>Pelunasan, website dipasang di domain, dan kamu dapat panduan pemakaian.</p></div></div>
+      <div class="step">${ic("chat","s","")}<div class="step-body"><h3>1. Konsultasi gratis</h3><p>Ceritakan kebutuhanmu lewat WhatsApp. Kami bantu pilih paket yang pas.</p></div></div>
+      <div class="step">${ic("brush","p","")}<div class="step-body"><h3>2. DP 50% & mulai desain</h3><p>Kami buat desain awal, kamu beri masukan sampai cocok.</p></div></div>
+      <div class="step">${ic("code","u","")}<div class="step-body"><h3>3. Pengerjaan & revisi</h3><p>Website dibangun, diisi konten, lalu revisi hingga siap.</p></div></div>
+      <div class="step">${ic("rocket","o","")}<div class="step-body"><h3>4. Website online</h3><p>Pelunasan, website dipasang di domain, dan kamu dapat panduan pemakaian.</p></div></div>
     </div>
-    <div class="sec-head"><h2>Pertanyaan umum</h2></div>
+    <div class="sec-head"><h2>${ic("question","u","")}Pertanyaan umum</h2></div>
     <div class="faq">
-      <details><summary>Berapa lama pengerjaannya?</summary><div class="faq-body">Tergantung paket. Landing page biasanya 3-4 hari kerja, website lengkap 7-14 hari kerja setelah konten lengkap.</div></details>
-      <details><summary>Apakah termasuk domain dan hosting?</summary><div class="faq-body">Beberapa paket sudah termasuk domain .com dan hosting 1 tahun. Jika belum, kami bantu belikan dengan biaya terpisah.</div></details>
-      <details><summary>Bagaimana cara pembayarannya?</summary><div class="faq-body">DP 50% di awal untuk mulai pengerjaan, pelunasan 50% setelah website selesai dan siap online.</div></details>
-      <details><summary>Bisa revisi berapa kali?</summary><div class="faq-body">Gratis revisi 2x untuk perubahan minor (teks, gambar, warna). Perubahan major dikenakan biaya tambahan.</div></details>
-      <details><summary>Apakah saya bisa update sendiri?</summary><div class="faq-body">Bisa. Kami berikan panduan dan akses admin untuk mengubah konten dasar seperti teks, harga, dan gambar.</div></details>
+      <details><summary>${ic("question","u","sm")}Berapa lama pengerjaannya?</summary><div class="faq-body">Tergantung paket. Landing page biasanya 3-4 hari kerja, website lengkap 7-14 hari kerja setelah konten lengkap.</div></details>
+      <details><summary>${ic("question","u","sm")}Apakah termasuk domain dan hosting?</summary><div class="faq-body">Beberapa paket sudah termasuk domain .com dan hosting 1 tahun. Jika belum, kami bantu belikan dengan biaya terpisah.</div></details>
+      <details><summary>${ic("question","u","sm")}Bagaimana cara pembayarannya?</summary><div class="faq-body">DP 50% di awal untuk mulai pengerjaan, pelunasan 50% setelah website selesai dan siap online.</div></details>
+      <details><summary>${ic("question","u","sm")}Bisa revisi berapa kali?</summary><div class="faq-body">Gratis revisi 2x untuk perubahan minor (teks, gambar, warna). Perubahan major dikenakan biaya tambahan.</div></details>
+      <details><summary>${ic("question","u","sm")}Apakah saya bisa update sendiri?</summary><div class="faq-body">Bisa. Kami berikan panduan dan akses admin untuk mengubah konten dasar seperti teks, harga, dan gambar.</div></details>
     </div>
-    <footer>
+    <footer>${mascot("mini")}
       <h3>${esc(NAMA)}</h3>
       <p>Website rapi, harga jujur, pengerjaan tepat waktu.</p>
-      <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
-      <div class="footer-links"><a href="#admin">Admin</a></div>
+      <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${ic("chat","m","sm")}Chat WhatsApp</a>
+      <div class="footer-links"><a href="#admin">${ic("user","u","sm")}Admin</a></div>
     </footer>
   `;
 }
@@ -282,41 +347,41 @@ function renderHome(){
 function renderService(k){
   const s=S[k];
   $("app").innerHTML=`
-    <a class="back" href="#">Semua layanan</a>
+    <a class="back" href="#">${ic("left","v","sm")}Semua layanan</a>
     <div class="page-hero">
-      <div class="svc-ico">${s.ico}</div>
+      <div class="ph">${ic(s.ico,s.c,"lg")}${mascot()}</div>
       <h1>${esc(s.t)}</h1>
       <p>${esc(s.d)}</p>
     </div>
     ${k==="menu"?'<div id="qr"></div><p class="qr-hint">Cetak QR ini untuk ditaruh di meja.</p>':""}
-    <h2>Pilih paket</h2>
+    <h2>${ic("star","o","")}Pilih paket</h2>
     <div class="pkg-list" id="list"></div>
     <div class="form-wrap" id="formWrap">
-      <h2>Form pemesanan</h2>
+      <h2>${ic("send","s","")}Form pemesanan</h2>
       <p class="hint">Isi data di bawah, kami akan menghubungi lewat WhatsApp.</p>
       <div id="chip"></div>
       <form id="f">
-        <div class="field"><label>Paket</label><select id="item" required></select></div>
-        <div class="field"><label>Nama</label><input id="nama" placeholder="Nama lengkap" maxlength="60" required></div>
-        <div class="field"><label>Nomor WhatsApp</label><input id="hp" type="tel" placeholder="08xxxxxxxxxx" maxlength="20" required></div>
+        <div class="field"><label>${ic("box","o","sm")}Paket</label><select id="item" required></select></div>
+        <div class="field"><label>${ic("user","s","sm")}Nama</label><input id="nama" placeholder="Nama lengkap" maxlength="60" required></div>
+        <div class="field"><label>${ic("phone","m","sm")}Nomor WhatsApp</label><input id="hp" type="tel" placeholder="08xxxxxxxxxx" maxlength="20" required></div>
         ${k==="booking"?`
         <div class="field-row">
-          <div class="field"><label>Tanggal</label><input id="tgl" type="date" min="${new Date().toLocaleDateString("sv")}" required></div>
-          <div class="field"><label>Jam</label><select id="jam">${hours.map(h=>`<option>${h}</option>`).join("")}</select></div>
+          <div class="field"><label>${ic("calendar","u","sm")}Tanggal</label><input id="tgl" type="date" min="${new Date().toLocaleDateString("sv")}" required></div>
+          <div class="field"><label>${ic("clock","p","sm")}Jam</label><select id="jam">${hours.map(h=>`<option>${h}</option>`).join("")}</select></div>
         </div>`:""}
-        <div class="field"><label>Catatan (opsional)</label><textarea id="cat" placeholder="Contoh: nama usaha, referensi desain, budget" maxlength="300"></textarea></div>
-        <button class="btn btn-primary btn-block" type="submit">Kirim pesanan</button>
+        <div class="field"><label>${ic("list","v","sm")}Catatan (opsional)</label><textarea id="cat" placeholder="Contoh: nama usaha, referensi desain, budget" maxlength="300"></textarea></div>
+        <button class="btn btn-primary btn-block" type="submit">${ic("send","v","sm")}Kirim pesanan</button>
       </form>
       <div id="hasil" role="status"></div>
     </div>
     <div class="trust" style="margin-top:32px">
-      <div class="trust-item"><div class="trust-num">3-7</div><div class="trust-lbl">Hari pengerjaan</div></div>
-      <div class="trust-item"><div class="trust-num">2x</div><div class="trust-lbl">Revisi gratis</div></div>
-      <div class="trust-item"><div class="trust-num">100%</div><div class="trust-lbl">Garansi uang kembali</div></div>
+      <div class="trust-item">${ic("clock","o")}<div class="trust-num">3-7</div><div class="trust-lbl">Hari pengerjaan</div></div>
+      <div class="trust-item">${ic("refresh","s")}<div class="trust-num">2x</div><div class="trust-lbl">Revisi gratis</div></div>
+      <div class="trust-item">${ic("shield","u")}<div class="trust-num">100%</div><div class="trust-lbl">Garansi uang kembali</div></div>
     </div>
   `;
   draw();
-  if(k==="menu"&&$("qr")) new QRCode($("qr"),{text:location.href,width:160,height:160});
+  if(k==="menu"&&$("qr")&&window.QRCode) new QRCode($("qr"),{text:location.href,width:160,height:160});
   const sel=$("item");
   sel.onchange=updateChip;
   $("list").onclick=e=>{
@@ -340,11 +405,11 @@ function renderService(k){
     try{
       await update(ref(db,"jasa"),up);
       const t=`Halo ${NAMA}, saya ${o.nama}. Saya mau pesan: ${o.item} (${S[k].t}) ${o.waktu}. Catatan: ${o.catatan}`;
-      $("hasil").innerHTML=`<div class="result-box"><b>Pesanan tersimpan! ✅</b><p style="font-size:14px;margin:8px 0 0">Klik tombol di bawah untuk konfirmasi lewat WhatsApp.</p><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">💬 Konfirmasi lewat WhatsApp</a></div>`;
+      $("hasil").innerHTML=`<div class="result-box">${mascot("mini")}<b>Pesanan tersimpan!</b><p style="font-size:14px;margin:8px 0 0">Klik tombol di bawah untuk konfirmasi lewat WhatsApp.</p><a class="btn btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${ic("chat","m","sm")}Konfirmasi lewat WhatsApp</a></div>`;
       e.target.reset();
       updateChip();
     }catch{
-      $("hasil").innerHTML=`<div class="result-box" style="border-color:#e5484d;background:color-mix(in srgb,#e5484d 8%,var(--card))"><b>Pesanan gagal dikirim ❌</b><p style="font-size:14px;margin:8px 0 0">${k==="booking"?"Jadwal mungkin sudah terisi, pilih jam lain.":"Coba lagi atau periksa rules Firebase."}</p></div>`;
+      $("hasil").innerHTML=`<div class="result-box" style="border-color:#e5484d;background:color-mix(in srgb,#e5484d 8%,var(--card))">${ic("x","r")}<br><br><b>Pesanan gagal dikirim</b><p style="font-size:14px;margin:8px 0 0">${k==="booking"?"Jadwal mungkin sudah terisi, pilih jam lain.":"Coba lagi atau periksa rules Firebase."}</p></div>`;
     }
   };
 }
@@ -352,32 +417,32 @@ function renderService(k){
 function admin(){
   if(!isAdmin()){
     $("app").innerHTML=`
-      <a class="back" href="#">Kembali</a>
+      <a class="back" href="#">${ic("left","v","sm")}Kembali</a>
       <div class="page-hero"><h1>Admin</h1><p>${user?"Akun ini bukan admin.":"Masuk dengan akun Google admin."}</p></div>
-      <div class="admin-box"><button class="btn btn-primary btn-block" id="in">Masuk dengan Google</button></div>
+      <div class="admin-box"><button class="btn btn-primary btn-block" id="in">${ic("user","v","sm")}Masuk dengan Google</button></div>
     `;
     $("in").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.message));
     return;
   }
   $("app").innerHTML=`
-    <a class="back" href="#">Kembali</a>
+    <a class="back" href="#">${ic("left","v","sm")}Kembali</a>
     <div class="page-hero"><h1>Admin</h1><p>Kelola paket dan pesanan.</p></div>
     <div class="admin-box">
-      <h2>Tambah paket layanan</h2>
+      <h2>${ic("box","m","")}Tambah paket layanan</h2>
       <form id="a">
-        <div class="field"><label>Layanan</label><select id="s">${Object.entries(S).map(([k,v])=>`<option value="${k}">${esc(v.t)}</option>`).join("")}</select></div>
-        <div class="field"><label>Nama paket</label><input id="n" placeholder="Nama paket" required></div>
-        <div class="field"><label>Harga</label><input id="p" placeholder="Rp..." required></div>
-        <div class="field"><label>Keterangan</label><input id="d" placeholder="Keterangan singkat"></div>
-        <div class="field"><label>Tautan (opsional)</label><input id="u" type="url" placeholder="https://..."></div>
-        <button class="btn btn-primary btn-block" type="submit">Simpan paket</button>
+        <div class="field"><label>${ic("store","m","sm")}Layanan</label><select id="s">${Object.entries(S).map(([k,v])=>`<option value="${k}">${esc(v.t)}</option>`).join("")}</select></div>
+        <div class="field"><label>${ic("box","o","sm")}Nama paket</label><input id="n" placeholder="Nama paket" required></div>
+        <div class="field"><label>${ic("wallet","m","sm")}Harga</label><input id="p" placeholder="Rp..." required></div>
+        <div class="field"><label>${ic("list","v","sm")}Keterangan</label><input id="d" placeholder="Keterangan singkat"></div>
+        <div class="field"><label>${ic("link","s","sm")}Tautan (opsional)</label><input id="u" type="url" placeholder="https://..."></div>
+        <button class="btn btn-primary btn-block" type="submit">${ic("check","v","sm")}Simpan paket</button>
       </form>
     </div>
-    <h2>Pesanan masuk</h2>
+    <h2>${ic("chat","p","")}Pesanan masuk</h2>
     <div id="o"></div>
-    <h2>Paket tersimpan</h2>
+    <h2>${ic("list","u","")}Paket tersimpan</h2>
     <div id="i"></div>
-    <div class="admin-box"><button class="btn btn-ghost btn-block" id="out">Keluar</button></div>
+    <div class="admin-box"><button class="btn btn-ghost btn-block" id="out">${ic("left","v","sm")}Keluar</button></div>
   `;
   $("a").onsubmit=async e=>{
     e.preventDefault();
@@ -394,16 +459,16 @@ function lists(){
   $("o").innerHTML=Object.entries(orders).reverse().map(([id,o])=>`
     <div class="order-card">
       <b>${esc(o.nama)}</b>
-      <div class="meta">📱 ${esc(o.wa)}</div>
-      <div class="meta">📦 ${esc(o.item)}${o.waktu?` · 🕒 ${esc(o.waktu)}`:""}</div>
+      <div class="meta">${ic("phone","s","sm")}${esc(o.wa)}</div>
+      <div class="meta">${ic("box","o","sm")}${esc(o.item)}${o.waktu?`${ic("clock","u","sm")}${esc(o.waktu)}`:""}</div>
       ${o.catatan?`<p style="font-size:14px;margin:8px 0">${esc(o.catatan)}</p>`:""}
-      <button class="btn btn-danger btn-sm" data-o="${esc(id)}">Hapus</button>
+      <button class="btn btn-danger btn-sm" data-o="${esc(id)}">${ic("trash","r","sm")}Hapus</button>
     </div>`).join("")||"<p>Belum ada pesanan.</p>";
   $("i").innerHTML=Object.entries(items).flatMap(([s,v])=>Object.entries(v).map(([id,x])=>`
     <div class="order-card">
       <b>${esc(x.n)}</b>
       <div class="meta">${esc(S[s]?.t||s)} · ${esc(x.p)}</div>
-      <button class="btn btn-danger btn-sm" data-i="${esc(s+"/"+id)}">Hapus</button>
+      <button class="btn btn-danger btn-sm" data-i="${esc(s+"/"+id)}">${ic("trash","r","sm")}Hapus</button>
     </div>`)).join("")||"<p>Belum ada paket. Yang tampil sekarang hanya contoh.</p>";
 }
 
@@ -414,7 +479,7 @@ $("app").addEventListener("click",e=>{
     document.querySelector(t.dataset.scroll)?.scrollIntoView({behavior:"smooth"});
     return;
   }
-  const {o,i}=e.target.dataset;
+  const {o,i}=(e.target.closest("button")||e.target).dataset;
   if(!(o||i)||!confirm("Hapus data ini?")) return;
   if(i) return remove(ref(db,"jasa/items/"+i));
   const up={["orders/"+o]:null};
@@ -439,6 +504,7 @@ onAuthStateChanged(auth,u=>{
   if(isAdmin()) offO=onValue(ref(db,"jasa/orders"),s=>{orders=s.val()||{};lists()});
   if(location.hash==="#admin") render();
 });
+addEventListener("pointermove",e=>{const c=e.pointerType==="mouse"&&e.target.closest?.(".svc,.pkg,.trust-item");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*9+"deg");c.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*9+"deg")});
 onhashchange=()=>{render();window.scrollTo(0,0)};
 document.getElementById("navCta").href=`https://wa.me/${WA}?text=${encodeURIComponent("Halo, saya mau tanya soal pembuatan website.")}`;
 render();
