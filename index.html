@@ -3,355 +3,338 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <title>Tambang Duino-Coin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#dfe9e6;
-  --card-hi:#fbfdfc;
-  --card-lo:#e4ede9;
-  --sunken-hi:#cfdcd8;
-  --sunken-lo:#eef4f2;
-  --ink:#0c1f1b;
-  --muted:#5a736c;
-  --line:#c6d4cf;
-  --line-hi:#e2ece9;
-  --acc:#e8a90c;
-  --acc-hi:#ffd45a;
-  --acc-lo:#a67a00;
-  --good:#1fa860;
-  --danger:#d93f45;
-  --sh1:rgba(16,35,31,.10);
-  --sh2:rgba(16,35,31,.18);
-  --sh3:rgba(16,35,31,.28);
-  --shine:rgba(255,255,255,.55);
+  --bg:#0b1a16;
+  --card:#132e27;
+  --card-lo:#0c231d;
+  --border:#2b5a4a;
+  --border-hi:#4d8a72;
+  --border-lo:#061410;
+  --ink:#e6f5ee;
+  --muted:#8fb6a7;
+  --acc:#f2b824;
+  --acc-hi:#ffe066;
+  --acc-lo:#a87a00;
+  --good:#38d47c;
+  --good-lo:#0f7a3a;
+  --danger:#e5484d;
+  --danger-lo:#8a1e22;
+  --pix:'Press Start 2P',monospace;
+  --mono:'VT323',ui-monospace,monospace;
 }
 
-@media (prefers-color-scheme:dark){
-  :root{
-    color-scheme:dark;
-    --bg:#061410;
-    --card-hi:#1a3a30;
-    --card-lo:#0e2721;
-    --sunken-hi:#0a1f1a;
-    --sunken-lo:#193830;
-    --ink:#eaf6f2;
-    --muted:#93b3aa;
-    --line:#264539;
-    --line-hi:#355a4a;
-    --acc:#f2b824;
-    --acc-hi:#ffd45a;
-    --acc-lo:#a67900;
-    --good:#2ad07a;
-    --danger:#f05a5f;
-    --sh1:rgba(0,0,0,.35);
-    --sh2:rgba(0,0,0,.5);
-    --sh3:rgba(0,0,0,.65);
-    --shine:rgba(255,255,255,.10);
-  }
-}
+html{-webkit-text-size-adjust:100%}
 
 body{
   min-height:100vh;
-  background:var(--bg);
   color:var(--ink);
-  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:26px 16px 48px;
-  -webkit-font-smoothing:antialiased;
-  position:relative;
-}
-body::before{
-  content:"";
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(60% 40% at 50% -8%, rgba(232,169,12,.18), transparent 70%),
-    radial-gradient(50% 35% at 100% 10%, rgba(31,168,96,.10), transparent 70%);
+  font:20px/1.35 var(--mono);
+  padding:24px 14px 48px;
+  background-color:var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px),
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:auto,16px 16px,16px 16px;
+  image-rendering:pixelated;
 }
 
 main{
-  position:relative;z-index:1;
   max-width:560px;margin:0 auto;
   display:grid;gap:16px;
 }
 
-/* ---------- 3D card primitive ---------- */
+/* ============ PIXEL CARD ============ */
 .card{
   position:relative;
-  background:linear-gradient(160deg,var(--card-hi),var(--card-lo));
-  border:1px solid var(--line-hi);
-  border-radius:20px;
-  padding:18px;
+  background:var(--card);
+  border:3px solid var(--border);
+  padding:16px;
   box-shadow:
-    inset 0 1px 0 var(--shine),
-    inset 0 -1px 0 rgba(0,0,0,.10),
-    0 1px 2px var(--sh1),
-    0 8px 16px -8px var(--sh2),
-    0 22px 44px -22px var(--sh3);
+    inset 0 3px 0 var(--border-hi),
+    inset 0 -3px 0 var(--border-lo),
+    0 6px 0 var(--border-lo);
 }
-.card::before{
-  content:"";
-  position:absolute;inset:0;
-  border-radius:inherit;
-  background:linear-gradient(155deg,var(--shine),transparent 42%);
-  pointer-events:none;
-  opacity:.7;
-}
-.card>*{position:relative;z-index:1}
 
 .cap{
-  font-size:.74rem;
-  font-weight:800;
-  letter-spacing:.10em;
+  font-family:var(--pix);
+  font-size:9px;
+  letter-spacing:1px;
   text-transform:uppercase;
   color:var(--muted);
+  line-height:1.5;
 }
 
-/* ---------- Header ---------- */
-.hero{display:flex;align-items:center;gap:14px;padding:4px 2px}
+/* ============ HEADER ============ */
+.hero{
+  display:flex;align-items:center;gap:14px;
+  padding:2px;
+}
 .logo{
   width:64px;height:64px;flex:0 0 auto;
   display:grid;place-items:center;
-  border-radius:18px;
-  background:radial-gradient(circle at 30% 22%, #2a4a40 0%, #0a1e1a 80%);
-  border:1px solid rgba(255,255,255,.08);
+  background:var(--card-lo);
+  border:3px solid var(--border);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.18),
-    inset 0 -2px 0 rgba(0,0,0,.35),
-    0 8px 16px -8px rgba(0,0,0,.55),
-    0 18px 36px -18px rgba(0,0,0,.7);
+    inset 0 3px 0 var(--border-hi),
+    inset 0 -3px 0 var(--border-lo),
+    0 5px 0 var(--border-lo);
 }
-.logo svg{width:48px;height:48px;display:block}
-h1{font-size:1.35rem;line-height:1.15;letter-spacing:-.02em}
-.hero p{font-size:.92rem;color:var(--muted);margin-top:3px}
+.logo svg{width:40px;height:40px;display:block}
+h1{
+  font-family:var(--pix);
+  font-size:15px;
+  line-height:1.5;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  color:var(--acc);
+  text-shadow:2px 2px 0 var(--border-lo);
+}
+.hero p{
+  font-size:18px;
+  color:var(--muted);
+  margin-top:4px;
+}
 
-/* ---------- Form ---------- */
+/* ============ FORM ============ */
 .form{display:grid;gap:14px}
 .field{display:grid;gap:7px}
 .field>span{
-  font-size:.74rem;font-weight:800;letter-spacing:.10em;
-  text-transform:uppercase;color:var(--muted);
+  font-family:var(--pix);
+  font-size:8px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--muted);
 }
 .field>span small{
-  font-weight:500;letter-spacing:0;text-transform:none;opacity:.75;
-  font-size:.78rem;margin-left:4px;
+  font-family:var(--mono);
+  font-size:16px;
+  letter-spacing:0;
+  text-transform:none;
+  opacity:.75;
+  margin-left:4px;
 }
+
 input,select{
-  width:100%;font:inherit;
-  padding:12px 14px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:linear-gradient(180deg,var(--sunken-hi),var(--sunken-lo));
+  width:100%;
+  font:20px/1 var(--mono);
+  padding:10px 12px;
+  border:3px solid var(--border);
+  background:var(--card-lo);
   color:var(--ink);
-  box-shadow:
-    inset 0 2px 4px rgba(0,0,0,.14),
-    inset 0 -1px 0 rgba(255,255,255,.06);
-  transition:border-color .15s,box-shadow .15s;
+  box-shadow:inset 0 3px 0 rgba(0,0,0,.4);
+  border-radius:0;
+  appearance:none;
+  -webkit-appearance:none;
+  transition:border-color .08s;
 }
-input::placeholder{color:var(--muted);opacity:.72}
+input::placeholder{color:var(--muted);opacity:.7}
 input:focus,select:focus{
   outline:none;
   border-color:var(--acc);
   box-shadow:
-    inset 0 2px 4px rgba(0,0,0,.14),
-    inset 0 -1px 0 rgba(255,255,255,.06),
-    0 0 0 3px rgba(232,169,12,.28);
+    inset 0 3px 0 rgba(0,0,0,.4),
+    0 0 0 3px rgba(242,184,36,.28);
 }
 .select-wrap{position:relative;display:block}
-.select-wrap select{
-  appearance:none;-webkit-appearance:none;
-  padding-right:40px;
-  cursor:pointer;
-}
-.select-wrap .chevron{
-  position:absolute;right:14px;top:50%;
-  width:12px;height:8px;
+.select-wrap select{padding-right:38px;cursor:pointer}
+.chevron{
+  position:absolute;right:12px;top:50%;
+  width:12px;height:6px;
   transform:translateY(-50%);
-  color:var(--muted);
+  fill:var(--muted);
   pointer-events:none;
 }
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 .hint{
-  font-size:.78rem;line-height:1.45;color:var(--muted);
-  margin-top:-4px;
+  font-size:17px;line-height:1.3;
+  color:var(--muted);
 }
 .hint:empty{display:none}
 
 button{
   width:100%;
-  font:inherit;font-weight:800;letter-spacing:.01em;
-  padding:14px;
-  border:1px solid var(--acc-lo);
-  border-radius:12px;
-  background:linear-gradient(180deg,var(--acc-hi),var(--acc));
-  color:#10231f;
+  font-family:var(--pix);
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:15px 10px;
+  border:3px solid var(--border-lo);
+  background:var(--acc);
+  color:#1a1200;
   cursor:pointer;
-  transition:transform .06s,filter .15s,background .2s;
+  border-radius:0;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.45),
-    inset 0 -2px 0 rgba(0,0,0,.15),
-    0 8px 16px -8px rgba(232,169,12,.95);
+    inset 0 3px 0 var(--acc-hi),
+    inset 0 -3px 0 var(--acc-lo),
+    0 5px 0 var(--border-lo);
+  transition:transform .05s;
 }
-button:hover{filter:brightness(1.06)}
-button:active{transform:translateY(1px)}
+button:hover{filter:brightness(1.08)}
+button:active{
+  transform:translateY(3px);
+  box-shadow:
+    inset 0 3px 0 var(--acc-hi),
+    inset 0 -3px 0 var(--acc-lo),
+    0 2px 0 var(--border-lo);
+}
 button.running{
-  background:linear-gradient(180deg,#ff7a7f,var(--danger));
-  border-color:#a01a1f;
+  background:var(--danger);
   color:#fff;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.25),
-    inset 0 -2px 0 rgba(0,0,0,.25),
-    0 8px 16px -8px rgba(217,63,69,.95);
+    inset 0 3px 0 #ff7a7f,
+    inset 0 -3px 0 var(--danger-lo),
+    0 5px 0 var(--border-lo);
+}
+button.running:active{
+  box-shadow:
+    inset 0 3px 0 #ff7a7f,
+    inset 0 -3px 0 var(--danger-lo),
+    0 2px 0 var(--border-lo);
 }
 
-/* ---------- Speed ---------- */
-.speed{display:grid;gap:6px}
-.speed-head{
-  display:flex;align-items:center;gap:8px;
-}
+/* ============ SPEED ============ */
+.speed{display:grid;gap:8px}
+.speed-head{display:flex;align-items:center;gap:10px}
 .dot{
-  width:9px;height:9px;border-radius:50%;
-  background:var(--muted);
-  transition:background .2s;
-  flex:0 0 auto;
+  width:12px;height:12px;flex:0 0 auto;
+  background:var(--border);
+  box-shadow:inset 0 0 0 2px var(--border-lo);
 }
 .dot.on{
   background:var(--good);
-  animation:pulse 1.6s ease-out infinite;
+  animation:blink 1s steps(2) infinite;
 }
-@keyframes pulse{
-  0%{box-shadow:0 0 0 0 rgba(37,194,110,.55)}
-  70%{box-shadow:0 0 0 10px rgba(37,194,110,0)}
-  100%{box-shadow:0 0 0 0 rgba(37,194,110,0)}
+@keyframes blink{
+  0%,49%{opacity:1}
+  50%,100%{opacity:.3}
 }
 .rate{
-  font-size:clamp(2.1rem,10vw,2.9rem);
-  font-weight:800;
-  letter-spacing:-.03em;
-  line-height:1.05;
-  font-variant-numeric:tabular-nums;
+  font-family:var(--pix);
+  font-size:24px;
+  line-height:1.35;
+  letter-spacing:1px;
+  color:var(--ink);
+  word-break:break-word;
+  text-shadow:2px 2px 0 var(--border-lo);
 }
 
-/* ---------- Stats ---------- */
+/* ============ STATS ============ */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{
-  position:relative;
-  background:linear-gradient(160deg,var(--card-hi),var(--card-lo));
-  border:1px solid var(--line-hi);
-  border-radius:16px;
-  padding:14px 12px;
-  display:grid;gap:6px;justify-items:center;
-  text-align:center;
+  background:var(--card);
+  border:3px solid var(--border);
+  padding:12px 8px;
+  display:grid;gap:8px;justify-items:center;text-align:center;
   box-shadow:
-    inset 0 1px 0 var(--shine),
-    inset 0 -1px 0 rgba(0,0,0,.10),
-    0 1px 2px var(--sh1),
-    0 8px 16px -10px var(--sh2),
-    0 16px 32px -18px var(--sh3);
+    inset 0 3px 0 var(--border-hi),
+    inset 0 -3px 0 var(--border-lo),
+    0 5px 0 var(--border-lo);
 }
-.stat::before{
-  content:"";
-  position:absolute;inset:0;
-  border-radius:inherit;
-  background:linear-gradient(155deg,var(--shine),transparent 45%);
-  pointer-events:none;
-  opacity:.65;
-}
-.stat>*{position:relative;z-index:1}
 .stat-icon{
-  width:46px;height:46px;
+  width:44px;height:44px;
   display:grid;place-items:center;
-  border-radius:12px;
-  background:linear-gradient(160deg,var(--card-lo),var(--card-hi));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.15),
-    inset 0 -2px 0 rgba(0,0,0,.20),
-    0 4px 8px -4px var(--sh3);
+  background:var(--card-lo);
+  border:2px solid var(--border-lo);
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.5);
 }
-.stat-icon svg{width:34px;height:34px;display:block}
+.stat-icon svg{width:28px;height:28px;display:block}
 .stat-label{
-  font-size:.68rem;font-weight:800;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--muted);
-  line-height:1.1;
+  font-family:var(--pix);
+  font-size:7px;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  line-height:1.6;
 }
 .stat-value{
-  font-size:1.15rem;
-  font-variant-numeric:tabular-nums;
-  overflow-wrap:anywhere;
-  line-height:1.15;
+  font-family:var(--mono);
+  font-size:22px;
+  line-height:1;
+  color:var(--ink);
+  word-break:break-all;
 }
 
-/* ---------- Log ---------- */
+/* ============ LOG ============ */
 .log-head{
   display:flex;align-items:center;gap:10px;
-  margin-bottom:8px;
+  margin-bottom:10px;
 }
 .log-head svg{width:26px;height:26px;display:block}
 #log{
-  font:.78rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font:18px/1.3 var(--mono);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
-  color:var(--muted);
-  max-height:9.5em;
+  color:var(--good);
+  background:var(--card-lo);
+  border:2px solid var(--border-lo);
+  padding:10px;
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.5);
+  max-height:9em;
   overflow:auto;
-  padding-left:2px;
 }
 
-/* ---------- Miners ---------- */
+/* ============ MINERS ============ */
 .miners-head{
   display:flex;align-items:center;gap:10px;
-  margin-bottom:8px;
+  margin-bottom:10px;
 }
-.miners-head svg{width:28px;height:28px;display:block}
-#list{list-style:none;display:grid;gap:6px}
+.miners-head svg{width:26px;height:26px;display:block}
+#list{list-style:none;display:grid;gap:8px}
 #list li{
   display:flex;align-items:center;gap:10px;
-  padding:9px 12px;
-  border-radius:12px;
-  background:linear-gradient(180deg,var(--sunken-hi),var(--sunken-lo));
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.10);
-  font-size:.92rem;
+  padding:8px 10px;
+  background:var(--card-lo);
+  border:2px solid var(--border-lo);
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.4);
+  font-size:18px;
 }
 #list li.empty{
-  background:none;
-  box-shadow:none;
   justify-content:center;
   color:var(--muted);
-  font-size:.88rem;
-  padding:14px 0;
+  font-size:17px;
+  padding:14px 10px;
 }
 .rank{
   flex:0 0 auto;
-  width:24px;height:24px;
+  width:26px;height:26px;
   display:grid;place-items:center;
-  border-radius:50%;
-  background:linear-gradient(160deg,var(--card-hi),var(--card-lo));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.20),
-    0 2px 4px -2px var(--sh3);
-  font-size:.74rem;font-weight:800;
+  background:var(--card);
+  border:2px solid var(--border);
+  font-family:var(--pix);
+  font-size:8px;
   color:var(--muted);
 }
 #list li:first-child .rank{
-  background:linear-gradient(160deg,var(--acc-hi),var(--acc));
-  color:#10231f;
+  background:var(--acc);
+  border-color:var(--acc-lo);
+  color:#1a1200;
 }
 .name{
   flex:1;min-width:0;
-  font-weight:600;
+  font-weight:400;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--ink);
 }
 #list li b{
-  font-variant-numeric:tabular-nums;
-  font-size:.86rem;
+  font-family:var(--mono);
+  font-size:17px;
+  font-weight:400;
   color:var(--muted);
   white-space:nowrap;
 }
 
 .note{
-  font-size:.78rem;line-height:1.5;
+  font-size:17px;line-height:1.3;
   color:var(--muted);
   text-align:center;
   padding:0 8px;
@@ -362,26 +345,24 @@ button.running{
 <main>
   <header class="hero">
     <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none">
-        <defs>
-          <linearGradient id="pk-wood" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#d5a45a"/>
-            <stop offset="1" stop-color="#7a5220"/>
-          </linearGradient>
-          <linearGradient id="pk-metal" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f0f7f4"/>
-            <stop offset=".5" stop-color="#a9c2b9"/>
-            <stop offset="1" stop-color="#5a7a70"/>
-          </linearGradient>
-          <filter id="pk-sh" x="-40%" y="-40%" width="180%" height="180%">
-            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0a1e1a" flood-opacity=".5"/>
-          </filter>
-        </defs>
-        <g filter="url(#pk-sh)">
-          <rect x="28.5" y="20" width="7" height="42" rx="3.5" fill="url(#pk-wood)" transform="rotate(-18 32 41)"/>
-          <path d="M4 28 Q32 2 60 28 Q32 18 4 28 Z" fill="url(#pk-metal)"/>
-          <path d="M10 26 Q32 8 54 26" stroke="rgba(255,255,255,.8)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <!-- pixel pickaxe -->
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <g fill="#f2b824">
+          <rect x="1" y="3" width="2" height="2"/>
+          <rect x="3" y="2" width="2" height="2"/>
+          <rect x="5" y="1" width="6" height="2"/>
+          <rect x="11" y="2" width="2" height="2"/>
+          <rect x="13" y="3" width="2" height="2"/>
         </g>
+        <g fill="#a87a00">
+          <rect x="7" y="3" width="2" height="9"/>
+        </g>
+        <g fill="#7a5200">
+          <rect x="5" y="3" width="2" height="2"/>
+          <rect x="9" y="3" width="2" height="2"/>
+          <rect x="7" y="12" width="2" height="2"/>
+        </g>
+        <rect x="7" y="4" width="1" height="7" fill="#ffe066"/>
       </svg>
     </div>
     <div>
@@ -407,8 +388,12 @@ button.running{
             <option>LOW</option>
             <option>MEDIUM</option>
           </select>
-          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true">
-            <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg class="chevron" viewBox="0 0 12 6" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="0" y="0" width="2" height="2"/>
+            <rect x="2" y="2" width="2" height="2"/>
+            <rect x="4" y="4" width="4" height="2"/>
+            <rect x="8" y="2" width="2" height="2"/>
+            <rect x="10" y="0" width="2" height="2"/>
           </svg>
         </div>
       </label>
@@ -416,8 +401,12 @@ button.running{
         <span>Thread</span>
         <div class="select-wrap">
           <select id="thr" aria-label="Jumlah thread"></select>
-          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true">
-            <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg class="chevron" viewBox="0 0 12 6" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="0" y="0" width="2" height="2"/>
+            <rect x="2" y="2" width="2" height="2"/>
+            <rect x="4" y="4" width="4" height="2"/>
+            <rect x="8" y="2" width="2" height="2"/>
+            <rect x="10" y="0" width="2" height="2"/>
           </svg>
         </div>
       </label>
@@ -437,19 +426,22 @@ button.running{
   <div class="stats">
     <div class="stat">
       <div class="stat-icon">
-        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="ck-g" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3ee08a"/>
-              <stop offset="1" stop-color="#0d7a3a"/>
-            </linearGradient>
-            <filter id="ck-sh" x="-40%" y="-40%" width="180%" height="180%">
-              <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a1e1a" flood-opacity=".45"/>
-            </filter>
-          </defs>
-          <g filter="url(#ck-sh)">
-            <circle cx="32" cy="32" r="28" fill="url(#ck-g)"/>
-            <path d="M18 33 L28 43 L46 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <g fill="#38d47c">
+            <rect x="2" y="7" width="2" height="2"/>
+            <rect x="4" y="9" width="2" height="2"/>
+            <rect x="6" y="11" width="2" height="2"/>
+            <rect x="8" y="9" width="2" height="2"/>
+            <rect x="10" y="7" width="2" height="2"/>
+            <rect x="12" y="5" width="2" height="2"/>
+          </g>
+          <g fill="#0f7a3a">
+            <rect x="2" y="9" width="2" height="2"/>
+            <rect x="4" y="11" width="2" height="2"/>
+            <rect x="6" y="13" width="2" height="2"/>
+            <rect x="8" y="11" width="2" height="2"/>
+            <rect x="10" y="9" width="2" height="2"/>
+            <rect x="12" y="7" width="2" height="2"/>
           </g>
         </svg>
       </div>
@@ -458,19 +450,23 @@ button.running{
     </div>
     <div class="stat">
       <div class="stat-icon">
-        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="xx-g" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ff7a7f"/>
-              <stop offset="1" stop-color="#a01a1f"/>
-            </linearGradient>
-            <filter id="xx-sh" x="-40%" y="-40%" width="180%" height="180%">
-              <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a1e1a" flood-opacity=".45"/>
-            </filter>
-          </defs>
-          <g filter="url(#xx-sh)">
-            <circle cx="32" cy="32" r="28" fill="url(#xx-g)"/>
-            <path d="M22 22 L42 42 M42 22 L22 42" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <g fill="#e5484d">
+            <rect x="3" y="3" width="2" height="2"/>
+            <rect x="5" y="5" width="2" height="2"/>
+            <rect x="7" y="7" width="2" height="2"/>
+            <rect x="9" y="9" width="2" height="2"/>
+            <rect x="11" y="11" width="2" height="2"/>
+            <rect x="11" y="3" width="2" height="2"/>
+            <rect x="9" y="5" width="2" height="2"/>
+            <rect x="5" y="9" width="2" height="2"/>
+            <rect x="3" y="11" width="2" height="2"/>
+          </g>
+          <g fill="#8a1e22">
+            <rect x="3" y="5" width="2" height="2"/>
+            <rect x="11" y="5" width="2" height="2"/>
+            <rect x="3" y="13" width="2" height="2"/>
+            <rect x="11" y="13" width="2" height="2"/>
           </g>
         </svg>
       </div>
@@ -479,28 +475,29 @@ button.running{
     </div>
     <div class="stat">
       <div class="stat-icon">
-        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="cn-top" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff3c4"/>
-              <stop offset="1" stop-color="#e8a90c"/>
-            </linearGradient>
-            <linearGradient id="cn-side" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#b47c00"/>
-              <stop offset="1" stop-color="#7a5200"/>
-            </linearGradient>
-            <filter id="cn-sh" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a1e1a" flood-opacity=".45"/>
-            </filter>
-          </defs>
-          <g filter="url(#cn-sh)">
-            <ellipse cx="32" cy="48" rx="22" ry="7" fill="url(#cn-side)"/>
-            <ellipse cx="32" cy="44" rx="22" ry="7" fill="url(#cn-top)"/>
-            <ellipse cx="32" cy="38" rx="22" ry="7" fill="url(#cn-side)"/>
-            <ellipse cx="32" cy="34" rx="22" ry="7" fill="url(#cn-top)"/>
-            <ellipse cx="32" cy="28" rx="22" ry="7" fill="url(#cn-side)"/>
-            <ellipse cx="32" cy="24" rx="22" ry="7" fill="url(#cn-top)"/>
-            <ellipse cx="25" cy="22" rx="6" ry="2" fill="rgba(255,255,255,.75)"/>
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <g fill="#f2b824">
+            <rect x="5" y="1" width="6" height="1"/>
+            <rect x="3" y="2" width="10" height="1"/>
+            <rect x="2" y="3" width="12" height="2"/>
+            <rect x="1" y="5" width="14" height="6"/>
+            <rect x="2" y="11" width="12" height="2"/>
+            <rect x="3" y="13" width="10" height="1"/>
+            <rect x="5" y="14" width="6" height="1"/>
+          </g>
+          <g fill="#a87a00">
+            <rect x="3" y="4" width="10" height="1"/>
+            <rect x="2" y="12" width="12" height="1"/>
+            <rect x="5" y="15" width="6" height="1"/>
+          </g>
+          <g fill="#ffe066">
+            <rect x="5" y="4" width="2" height="1"/>
+          </g>
+          <g fill="#7a5200">
+            <rect x="6" y="5" width="2" height="6"/>
+            <rect x="8" y="5" width="2" height="1"/>
+            <rect x="10" y="6" width="2" height="4"/>
+            <rect x="8" y="10" width="2" height="1"/>
           </g>
         </svg>
       </div>
@@ -511,24 +508,21 @@ button.running{
 
   <section class="card">
     <div class="log-head">
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="tm-bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2a4a40"/>
-            <stop offset="1" stop-color="#0a1e1a"/>
-          </linearGradient>
-          <filter id="tm-sh" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0a1e1a" flood-opacity=".45"/>
-          </filter>
-        </defs>
-        <g filter="url(#tm-sh)">
-          <rect x="4" y="10" width="56" height="44" rx="7" fill="url(#tm-bg)"/>
-          <rect x="4" y="10" width="56" height="9" rx="7" fill="rgba(255,255,255,.10)"/>
-          <circle cx="13" cy="15" r="1.6" fill="#ff5f56"/>
-          <circle cx="19" cy="15" r="1.6" fill="#ffbd2e"/>
-          <circle cx="25" cy="15" r="1.6" fill="#27c93f"/>
-          <path d="M14 30 L24 36 L14 42" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="28" y="39" width="14" height="3" rx="1.5" fill="#4ade80" opacity=".85"/>
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="2" width="14" height="12" fill="#0c231d"/>
+        <rect x="1" y="2" width="14" height="2" fill="#4d8a72"/>
+        <rect x="1" y="4" width="14" height="1" fill="#061410"/>
+        <rect x="3" y="3" width="1" height="1" fill="#e5484d"/>
+        <rect x="5" y="3" width="1" height="1" fill="#f2b824"/>
+        <rect x="7" y="3" width="1" height="1" fill="#38d47c"/>
+        <g fill="#38d47c">
+          <rect x="3" y="7" width="1" height="1"/>
+          <rect x="4" y="8" width="1" height="1"/>
+          <rect x="3" y="9" width="1" height="1"/>
+          <rect x="5" y="10" width="1" height="2"/>
+          <rect x="6" y="10" width="1" height="2"/>
+          <rect x="7" y="10" width="1" height="2"/>
+          <rect x="8" y="10" width="1" height="2"/>
         </g>
       </svg>
       <h2 class="cap">Log</h2>
@@ -538,25 +532,22 @@ button.running{
 
   <section class="card">
     <div class="miners-head">
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="us-g1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#7fb4a4"/>
-            <stop offset="1" stop-color="#2a5a48"/>
-          </linearGradient>
-          <linearGradient id="us-g2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#a8d4c6"/>
-            <stop offset="1" stop-color="#4a8a72"/>
-          </linearGradient>
-          <filter id="us-sh" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0a1e1a" flood-opacity=".45"/>
-          </filter>
-        </defs>
-        <g filter="url(#us-sh)">
-          <circle cx="44" cy="25" r="9" fill="url(#us-g1)"/>
-          <path d="M30 52 Q30 36 44 36 Q58 36 58 52 Z" fill="url(#us-g1)"/>
-          <circle cx="24" cy="28" r="10" fill="url(#us-g2)"/>
-          <path d="M8 54 Q8 38 24 38 Q40 38 40 54 Z" fill="url(#us-g2)"/>
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <g fill="#4d8a72">
+          <rect x="10" y="3" width="3" height="3"/>
+          <rect x="9" y="6" width="5" height="1"/>
+          <rect x="8" y="7" width="7" height="5"/>
+        </g>
+        <g fill="#8fb6a7">
+          <rect x="11" y="4" width="1" height="1"/>
+        </g>
+        <g fill="#7fb4a4">
+          <rect x="4" y="4" width="3" height="3"/>
+          <rect x="3" y="7" width="5" height="1"/>
+          <rect x="2" y="8" width="7" height="5"/>
+        </g>
+        <g fill="#e6f5ee">
+          <rect x="5" y="5" width="1" height="1"/>
         </g>
       </svg>
       <h2 class="cap">Penambang aktif</h2>
@@ -648,7 +639,7 @@ const khs=v=>(v/1000).toFixed(2)+' kH/s';
 const log=t=>{lines=[t,...lines].slice(0,4); $('log').textContent=lines.join('\n')};
 try{$('user').value=localStorage.ducoUser||''}catch{}
 
-/* ---------- Pilihan thread: longgar, sampai 2x core (maks 64) ---------- */
+/* ---------- Pilihan thread: sampai 2x core (maks 64) ---------- */
 const cores=navigator.hardwareConcurrency||4;
 const maxThreads=Math.min(Math.max(cores*2,16),64);
 $('thr').replaceChildren(...Array.from({length:maxThreads},(_,i)=>new Option(`${i+1} thread`,i+1)));
