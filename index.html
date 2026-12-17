@@ -2,256 +2,204 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rencana Toko Online</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tambang Duino-Coin</title>
 <style>
-:root{color-scheme:light;--bg:#f2f5f4;--card:#fff;--ink:#17231f;--muted:#596762;--line:#dde4e1;--brand:#0f6b55;--soft:#e5f1ed;--accent:#f2a900}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1413;--card:#172120;--ink:#e8f1ee;--muted:#9cada8;--line:#2b3936;--brand:#17795f;--soft:#1d332d}}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-.wrap,main{max-width:600px;margin:0 auto}
-header{position:sticky;top:0;z-index:2;background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
-header .wrap{display:flex;align-items:center;gap:12px;min-height:32px}
-header button{width:32px;height:32px;border:0;border-radius:8px;background:#fff2;color:#fff;font-size:1.2rem}
-h1{min-width:0;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
-input,textarea,button{font:inherit;color:inherit}
-button,.btn{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;line-height:1.3}
-.tile i{font-style:normal;font-size:1.5rem}
-small{color:var(--muted)}
-progress{display:block;width:100%;height:8px;margin:8px 0 4px;accent-color:var(--accent)}
-label{display:block;min-width:0;font-size:.9rem;font-weight:600}
-input,textarea{display:block;width:100%;min-width:0;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;font-weight:400}
-textarea{min-height:100px;resize:vertical}
-.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:12px}
-.lebar{grid-column:1/-1}
-.cek{display:flex;align-items:center;gap:8px;height:46px}
-.cek input{width:22px;height:22px;margin:0}
-.hapus{grid-column:1/-1;justify-self:end;border:0;background:none;color:var(--muted);text-decoration:underline}
-.btn{display:block;width:100%;padding:12px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font-size:15px;font-weight:600;text-align:center}
-.btn.garis{background:var(--card);color:var(--ink);border-color:var(--line)}
-.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat div{min-width:0;padding:10px 12px;border-radius:10px;background:var(--soft);overflow-wrap:anywhere}
-.stat small,.stat b{display:block}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{padding:8px 0;border:0;border-top:3px solid transparent;background:none;color:var(--muted);font-size:.75rem}
-nav button[aria-current=true]{border-top-color:var(--accent);color:var(--ink);font-weight:800}
-nav i{display:block;font-style:normal;font-size:1.25rem}
-#cetak{display:none}
-@media print{
-  body{background:#fff;color:#000;padding:0}
-  header,nav,main{display:none}
-  #cetak{display:block}
-  #cetak h2,#cetak h3{margin-top:14px}
-  #cetak p{white-space:pre-wrap}
-  table{width:100%;border-collapse:collapse}
-  td,th{border:1px solid #999;padding:4px 8px;text-align:left}
-  .stat small{color:#333}
-}
+:root{--bg:#eaf1ef;--card:#fff;--ink:#10231f;--muted:#4f6660;--line:#cbdad5;--acc:#e8a90c}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2622;--card:#17342e;--ink:#eef7f4;--muted:#9dbab2;--line:#2b4d45;--acc:#f2b824}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:22px 16px}
+main{max-width:480px;margin:auto;display:grid;gap:14px}
+h1{font-size:1.7rem;line-height:1.2}
+h2{font-size:1.1rem}
+p,small,dt,#log{color:var(--muted)}
+input,select,button{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--acc);border-color:var(--acc);color:#10231f;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;border-bottom:4px solid var(--acc)}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px}
+dd{text-align:right;font-weight:600}
+ul{list-style:none;padding:0}
+li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#log{font:.8rem/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header><div class="wrap"><button id="kembali" data-ke="-1" aria-label="Kembali">‹</button><h1 id="judul"></h1></div></header>
-<main id="isi"></main>
-<nav><div class="wrap">
-  <button data-ke="-1"><i>🏠</i>Beranda</button>
-  <button data-ke="6"><i>💰</i>Keuangan</button>
-  <button data-ke="8"><i>🎯</i>Target</button>
-  <button data-ke="10"><i>💾</i>Data</button>
-</div></nav>
-<div id="cetak"></div>
-
+<main>
+<header>
+<h1>Tambang Duino-Coin</h1>
+<p>Koin masuk ke akun DUCO yang kamu isi di bawah.</p>
+</header>
+<input id="user" placeholder="Username DUCO" aria-label="Username DUCO" autocapitalize="off">
+<input id="key" type="password" placeholder="Mining key (kosongkan jika tidak ada)" aria-label="Mining key">
+<div class="two">
+<select id="diff" aria-label="Kesulitan"><option>LOW</option><option>MEDIUM</option></select>
+<select id="thr" aria-label="Jumlah thread"><option value="1">1 thread</option><option value="2">2 thread</option><option value="4">4 thread</option></select>
+</div>
+<button id="go">Mulai menambang</button>
+<div class="rate" id="rate">0 kH/s</div>
+<dl>
+<dt>Share diterima</dt><dd id="acc">0</dd>
+<dt>Share ditolak</dt><dd id="rej">0</dd>
+<dt>Saldo DUCO</dt><dd id="bal">-</dd>
+</dl>
+<div id="log">Belum menambang.</div>
+<h2>Penambang aktif</h2>
+<ul id="list"><li>Menghubungkan ke Firebase...</li></ul>
+<small>HP bisa panas dan boros baterai. Biarkan halaman tetap terbuka saat menambang.</small>
+</main>
 <script>
-const $ = id => document.getElementById(id), KUNCI = 'rencanaBisnis';
-const BAGIAN = [
-  ['🏪','Profil toko',[['nama','Nama toko',1],['pemilik','Nama pemilik',1],['bidang','Kategori produk',1],['lokasi','Kota asal pengiriman',1],['visi','Visi'],['misi','Misi']]],
-  ['📝','Ringkasan',[['ide','Ide usaha'],['masalah','Masalah pembeli'],['solusi','Solusi yang ditawarkan'],['unggul','Keunggulan toko']]],
-  ['📦','Produk & pasar',[['produk','Produk utama'],['stok','Sumber barang (stok sendiri, reseller, dropship, pre-order)'],['target','Target pembeli'],['ukuran','Perkiraan jumlah calon pembeli'],['pesaing','Toko pesaing dan harganya']]],
-  ['🧭','SWOT',[['s','Kekuatan'],['w','Kelemahan'],['o','Peluang'],['t','Ancaman']]],
-  ['📣','Pemasaran',[['p3','Kanal jualan (Shopee, TikTok Shop, Instagram, WhatsApp)'],['p1','Varian, kemasan, dan mutu produk'],['p2','Strategi harga dan diskon'],['p4','Konten, promosi, dan iklan']]],
-  ['🚚','Operasional',[['proses','Alur pesanan sampai terkirim'],['pemasok','Pemasok'],['alat','Pengemasan dan ekspedisi'],['bayar','Metode pembayaran'],['retur','Layanan pembeli dan retur'],['tim','Tim dan pembagian tugas'],['izin','Izin usaha (NIB, PIRT, halal)']]],
-  ['💰','Keuangan'],
-  ['⚠️','Risiko',[['risiko','Risiko yang mungkin terjadi'],['mitigasi','Cara mencegah dan mengatasinya']]],
-  ['🎯','Target'],
-  ['🗒️','Catatan',[['catatan','Catatan bebas']]]
-];
-// [kunci, label, jenis, selebar penuh]
-const DAFTAR = {
-  modal: ['Modal awal', [['n','Kebutuhan','text',1],['v','Biaya (Rp)','uang',1]], '+ Tambah kebutuhan'],
-  biaya: ['Biaya tetap per bulan', [['n','Nama biaya (iklan, internet, gaji)','text',1],['v','Jumlah (Rp)','uang',1]], '+ Tambah biaya'],
-  jual: ['Perkiraan penjualan', [['n','Nama produk','text',1],['h','Harga jual (Rp)','uang'],['m','Modal satuan (Rp)','uang'],['q','Terjual per bulan','uang',1]], '+ Tambah produk'],
-  target: ['Target dan jadwal', [['n','Target','text',1],['t','Tenggat','date'],['ok','Selesai','checkbox']], '+ Tambah target']
+const firebaseConfig={
+  apiKey:"AIzaSyBEPzUM9EresZ-yvphzDusVs7AUqdLuCNQ",
+  authDomain:"mygame-68b24.firebaseapp.com",
+  databaseURL:"https://mygame-68b24-default-rtdb.firebaseio.com",
+  projectId:"mygame-68b24",
+  storageBucket:"mygame-68b24.firebasestorage.app",
+  messagingSenderId:"1003182873390",
+  appId:"1:1003182873390:web:aabf3248f759cbc9d678bf"
+};
+const $=id=>document.getElementById(id);
+
+// DUCO-S1: cari n sehingga SHA1(last + n) == target
+function solve(last,target,diff){
+  const W=new Int32Array(80), B=new Uint8Array(64), len=last.length, r=len>>2;
+  for(let i=0;i<len;i++) B[i]=last.charCodeAt(i);
+  const T=[0,1,2,3,4].map(i=>parseInt(target.slice(i*8,i*8+8),16)|0);
+  const word=i=>B[i*4]<<24|B[i*4+1]<<16|B[i*4+2]<<8|B[i*4+3];
+  const H=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0];
+  let [ma,mb,mc,md,me]=H;
+  for(let t=0;t<r;t++){
+    W[t]=word(t);
+    const x=((ma<<5|ma>>>27)+(mb&mc|~mb&md)+me+0x5a827999+W[t])|0;
+    me=md; md=mc; mc=mb<<30|mb>>>2; mb=ma; ma=x;
+  }
+  for(let n=0;n<=diff*100;n++){
+    const s=''+n, L=len+s.length;
+    for(let i=0;i<s.length;i++) B[len+i]=s.charCodeAt(i);
+    B[L]=0x80;
+    for(let i=r;i<14;i++) W[i]=word(i);
+    W[14]=0; W[15]=L*8;
+    for(let t=16;t<80;t++){const x=W[t-3]^W[t-8]^W[t-14]^W[t-16]; W[t]=x<<1|x>>>31;}
+    let a=ma,b=mb,c=mc,d=md,e=me;
+    for(let t=r;t<80;t++){
+      let f,k;
+      if(t<20){f=b&c|~b&d;k=0x5a827999}
+      else if(t<40){f=b^c^d;k=0x6ed9eba1}
+      else if(t<60){f=b&c|b&d|c&d;k=0x8f1bbcdc}
+      else{f=b^c^d;k=0xca62c1d6}
+      const x=((a<<5|a>>>27)+f+e+k+W[t])|0;
+      e=d; d=c; c=b<<30|b>>>2; b=a; a=x;
+    }
+    if((a+H[0]|0)===T[0]&&(b+H[1]|0)===T[1]&&(c+H[2]|0)===T[2]&&(d+H[3]|0)===T[3]&&(e+H[4]|0)===T[4]) return n;
+  }
+  return -1;
+}
+
+// berjalan di Web Worker
+function work({data:{user,key,level,id,wid}}){
+  const urls=['wss://magi.duinocoin.com:8443','wss://server.duinocoin.com/ws'];
+  let tries=0;
+  (function connect(){
+    const ws=new WebSocket(urls[tries%2]);
+    let step='hello', rate=0, wait;
+    const ask=()=>{step='job'; ws.send(`JOB,${user},${level},${key||'None'}`)};
+    ws.onopen=()=>wait=setTimeout(ask,3000);
+    ws.onmessage=ev=>{
+      const msg=String(ev.data).trim();
+      if(step==='hello'){clearTimeout(wait); return ask()}
+      if(step==='job'){
+        if(/^[\d.]+$/.test(msg)) return;
+        const [last,target,diff]=msg.split(',');
+        if(!target||target.length!==40) return postMessage({id,fatal:msg});
+        const t=performance.now(), n=solve(last,target,+diff);
+        rate=n/Math.max(performance.now()-t,1)*1000;
+        step='result';
+        return ws.send(`${n},${rate.toFixed(2)},Web Miner HTML,Web,,${wid}`);
+      }
+      postMessage({id,result:msg,rate});
+      ask();
+    };
+    ws.onclose=()=>{clearTimeout(wait); postMessage({id,info:'Koneksi putus, mencoba lagi...'}); tries++; setTimeout(connect,5000)};
+  })();
+}
+
+const src=URL.createObjectURL(new Blob([`${solve};onmessage=${work}`],{type:'text/javascript'}));
+let workers=[], rates=[], acc=0, rej=0, who='', timer, me, fb, lines=[];
+const total=()=>rates.reduce((a,b)=>a+(b||0),0);
+const khs=v=>(v/1000).toFixed(1)+' kH/s';
+const log=t=>{lines=[t,...lines].slice(0,4); $('log').textContent=lines.join('\n')};
+try{$('user').value=localStorage.ducoUser||''}catch{}
+
+async function balance(){
+  try{
+    const r=await (await fetch('https://server.duinocoin.com/balances/'+encodeURIComponent(who))).json();
+    if(r.success) $('bal').textContent=Number(r.result.balance).toFixed(4);
+  }catch{}
+}
+function report(){
+  if(!fb||!workers.length) return;
+  if(!me){me=fb.push(fb.ref(fb.db,'miners')); fb.onDisconnect(me).remove()}
+  fb.set(me,{user:who,rate:Math.round(total()),accepted:acc,at:fb.serverTimestamp()}).catch(()=>{});
+}
+function stop(){
+  workers.forEach(w=>w.terminate()); workers=[]; rates=[];
+  clearInterval(timer);
+  if(me){fb.remove(me).catch(()=>{}); me=null}
+  $('go').textContent='Mulai menambang';
+  $('rate').textContent=khs(0);
+}
+
+$('go').onclick=()=>{
+  if(workers.length){stop(); return log('Berhenti.')}
+  who=$('user').value.trim();
+  if(!who) return log('Isi username DUCO dulu.');
+  try{localStorage.ducoUser=who}catch{}
+  acc=rej=0;
+  $('acc').textContent=$('rej').textContent=0;
+  $('bal').textContent='-';
+  const wid=Math.floor(Math.random()*2800);
+  for(let id=0;id<$('thr').value;id++){
+    const w=new Worker(src);
+    w.onmessage=({data:d})=>{
+      if(d.fatal){stop(); return log('Server: '+d.fatal)}
+      if(d.info) return log(d.info);
+      rates[d.id]=d.rate;
+      const ok=/^(GOOD|BLOCK)/.test(d.result);
+      ok?acc++:rej++;
+      $('acc').textContent=acc;
+      $('rej').textContent=rej;
+      $('rate').textContent=khs(total());
+      log(ok?`Share diterima (thread ${d.id+1})`:'Ditolak: '+d.result);
+      if(ok&&acc===1) report();
+    };
+    w.postMessage({user:who,key:$('key').value.trim(),level:$('diff').value,id,wid});
+    workers.push(w);
+  }
+  $('go').textContent='Berhenti';
+  log('Menghubungkan ke server Duino-Coin...');
+  balance();
+  timer=setInterval(()=>{balance(); report()},15000);
 };
 
-let data = {f:{}, modal:[], biaya:[], jual:[], target:[]}, aktif = -1, bisaSimpan = true;
-try {
-  data = {...data, ...JSON.parse(localStorage.getItem(KUNCI))};
-  localStorage.setItem(KUNCI, JSON.stringify(data));
-} catch (e) { bisaSimpan = false; }
-const simpan = () => { if (bisaSimpan) try { localStorage.setItem(KUNCI, JSON.stringify(data)); } catch (e) {} };
-
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const angka = s => Number(String(s ?? '').replace(/\D/g, ''));
-const rp = n => (n < 0 ? '−' : '') + 'Rp ' + Math.round(Math.abs(n)).toLocaleString('id-ID');
-const jumlah = (arr, fn) => arr.reduce((s, x) => s + fn(x), 0);
-const kotak = arr => '<div class="stat">' + arr.map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join('') + '</div>';
-
-function hitung() {
-  const modal = jumlah(data.modal, x => angka(x.v));
-  const tetap = jumlah(data.biaya, x => angka(x.v));
-  const omzet = jumlah(data.jual, x => angka(x.h) * angka(x.q));
-  const hpp = jumlah(data.jual, x => angka(x.m) * angka(x.q));
-  const unit = jumlah(data.jual, x => angka(x.q));
-  const potongan = omzet * (parseFloat(String(data.f.potongan || 0).replace(',', '.')) || 0) / 100;
-  const margin = omzet - hpp - potongan;
-  return {modal, tetap, omzet, hpp, unit, potongan, margin, bersih: margin - tetap};
-}
-
-function ringkasan() {
-  const h = hitung();
-  return kotak([
-    ['Modal awal', rp(h.modal)], ['Omzet/bulan', rp(h.omzet)],
-    ['Modal barang/bulan', rp(h.hpp)], ['Potongan marketplace', rp(h.potongan)],
-    ['Biaya tetap/bulan', rp(h.tetap)], ['Laba bersih/bulan', rp(h.bersih)],
-    ['Titik impas', h.margin > 0 && h.unit ? Math.ceil(h.tetap / (h.margin / h.unit)).toLocaleString('id-ID') + ' unit/bulan' : '-'],
-    ['Balik modal', h.bersih > 0 && h.modal ? (h.modal / h.bersih).toFixed(1).replace('.', ',') + ' bulan' : '-']
-  ]);
-}
-
-function daftar(l) {
-  const [judul, kolom, tombol] = DAFTAR[l];
-  const baris = data[l].map((x, i) => '<div class="item">' + kolom.map(([k, label, jenis, lebar]) => {
-    const attr = `data-l="${l}" data-i="${i}" data-k="${k}"`;
-    if (jenis === 'checkbox') return `<label class="cek"><input type="checkbox" ${attr} ${x[k] ? 'checked' : ''}>${label}</label>`;
-    return `<label class="${lebar ? 'lebar' : ''}">${label}<input ${attr} type="${jenis === 'date' ? 'date' : 'text'}" ${jenis === 'uang' ? 'inputmode="numeric"' : ''} value="${esc(x[k])}"></label>`;
-  }).join('') + `<button class="hapus" data-hapus="${l}" data-i="${i}">Hapus</button></div>`).join('');
-  return `<section class="card form"><b>${judul}</b>${baris}<button class="btn garis" data-tambah="${l}">${tombol}</button></section>`;
-}
-
-function beranda() {
-  const teks = BAGIAN.flatMap(b => b[2] || []);
-  const isiTeks = arr => arr.filter(([k]) => data.f[k]?.trim()).length;
-  const adaIsi = l => data[l].some(x => x.n);
-  const persen = Math.round((isiTeks(teks) + Object.keys(DAFTAR).filter(adaIsi).length) / (teks.length + 4) * 100);
-  const h = hitung();
-  const tiles = BAGIAN.map(([ikon, nama, isian], i) => {
-    const info = isian ? `${isiTeks(isian)}/${isian.length} terisi`
-      : nama === 'Keuangan' ? `${['modal','biaya','jual'].filter(adaIsi).length}/3 terisi`
-      : `${data.target.filter(x => x.ok).length}/${data.target.length} selesai`;
-    return `<button class="card tile" data-ke="${i}"><i>${ikon}</i><b>${nama}</b><small>${info}</small></button>`;
-  }).join('');
-  return (bisaSimpan ? '' : '<div class="card">Data belum bisa disimpan di tampilan ini. Buka file di Chrome atau hosting Anda.</div>')
-    + `<section class="card"><b>Rencana terisi ${persen}%</b><progress max="100" value="${persen}"></progress></section>`
-    + kotak([['Omzet/bulan', rp(h.omzet)], ['Laba bersih/bulan', rp(h.bersih)]])
-    + `<div class="grid">${tiles}</div>`;
-}
-
-function halaman() {
-  if (aktif === -1) return beranda();
-  if (aktif === 10) return `<section class="card form">
-    <button class="btn" id="bCetak">Cetak / simpan PDF</button>
-    <button class="btn garis" id="bUnduh">Cadangkan data</button>
-    <label class="btn garis">Pulihkan dari cadangan<input id="fPulih" type="file" accept=".json" hidden></label>
-  </section>`;
-  const [, nama, isian] = BAGIAN[aktif];
-  let html;
-  if (isian) html = '<section class="card form">' + isian.map(([k, label, pendek]) => `<label>${label}${pendek
-      ? `<input data-f="${k}" value="${esc(data.f[k])}">`
-      : `<textarea data-f="${k}">${esc(data.f[k])}</textarea>`}</label>`).join('') + '</section>';
-  else if (nama === 'Keuangan') html = daftar('modal') + daftar('biaya') + daftar('jual')
-    + `<section class="card"><label>Potongan marketplace (%)<input data-f="potongan" inputmode="decimal" placeholder="misal: 8" value="${esc(data.f.potongan)}"></label></section>`
-    + `<section class="card form"><b>Hasil hitungan</b><div id="hasil">${ringkasan()}</div></section>`;
-  else html = daftar('target');
-  const lanjut = BAGIAN[aktif + 1];
-  return html + (lanjut ? `<button class="btn" data-ke="${aktif + 1}">Lanjut: ${lanjut[1]}</button>` : '');
-}
-
-function judul() {
-  $('judul').textContent = aktif === -1 ? data.f.nama || 'Rencana Toko Online' : aktif === 10 ? 'Data' : BAGIAN[aktif][1];
-}
-
-function tampil() {
-  $('isi').innerHTML = halaman();
-  $('kembali').hidden = aktif === -1;
-  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', Number(b.dataset.ke) === aktif));
-  judul();
-}
-
-function dokumen() {
-  let html = `<h1>Rencana Toko Online ${esc(data.f.nama)}</h1>`;
-  BAGIAN.forEach(([, nama, isian], n) => {
-    html += `<h2>${n + 1}. ${nama}</h2>`;
-    if (isian) {
-      html += isian.map(([k, label]) => `<h3>${label}</h3><p>${esc(data.f[k] || '-')}</p>`).join('');
-      return;
-    }
-    (nama === 'Keuangan' ? ['modal','biaya','jual'] : ['target']).forEach(l => {
-      const [sub, kolom] = DAFTAR[l];
-      html += `<h3>${sub}</h3><table><tr>${kolom.map(c => `<th>${c[1]}</th>`).join('')}</tr>`
-        + data[l].map(x => `<tr>${kolom.map(([k]) => `<td>${k === 'ok' ? (x.ok ? 'Ya' : 'Belum') : esc(x[k])}</td>`).join('')}</tr>`).join('')
-        + '</table>';
-    });
-    if (nama === 'Keuangan') html += '<h3>Hasil hitungan</h3>' + ringkasan();
-  });
-  $('cetak').innerHTML = html;
-}
-
-document.addEventListener('click', e => {
-  const btn = e.target.closest('button');
-  if (!btn) return;
-  const {ke, tambah, hapus, i} = btn.dataset;
-  if (ke !== undefined) { aktif = Number(ke); tampil(); scrollTo(0, 0); return; }
-  if (btn.id === 'bCetak') { dokumen(); print(); return; }
-  if (btn.id === 'bUnduh') {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
-    a.download = 'rencana-toko-online.json';
-    a.click();
-    return;
-  }
-  if (tambah) data[tambah].push({});
-  else if (hapus) {
-    if (btn.textContent !== 'Yakin hapus?') {
-      btn.textContent = 'Yakin hapus?';
-      setTimeout(() => btn.textContent = 'Hapus', 3000);
-      return;
-    }
-    data[hapus].splice(i, 1);
-  } else return;
-  simpan(); tampil();
-});
-
-$('isi').addEventListener('input', e => {
-  const el = e.target, {f, l, i, k} = el.dataset;
-  if (f) data.f[f] = el.value;
-  else if (l) {
-    if (el.inputMode === 'numeric') el.value = el.value.replace(/\D/g, '') ? angka(el.value).toLocaleString('id-ID') : '';
-    data[l][i][k] = el.type === 'checkbox' ? el.checked : el.value;
-  } else return;
-  if ($('hasil')) $('hasil').innerHTML = ringkasan();
-  simpan();
-});
-
-$('isi').addEventListener('change', async e => {
-  if (e.target.id !== 'fPulih') return;
-  try {
-    const baru = JSON.parse(await e.target.files[0].text());
-    if (!baru.f) throw new Error();
-    data = {...data, ...baru};
-    simpan(); aktif = -1; tampil();
-  } catch (err) { alert('File cadangan tidak valid.'); }
-});
-
-addEventListener('beforeprint', dokumen);
-tampil();
+(async()=>{
+  try{
+    const base='https://www.gstatic.com/firebasejs/11.10.0/';
+    const [A,D]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-database.js')]);
+    const db=D.getDatabase(A.initializeApp(firebaseConfig));
+    fb={...D,db};
+    D.onValue(D.ref(db,'miners'),snap=>{
+      const rows=Object.values(snap.val()||{}).sort((a,b)=>b.rate-a.rate).slice(0,20);
+      $('list').replaceChildren(...(rows.length?rows:[null]).map(m=>{
+        const li=document.createElement('li');
+        if(!m){li.textContent='Belum ada yang menambang.'; return li}
+        const n=document.createElement('span'), v=document.createElement('b');
+        n.textContent=m.user; v.textContent=khs(m.rate);
+        li.append(n,v);
+        return li;
+      }));
+    },()=>$('list').textContent='Database menolak akses. Atur rules "miners" dulu.');
+  }catch(e){$('list').textContent='Firebase gagal dimuat: '+e.message}
+})();
 </script>
 </body>
 </html>
