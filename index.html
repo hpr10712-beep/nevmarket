@@ -9,33 +9,47 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#eef3f1;
-  --card:#ffffff;
-  --soft:#f1f6f4;
-  --ink:#0e211d;
-  --muted:#5b736c;
-  --line:#d5e2dd;
+  --bg:#dfe9e6;
+  --card-hi:#fbfdfc;
+  --card-lo:#e4ede9;
+  --sunken-hi:#cfdcd8;
+  --sunken-lo:#eef4f2;
+  --ink:#0c1f1b;
+  --muted:#5a736c;
+  --line:#c6d4cf;
+  --line-hi:#e2ece9;
   --acc:#e8a90c;
-  --acc-ink:#10231f;
-  --danger:#e5484d;
-  --good:#25c26e;
-  --radius:16px;
-  --shadow:0 1px 2px rgba(16,35,31,.05),0 12px 30px -20px rgba(16,35,31,.55);
-  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b736c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --acc-hi:#ffd45a;
+  --acc-lo:#a67a00;
+  --good:#1fa860;
+  --danger:#d93f45;
+  --sh1:rgba(16,35,31,.10);
+  --sh2:rgba(16,35,31,.18);
+  --sh3:rgba(16,35,31,.28);
+  --shine:rgba(255,255,255,.55);
 }
 
 @media (prefers-color-scheme:dark){
   :root{
     color-scheme:dark;
-    --bg:#0b1e1a;
-    --card:#132e27;
-    --soft:#1a3a32;
+    --bg:#061410;
+    --card-hi:#1a3a30;
+    --card-lo:#0e2721;
+    --sunken-hi:#0a1f1a;
+    --sunken-lo:#193830;
     --ink:#eaf6f2;
     --muted:#93b3aa;
-    --line:#28473f;
+    --line:#264539;
+    --line-hi:#355a4a;
     --acc:#f2b824;
-    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -20px rgba(0,0,0,.95);
-    --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2393b3aa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --acc-hi:#ffd45a;
+    --acc-lo:#a67900;
+    --good:#2ad07a;
+    --danger:#f05a5f;
+    --sh1:rgba(0,0,0,.35);
+    --sh2:rgba(0,0,0,.5);
+    --sh3:rgba(0,0,0,.65);
+    --shine:rgba(255,255,255,.10);
   }
 }
 
@@ -44,81 +58,118 @@ body{
   background:var(--bg);
   color:var(--ink);
   font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:26px 16px 44px;
+  padding:26px 16px 48px;
   -webkit-font-smoothing:antialiased;
+  position:relative;
 }
 body::before{
   content:"";
   position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(70% 42% at 50% -6%,rgba(232,169,12,.16),transparent 72%);
+  background:
+    radial-gradient(60% 40% at 50% -8%, rgba(232,169,12,.18), transparent 70%),
+    radial-gradient(50% 35% at 100% 10%, rgba(31,168,96,.10), transparent 70%);
 }
 
 main{
   position:relative;z-index:1;
   max-width:560px;margin:0 auto;
-  display:grid;gap:14px;
+  display:grid;gap:16px;
 }
 
-/* ---------- Header ---------- */
-.hero{display:flex;align-items:center;gap:14px;padding:2px}
-.logo{
-  width:50px;height:50px;flex:0 0 auto;
-  display:grid;place-items:center;font-size:1.55rem;
-  border-radius:15px;
-  background:linear-gradient(145deg,var(--acc),#f8cf62);
-  box-shadow:0 10px 22px -12px rgba(232,169,12,.95);
-}
-h1{font-size:1.35rem;line-height:1.15;letter-spacing:-.02em}
-.hero p{font-size:.9rem;color:var(--muted);margin-top:2px}
-
-/* ---------- Card ---------- */
+/* ---------- 3D card primitive ---------- */
 .card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:16px;
-  box-shadow:var(--shadow);
+  position:relative;
+  background:linear-gradient(160deg,var(--card-hi),var(--card-lo));
+  border:1px solid var(--line-hi);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:
+    inset 0 1px 0 var(--shine),
+    inset 0 -1px 0 rgba(0,0,0,.10),
+    0 1px 2px var(--sh1),
+    0 8px 16px -8px var(--sh2),
+    0 22px 44px -22px var(--sh3);
 }
+.card::before{
+  content:"";
+  position:absolute;inset:0;
+  border-radius:inherit;
+  background:linear-gradient(155deg,var(--shine),transparent 42%);
+  pointer-events:none;
+  opacity:.7;
+}
+.card>*{position:relative;z-index:1}
+
 .cap{
-  display:block;
   font-size:.74rem;
-  font-weight:700;
-  letter-spacing:.09em;
+  font-weight:800;
+  letter-spacing:.10em;
   text-transform:uppercase;
   color:var(--muted);
 }
 
+/* ---------- Header ---------- */
+.hero{display:flex;align-items:center;gap:14px;padding:4px 2px}
+.logo{
+  width:64px;height:64px;flex:0 0 auto;
+  display:grid;place-items:center;
+  border-radius:18px;
+  background:radial-gradient(circle at 30% 22%, #2a4a40 0%, #0a1e1a 80%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -2px 0 rgba(0,0,0,.35),
+    0 8px 16px -8px rgba(0,0,0,.55),
+    0 18px 36px -18px rgba(0,0,0,.7);
+}
+.logo svg{width:48px;height:48px;display:block}
+h1{font-size:1.35rem;line-height:1.15;letter-spacing:-.02em}
+.hero p{font-size:.92rem;color:var(--muted);margin-top:3px}
+
 /* ---------- Form ---------- */
-.form{display:grid;gap:13px}
-.field{display:grid;gap:6px}
+.form{display:grid;gap:14px}
+.field{display:grid;gap:7px}
 .field>span{
-  font-size:.74rem;font-weight:700;letter-spacing:.09em;
+  font-size:.74rem;font-weight:800;letter-spacing:.10em;
   text-transform:uppercase;color:var(--muted);
 }
 .field>span small{
   font-weight:500;letter-spacing:0;text-transform:none;opacity:.75;
+  font-size:.78rem;margin-left:4px;
 }
 input,select{
   width:100%;font:inherit;
   padding:12px 14px;
   border-radius:12px;
   border:1px solid var(--line);
-  background:var(--card);
+  background:linear-gradient(180deg,var(--sunken-hi),var(--sunken-lo));
   color:var(--ink);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,.14),
+    inset 0 -1px 0 rgba(255,255,255,.06);
   transition:border-color .15s,box-shadow .15s;
-}
-select{
-  appearance:none;-webkit-appearance:none;
-  background-image:var(--arrow);
-  background-repeat:no-repeat;
-  background-position:right 14px center;
-  padding-right:38px;
 }
 input::placeholder{color:var(--muted);opacity:.72}
 input:focus,select:focus{
   outline:none;
   border-color:var(--acc);
-  box-shadow:0 0 0 3px rgba(232,169,12,.25);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,.14),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    0 0 0 3px rgba(232,169,12,.28);
+}
+.select-wrap{position:relative;display:block}
+.select-wrap select{
+  appearance:none;-webkit-appearance:none;
+  padding-right:40px;
+  cursor:pointer;
+}
+.select-wrap .chevron{
+  position:absolute;right:14px;top:50%;
+  width:12px;height:8px;
+  transform:translateY(-50%);
+  color:var(--muted);
+  pointer-events:none;
 }
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
@@ -130,30 +181,41 @@ input:focus,select:focus{
 
 button{
   width:100%;
-  font:inherit;font-weight:700;
+  font:inherit;font-weight:800;letter-spacing:.01em;
   padding:14px;
-  border:none;border-radius:12px;
-  background:var(--acc);color:var(--acc-ink);
+  border:1px solid var(--acc-lo);
+  border-radius:12px;
+  background:linear-gradient(180deg,var(--acc-hi),var(--acc));
+  color:#10231f;
   cursor:pointer;
   transition:transform .06s,filter .15s,background .2s;
-  box-shadow:0 8px 18px -10px rgba(232,169,12,.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -2px 0 rgba(0,0,0,.15),
+    0 8px 16px -8px rgba(232,169,12,.95);
 }
 button:hover{filter:brightness(1.06)}
 button:active{transform:translateY(1px)}
 button.running{
-  background:var(--danger);color:#fff;
-  box-shadow:0 8px 18px -10px rgba(229,72,77,.95);
+  background:linear-gradient(180deg,#ff7a7f,var(--danger));
+  border-color:#a01a1f;
+  color:#fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.25),
+    inset 0 -2px 0 rgba(0,0,0,.25),
+    0 8px 16px -8px rgba(217,63,69,.95);
 }
 
 /* ---------- Speed ---------- */
-.speed{display:grid;gap:4px}
+.speed{display:grid;gap:6px}
+.speed-head{
+  display:flex;align-items:center;gap:8px;
+}
 .dot{
-  display:inline-block;
-  width:8px;height:8px;border-radius:50%;
+  width:9px;height:9px;border-radius:50%;
   background:var(--muted);
-  margin-right:8px;
-  vertical-align:middle;
   transition:background .2s;
+  flex:0 0 auto;
 }
 .dot.on{
   background:var(--good);
@@ -161,7 +223,7 @@ button.running{
 }
 @keyframes pulse{
   0%{box-shadow:0 0 0 0 rgba(37,194,110,.55)}
-  70%{box-shadow:0 0 0 9px rgba(37,194,110,0)}
+  70%{box-shadow:0 0 0 10px rgba(37,194,110,0)}
   100%{box-shadow:0 0 0 0 rgba(37,194,110,0)}
 }
 .rate{
@@ -175,61 +237,107 @@ button.running{
 /* ---------- Stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:12px;
-  display:grid;gap:3px;
-  box-shadow:var(--shadow);
+  position:relative;
+  background:linear-gradient(160deg,var(--card-hi),var(--card-lo));
+  border:1px solid var(--line-hi);
+  border-radius:16px;
+  padding:14px 12px;
+  display:grid;gap:6px;justify-items:center;
+  text-align:center;
+  box-shadow:
+    inset 0 1px 0 var(--shine),
+    inset 0 -1px 0 rgba(0,0,0,.10),
+    0 1px 2px var(--sh1),
+    0 8px 16px -10px var(--sh2),
+    0 16px 32px -18px var(--sh3);
 }
-.stat span{
-  font-size:.7rem;font-weight:700;letter-spacing:.06em;
+.stat::before{
+  content:"";
+  position:absolute;inset:0;
+  border-radius:inherit;
+  background:linear-gradient(155deg,var(--shine),transparent 45%);
+  pointer-events:none;
+  opacity:.65;
+}
+.stat>*{position:relative;z-index:1}
+.stat-icon{
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:linear-gradient(160deg,var(--card-lo),var(--card-hi));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.15),
+    inset 0 -2px 0 rgba(0,0,0,.20),
+    0 4px 8px -4px var(--sh3);
+}
+.stat-icon svg{width:34px;height:34px;display:block}
+.stat-label{
+  font-size:.68rem;font-weight:800;letter-spacing:.08em;
   text-transform:uppercase;color:var(--muted);
+  line-height:1.1;
 }
-.stat b{
-  font-size:1.12rem;
+.stat-value{
+  font-size:1.15rem;
   font-variant-numeric:tabular-nums;
   overflow-wrap:anywhere;
-  line-height:1.2;
+  line-height:1.15;
 }
 
 /* ---------- Log ---------- */
+.log-head{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:8px;
+}
+.log-head svg{width:26px;height:26px;display:block}
 #log{
-  margin-top:8px;
   font:.78rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
   color:var(--muted);
   max-height:9.5em;
   overflow:auto;
+  padding-left:2px;
 }
 
-/* ---------- Miner list ---------- */
-#list{list-style:none;display:grid;gap:6px;margin-top:8px}
+/* ---------- Miners ---------- */
+.miners-head{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:8px;
+}
+.miners-head svg{width:28px;height:28px;display:block}
+#list{list-style:none;display:grid;gap:6px}
 #list li{
   display:flex;align-items:center;gap:10px;
-  padding:9px 11px;
+  padding:9px 12px;
   border-radius:12px;
-  background:var(--soft);
+  background:linear-gradient(180deg,var(--sunken-hi),var(--sunken-lo));
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.10);
   font-size:.92rem;
 }
 #list li.empty{
   background:none;
+  box-shadow:none;
   justify-content:center;
   color:var(--muted);
   font-size:.88rem;
-  padding:16px 0;
+  padding:14px 0;
 }
 .rank{
   flex:0 0 auto;
-  width:22px;height:22px;
+  width:24px;height:24px;
   display:grid;place-items:center;
   border-radius:50%;
-  background:var(--card);
+  background:linear-gradient(160deg,var(--card-hi),var(--card-lo));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    0 2px 4px -2px var(--sh3);
   font-size:.74rem;font-weight:800;
   color:var(--muted);
 }
-#list li:first-child .rank{background:var(--acc);color:var(--acc-ink)}
+#list li:first-child .rank{
+  background:linear-gradient(160deg,var(--acc-hi),var(--acc));
+  color:#10231f;
+}
 .name{
   flex:1;min-width:0;
   font-weight:600;
@@ -253,7 +361,29 @@ button.running{
 <body>
 <main>
   <header class="hero">
-    <div class="logo" aria-hidden="true">⛏️</div>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="pk-wood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d5a45a"/>
+            <stop offset="1" stop-color="#7a5220"/>
+          </linearGradient>
+          <linearGradient id="pk-metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0f7f4"/>
+            <stop offset=".5" stop-color="#a9c2b9"/>
+            <stop offset="1" stop-color="#5a7a70"/>
+          </linearGradient>
+          <filter id="pk-sh" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0a1e1a" flood-opacity=".5"/>
+          </filter>
+        </defs>
+        <g filter="url(#pk-sh)">
+          <rect x="28.5" y="20" width="7" height="42" rx="3.5" fill="url(#pk-wood)" transform="rotate(-18 32 41)"/>
+          <path d="M4 28 Q32 2 60 28 Q32 18 4 28 Z" fill="url(#pk-metal)"/>
+          <path d="M10 26 Q32 8 54 26" stroke="rgba(255,255,255,.8)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
     <div>
       <h1>Tambang Duino-Coin</h1>
       <p>Koin masuk ke akun DUCO yang kamu isi di bawah.</p>
@@ -272,14 +402,24 @@ button.running{
     <div class="two">
       <label class="field">
         <span>Kesulitan</span>
-        <select id="diff" aria-label="Kesulitan">
-          <option>LOW</option>
-          <option>MEDIUM</option>
-        </select>
+        <div class="select-wrap">
+          <select id="diff" aria-label="Kesulitan">
+            <option>LOW</option>
+            <option>MEDIUM</option>
+          </select>
+          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true">
+            <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
       </label>
       <label class="field">
         <span>Thread</span>
-        <select id="thr" aria-label="Jumlah thread"></select>
+        <div class="select-wrap">
+          <select id="thr" aria-label="Jumlah thread"></select>
+          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true">
+            <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
       </label>
     </div>
     <p class="hint" id="thint"></p>
@@ -287,23 +427,140 @@ button.running{
   </section>
 
   <section class="card speed">
-    <span class="cap"><i class="dot" id="dot"></i>Kecepatan</span>
+    <div class="speed-head">
+      <span class="dot" id="dot"></span>
+      <span class="cap">Kecepatan</span>
+    </div>
     <div class="rate" id="rate">0.00 kH/s</div>
   </section>
 
   <div class="stats">
-    <div class="stat"><span>Diterima</span><b id="acc">0</b></div>
-    <div class="stat"><span>Ditolak</span><b id="rej">0</b></div>
-    <div class="stat"><span>Saldo DUCO</span><b id="bal">-</b></div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ck-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3ee08a"/>
+              <stop offset="1" stop-color="#0d7a3a"/>
+            </linearGradient>
+            <filter id="ck-sh" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a1e1a" flood-opacity=".45"/>
+            </filter>
+          </defs>
+          <g filter="url(#ck-sh)">
+            <circle cx="32" cy="32" r="28" fill="url(#ck-g)"/>
+            <path d="M18 33 L28 43 L46 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <span class="stat-label">Diterima</span>
+      <b class="stat-value" id="acc">0</b>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="xx-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff7a7f"/>
+              <stop offset="1" stop-color="#a01a1f"/>
+            </linearGradient>
+            <filter id="xx-sh" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a1e1a" flood-opacity=".45"/>
+            </filter>
+          </defs>
+          <g filter="url(#xx-sh)">
+            <circle cx="32" cy="32" r="28" fill="url(#xx-g)"/>
+            <path d="M22 22 L42 42 M42 22 L22 42" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <span class="stat-label">Ditolak</span>
+      <b class="stat-value" id="rej">0</b>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cn-top" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff3c4"/>
+              <stop offset="1" stop-color="#e8a90c"/>
+            </linearGradient>
+            <linearGradient id="cn-side" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#b47c00"/>
+              <stop offset="1" stop-color="#7a5200"/>
+            </linearGradient>
+            <filter id="cn-sh" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0a1e1a" flood-opacity=".45"/>
+            </filter>
+          </defs>
+          <g filter="url(#cn-sh)">
+            <ellipse cx="32" cy="48" rx="22" ry="7" fill="url(#cn-side)"/>
+            <ellipse cx="32" cy="44" rx="22" ry="7" fill="url(#cn-top)"/>
+            <ellipse cx="32" cy="38" rx="22" ry="7" fill="url(#cn-side)"/>
+            <ellipse cx="32" cy="34" rx="22" ry="7" fill="url(#cn-top)"/>
+            <ellipse cx="32" cy="28" rx="22" ry="7" fill="url(#cn-side)"/>
+            <ellipse cx="32" cy="24" rx="22" ry="7" fill="url(#cn-top)"/>
+            <ellipse cx="25" cy="22" rx="6" ry="2" fill="rgba(255,255,255,.75)"/>
+          </g>
+        </svg>
+      </div>
+      <span class="stat-label">Saldo</span>
+      <b class="stat-value" id="bal">-</b>
+    </div>
   </div>
 
   <section class="card">
-    <h2 class="cap">Log</h2>
+    <div class="log-head">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tm-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a4a40"/>
+            <stop offset="1" stop-color="#0a1e1a"/>
+          </linearGradient>
+          <filter id="tm-sh" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0a1e1a" flood-opacity=".45"/>
+          </filter>
+        </defs>
+        <g filter="url(#tm-sh)">
+          <rect x="4" y="10" width="56" height="44" rx="7" fill="url(#tm-bg)"/>
+          <rect x="4" y="10" width="56" height="9" rx="7" fill="rgba(255,255,255,.10)"/>
+          <circle cx="13" cy="15" r="1.6" fill="#ff5f56"/>
+          <circle cx="19" cy="15" r="1.6" fill="#ffbd2e"/>
+          <circle cx="25" cy="15" r="1.6" fill="#27c93f"/>
+          <path d="M14 30 L24 36 L14 42" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="28" y="39" width="14" height="3" rx="1.5" fill="#4ade80" opacity=".85"/>
+        </g>
+      </svg>
+      <h2 class="cap">Log</h2>
+    </div>
     <div id="log">Belum menambang.</div>
   </section>
 
   <section class="card">
-    <h2 class="cap">Penambang aktif</h2>
+    <div class="miners-head">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="us-g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7fb4a4"/>
+            <stop offset="1" stop-color="#2a5a48"/>
+          </linearGradient>
+          <linearGradient id="us-g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a8d4c6"/>
+            <stop offset="1" stop-color="#4a8a72"/>
+          </linearGradient>
+          <filter id="us-sh" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0a1e1a" flood-opacity=".45"/>
+          </filter>
+        </defs>
+        <g filter="url(#us-sh)">
+          <circle cx="44" cy="25" r="9" fill="url(#us-g1)"/>
+          <path d="M30 52 Q30 36 44 36 Q58 36 58 52 Z" fill="url(#us-g1)"/>
+          <circle cx="24" cy="28" r="10" fill="url(#us-g2)"/>
+          <path d="M8 54 Q8 38 24 38 Q40 38 40 54 Z" fill="url(#us-g2)"/>
+        </g>
+      </svg>
+      <h2 class="cap">Penambang aktif</h2>
+    </div>
     <ul id="list"><li class="empty">Menghubungkan ke Firebase...</li></ul>
   </section>
 
@@ -391,10 +648,10 @@ const khs=v=>(v/1000).toFixed(2)+' kH/s';
 const log=t=>{lines=[t,...lines].slice(0,4); $('log').textContent=lines.join('\n')};
 try{$('user').value=localStorage.ducoUser||''}catch{}
 
-/* ---------- Pilihan thread: sampai 2x core (maks 32) ---------- */
+/* ---------- Pilihan thread: longgar, sampai 2x core (maks 64) ---------- */
 const cores=navigator.hardwareConcurrency||4;
-const maxThreads=Math.min(Math.max(cores*2,4),32);
-$('thr').replaceChildren(...Array.from({length:maxThreads},(_,i)=>new Option(String(i+1),i+1)));
+const maxThreads=Math.min(Math.max(cores*2,16),64);
+$('thr').replaceChildren(...Array.from({length:maxThreads},(_,i)=>new Option(`${i+1} thread`,i+1)));
 $('thr').value=Math.min(cores,maxThreads);
 
 const thrHint=()=>{
