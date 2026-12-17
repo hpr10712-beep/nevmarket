@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
 <title>Tambang Duino-Coin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,21 +11,30 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#0b1a16;
-  --card:#132e27;
-  --card-lo:#0c231d;
-  --border:#2b5a4a;
-  --border-hi:#4d8a72;
-  --border-lo:#061410;
-  --ink:#e6f5ee;
-  --muted:#8fb6a7;
-  --acc:#f2b824;
-  --acc-hi:#ffe066;
-  --acc-lo:#a87a00;
-  --good:#38d47c;
-  --good-lo:#0f7a3a;
-  --danger:#e5484d;
-  --danger-lo:#8a1e22;
+  --desk:#f6cdb4;
+  --grid:rgba(214,148,116,.32);
+  --ink:#2b2422;
+  --cream:#fbf7ee;
+  --cream-lo:#efe8da;
+  --blue-in:#bcc9d3;
+  --blue-in-lo:#a8b7c3;
+  --yellow:#f5d467;
+  --yellow-hi:#ffe89a;
+  --yellow-lo:#b89328;
+  --red:#d94343;
+  --red-hi:#f06a6a;
+  --red-lo:#8c2020;
+  --blue:#5d94ad;
+  --blue-hi:#82b6cc;
+  --blue-lo:#315d73;
+  --teal:#4f8f86;
+  --teal-hi:#73b2a8;
+  --teal-lo:#28524c;
+  --orange:#e9833c;
+  --orange-hi:#f7a766;
+  --orange-lo:#96491a;
+  --shadow:rgba(43,36,34,.30);
+  --shadow2:rgba(43,36,34,.14);
   --pix:'Press Start 2P',monospace;
   --mono:'VT323',ui-monospace,monospace;
 }
@@ -36,225 +44,312 @@ html{-webkit-text-size-adjust:100%}
 body{
   min-height:100vh;
   color:var(--ink);
-  font:20px/1.35 var(--mono);
-  padding:24px 14px 48px;
-  background-color:var(--bg);
+  font:20px/1.25 var(--mono);
+  padding:24px 12px 56px;
+  background-color:var(--desk);
   background-image:
-    repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px),
-    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-  background-size:auto,16px 16px,16px 16px;
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
   image-rendering:pixelated;
 }
 
 main{
-  max-width:560px;margin:0 auto;
-  display:grid;gap:16px;
-}
-
-/* ============ PIXEL CARD ============ */
-.card{
+  max-width:580px;margin:0 auto;
+  display:grid;gap:20px;
   position:relative;
-  background:var(--card);
-  border:3px solid var(--border);
-  padding:16px;
-  box-shadow:
-    inset 0 3px 0 var(--border-hi),
-    inset 0 -3px 0 var(--border-lo),
-    0 6px 0 var(--border-lo);
 }
 
-.cap{
+/* ============ PIXEL WINDOW PRIMITIVE ============ */
+.win{
+  position:relative;
+  background:var(--cream);
+  border:3px solid var(--ink);
+  clip-path:polygon(
+    6px 0, calc(100% - 6px) 0,
+    calc(100% - 6px) 3px, calc(100% - 3px) 3px,
+    calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px),
+    calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px),
+    calc(100% - 6px) 100%, 6px 100%,
+    6px calc(100% - 3px), 3px calc(100% - 3px),
+    3px calc(100% - 6px), 0 calc(100% - 6px),
+    0 6px, 3px 6px, 3px 3px, 6px 3px
+  );
+  box-shadow:
+    5px 6px 0 var(--shadow),
+    8px 9px 0 var(--shadow2);
+  filter:drop-shadow(0 0 0 var(--ink));
+}
+
+/* Titlebar */
+.tbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;
+  padding:7px 8px 7px 10px;
+  border-bottom:3px solid var(--ink);
+  position:relative;
+  overflow:hidden;
+}
+.tbar::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 8px 50%, rgba(255,255,255,.28) 0 2px, transparent 2.5px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 6px);
+  pointer-events:none;
+  opacity:.65;
+}
+.tbar.yellow{background:linear-gradient(180deg,var(--yellow-hi),var(--yellow) 55%,var(--yellow-lo))}
+.tbar.blue{background:linear-gradient(180deg,var(--blue-hi),var(--blue) 55%,var(--blue-lo))}
+.tbar.red{background:linear-gradient(180deg,var(--red-hi),var(--red) 55%,var(--red-lo))}
+.tbar.teal{background:linear-gradient(180deg,var(--teal-hi),var(--teal) 55%,var(--teal-lo))}
+
+.tbar-title{
+  position:relative;z-index:1;
   font-family:var(--pix);
   font-size:9px;
-  letter-spacing:1px;
+  letter-spacing:.6px;
   text-transform:uppercase;
-  color:var(--muted);
-  line-height:1.5;
+  color:var(--ink);
+  text-shadow:1px 1px 0 rgba(255,255,255,.45);
+  line-height:1.4;
+}
+.tbar.red .tbar-title,
+.tbar.blue .tbar-title,
+.tbar.teal .tbar-title{
+  color:#fff;
+  text-shadow:1px 1px 0 rgba(0,0,0,.45);
 }
 
-/* ============ HEADER ============ */
-.hero{
-  display:flex;align-items:center;gap:14px;
-  padding:2px;
-}
-.logo{
-  width:64px;height:64px;flex:0 0 auto;
+/* Window controls (_ [] X) */
+.wctrl{display:flex;gap:4px;position:relative;z-index:1;flex:0 0 auto}
+.wbtn{
+  width:20px;height:20px;
   display:grid;place-items:center;
-  background:var(--card-lo);
-  border:3px solid var(--border);
-  box-shadow:
-    inset 0 3px 0 var(--border-hi),
-    inset 0 -3px 0 var(--border-lo),
-    0 5px 0 var(--border-lo);
-}
-.logo svg{width:40px;height:40px;display:block}
-h1{
+  border:2px solid var(--ink);
+  background:var(--yellow);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.22);
   font-family:var(--pix);
-  font-size:15px;
-  line-height:1.5;
-  letter-spacing:.5px;
-  text-transform:uppercase;
-  color:var(--acc);
-  text-shadow:2px 2px 0 var(--border-lo);
+  font-size:7px;
+  line-height:1;
+  color:var(--ink);
 }
-.hero p{
-  font-size:18px;
-  color:var(--muted);
-  margin-top:4px;
+.wbtn.close{background:var(--red);color:#fff}
+.wbtn svg{width:10px;height:10px;display:block;shape-rendering:crispEdges}
+
+/* Window body */
+.wbody{
+  padding:16px 16px 18px;
+  background:var(--cream);
+  display:grid;
+  gap:14px;
 }
 
-/* ============ FORM ============ */
-.form{display:grid;gap:14px}
-.field{display:grid;gap:7px}
-.field>span{
+/* ============ TYPOGRAPHY / LABELS ============ */
+.lbl{
   font-family:var(--pix);
   font-size:8px;
-  letter-spacing:1px;
+  letter-spacing:.5px;
   text-transform:uppercase;
-  color:var(--muted);
+  color:var(--ink);
+  line-height:1.5;
 }
-.field>span small{
+.lbl small{
   font-family:var(--mono);
   font-size:16px;
   letter-spacing:0;
   text-transform:none;
-  opacity:.75;
+  color:#6a5d59;
   margin-left:4px;
 }
+.intro{
+  font-size:19px;
+  color:#4b3f3b;
+  line-height:1.15;
+}
 
+/* ============ INPUTS (slate-blue retro fields) ============ */
+.field{display:grid;gap:7px}
 input,select{
   width:100%;
   font:20px/1 var(--mono);
-  padding:10px 12px;
-  border:3px solid var(--border);
-  background:var(--card-lo);
+  padding:8px 11px;
+  border:2.5px solid var(--ink);
+  background:var(--blue-in);
   color:var(--ink);
-  box-shadow:inset 0 3px 0 rgba(0,0,0,.4);
   border-radius:0;
   appearance:none;
   -webkit-appearance:none;
-  transition:border-color .08s;
+  box-shadow:
+    inset 2px 2px 0 rgba(43,36,34,.28),
+    inset -2px -2px 0 rgba(255,255,255,.45);
+  transition:background .1s;
 }
-input::placeholder{color:var(--muted);opacity:.7}
+input::placeholder{color:#53626c}
 input:focus,select:focus{
   outline:none;
-  border-color:var(--acc);
+  background:#d3dee6;
   box-shadow:
-    inset 0 3px 0 rgba(0,0,0,.4),
-    0 0 0 3px rgba(242,184,36,.28);
+    inset 2px 2px 0 rgba(43,36,34,.28),
+    inset -2px -2px 0 rgba(255,255,255,.55),
+    0 0 0 2.5px var(--yellow);
 }
 .select-wrap{position:relative;display:block}
-.select-wrap select{padding-right:38px;cursor:pointer}
+.select-wrap select{padding-right:34px;cursor:pointer}
 .chevron{
-  position:absolute;right:12px;top:50%;
-  width:12px;height:6px;
+  position:absolute;right:10px;top:50%;
+  width:11px;height:11px;
   transform:translateY(-50%);
-  fill:var(--muted);
   pointer-events:none;
+  shape-rendering:crispEdges;
 }
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 .hint{
-  font-size:17px;line-height:1.3;
-  color:var(--muted);
+  font-size:18px;
+  line-height:1.15;
+  color:#6d4a36;
+  background:#fde7d6;
+  border:2px solid var(--ink);
+  padding:7px 9px;
+  box-shadow:2px 2px 0 var(--shadow);
 }
 .hint:empty{display:none}
 
+/* ============ BUTTONS ============ */
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
 button{
-  width:100%;
   font-family:var(--pix);
-  font-size:11px;
-  letter-spacing:1px;
+  font-size:9px;
+  letter-spacing:.5px;
   text-transform:uppercase;
-  padding:15px 10px;
-  border:3px solid var(--border-lo);
-  background:var(--acc);
-  color:#1a1200;
+  padding:11px 14px;
+  border:2.5px solid var(--ink);
+  background:var(--yellow);
+  color:var(--ink);
   cursor:pointer;
   border-radius:0;
   box-shadow:
-    inset 0 3px 0 var(--acc-hi),
-    inset 0 -3px 0 var(--acc-lo),
-    0 5px 0 var(--border-lo);
+    inset 0 3px 0 var(--yellow-hi),
+    inset 0 -3px 0 var(--yellow-lo),
+    0 3px 0 var(--ink);
   transition:transform .05s;
 }
-button:hover{filter:brightness(1.08)}
+button:hover{filter:brightness(1.04)}
 button:active{
-  transform:translateY(3px);
+  transform:translateY(2px);
   box-shadow:
-    inset 0 3px 0 var(--acc-hi),
-    inset 0 -3px 0 var(--acc-lo),
-    0 2px 0 var(--border-lo);
+    inset 0 3px 0 var(--yellow-hi),
+    inset 0 -3px 0 var(--yellow-lo),
+    0 1px 0 var(--ink);
+}
+button.grow{flex:1}
+button.blue{
+  background:var(--blue-in);
+  box-shadow:
+    inset 0 3px 0 #dde7ee,
+    inset 0 -3px 0 #8fa0ad,
+    0 3px 0 var(--ink);
+}
+button.blue:active{
+  box-shadow:
+    inset 0 3px 0 #dde7ee,
+    inset 0 -3px 0 #8fa0ad,
+    0 1px 0 var(--ink);
 }
 button.running{
-  background:var(--danger);
+  background:var(--red);
   color:#fff;
   box-shadow:
-    inset 0 3px 0 #ff7a7f,
-    inset 0 -3px 0 var(--danger-lo),
-    0 5px 0 var(--border-lo);
+    inset 0 3px 0 var(--red-hi),
+    inset 0 -3px 0 var(--red-lo),
+    0 3px 0 var(--ink);
 }
 button.running:active{
   box-shadow:
-    inset 0 3px 0 #ff7a7f,
-    inset 0 -3px 0 var(--danger-lo),
-    0 2px 0 var(--border-lo);
+    inset 0 3px 0 var(--red-hi),
+    inset 0 -3px 0 var(--red-lo),
+    0 1px 0 var(--ink);
 }
 
-/* ============ SPEED ============ */
-.speed{display:grid;gap:8px}
-.speed-head{display:flex;align-items:center;gap:10px}
+/* ============ SPEED / SEGMENTED BAR ============ */
+.speed-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.status-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--pix);font-size:8px;text-transform:uppercase;
+  background:var(--cream-lo);
+  border:2px solid var(--ink);
+  padding:5px 8px;
+  box-shadow:2px 2px 0 var(--shadow);
+}
 .dot{
-  width:12px;height:12px;flex:0 0 auto;
-  background:var(--border);
-  box-shadow:inset 0 0 0 2px var(--border-lo);
+  width:10px;height:10px;
+  background:#9b8c86;
+  border:2px solid var(--ink);
+  display:inline-block;
 }
 .dot.on{
-  background:var(--good);
+  background:#38c76b;
   animation:blink 1s steps(2) infinite;
 }
-@keyframes blink{
-  0%,49%{opacity:1}
-  50%,100%{opacity:.3}
-}
+@keyframes blink{50%{opacity:.35}}
+
 .rate{
   font-family:var(--pix);
-  font-size:24px;
+  font-size:22px;
   line-height:1.35;
-  letter-spacing:1px;
+  letter-spacing:.5px;
   color:var(--ink);
+  text-shadow:2px 2px 0 rgba(43,36,34,.16);
   word-break:break-word;
-  text-shadow:2px 2px 0 var(--border-lo);
+}
+
+.segbar{
+  display:grid;
+  grid-template-columns:repeat(16,1fr);
+  gap:3px;
+  padding:5px;
+  background:#c9d3d9;
+  border:2.5px solid var(--ink);
+  box-shadow:inset 2px 2px 0 rgba(43,36,34,.25);
+}
+.seg{
+  height:16px;
+  border:1.5px solid var(--ink);
+  background:#e2e7ea;
+}
+.seg.on{
+  background:linear-gradient(180deg,#ffe375,#e6b833);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55);
 }
 
 /* ============ STATS ============ */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{
-  background:var(--card);
-  border:3px solid var(--border);
-  padding:12px 8px;
-  display:grid;gap:8px;justify-items:center;text-align:center;
-  box-shadow:
-    inset 0 3px 0 var(--border-hi),
-    inset 0 -3px 0 var(--border-lo),
-    0 5px 0 var(--border-lo);
+  background:var(--cream-lo);
+  border:2.5px solid var(--ink);
+  padding:10px 6px 9px;
+  display:grid;gap:7px;justify-items:center;text-align:center;
+  box-shadow:3px 3px 0 var(--shadow);
 }
 .stat-icon{
-  width:44px;height:44px;
+  width:38px;height:38px;
   display:grid;place-items:center;
-  background:var(--card-lo);
-  border:2px solid var(--border-lo);
-  box-shadow:inset 0 2px 0 rgba(0,0,0,.5);
+  background:var(--cream);
+  border:2px solid var(--ink);
+  box-shadow:inset 0 2px 0 rgba(43,36,34,.15);
 }
-.stat-icon svg{width:28px;height:28px;display:block}
+.stat-icon svg{width:24px;height:24px;display:block;shape-rendering:crispEdges}
 .stat-label{
   font-family:var(--pix);
   font-size:7px;
-  letter-spacing:.5px;
+  letter-spacing:.3px;
   text-transform:uppercase;
-  color:var(--muted);
-  line-height:1.6;
+  color:#5b4e4a;
+  line-height:1.5;
 }
 .stat-value{
   font-family:var(--mono);
@@ -264,78 +359,83 @@ button.running:active{
   word-break:break-all;
 }
 
-/* ============ LOG ============ */
-.log-head{
-  display:flex;align-items:center;gap:10px;
-  margin-bottom:10px;
-}
-.log-head svg{width:26px;height:26px;display:block}
+/* ============ LOG TERMINAL ============ */
 #log{
-  font:18px/1.3 var(--mono);
+  font:19px/1.2 var(--mono);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
-  color:var(--good);
-  background:var(--card-lo);
-  border:2px solid var(--border-lo);
+  color:#2b2422;
+  background:#f2ece0;
+  border:2.5px solid var(--ink);
   padding:10px;
-  box-shadow:inset 0 2px 0 rgba(0,0,0,.5);
-  max-height:9em;
+  box-shadow:inset 2px 2px 0 rgba(43,36,34,.18);
+  max-height:8.5em;
   overflow:auto;
 }
 
-/* ============ MINERS ============ */
-.miners-head{
-  display:flex;align-items:center;gap:10px;
-  margin-bottom:10px;
-}
-.miners-head svg{width:26px;height:26px;display:block}
+/* ============ MINERS LIST ============ */
 #list{list-style:none;display:grid;gap:8px}
 #list li{
-  display:flex;align-items:center;gap:10px;
-  padding:8px 10px;
-  background:var(--card-lo);
-  border:2px solid var(--border-lo);
-  box-shadow:inset 0 2px 0 rgba(0,0,0,.4);
-  font-size:18px;
+  display:flex;align-items:center;gap:9px;
+  padding:7px 9px;
+  background:#f0eadc;
+  border:2px solid var(--ink);
+  box-shadow:2px 2px 0 var(--shadow);
+  font-size:19px;
 }
 #list li.empty{
   justify-content:center;
-  color:var(--muted);
-  font-size:17px;
-  padding:14px 10px;
+  color:#6d5f5a;
+  font-size:18px;
+  box-shadow:none;
+  background:#ece5d7;
 }
 .rank{
   flex:0 0 auto;
-  width:26px;height:26px;
+  width:24px;height:24px;
   display:grid;place-items:center;
-  background:var(--card);
-  border:2px solid var(--border);
+  background:var(--blue-in);
+  border:2px solid var(--ink);
   font-family:var(--pix);
-  font-size:8px;
-  color:var(--muted);
+  font-size:7px;
+  color:var(--ink);
 }
 #list li:first-child .rank{
-  background:var(--acc);
-  border-color:var(--acc-lo);
-  color:#1a1200;
+  background:var(--yellow);
 }
 .name{
   flex:1;min-width:0;
-  font-weight:400;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  color:var(--ink);
 }
 #list li b{
   font-family:var(--mono);
-  font-size:17px;
+  font-size:18px;
   font-weight:400;
-  color:var(--muted);
+  color:#5b4e4a;
   white-space:nowrap;
 }
 
+/* ============ DECORATION ============ */
+.deco-strip{
+  display:flex;align-items:center;justify-content:center;
+  gap:18px;
+  padding:6px 4px 2px;
+  flex-wrap:wrap;
+}
+.deco-strip svg{width:30px;height:30px;display:block;shape-rendering:crispEdges}
+.star{
+  position:absolute;
+  width:22px;height:22px;
+  pointer-events:none;
+  shape-rendering:crispEdges;
+  z-index:2;
+}
+.star.a{top:-10px;right:-4px}
+.star.b{top:12px;left:-10px}
+
 .note{
-  font-size:17px;line-height:1.3;
-  color:var(--muted);
+  font-size:18px;line-height:1.2;
+  color:#5b4e4a;
   text-align:center;
   padding:0 8px;
 }
@@ -343,217 +443,196 @@ button.running:active{
 </head>
 <body>
 <main>
-  <header class="hero">
-    <div class="logo" aria-hidden="true">
-      <!-- pixel pickaxe -->
-      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <g fill="#f2b824">
-          <rect x="1" y="3" width="2" height="2"/>
-          <rect x="3" y="2" width="2" height="2"/>
-          <rect x="5" y="1" width="6" height="2"/>
-          <rect x="11" y="2" width="2" height="2"/>
-          <rect x="13" y="3" width="2" height="2"/>
-        </g>
-        <g fill="#a87a00">
-          <rect x="7" y="3" width="2" height="9"/>
-        </g>
-        <g fill="#7a5200">
-          <rect x="5" y="3" width="2" height="2"/>
-          <rect x="9" y="3" width="2" height="2"/>
-          <rect x="7" y="12" width="2" height="2"/>
-        </g>
-        <rect x="7" y="4" width="1" height="7" fill="#ffe066"/>
-      </svg>
-    </div>
-    <div>
-      <h1>Tambang Duino-Coin</h1>
-      <p>Koin masuk ke akun DUCO yang kamu isi di bawah.</p>
-    </div>
-  </header>
 
-  <section class="card form">
-    <label class="field">
-      <span>Username DUCO</span>
-      <input id="user" placeholder="mis. budi_duino" autocapitalize="off" autocomplete="off" spellcheck="false">
-    </label>
-    <label class="field">
-      <span>Mining key <small>opsional</small></span>
-      <input id="key" type="password" placeholder="Kosongkan jika tidak ada" autocomplete="off">
-    </label>
-    <div class="two">
-      <label class="field">
-        <span>Kesulitan</span>
-        <div class="select-wrap">
-          <select id="diff" aria-label="Kesulitan">
-            <option>LOW</option>
-            <option>MEDIUM</option>
-          </select>
-          <svg class="chevron" viewBox="0 0 12 6" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="0" y="0" width="2" height="2"/>
-            <rect x="2" y="2" width="2" height="2"/>
-            <rect x="4" y="4" width="4" height="2"/>
-            <rect x="8" y="2" width="2" height="2"/>
-            <rect x="10" y="0" width="2" height="2"/>
-          </svg>
-        </div>
-      </label>
-      <label class="field">
-        <span>Thread</span>
-        <div class="select-wrap">
-          <select id="thr" aria-label="Jumlah thread"></select>
-          <svg class="chevron" viewBox="0 0 12 6" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="0" y="0" width="2" height="2"/>
-            <rect x="2" y="2" width="2" height="2"/>
-            <rect x="4" y="4" width="4" height="2"/>
-            <rect x="8" y="2" width="2" height="2"/>
-            <rect x="10" y="0" width="2" height="2"/>
-          </svg>
-        </div>
-      </label>
+  <!-- ============ WINDOW 1: FORM ============ -->
+  <section class="win">
+    <svg class="star a" viewBox="0 0 16 16" aria-hidden="true">
+      <g fill="#fffdf5" stroke="#2b2422" stroke-width="1.5">
+        <polygon points="8,1 10,6 15,8 10,10 8,15 6,10 1,8 6,6"/>
+      </g>
+    </svg>
+
+    <div class="tbar yellow">
+      <span class="tbar-title">Tambang Duino-Coin.exe</span>
+      <div class="wctrl" aria-hidden="true">
+        <span class="wbtn"><svg viewBox="0 0 8 8"><rect x="1" y="6" width="6" height="1.5" fill="#2b2422"/></svg></span>
+        <span class="wbtn"><svg viewBox="0 0 8 8"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#2b2422" stroke-width="1.5"/></svg></span>
+        <span class="wbtn close"><svg viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#fff" stroke-width="1.6"/></svg></span>
+      </div>
     </div>
-    <p class="hint" id="thint"></p>
-    <button id="go">Mulai menambang</button>
+
+    <div class="wbody">
+      <p class="intro">Koin masuk ke akun DUCO yang kamu isi di bawah.</p>
+
+      <label class="field">
+        <span class="lbl">Username DUCO</span>
+        <input id="user" placeholder="mis. budi_duino" autocapitalize="off" autocomplete="off" spellcheck="false">
+      </label>
+
+      <label class="field">
+        <span class="lbl">Mining key <small>opsional</small></span>
+        <input id="key" type="password" placeholder="Kosongkan jika tidak ada" autocomplete="off">
+      </label>
+
+      <div class="two">
+        <label class="field">
+          <span class="lbl">Kesulitan</span>
+          <div class="select-wrap">
+            <select id="diff" aria-label="Kesulitan">
+              <option>LOW</option>
+              <option>MEDIUM</option>
+            </select>
+            <svg class="chevron" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M1 3h8v2H7v2H5v2H3V7H1V5h2V3z" fill="#2b2422"/>
+            </svg>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="lbl">Thread</span>
+          <div class="select-wrap">
+            <select id="thr" aria-label="Jumlah thread"></select>
+            <svg class="chevron" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M1 3h8v2H7v2H5v2H3V7H1V5h2V3z" fill="#2b2422"/>
+            </svg>
+          </div>
+        </label>
+      </div>
+
+      <p class="hint" id="thint"></p>
+
+      <div class="btn-row">
+        <button id="go" class="grow">Mulai menambang</button>
+      </div>
+    </div>
   </section>
 
-  <section class="card speed">
-    <div class="speed-head">
-      <span class="dot" id="dot"></span>
-      <span class="cap">Kecepatan</span>
+  <!-- ============ WINDOW 2: SPEED / STATUS ============ -->
+  <section class="win">
+    <div class="tbar blue">
+      <span class="tbar-title">Status Mining</span>
+      <div class="wctrl" aria-hidden="true">
+        <span class="wbtn"><svg viewBox="0 0 8 8"><rect x="1" y="6" width="6" height="1.5" fill="#2b2422"/></svg></span>
+        <span class="wbtn"><svg viewBox="0 0 8 8"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#2b2422" stroke-width="1.5"/></svg></span>
+        <span class="wbtn close"><svg viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#fff" stroke-width="1.6"/></svg></span>
+      </div>
     </div>
-    <div class="rate" id="rate">0.00 kH/s</div>
+
+    <div class="wbody">
+      <div class="speed-top">
+        <span class="status-pill"><i class="dot" id="dot"></i><span id="statusText">STANDBY</span></span>
+        <span class="lbl">Hashrate</span>
+      </div>
+
+      <div class="rate" id="rate">0.00 kH/s</div>
+
+      <div class="segbar" id="segbar" aria-hidden="true"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-icon">
+            <!-- pixel check coin -->
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="3" y="2" width="10" height="12" fill="#f5d467"/>
+              <rect x="2" y="3" width="12" height="10" fill="#f5d467"/>
+              <rect x="4" y="4" width="8" height="8" fill="#38c76b"/>
+              <path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <span class="stat-label">Diterima</span>
+          <b class="stat-value" id="acc">0</b>
+        </div>
+
+        <div class="stat">
+          <div class="stat-icon">
+            <!-- pixel cross coin -->
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="3" y="2" width="10" height="12" fill="#f5d467"/>
+              <rect x="2" y="3" width="12" height="10" fill="#f5d467"/>
+              <rect x="4" y="4" width="8" height="8" fill="#d94343"/>
+              <path d="M6 6l4 4M10 6l-4 4" stroke="#fff" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="stat-label">Ditolak</span>
+          <b class="stat-value" id="rej">0</b>
+        </div>
+
+        <div class="stat">
+          <div class="stat-icon">
+            <!-- pixel coin stack -->
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="3" y="3" width="10" height="3" fill="#f5d467" stroke="#2b2422" stroke-width="1.5"/>
+              <rect x="3" y="7" width="10" height="3" fill="#e6b833" stroke="#2b2422" stroke-width="1.5"/>
+              <rect x="3" y="11" width="10" height="3" fill="#f5d467" stroke="#2b2422" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="stat-label">Saldo DUCO</span>
+          <b class="stat-value" id="bal">-</b>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-icon">
-        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <g fill="#38d47c">
-            <rect x="2" y="7" width="2" height="2"/>
-            <rect x="4" y="9" width="2" height="2"/>
-            <rect x="6" y="11" width="2" height="2"/>
-            <rect x="8" y="9" width="2" height="2"/>
-            <rect x="10" y="7" width="2" height="2"/>
-            <rect x="12" y="5" width="2" height="2"/>
-          </g>
-          <g fill="#0f7a3a">
-            <rect x="2" y="9" width="2" height="2"/>
-            <rect x="4" y="11" width="2" height="2"/>
-            <rect x="6" y="13" width="2" height="2"/>
-            <rect x="8" y="11" width="2" height="2"/>
-            <rect x="10" y="9" width="2" height="2"/>
-            <rect x="12" y="7" width="2" height="2"/>
-          </g>
-        </svg>
+  <!-- ============ WINDOW 3: LOG ============ -->
+  <section class="win">
+    <div class="tbar red">
+      <span class="tbar-title">Log Aktivitas</span>
+      <div class="wctrl" aria-hidden="true">
+        <span class="wbtn"><svg viewBox="0 0 8 8"><rect x="1" y="6" width="6" height="1.5" fill="#2b2422"/></svg></span>
+        <span class="wbtn"><svg viewBox="0 0 8 8"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#2b2422" stroke-width="1.5"/></svg></span>
+        <span class="wbtn close"><svg viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#fff" stroke-width="1.6"/></svg></span>
       </div>
-      <span class="stat-label">Diterima</span>
-      <b class="stat-value" id="acc">0</b>
     </div>
-    <div class="stat">
-      <div class="stat-icon">
-        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <g fill="#e5484d">
-            <rect x="3" y="3" width="2" height="2"/>
-            <rect x="5" y="5" width="2" height="2"/>
-            <rect x="7" y="7" width="2" height="2"/>
-            <rect x="9" y="9" width="2" height="2"/>
-            <rect x="11" y="11" width="2" height="2"/>
-            <rect x="11" y="3" width="2" height="2"/>
-            <rect x="9" y="5" width="2" height="2"/>
-            <rect x="5" y="9" width="2" height="2"/>
-            <rect x="3" y="11" width="2" height="2"/>
-          </g>
-          <g fill="#8a1e22">
-            <rect x="3" y="5" width="2" height="2"/>
-            <rect x="11" y="5" width="2" height="2"/>
-            <rect x="3" y="13" width="2" height="2"/>
-            <rect x="11" y="13" width="2" height="2"/>
-          </g>
-        </svg>
+    <div class="wbody">
+      <div id="log">Belum menambang.</div>
+    </div>
+  </section>
+
+  <!-- ============ WINDOW 4: ACTIVE MINERS ============ -->
+  <section class="win">
+    <svg class="star b" viewBox="0 0 16 16" aria-hidden="true">
+      <g fill="#fffdf5" stroke="#2b2422" stroke-width="1.5">
+        <polygon points="8,1 10,6 15,8 10,10 8,15 6,10 1,8 6,6"/>
+      </g>
+    </svg>
+
+    <div class="tbar teal">
+      <span class="tbar-title">Penambang Aktif</span>
+      <div class="wctrl" aria-hidden="true">
+        <span class="wbtn"><svg viewBox="0 0 8 8"><rect x="1" y="6" width="6" height="1.5" fill="#2b2422"/></svg></span>
+        <span class="wbtn"><svg viewBox="0 0 8 8"><rect x="1" y="1" width="6" height="6" fill="none" stroke="#2b2422" stroke-width="1.5"/></svg></span>
+        <span class="wbtn close"><svg viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#fff" stroke-width="1.6"/></svg></span>
       </div>
-      <span class="stat-label">Ditolak</span>
-      <b class="stat-value" id="rej">0</b>
     </div>
-    <div class="stat">
-      <div class="stat-icon">
-        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <g fill="#f2b824">
-            <rect x="5" y="1" width="6" height="1"/>
-            <rect x="3" y="2" width="10" height="1"/>
-            <rect x="2" y="3" width="12" height="2"/>
-            <rect x="1" y="5" width="14" height="6"/>
-            <rect x="2" y="11" width="12" height="2"/>
-            <rect x="3" y="13" width="10" height="1"/>
-            <rect x="5" y="14" width="6" height="1"/>
-          </g>
-          <g fill="#a87a00">
-            <rect x="3" y="4" width="10" height="1"/>
-            <rect x="2" y="12" width="12" height="1"/>
-            <rect x="5" y="15" width="6" height="1"/>
-          </g>
-          <g fill="#ffe066">
-            <rect x="5" y="4" width="2" height="1"/>
-          </g>
-          <g fill="#7a5200">
-            <rect x="6" y="5" width="2" height="6"/>
-            <rect x="8" y="5" width="2" height="1"/>
-            <rect x="10" y="6" width="2" height="4"/>
-            <rect x="8" y="10" width="2" height="1"/>
-          </g>
-        </svg>
-      </div>
-      <span class="stat-label">Saldo</span>
-      <b class="stat-value" id="bal">-</b>
+    <div class="wbody">
+      <ul id="list"><li class="empty">Menghubungkan ke Firebase...</li></ul>
     </div>
+  </section>
+
+  <!-- ============ PIXEL DECORATIONS (no emoji) ============ -->
+  <div class="deco-strip" aria-hidden="true">
+    <!-- pixel heart -->
+    <svg viewBox="0 0 16 16">
+      <path d="M4 3h3v1h2V3h3v1h1v3h-1v2h-1v2H9v2H7v-2H5V9H4V7H3V4h1z" fill="#d94343" stroke="#2b2422" stroke-width="1.5"/>
+    </svg>
+    <!-- pixel smiley -->
+    <svg viewBox="0 0 16 16">
+      <rect x="2" y="2" width="12" height="12" fill="#f5d467" stroke="#2b2422" stroke-width="2"/>
+      <rect x="5" y="5" width="2" height="3" fill="#2b2422"/>
+      <rect x="9" y="5" width="2" height="3" fill="#2b2422"/>
+      <path d="M5 10h6v2H5z" fill="#2b2422"/>
+    </svg>
+    <!-- pixel hourglass -->
+    <svg viewBox="0 0 16 16">
+      <rect x="3" y="2" width="10" height="2" fill="#e9833c" stroke="#2b2422" stroke-width="1.5"/>
+      <rect x="3" y="12" width="10" height="2" fill="#e9833c" stroke="#2b2422" stroke-width="1.5"/>
+      <path d="M5 4h6v2l-3 2 3 2v2H5v-2l3-2-3-2z" fill="#f5d467" stroke="#2b2422" stroke-width="1.5"/>
+    </svg>
+    <!-- pixel cursor arrow -->
+    <svg viewBox="0 0 16 16">
+      <path d="M4 2h2v2h2v2h2v2h2v2H8v2H6v2H4z" fill="#fffdf5" stroke="#2b2422" stroke-width="1.8"/>
+    </svg>
   </div>
-
-  <section class="card">
-    <div class="log-head">
-      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-        <rect x="1" y="2" width="14" height="12" fill="#0c231d"/>
-        <rect x="1" y="2" width="14" height="2" fill="#4d8a72"/>
-        <rect x="1" y="4" width="14" height="1" fill="#061410"/>
-        <rect x="3" y="3" width="1" height="1" fill="#e5484d"/>
-        <rect x="5" y="3" width="1" height="1" fill="#f2b824"/>
-        <rect x="7" y="3" width="1" height="1" fill="#38d47c"/>
-        <g fill="#38d47c">
-          <rect x="3" y="7" width="1" height="1"/>
-          <rect x="4" y="8" width="1" height="1"/>
-          <rect x="3" y="9" width="1" height="1"/>
-          <rect x="5" y="10" width="1" height="2"/>
-          <rect x="6" y="10" width="1" height="2"/>
-          <rect x="7" y="10" width="1" height="2"/>
-          <rect x="8" y="10" width="1" height="2"/>
-        </g>
-      </svg>
-      <h2 class="cap">Log</h2>
-    </div>
-    <div id="log">Belum menambang.</div>
-  </section>
-
-  <section class="card">
-    <div class="miners-head">
-      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-        <g fill="#4d8a72">
-          <rect x="10" y="3" width="3" height="3"/>
-          <rect x="9" y="6" width="5" height="1"/>
-          <rect x="8" y="7" width="7" height="5"/>
-        </g>
-        <g fill="#8fb6a7">
-          <rect x="11" y="4" width="1" height="1"/>
-        </g>
-        <g fill="#7fb4a4">
-          <rect x="4" y="4" width="3" height="3"/>
-          <rect x="3" y="7" width="5" height="1"/>
-          <rect x="2" y="8" width="7" height="5"/>
-        </g>
-        <g fill="#e6f5ee">
-          <rect x="5" y="5" width="1" height="1"/>
-        </g>
-      </svg>
-      <h2 class="cap">Penambang aktif</h2>
-    </div>
-    <ul id="list"><li class="empty">Menghubungkan ke Firebase...</li></ul>
-  </section>
 
   <p class="note">HP bisa panas dan boros baterai. Biarkan halaman tetap terbuka saat menambang.</p>
 </main>
@@ -637,7 +716,31 @@ let workers=[], rates=[], acc=0, rej=0, who='', timer, me, fb, lines=[];
 const total=()=>rates.reduce((a,b)=>a+(b||0),0);
 const khs=v=>(v/1000).toFixed(2)+' kH/s';
 const log=t=>{lines=[t,...lines].slice(0,4); $('log').textContent=lines.join('\n')};
+
 try{$('user').value=localStorage.ducoUser||''}catch{}
+
+/* ---------- Segmented progress bar (16 blok) ---------- */
+const segbar=$('segbar');
+for(let i=0;i<16;i++){
+  const s=document.createElement('span');
+  s.className='seg';
+  segbar.appendChild(s);
+}
+function updateSegments(active){
+  const segs=segbar.children;
+  const v=total();
+  let lit=0;
+  if(active){
+    if(v<=0){lit=4}
+    else if(v<5000){lit=6}
+    else if(v<15000){lit=10}
+    else if(v<35000){lit=13}
+    else {lit=16}
+  }
+  for(let i=0;i<segs.length;i++){
+    segs[i].classList.toggle('on',i<lit);
+  }
+}
 
 /* ---------- Pilihan thread: sampai 2x core (maks 64) ---------- */
 const cores=navigator.hardwareConcurrency||4;
@@ -674,7 +777,9 @@ function stop(){
   $('go').textContent='Mulai menambang';
   $('go').classList.remove('running');
   $('dot').classList.remove('on');
+  $('statusText').textContent='STANDBY';
   $('rate').textContent=khs(0);
+  updateSegments(false);
 }
 
 $('go').onclick=()=>{
@@ -700,6 +805,7 @@ $('go').onclick=()=>{
       $('acc').textContent=acc;
       $('rej').textContent=rej;
       $('rate').textContent=khs(total());
+      updateSegments(true);
       log(ok?`Share diterima (thread ${d.id+1})`:'Ditolak: '+d.result);
       if(ok&&acc===1) report();
     };
@@ -709,6 +815,8 @@ $('go').onclick=()=>{
   $('go').textContent='Berhenti menambang';
   $('go').classList.add('running');
   $('dot').classList.add('on');
+  $('statusText').textContent='MINING';
+  updateSegments(true);
   log('Menghubungkan ke server Duino-Coin...');
   balance();
   timer=setInterval(()=>{balance(); report()},15000);
