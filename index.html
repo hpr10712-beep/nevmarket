@@ -122,7 +122,7 @@ h3{font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.4px;text-tra
 .dside{display:grid;gap:5px;justify-items:start;min-width:0}
 .dside.r{justify-items:end;text-align:right}
 .lbl{color:#d4b46a;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
-.rid{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.5);color:#f5d76e}
+.rid{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800;color:#f5d76e}
 .dsub{display:flex;align-items:center;gap:6px;color:#e6c88a;font-size:12.5px;font-weight:600;white-space:nowrap}
 .dsub i{width:7px;height:7px;border-radius:50%;background:#6fe3a3;box-shadow:0 0 0 2px rgba(111,227,163,.15);flex:none}
 .dmid{display:grid;justify-items:center;gap:10px;text-align:center}
@@ -434,6 +434,10 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 #pageAccount .bitem .tag.more{background:transparent;border-style:dashed;color:var(--mute)}
 #pageAccount .bitem .st{padding:3px 9px}
 
+/* Tombol harian di Akun (di luar kartu saldo) */
+#pageAccount .acct-cta{margin:12px 0 4px}
+#pageAccount .acct-cta .bnote{color:var(--mute)}
+
 /* ===== TARUHAN SAYA - Dark Mahjong Brown ===== */
 .ts-panel{position:relative;background:linear-gradient(180deg,rgba(42,24,8,.98),rgba(26,14,4,.98));border:1.5px solid rgba(245,215,110,.55);padding:16px 10px 10px;margin-top:20px;border-radius:18px;box-shadow:0 14px 34px -12px rgba(0,0,0,.75),0 0 0 1px rgba(245,215,110,.15),inset 0 1px 0 rgba(255,255,255,.06)}
 .ts-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold-l),var(--gold) 50%,var(--gold-d));color:var(--felt);font-weight:800;padding:4px 18px;border-radius:99px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.15);white-space:nowrap;letter-spacing:.5px}
@@ -517,13 +521,13 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 }
 #pageWallet .panel:first-child h2,#pageWallet .panel:first-child #wTitle{color:#f2d27a!important;font-weight:800;font-size:20px;letter-spacing:.2px;margin-top:4px}
 
-/* Kartu Saldo Rupiah Emas + Mahjong 中 (dipakai di Dompet & Profil) */
+/* Kartu Saldo Rupiah Emas + Mahjong 中 (dipakai di Dompet, Akun, & dialog Profil) */
 .balcard.w-bal{
   position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 18px;border-radius:18px;color:#3a2406;border:2px solid #6e4b0e;text-align:left;
   background:radial-gradient(circle at 85% 15%,rgba(255,250,215,.65),transparent 55%),radial-gradient(circle,rgba(145,95,10,.11) 5px,transparent 6px) 0 0 / 28px 28px,linear-gradient(145deg,#fff4bf 0%,#f6d56d 35%,#eab749 68%,#d59b26 100%);
   box-shadow:inset 0 0 0 2.5px #fae5a0,inset 0 0 0 4px #9c711c,inset 0 2px 8px rgba(255,255,255,.7),inset 0 -12px 24px rgba(140,90,15,.28),0 12px 24px -10px rgba(0,0,0,.8);
 }
-.balcard.w-bal .w-bal-txt{display:flex;flex-direction:column;gap:6px;min-width:0;position:relative;z-index:2}
+.balcard.w-bal .w-bal-txt{display:flex;flex-direction:column;gap:6px;min-width:0;position:relative;z-index:2;text-align:left}
 .balcard.w-bal .lbl{display:inline-flex;align-items:center;gap:8px;color:#3a2406!important;font-size:12.5px!important;font-weight:800!important;letter-spacing:2.4px;text-transform:uppercase}
 .balcard.w-bal .lbl::before{content:"▣";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:2px solid #4a3009;color:#4a3009;font-size:9px;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .balcard.w-bal .w-bal-txt b{display:block;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,8vw,44px);font-weight:900;line-height:1;letter-spacing:-0.5px;color:#3a2406;text-shadow:0 1px 0 rgba(255,255,255,.55),0 2px 4px rgba(100,60,5,.2);font-variant-numeric:tabular-nums}
@@ -913,15 +917,16 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
           <button class="ghost" id="profBtn2">Profil</button>
         </div>
 
-        <div class="balcard">
-          <div>
+        <div class="balcard w-bal">
+          <div class="w-bal-txt">
             <span class="lbl">Saldo Rupiah</span>
-            <b id="aBal">💵 0</b>
+            <b id="aBal">0</b>
           </div>
-          <div class="bcta">
-            <button class="btn" id="daily">Klaim bonus harian</button>
-            <p class="bnote" id="dailyNote"></p>
-          </div>
+          <div class="mj-tile" aria-hidden="true">中</div>
+        </div>
+        <div class="bcta acct-cta">
+          <button class="btn" id="daily">Klaim bonus harian</button>
+          <p class="bnote" id="dailyNote"></p>
         </div>
 
         <div class="tiles">
@@ -988,7 +993,7 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
     <span class="av xl" id="pAv"></span>
     <b id="pName"></b><small class="mute" id="pMail"></small>
     <span class="pill" id="pJoin" hidden></span>
-    <div class="balcard w-bal p-bal">
+    <div class="balcard w-bal">
       <div class="w-bal-txt">
         <span class="lbl">Saldo Rupiah</span>
         <b id="pCoins">0</b>
@@ -1467,7 +1472,7 @@ $("betsMore").onclick = () => { betsAll = !betsAll; renderBets(); };
 
 function renderAccount() {
   const bet = +stats.bet || 0, win = +stats.win || 0, cnt = +stats.wins || 0, net = win - bet;
-  $("aBal").innerHTML = moneyIcon(coins) + " " + fmt(coins);
+  $("aBal").textContent = fmt(coins);
   renderWallet();
   $("aName").textContent = meName || "Pemain";
   $("aMail").textContent = (gUser && gUser.email) || "";
