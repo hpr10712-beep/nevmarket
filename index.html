@@ -622,16 +622,17 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .mj-tile{position:relative;flex:none;width:62px;height:84px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(160deg,#fffef8 0%,#f7efe0 70%,#e8dcc4 100%);color:#b01c1c;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:38px;line-height:1;border:1px solid #d4b76a;box-shadow:inset 0 0 0 2.5px #e6c875,inset 0 2px 5px rgba(255,255,255,.95),0 5px 0 #b9821a,0 9px 14px rgba(0,0,0,.45);transform:rotate(8deg);z-index:2;user-select:none}
 .mj-tile::after{content:"";position:absolute;inset:5px;border-radius:6px;border:1px solid rgba(180,140,50,.35);pointer-events:none}
 
-/* Tombol Deposit / Withdraw Tabs */
-#pageWallet #wTabs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 18px;padding:12px;border-radius:20px;background:repeating-linear-gradient(-45deg,rgba(255,220,130,.035) 0 2px,transparent 2px 8px),rgba(12,8,2,.6);border:1.5px solid rgba(201,150,44,.4);box-shadow:inset 0 2px 10px rgba(0,0,0,.55)}
-#pageWallet #wTabs button{position:relative;flex:unset;height:64px;padding:0 12px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:.3px;overflow:hidden;transition:all .2s ease;background:repeating-linear-gradient(90deg,rgba(0,0,0,.38) 0 3px,rgba(255,215,110,.07) 3px 5px,transparent 5px 9px),linear-gradient(180deg,#4b3a1a 0%,#38290e 55%,#261b07 100%);color:#e6c170;border:2px solid #9a7632;box-shadow:inset 0 1px 0 rgba(255,230,150,.3),inset 0 -3px 0 rgba(0,0,0,.45),0 5px 10px -4px rgba(0,0,0,.65);text-shadow:0 1px 2px rgba(0,0,0,.6)}
-#pageWallet #wTabs button::before{content:"";position:absolute;top:7px;left:8px;width:20px;height:20px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff6d0,#f2c35b 55%,#b9841d 100%);box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 0 0 2px rgba(100,65,10,.4);opacity:.95}
+/* Tombol Deposit / Withdraw Tabs — tanpa garis, ikon mahjong */
+#pageWallet #wTabs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 18px;padding:12px;border-radius:20px;background:rgba(12,8,2,.6);border:1.5px solid rgba(201,150,44,.4);box-shadow:inset 0 2px 10px rgba(0,0,0,.55)}
+#pageWallet #wTabs button{position:relative;flex:unset;height:64px;padding:0 12px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:.3px;overflow:hidden;transition:all .2s ease;background:linear-gradient(180deg,#4a3a1a 0%,#38290e 55%,#261b07 100%);color:#e6c170;border:2px solid #9a7632;box-shadow:inset 0 1px 0 rgba(255,230,150,.3),inset 0 -3px 0 rgba(0,0,0,.45),0 5px 10px -4px rgba(0,0,0,.65);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#pageWallet #wTabs button::before{content:"中";position:absolute;top:5px;left:7px;width:22px;height:26px;border-radius:4px;display:grid;place-items:center;background:linear-gradient(160deg,#fffef8 0%,#f4ead0 75%,#e3d3a8 100%);font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:14px;line-height:1;color:#b91c1c;border:1px solid #c9a44a;box-shadow:inset 0 0 0 1.5px #edd48a,0 2px 3px rgba(0,0,0,.4);opacity:.95}
+#pageWallet #wTabs button[data-m="wd"]::before{content:"發";color:#15803d}
 #pageWallet #wTabs button.on{background:linear-gradient(180deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,0) 45%),linear-gradient(180deg,#fff2be 0%,#f6cf68 42%,#dfa630 78%,#b87e14 100%);color:#201403;border:2px solid #fff2be;text-shadow:0 1px 0 rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -4px 0 rgba(130,82,10,.45),0 5px 0 -1px #7d520c,0 9px 16px -6px rgba(0,0,0,.75);transform:translateY(-2px)}
-#pageWallet #wTabs button.on::before{opacity:1;background:radial-gradient(circle at 50% 50%,#fffdf4 0 15%,#d61f1f 15% 34%,#fffdf4 34% 46%,#c41616 46% 64%,#fffdf4 64% 73%,#8a0f0f 73% 100%);box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,255,255,.4)}
+#pageWallet #wTabs button.on::before{opacity:1;box-shadow:inset 0 0 0 1.5px #edd48a,0 2px 3px rgba(0,0,0,.4)}
 
-/* Pilihan Nominal */
+/* Pilihan Nominal — tanpa garis */
 #pageWallet #wChips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
-#pageWallet #wChips .chip{height:52px;padding:0 6px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;background:repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 2.5px,rgba(255,215,110,.05) 2.5px 4.5px,transparent 4.5px 8px),linear-gradient(180deg,#4b3a1a 0%,#38290e 55%,#261b07 100%);color:#f0c869;border:1.5px solid #9a7632;box-shadow:inset 0 1px 0 rgba(255,230,150,.25),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 6px -2px rgba(0,0,0,.6);transition:all .18s ease}
+#pageWallet #wChips .chip{height:52px;padding:0 6px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#4a3a1a 0%,#38290e 55%,#261b07 100%);color:#f0c869;border:1.5px solid #9a7632;box-shadow:inset 0 1px 0 rgba(255,230,150,.25),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 6px -2px rgba(0,0,0,.6);transition:all .18s ease}
 #pageWallet #wChips .chip:hover{filter:brightness(1.1);border-color:#f2c35b}
 #pageWallet #wChips .chip.on{background:linear-gradient(180deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,0) 45%),linear-gradient(180deg,#fff2be 0%,#f6cf68 42%,#dfa630 78%,#b87e14 100%);color:#1e1302;border:1.5px solid #fff2be;text-shadow:0 1px 0 rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -3px 0 rgba(130,82,10,.45),0 4px 0 -1px #7d520c,0 6px 12px -4px rgba(0,0,0,.75);transform:translateY(-1px)}
 #pageWallet #wChips .stakeIn{grid-column:1 / -1;width:100%;height:54px;padding:0 16px;border-radius:14px;background:rgba(14,10,3,.9);border:1.5px solid rgba(201,150,44,.65);color:#fff2be;font-size:16px;font-weight:800;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
@@ -643,7 +644,7 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 #pageWallet #wNote.bad{color:#ff9c7a}
 
 #pageWallet #wGo{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:62px;padding:0 20px;border-radius:16px;font-size:19px;font-weight:800;letter-spacing:.2px;color:#1e1302;background:linear-gradient(180deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,0) 46%),linear-gradient(180deg,#fff3c2 0%,#f7d26d 42%,#e0a832 78%,#b87e14 100%);border:2px solid #fff3c4;text-shadow:0 1px 0 rgba(255,255,255,.6);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 0 rgba(130,82,10,.45),0 6px 0 -1px #85590c,0 11px 20px -6px rgba(0,0,0,.85);transition:all .18s ease;margin-top:6px}
-#pageWallet #wGo::before{content:"";width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 50%,#fffdf4 0 15%,#d61f1f 15% 34%,#fffdf4 34% 46%,#c41616 46% 64%,#fffdf4 64% 73%,#8a0f0f 73% 100%);border:2px solid #7d4d05;box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.6)}
+#pageWallet #wGo::before{content:"中";width:28px;height:32px;border-radius:5px;flex:none;display:grid;place-items:center;background:linear-gradient(160deg,#fffef8 0%,#f4ead0 75%,#e3d3a8 100%);font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:17px;line-height:1;color:#b91c1c;border:1px solid #c9a44a;box-shadow:inset 0 0 0 1.5px #edd48a,0 2px 3px rgba(0,0,0,.4)}
 #pageWallet #wGo::after{display:none}
 #pageWallet #wGo:hover{filter:brightness(1.05);transform:translateY(-1px)}
 #pageWallet #wGo:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(130,82,10,.45),0 2px 0 #85590c,0 5px 10px -4px rgba(0,0,0,.8)}
@@ -670,7 +671,7 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   #wBankSaved .tg{padding:5px 9px;font-size:11px}
   #pageWallet #wTabs{gap:10px;padding:9px}
   #pageWallet #wTabs button{height:54px;font-size:15px;gap:7px}
-  #pageWallet #wTabs button::before{width:16px;height:16px;top:5px;left:6px}
+  #pageWallet #wTabs button::before{width:18px;height:21px;font-size:11px;top:4px;left:6px}
   #pageWallet #wChips .chip{height:44px;font-size:13px}
   #pageWallet #wGo{height:56px;font-size:17px}
 }
