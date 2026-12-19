@@ -45,33 +45,21 @@ button:active{transform:scale(.97)}
 button:disabled{cursor:not-allowed}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* Header - Mahjong Gold */
+/* Header - Dark Mahjong Gold */
 .top{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;
   background:
-    radial-gradient(circle at 18px 18px, rgba(140,95,10,.16) 5px, transparent 6px) 0 0/36px 36px,
-    radial-gradient(circle at 9px 9px, rgba(255,245,200,.25) 2px, transparent 3px) 0 0/18px 18px,
-    linear-gradient(180deg,#f7dc72 0%,#e8bd47 48%,#cfa01c 100%);
-  color:#2a1808;
-  box-shadow:0 6px 16px -10px rgba(42,24,8,.45),inset 0 1px 0 rgba(255,255,255,.55);
+    radial-gradient(circle at 18px 18px, rgba(245,215,110,.07) 5px, transparent 6px) 0 0/36px 36px,
+    linear-gradient(180deg,rgba(74,47,16,.96),rgba(42,24,8,.98));
+  color:#fff;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(245,215,110,.12);
 }
-.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#fff4c2,#a67812,#fff4c2,transparent)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,215,110,.85),transparent)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.logo{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:none;width:54px;height:54px;border-radius:13px;
-  background:linear-gradient(160deg,#3a2406,#1e1305);
-  border:2px solid #f5d76e;
-  box-shadow:inset 0 0 0 1.5px #8a6216,0 2px 6px -2px rgba(0,0,0,.4);
-  color:#f5d76e;font-weight:800;
-}
-.logo-lbl{font-size:9.5px;line-height:1;letter-spacing:.2px;color:#ffe49a;text-shadow:0 1px 1px rgba(0,0,0,.6)}
-.logo-tiles{display:flex;gap:2px;align-items:center}
-.logo-tiles .lt{display:grid;place-items:center;width:12px;height:16px;border-radius:2px;background:linear-gradient(180deg,#fffef8,#efe4c8);font-family:Georgia,serif;font-size:9px;font-weight:900;line-height:1;box-shadow:0 1px 2px rgba(0,0,0,.4)}
-.logo-tiles .lt.red{color:#b91c1c}
-.logo-tiles .lt.green{color:#15803d}
-.logo-tiles .lt.dots{display:flex;flex-wrap:wrap;gap:1px;padding:2px;justify-content:center;align-content:center}
-.logo-tiles .lt.dots i{width:2.5px;height:2.5px;border-radius:50%;background:#b91c1c;display:block}
+.logo{position:relative;overflow:hidden;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--gold-l),var(--gold) 55%,var(--gold-d));color:var(--felt);font-weight:800;font-size:15px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px -4px rgba(242,195,91,.5);transform:rotate(-4deg)}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .brand-t{display:grid;line-height:1.1;min-width:0}
-.brand-t b{font-size:22px;font-weight:900;letter-spacing:.2px;white-space:nowrap;color:#2a1808;text-shadow:0 1px 0 rgba(255,255,255,.55)}
-.brand-t small{font-size:11.5px;color:#4a2f10;font-weight:700;white-space:nowrap}
+.brand-t b{font-size:18px;font-weight:800;letter-spacing:.2px;white-space:nowrap;color:#f5d76e}
+.brand-t small{font-size:11px;color:#d4b46a;white-space:nowrap}
 .user{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
 .pBtn{position:relative;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:14px;min-width:0;
   background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 42%),linear-gradient(180deg,#fff2be 0%,#f6cf68 42%,#dfa630 78%,#b87e14 100%);
@@ -110,11 +98,11 @@ button:disabled{cursor:not-allowed}
 .saldo-pill b{font-size:18px;font-weight:900;color:#9e1b14;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.2px;margin-right:8px;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .saldo-pill .mj-mini{right:-4px;top:-8px;font-size:15px;width:21px;height:29px}
 .out-btn{padding:9px 16px;border-radius:99px;font-size:14px;font-weight:800;
-  background:linear-gradient(180deg,#4a2f10,#2a1808);
-  color:#f5d76e;border:2px solid #d4a017;
-  box-shadow:inset 0 1px 0 rgba(255,225,140,.25),0 2px 4px rgba(0,0,0,.35);
+  background:linear-gradient(180deg,#5c3b16,#35200a);
+  color:#ffe49a;border:2px solid #f2c35b;
+  box-shadow:inset 0 1px 0 rgba(255,225,140,.25),0 2px 4px rgba(0,0,0,.4);
 }
-.out-btn:hover{background:linear-gradient(180deg,#5c3b16,#35200a);color:#fff;border-color:#f5d76e}
+.out-btn:hover{background:linear-gradient(180deg,#6e471b,#3f260c);color:#fff;border-color:#fff2be}
 .top .ghost{border-color:rgba(245,215,110,.35);color:#f5d76e}
 
 /* Avatar */
@@ -456,9 +444,8 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 @media (max-width:720px){
   .top{padding:calc(7px + env(safe-area-inset-top,0px)) 10px 7px;gap:6px}
   .brand{gap:7px}
-  .logo{width:46px;height:46px;border-radius:11px}
-  .logo-lbl{font-size:8.5px}
-  .brand-t b{font-size:18px}
+  .logo{width:40px;height:40px;border-radius:11px}
+  .brand-t b{font-size:16px}
   .brand-t small{font-size:10px}
   .csBtn{width:34px;height:34px}
   .csBtn svg{width:19px;height:19px}
@@ -478,8 +465,8 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   #uName{display:none}
   .pBtn{padding:4px 8px 4px 4px}
   .brand-t small{display:none}
-  .logo{width:42px;height:42px}
-  .brand-t b{font-size:16px}
+  .logo{width:38px;height:38px}
+  .brand-t b{font-size:15px}
   .csBtn{width:32px;height:32px}
   .saldo-pill b{font-size:14px}
   .out-btn{padding:6px 10px;font-size:12px}
@@ -738,14 +725,7 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 <div class="fx" id="fx" aria-hidden="true"></div>
 <header class="top">
   <div class="brand">
-    <span class="logo" aria-label="LotreVa">
-      <span class="logo-lbl">LotreVa</span>
-      <span class="logo-tiles" aria-hidden="true">
-        <b class="lt red">中</b>
-        <b class="lt green">發</b>
-        <b class="lt dots"><i></i><i></i><i></i></b>
-      </span>
-    </span>
+    <span class="logo">LV<img src="https://i.ibb.co/1GQWYtsG/file-0000000015a482119e61e415896ff5da.png" width="40" height="40" alt="LotreVa" referrerpolicy="no-referrer" onerror="this.remove()"></span>
     <span class="brand-t"><b>LotreVa</b><small>Indonesia Lotre</small></span>
   </div>
   <div class="user" id="userBox" hidden>
