@@ -29,7 +29,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:all .18s var(--ease)}
-button:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 input,select,textarea{font:inherit;color:inherit}
 input:focus,select:focus,textarea:focus{outline:none}
 code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;background:rgba(0,0,0,.4);padding:2px 7px;border-radius:5px;color:var(--gold-l);border:1px solid var(--line)}
@@ -71,12 +71,12 @@ svg{display:block;flex-shrink:0}
 }
 .auth-form .input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,195,91,.15)}
 .auth-err{
-  padding:10px 14px; border-radius:8px; font-size:13px; line-height:1.5;
+  padding:12px 14px; border-radius:8px; font-size:13px; line-height:1.55;
   background:rgba(224,90,90,.12); border:1px solid rgba(224,90,90,.35); color:var(--red-l);
-  display:none;
+  display:none; word-break:break-word;
 }
 .auth-err.show{display:block}
-.auth-err code{background:rgba(0,0,0,.3); color:var(--red-l); border-color:rgba(224,90,90,.3)}
+.auth-err code{background:rgba(0,0,0,.3); color:var(--red-l); border-color:rgba(224,90,90,.3); word-break:break-all}
 .auth-sep{
   display:flex; align-items:center; gap:12px; margin:20px 0;
   color:var(--mute-2); font-size:11px; text-transform:uppercase; letter-spacing:.6px; font-weight:700;
@@ -84,7 +84,7 @@ svg{display:block;flex-shrink:0}
 .auth-sep::before, .auth-sep::after{content:""; flex:1; height:1px; background:var(--line)}
 .auth-note{font-size:11.5px;color:var(--mute-2);margin-top:16px;line-height:1.5;text-align:center}
 
-/* ===== APP SHELL (renamed from .app to avoid collision) ===== */
+/* ===== APP SHELL ===== */
 .admin-shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 .sidebar{
   background:linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
@@ -187,6 +187,47 @@ tbody tr:last-child td{border-bottom:0}
 .td-red{color:var(--red-l);font-weight:700}
 .td-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 
+/* ===== REQUEST CARD (Deposit/Withdraw) ===== */
+.req-list{display:grid;gap:12px}
+.req-card{
+  background:linear-gradient(160deg, var(--panel-2) 0%, var(--bg-2) 100%);
+  border:1px solid var(--line); border-radius:var(--r-md);
+  padding:14px; position:relative;
+  transition:border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.req-card:hover{border-color:var(--line-2);box-shadow:var(--shadow-md)}
+.req-card.pending{border-left:3px solid var(--gold)}
+.req-card.approved{border-left:3px solid var(--jade)}
+.req-card.rejected{border-left:3px solid var(--red)}
+.req-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.req-user{display:flex;align-items:center;gap:10px;min-width:0}
+.req-user-info{min-width:0}
+.req-user-info b{display:block;font-size:14.5px;color:var(--ink);line-height:1.2}
+.req-user-info small{display:block;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--mute);margin-top:1px}
+.req-amount{text-align:right;flex-shrink:0}
+.req-amount b{display:block;font-size:20px;font-weight:800;color:var(--gold-l);font-variant-numeric:tabular-nums;line-height:1.1}
+.req-amount small{display:block;font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.req-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--mute);padding:10px 0;border-top:1px dashed rgba(58,40,18,.8);border-bottom:1px dashed rgba(58,40,18,.8);margin-bottom:10px}
+.req-meta span{display:inline-flex;align-items:center;gap:5px;word-break:break-word}
+.req-meta b{color:var(--ink-2);font-weight:700}
+.req-bank{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.25);
+  border:1px solid var(--line);margin-bottom:10px;font-size:12.5px;
+  flex-wrap:wrap;
+}
+.req-bank-info{min-width:0;flex:1}
+.req-bank-info b{color:var(--gold-l);font-size:13px}
+.req-bank-info div{color:var(--ink);font-family:ui-monospace,monospace;font-size:12.5px;margin-top:1px}
+.req-bank-info small{color:var(--mute);font-size:11.5px}
+.req-actions{display:flex;gap:8px;flex-wrap:wrap}
+.req-actions .btn{flex:1;min-width:120px}
+.req-done{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);
+  padding-top:4px;flex-wrap:wrap;
+}
+
+/* ===== BADGE ===== */
 .badge{
   display:inline-flex;align-items:center;gap:4px;
   padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:800;
@@ -198,6 +239,7 @@ tbody tr:last-child td{border-bottom:0}
 .badge.rej{background:rgba(224,90,90,.14);color:var(--red-l);border:1px solid rgba(224,90,90,.3)}
 .badge.info{background:rgba(242,195,91,.1);color:var(--gold-l);border:1px solid rgba(242,195,91,.22)}
 
+/* ===== BUTTONS ===== */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   padding:9px 15px;border-radius:var(--r-sm);font-weight:700;font-size:13px;
@@ -218,6 +260,7 @@ tbody tr:last-child td{border-bottom:0}
 .btn.red{background:linear-gradient(180deg,var(--red-l),var(--red));color:#3a0a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 4px 10px -3px rgba(224,90,90,.4)}
 .btn.ico{padding:8px;width:36px;height:36px}
 
+/* ===== INPUTS ===== */
 .input{
   width:100%;padding:10px 14px;border-radius:var(--r-sm);
   background:var(--bg-2);border:1px solid var(--line-2);color:var(--ink);
@@ -235,6 +278,20 @@ tbody tr:last-child td{border-bottom:0}
 .toolbar .search-wrap{flex:1;min-width:200px}
 .toolbar .input{padding:10px 14px}
 .toolbar .input.search{padding-left:38px}
+
+.filter-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.filter-tabs button{
+  padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:700;
+  background:var(--panel-2);border:1px solid var(--line);color:var(--mute);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.filter-tabs button:hover{border-color:var(--gold);color:var(--gold-l)}
+.filter-tabs button.on{background:linear-gradient(180deg,var(--gold-l),var(--gold-d));color:#1a0e04;border-color:var(--gold-l)}
+.filter-tabs .count{
+  background:rgba(0,0,0,.2);color:inherit;border-radius:99px;
+  padding:1px 6px;font-size:10.5px;font-weight:800;
+}
+.filter-tabs button.on .count{background:rgba(0,0,0,.2);color:#1a0e04}
 
 .empty-state{padding:36px 20px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r-md);background:rgba(0,0,0,.15)}
 .empty-icon{width:48px;height:48px;border-radius:14px;margin:0 auto 12px;display:grid;place-items:center;background:rgba(242,195,91,.08);color:var(--gold);border:1px solid rgba(242,195,91,.2)}
@@ -271,7 +328,7 @@ dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
 .toast{
   position:fixed;left:50%;bottom:20px;transform:translate(-50%, 30px);
   opacity:0;pointer-events:none;z-index:1000;
-  padding:11px 18px;border-radius:var(--r-md);
+  padding:12px 18px;border-radius:var(--r-md);
   background:linear-gradient(180deg, var(--panel-2), var(--bg-2));
   color:var(--gold-l);font-weight:700;font-size:13.5px;
   box-shadow:var(--shadow-lg), 0 0 0 1px rgba(242,195,91,.3);
@@ -316,6 +373,8 @@ dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
   .dlg-body{padding:14px}
   .kv-grid{grid-template-columns:105px 1fr;gap:6px 10px;font-size:12.5px}
   .dlg-foot{padding:10px 14px}
+  .req-amount b{font-size:18px}
+  .req-actions .btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -497,7 +556,7 @@ dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, get, update, push, remove, onValue, query, orderByKey, limitToLast, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, get, set, update, push, remove, onValue, query, orderByKey, limitToLast, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 if (location.protocol === "file:") {
@@ -568,6 +627,7 @@ const ICON = {
   trophy: `<svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 0 0 4h2"/><path d="M18 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 4h12v7a6 6 0 0 1-12 0V4z"/><path d="M12 17v3"/><path d="M8 20h8"/></svg>`,
   search: `<svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>`,
   doc: `<svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>`,
+  copy: `<svg class="icon sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
 };
 
 function toast(msg, bad) {
@@ -675,8 +735,8 @@ onAuthStateChanged(auth, async u => {
   }
   const allowed = await isAdminUid(u.uid);
   if (!allowed) {
-    showAuthErr(`<b>Akses ditolak.</b><br>UID <code>${esc(u.uid)}</code> tidak ada di node <code>admins</code> dengan nilai <code>true</code>.`);
-    setTimeout(() => signOut(auth), 4000);
+    showAuthErr(`<b>Akses ditolak.</b><br>UID <code>${esc(u.uid)}</code> tidak ada di node <code>admins</code> dengan nilai <code>true</code>.<br>Tambahkan di Firebase Realtime Database: <code>admins/${esc(u.uid)}: true</code>`);
+    setTimeout(() => signOut(auth), 8000);
     return;
   }
   adminUser = u;
@@ -1035,98 +1095,288 @@ $("cdSave").onclick = async () => {
 
 // ===== DEPOSITS =====
 let depUnsub = null;
+let depItems = [];
+let depFilter = "pending";
+let depQuery = "";
+
 function loadDeposits() {
   if (depUnsub) depUnsub();
-  $("pageDep").innerHTML = `<div class="panel"><div class="panel-head"><h2>${ICON.deposit} Deposit</h2></div>${Array(4).fill(`<div class="sk-row"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`).join("")}</div>`;
+  $("pageDep").innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>${ICON.deposit} Deposit</h2></div>
+      <div class="req-list">${Array(3).fill(`<div class="skeleton" style="height:130px;border-radius:14px"></div>`).join("")}</div>
+    </div>`;
   depUnsub = onValue(ref(db, "deposits"), snap => {
-    const items = [];
-    snap.forEach(c => items.push({ id: c.key, ...(c.val() || {}) }));
-    items.sort((a, b) => (+b.at || 0) - (+a.at || 0));
-    renderDeposits(items);
+    depItems = [];
+    snap.forEach(c => depItems.push({ id: c.key, ...(c.val() || {}) }));
+    depItems.sort((a, b) => (+b.at || 0) - (+a.at || 0));
+    renderDeposits();
   }, err => {
-    $("pageDep").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(err.message)}</p></div></div>`;
+    $("pageDep").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat deposit</h3><p>${esc(err.message)}</p></div></div>`;
   });
 }
 
-function renderDeposits(items) {
-  const pend = items.filter(d => d.status === "pending");
-  const done = items.filter(d => d.status !== "pending");
-  const row = d => `
-    <tr>
-      <td><div style="font-size:12.5px;white-space:nowrap">${dateFull(d.at)}</div><div class="td-mute" style="font-size:11px">${d.at ? ago(d.at) : ""}</div></td>
-      <td class="td-strong">${esc(d.name || "—")}<div class="td-mono">${esc((d.uid || "").slice(0, 10))}…</div></td>
-      <td class="td-num td-gold">${fmt(d.amount)}</td>
-      <td>${d.txid ? `<code>${esc(d.txid)}</code>` : `<span class="td-mute">—</span>`}</td>
-      <td><span class="badge ${d.status === 'approved' ? 'ok' : d.status === 'rejected' ? 'rej' : 'wait'}">${esc(d.status)}</span></td>
-      <td>${d.status === "pending" ? `<div class="td-actions">
-        <button class="btn green sm" data-act="app" data-id="${esc(d.id)}">${ICON.check} Setujui</button>
-        <button class="btn red sm" data-act="rej" data-id="${esc(d.id)}">${ICON.x} Tolak</button>
-      </div>` : `<span class="td-mute" style="font-size:11.5px">${d.credited ? "✓ Terkredit" : (d.status === "rejected" ? "Ditolak" : "Belum terkredit")}</span>`}</td>
-    </tr>`;
+function renderDeposits() {
+  const pendCount = depItems.filter(d => d.status === "pending").length;
+  const appCount = depItems.filter(d => d.status === "approved").length;
+  const rejCount = depItems.filter(d => d.status === "rejected").length;
+
+  const q = depQuery.trim().toLowerCase();
+  let list = depItems.filter(d => {
+    if (depFilter === "pending" && d.status !== "pending") return false;
+    if (depFilter === "approved" && d.status !== "approved") return false;
+    if (depFilter === "rejected" && d.status !== "rejected") return false;
+    if (q) {
+      const hay = `${d.name || ""} ${d.uid || ""} ${d.txid || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const card = d => {
+    const stClass = d.status === "approved" ? "approved" : d.status === "rejected" ? "rejected" : "pending";
+    const badgeClass = d.status === "approved" ? "ok" : d.status === "rejected" ? "rej" : "wait";
+    const pending = d.status === "pending";
+    return `
+      <div class="req-card ${stClass}" data-id="${esc(d.id)}">
+        <div class="req-top">
+          <div class="req-user">
+            <div class="user-avatar" style="background:linear-gradient(145deg, hsl(${hue(d.name || d.uid)} 75% 62%), hsl(${hue(d.name || d.uid) + 30} 60% 42%))">${esc(initial(d.name || d.uid))}</div>
+            <div class="req-user-info">
+              <b>${esc(d.name || "—")}</b>
+              <small>${esc((d.uid || "").slice(0, 14))}…</small>
+            </div>
+          </div>
+          <div class="req-amount">
+            <b>+${fmt(d.amount)}</b>
+            <small>Rupiah</small>
+          </div>
+        </div>
+        <div class="req-meta">
+          <span>${ICON.clock} ${d.at ? dateFull(d.at) : "—"} <b>(${d.at ? ago(d.at) : "—"})</b></span>
+          <span>TX ID: ${d.txid ? `<code>${esc(d.txid)}</code>` : `<b>—</b>`}</span>
+          <span class="badge ${badgeClass}">${esc(d.status)}</span>
+        </div>
+        ${pending ? `
+          <div class="req-actions">
+            <button class="btn green" data-act="approve" data-id="${esc(d.id)}">${ICON.check} Setujui &amp; Kredit ${fmt(d.amount)}</button>
+            <button class="btn red" data-act="reject" data-id="${esc(d.id)}">${ICON.x} Tolak</button>
+          </div>
+        ` : `
+          <div class="req-done">
+            ${d.credited ? "✓ Saldo sudah dikreditkan" : (d.status === "rejected" ? "✕ Permintaan ditolak" : "⚠ Belum terkredit")}
+            ${d.approvedAt ? ` · ${dateFull(d.approvedAt)}` : ""}
+          </div>
+        `}
+      </div>
+    `;
+  };
+
   $("pageDep").innerHTML = `
     <div class="panel">
-      <div class="panel-head"><h2>${ICON.clock} Pending (${pend.length})</h2><span class="sub">Perlu tindakan</span></div>
-      ${pend.length ? `<div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>TX ID</th><th>Status</th><th></th></tr></thead><tbody>${pend.map(row).join("")}</tbody></table></div>` : `<div class="empty-state"><div class="empty-icon">${ICON.check}</div><h3>Tidak ada deposit pending</h3><p>Semua permintaan sudah diproses.</p></div>`}
+      <div class="panel-head">
+        <h2>${ICON.deposit} Permintaan Deposit</h2>
+        <span class="sub">${fmt(pendCount)} pending · ${fmt(appCount)} approved · ${fmt(rejCount)} rejected</span>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:12px">
+        <div class="search-wrap">
+          ${ICON.search}
+          <input class="input search" id="depSearch" type="search" placeholder="Cari nama, UID, atau TX ID…" value="${esc(depQuery)}">
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="depTabs">
+        <button data-f="pending"${depFilter === "pending" ? ' class="on"' : ""}>Pending <span class="count">${pendCount}</span></button>
+        <button data-f="all"${depFilter === "all" ? ' class="on"' : ""}>Semua <span class="count">${depItems.length}</span></button>
+        <button data-f="approved"${depFilter === "approved" ? ' class="on"' : ""}>Approved <span class="count">${appCount}</span></button>
+        <button data-f="rejected"${depFilter === "rejected" ? ' class="on"' : ""}>Rejected <span class="count">${rejCount}</span></button>
+      </div>
+
+      ${list.length ? `<div class="req-list">${list.map(card).join("")}</div>` : `
+        <div class="empty-state">
+          <div class="empty-icon">${depFilter === "pending" ? ICON.check : ICON.inbox}</div>
+          <h3>${depFilter === "pending" ? "Tidak ada deposit pending" : "Tidak ada data"}</h3>
+          <p>${depFilter === "pending" ? "Semua permintaan deposit sudah diproses." : "Belum ada permintaan deposit yang cocok."}</p>
+        </div>
+      `}
     </div>
-    <div class="panel">
-      <div class="panel-head"><h2>${ICON.check} Riwayat (${done.length})</h2></div>
-      ${done.length ? `<div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>TX ID</th><th>Status</th><th></th></tr></thead><tbody>${done.slice(0, 100).map(row).join("")}</tbody></table></div>` : `<div class="empty-state"><div class="empty-icon">${ICON.inbox}</div><h3>Belum ada riwayat</h3><p>Deposit yang sudah diproses akan tampil di sini.</p></div>`}
-    </div>`;
+  `;
+
+  const ds = $("depSearch");
+  if (ds) ds.oninput = e => {
+    depQuery = e.target.value;
+    clearTimeout(renderDeposits.h);
+    renderDeposits.h = setTimeout(() => { renderDeposits(); const inp = $("depSearch"); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }, 250);
+  };
+  const dt = $("depTabs");
+  if (dt) dt.onclick = e => {
+    const b = e.target.closest("[data-f]");
+    if (!b) return;
+    depFilter = b.dataset.f;
+    renderDeposits();
+  };
+
   $("pageDep").querySelectorAll("[data-act]").forEach(b => {
-    b.onclick = async () => {
+    b.onclick = () => {
       const id = b.dataset.id;
       const act = b.dataset.act;
-      b.disabled = true;
-      try {
-        if (act === "app") {
-          const dSnap = await get(ref(db, `deposits/${id}`));
-          const d = dSnap.val();
-          if (!d) throw new Error("Data tidak ditemukan");
-          const tr = await runTransaction(ref(db, `deposits/${id}`), x => !x || x.status !== "pending" ? undefined : { ...x, status: "approved", credited: true });
-          if (!tr.committed) throw new Error("Sudah diproses");
-          await update(ref(db, `users/${d.uid}`), { coins: increment(d.amount) });
-          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email || adminUser.uid, action: "deposit_approve", id, uid: d.uid, amount: d.amount });
-          toast(`Deposit ${fmt(d.amount)} disetujui. Saldo +${fmt(d.amount)}.`);
-        } else {
-          await update(ref(db, `deposits/${id}`), { status: "rejected" });
-          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email || adminUser.uid, action: "deposit_reject", id });
-          toast("Deposit ditolak.");
-        }
-      } catch (e) { toast("Gagal: " + e.message, true); b.disabled = false; }
+      const item = depItems.find(x => x.id === id);
+      if (!item) return;
+      if (act === "approve") approveDeposit(id, item, b);
+      else if (act === "reject") rejectDeposit(id, item, b);
     };
   });
 }
 
+async function approveDeposit(id, d, btn) {
+  if (!confirm(`Setujui deposit ${fmt(d.amount)} Rupiah untuk ${d.name || d.uid}?\n\nSaldo user akan langsung ditambah ${fmt(d.amount)} Rupiah.`)) return;
+  btn.disabled = true;
+  try {
+    const tr = await runTransaction(ref(db, `deposits/${id}`), x => {
+      if (!x) return; // abort
+      if (x.status !== "pending" || x.credited) return; // sudah diproses
+      return { ...x, status: "approved", credited: true, approvedAt: Date.now(), approvedBy: adminUser.uid };
+    });
+    if (!tr.committed) {
+      const cur = (await get(ref(db, `deposits/${id}`))).val();
+      if (cur && cur.status === "approved" && cur.credited) {
+        toast("Deposit ini sudah disetujui sebelumnya.");
+      } else {
+        throw new Error("Status berubah atau sudah diproses");
+      }
+      return;
+    }
+    // Tambah saldo user secara atomik
+    try {
+      await runTransaction(ref(db, `users/${d.uid}/coins`), c => (typeof c === "number" ? c : 0) + (+d.amount || 0));
+    } catch (err) {
+      // Rollback status jika update saldo gagal
+      await runTransaction(ref(db, `deposits/${id}`), x => x ? { ...x, status: "pending", credited: false } : x).catch(() => {});
+      throw new Error("Gagal menambah saldo user: " + (err.message || "unknown"));
+    }
+    await push(ref(db, "auditLog"), {
+      at: Date.now(), admin: adminUser.email || adminUser.uid,
+      action: "deposit_approve", id, uid: d.uid, amount: d.amount
+    }).catch(() => {});
+    toast(`Deposit ${fmt(d.amount)} disetujui. Saldo +${fmt(d.amount)}.`);
+  } catch (e) {
+    toast("Gagal menyetujui deposit: " + e.message, true);
+    btn.disabled = false;
+  }
+}
+
+async function rejectDeposit(id, d, btn) {
+  if (!confirm(`Tolak deposit ${fmt(d.amount)} Rupiah dari ${d.name || d.uid}?`)) return;
+  btn.disabled = true;
+  try {
+    await update(ref(db, `deposits/${id}`), {
+      status: "rejected",
+      rejectedAt: Date.now(),
+      rejectedBy: adminUser.uid
+    });
+    await push(ref(db, "auditLog"), {
+      at: Date.now(), admin: adminUser.email || adminUser.uid,
+      action: "deposit_reject", id, uid: d.uid, amount: d.amount
+    }).catch(() => {});
+    toast("Deposit ditolak.");
+  } catch (e) {
+    toast("Gagal menolak deposit: " + e.message, true);
+    btn.disabled = false;
+  }
+}
+
 // ===== WITHDRAWS =====
 let wdUnsub = null;
+let wdItems = [];
+let wdFilter = "pending";
+let wdQuery = "";
+
 function loadWithdraws() {
   if (wdUnsub) wdUnsub();
-  $("pageWd").innerHTML = `<div class="panel"><div class="panel-head"><h2>${ICON.withdraw} Withdraw</h2></div>${Array(4).fill(`<div class="sk-row"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`).join("")}</div>`;
+  $("pageWd").innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>${ICON.withdraw} Withdraw</h2></div>
+      <div class="req-list">${Array(3).fill(`<div class="skeleton" style="height:150px;border-radius:14px"></div>`).join("")}</div>
+    </div>`;
   wdUnsub = onValue(ref(db, "withdraws"), snap => {
-    const items = [];
-    snap.forEach(c => items.push({ id: c.key, ...(c.val() || {}) }));
-    items.sort((a, b) => (+b.at || 0) - (+a.at || 0));
-    renderWithdraws(items);
+    wdItems = [];
+    snap.forEach(c => wdItems.push({ id: c.key, ...(c.val() || {}) }));
+    wdItems.sort((a, b) => (+b.at || 0) - (+a.at || 0));
+    renderWithdraws();
   }, err => {
-    $("pageWd").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(err.message)}</p></div></div>`;
+    $("pageWd").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat withdraw</h3><p>${esc(err.message)}</p></div></div>`;
   });
 }
 
-function renderWithdraws(items) {
-  const pend = items.filter(w => w.status === "pending");
-  const done = items.filter(w => w.status !== "pending");
-  const row = w => `
-    <tr>
-      <td><div style="font-size:12.5px;white-space:nowrap">${dateFull(w.at)}</div><div class="td-mute" style="font-size:11px">${w.at ? ago(w.at) : ""}</div></td>
-      <td class="td-strong">${esc(w.name || "—")}<div class="td-mono">${esc((w.uid || "").slice(0, 10))}…</div></td>
-      <td class="td-num td-gold">${fmt(w.amount)}</td>
-      <td>${w.bank ? `<div style="font-size:12px"><b>${esc(w.bank.type)}</b> · <span class="td-mono">${esc(w.bank.num)}</span></div><div class="td-mute" style="font-size:11px">a.n. ${esc(w.bank.name)}</div>` : `<span class="td-mute">${esc(w.dest || "—")}</span>`}</td>
-      <td><span class="badge ${w.status === 'approved' ? 'ok' : w.status === 'rejected' ? 'rej' : 'wait'}">${esc(w.status)}</span></td>
-      <td>${w.status === "pending" ? `<div class="td-actions">
-        <button class="btn green sm" data-act="app" data-id="${esc(w.id)}">${ICON.check} Setujui</button>
-        <button class="btn red sm" data-act="rej" data-id="${esc(w.id)}">${ICON.x} Tolak</button>
-      </div>` : `<span class="td-mute" style="font-size:11.5px">${w.refunded ? "✓ Refund" : (w.status === "approved" ? "✓ Transfer manual" : "Ditolak")}</span>`}</td>
-    </tr>`;
+function renderWithdraws() {
+  const pendCount = wdItems.filter(w => w.status === "pending").length;
+  const appCount = wdItems.filter(w => w.status === "approved").length;
+  const rejCount = wdItems.filter(w => w.status === "rejected").length;
+
+  const q = wdQuery.trim().toLowerCase();
+  let list = wdItems.filter(w => {
+    if (wdFilter === "pending" && w.status !== "pending") return false;
+    if (wdFilter === "approved" && w.status !== "approved") return false;
+    if (wdFilter === "rejected" && w.status !== "rejected") return false;
+    if (q) {
+      const bankStr = w.bank ? `${w.bank.type} ${w.bank.num} ${w.bank.name}` : "";
+      const hay = `${w.name || ""} ${w.uid || ""} ${bankStr} ${w.dest || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const card = w => {
+    const stClass = w.status === "approved" ? "approved" : w.status === "rejected" ? "rejected" : "pending";
+    const badgeClass = w.status === "approved" ? "ok" : w.status === "rejected" ? "rej" : "wait";
+    const pending = w.status === "pending";
+    const bankHtml = w.bank ? `
+      <div class="req-bank">
+        <div class="req-bank-info">
+          <b>${esc(w.bank.type || "—")}</b>
+          <div>${esc(w.bank.num || "—")}</div>
+          <small>a.n. ${esc(w.bank.name || "—")}</small>
+        </div>
+        <button class="btn ghost sm" data-copy="${esc(w.bank.num || "")}" title="Copy nomor rekening">${ICON.copy} Copy</button>
+      </div>
+    ` : (w.dest ? `<div class="req-bank"><div class="req-bank-info"><small>${esc(w.dest)}</small></div></div>` : "");
+
+    return `
+      <div class="req-card ${stClass}" data-id="${esc(w.id)}">
+        <div class="req-top">
+          <div class="req-user">
+            <div class="user-avatar" style="background:linear-gradient(145deg, hsl(${hue(w.name || w.uid)} 75% 62%), hsl(${hue(w.name || w.uid) + 30} 60% 42%))">${esc(initial(w.name || w.uid))}</div>
+            <div class="req-user-info">
+              <b>${esc(w.name || "—")}</b>
+              <small>${esc((w.uid || "").slice(0, 14))}…</small>
+            </div>
+          </div>
+          <div class="req-amount">
+            <b>−${fmt(w.amount)}</b>
+            <small>Rupiah</small>
+          </div>
+        </div>
+        <div class="req-meta">
+          <span>${ICON.clock} ${w.at ? dateFull(w.at) : "—"} <b>(${w.at ? ago(w.at) : "—"})</b></span>
+          <span class="badge ${badgeClass}">${esc(w.status)}</span>
+        </div>
+        ${bankHtml}
+        ${pending ? `
+          <div class="req-actions">
+            <button class="btn green" data-act="approve" data-id="${esc(w.id)}">${ICON.check} Setujui (Transfer Manual)</button>
+            <button class="btn red" data-act="reject" data-id="${esc(w.id)}">${ICON.x} Tolak &amp; Refund</button>
+          </div>
+        ` : `
+          <div class="req-done">
+            ${w.refunded ? "✓ Saldo sudah dikembalikan" : (w.status === "approved" ? "✓ Disetujui (transfer manual)" : "✕ Ditolak")}
+            ${w.approvedAt ? ` · ${dateFull(w.approvedAt)}` : ""}
+          </div>
+        `}
+      </div>
+    `;
+  };
+
   $("pageWd").innerHTML = `
     <div class="panel" style="border-color:rgba(242,195,91,.35)">
       <div style="display:flex;gap:12px;align-items:flex-start">
@@ -1138,37 +1388,128 @@ function renderWithdraws(items) {
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>${ICON.clock} Pending (${pend.length})</h2><span class="sub">Perlu tindakan</span></div>
-      ${pend.length ? `<div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>Tujuan</th><th>Status</th><th></th></tr></thead><tbody>${pend.map(row).join("")}</tbody></table></div>` : `<div class="empty-state"><div class="empty-icon">${ICON.check}</div><h3>Tidak ada withdraw pending</h3><p>Semua permintaan sudah diproses.</p></div>`}
+      <div class="panel-head">
+        <h2>${ICON.withdraw} Permintaan Withdraw</h2>
+        <span class="sub">${fmt(pendCount)} pending · ${fmt(appCount)} approved · ${fmt(rejCount)} rejected</span>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:12px">
+        <div class="search-wrap">
+          ${ICON.search}
+          <input class="input search" id="wdSearch" type="search" placeholder="Cari nama, UID, atau rekening…" value="${esc(wdQuery)}">
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="wdTabs">
+        <button data-f="pending"${wdFilter === "pending" ? ' class="on"' : ""}>Pending <span class="count">${pendCount}</span></button>
+        <button data-f="all"${wdFilter === "all" ? ' class="on"' : ""}>Semua <span class="count">${wdItems.length}</span></button>
+        <button data-f="approved"${wdFilter === "approved" ? ' class="on"' : ""}>Approved <span class="count">${appCount}</span></button>
+        <button data-f="rejected"${wdFilter === "rejected" ? ' class="on"' : ""}>Rejected <span class="count">${rejCount}</span></button>
+      </div>
+
+      ${list.length ? `<div class="req-list">${list.map(card).join("")}</div>` : `
+        <div class="empty-state">
+          <div class="empty-icon">${wdFilter === "pending" ? ICON.check : ICON.inbox}</div>
+          <h3>${wdFilter === "pending" ? "Tidak ada withdraw pending" : "Tidak ada data"}</h3>
+          <p>${wdFilter === "pending" ? "Semua permintaan withdraw sudah diproses." : "Belum ada permintaan withdraw yang cocok."}</p>
+        </div>
+      `}
     </div>
-    <div class="panel">
-      <div class="panel-head"><h2>${ICON.check} Riwayat (${done.length})</h2></div>
-      ${done.length ? `<div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>Tujuan</th><th>Status</th><th></th></tr></thead><tbody>${done.slice(0, 100).map(row).join("")}</tbody></table></div>` : `<div class="empty-state"><div class="empty-icon">${ICON.inbox}</div><h3>Belum ada riwayat</h3><p>Withdraw yang sudah diproses akan tampil di sini.</p></div>`}
-    </div>`;
-  $("pageWd").querySelectorAll("[data-act]").forEach(b => {
+  `;
+
+  const ws = $("wdSearch");
+  if (ws) ws.oninput = e => {
+    wdQuery = e.target.value;
+    clearTimeout(renderWithdraws.h);
+    renderWithdraws.h = setTimeout(() => { renderWithdraws(); const inp = $("wdSearch"); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }, 250);
+  };
+  const wt = $("wdTabs");
+  if (wt) wt.onclick = e => {
+    const b = e.target.closest("[data-f]");
+    if (!b) return;
+    wdFilter = b.dataset.f;
+    renderWithdraws();
+  };
+
+  $("pageWd").querySelectorAll("[data-copy]").forEach(b => {
     b.onclick = async () => {
-      const id = b.dataset.id;
-      const act = b.dataset.act;
-      if (act === "rej" && !confirm("Tolak withdraw ini? Saldo akan dikembalikan ke pengguna.")) return;
-      b.disabled = true;
+      const val = b.dataset.copy;
+      if (!val) return;
       try {
-        const wSnap = await get(ref(db, `withdraws/${id}`));
-        const w = wSnap.val();
-        if (!w) throw new Error("Data tidak ditemukan");
-        if (act === "app") {
-          await update(ref(db, `withdraws/${id}`), { status: "approved" });
-          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email || adminUser.uid, action: "withdraw_approve", id, uid: w.uid, amount: w.amount });
-          toast("Disetujui. Transfer uang secara manual ke pengguna.");
-        } else {
-          const tr = await runTransaction(ref(db, `withdraws/${id}`), x => !x || x.status !== "pending" ? undefined : { ...x, status: "rejected", refunded: true });
-          if (!tr.committed) throw new Error("Sudah diproses");
-          await update(ref(db, `users/${w.uid}`), { coins: increment(w.amount) });
-          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email || adminUser.uid, action: "withdraw_reject", id, uid: w.uid, amount: w.amount });
-          toast(`Ditolak. Saldo +${fmt(w.amount)} dikembalikan.`);
-        }
-      } catch (e) { toast("Gagal: " + e.message, true); b.disabled = false; }
+        await navigator.clipboard.writeText(val);
+        toast("Nomor rekening disalin: " + val);
+      } catch {
+        toast("Gagal menyalin. Salin manual: " + val, true);
+      }
     };
   });
+
+  $("pageWd").querySelectorAll("[data-act]").forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.id;
+      const act = b.dataset.act;
+      const item = wdItems.find(x => x.id === id);
+      if (!item) return;
+      if (act === "approve") approveWithdraw(id, item, b);
+      else if (act === "reject") rejectWithdraw(id, item, b);
+    };
+  });
+}
+
+async function approveWithdraw(id, w, btn) {
+  const bankInfo = w.bank ? `${w.bank.type} ${w.bank.num} a.n. ${w.bank.name}` : (w.dest || "-");
+  if (!confirm(`Setujui withdraw ${fmt(w.amount)} Rupiah untuk ${w.name || w.uid}?\n\nTujuan: ${bankInfo}\n\n⚠ Pastikan Anda sudah transfer uang secara MANUAL ke rekening tersebut.`)) return;
+  btn.disabled = true;
+  try {
+    const tr = await runTransaction(ref(db, `withdraws/${id}`), x => {
+      if (!x || x.status !== "pending") return;
+      return { ...x, status: "approved", approvedAt: Date.now(), approvedBy: adminUser.uid };
+    });
+    if (!tr.committed) throw new Error("Sudah diproses sebelumnya");
+    await push(ref(db, "auditLog"), {
+      at: Date.now(), admin: adminUser.email || adminUser.uid,
+      action: "withdraw_approve", id, uid: w.uid, amount: w.amount
+    }).catch(() => {});
+    toast("Withdraw disetujui. Jangan lupa transfer manual!");
+  } catch (e) {
+    toast("Gagal menyetujui withdraw: " + e.message, true);
+    btn.disabled = false;
+  }
+}
+
+async function rejectWithdraw(id, w, btn) {
+  if (!confirm(`Tolak withdraw ${fmt(w.amount)} Rupiah dari ${w.name || w.uid}?\n\nSaldo ${fmt(w.amount)} Rupiah akan dikembalikan ke user.`)) return;
+  btn.disabled = true;
+  try {
+    const tr = await runTransaction(ref(db, `withdraws/${id}`), x => {
+      if (!x) return;
+      if (x.status !== "pending" || x.refunded) return;
+      return { ...x, status: "rejected", refunded: true, rejectedAt: Date.now(), rejectedBy: adminUser.uid };
+    });
+    if (!tr.committed) {
+      const cur = (await get(ref(db, `withdraws/${id}`))).val();
+      if (cur && cur.status === "rejected" && cur.refunded) {
+        toast("Withdraw ini sudah ditolak & direfund sebelumnya.");
+      } else {
+        throw new Error("Status berubah atau sudah diproses");
+      }
+      return;
+    }
+    try {
+      await runTransaction(ref(db, `users/${w.uid}/coins`), c => (typeof c === "number" ? c : 0) + (+w.amount || 0));
+    } catch (err) {
+      await runTransaction(ref(db, `withdraws/${id}`), x => x ? { ...x, status: "pending", refunded: false } : x).catch(() => {});
+      throw new Error("Gagal mengembalikan saldo user: " + (err.message || "unknown"));
+    }
+    await push(ref(db, "auditLog"), {
+      at: Date.now(), admin: adminUser.email || adminUser.uid,
+      action: "withdraw_reject", id, uid: w.uid, amount: w.amount
+    }).catch(() => {});
+    toast(`Withdraw ditolak. Saldo +${fmt(w.amount)} dikembalikan.`);
+  } catch (e) {
+    toast("Gagal menolak withdraw: " + e.message, true);
+    btn.disabled = false;
+  }
 }
 
 // ===== GAMES + USER GAME HISTORY =====
@@ -1261,21 +1602,32 @@ async function searchUserGames(q) {
         </div>
         <button class="btn ghost sm" id="openUserFromGames" data-uid="${esc(uid)}">Buka Detail</button>
       </div>
-      ${entries.length ? `<div class="table-wrap" style="margin:0 -20px;padding:0 20px"><table style="min-width:640px">
-        <thead><tr><th>Putaran</th><th>Pilihan Taruhan</th><th class="td-num">Total</th><th>Hasil</th><th class="td-num">Menang/Kalah</th></tr></thead>
-        <tbody>${entries.map(([r, b]) => {
-          const keys = Object.keys(b).filter(k => k !== "res");
-          const total = keys.reduce((sum, k) => sum + (+b[k] || 0), 0);
-          const res = b.res;
-          return `<tr>
-            <td class="td-mute" style="white-space:nowrap">${label(r)}</td>
-            <td>${keys.map(k => `<span class="chip">${esc(decodeKey(k))} <i>${fmt(b[k])}</i></span>`).join(" ")}</td>
-            <td class="td-num">${fmt(total)}</td>
-            <td>${res ? `<span class="badge ${res.win > 0 ? 'ok' : 'rej'}">${pad(res.n)}</span>` : `<span class="badge wait">Menunggu</span>`}</td>
-            <td class="td-num ${res && res.win > 0 ? 'td-jade' : 'td-mute'}">${res ? (res.win > 0 ? '+' + fmt(res.win) : 'Kalah') : '—'}</td>
-          </tr>`;
-        }).join("")}</tbody>
-      </table></div>` : `<p class="td-mute" style="font-size:12.5px">User ini belum memiliki riwayat taruhan.</p>`}
+      ${entries.length ? `<div class="req-list">${entries.map(([r, b]) => {
+        const keys = Object.keys(b).filter(k => k !== "res");
+        const total = keys.reduce((sum, k) => sum + (+b[k] || 0), 0);
+        const res = b.res;
+        return `
+          <div class="req-card ${res ? (res.win > 0 ? 'approved' : 'rejected') : 'pending'}">
+            <div class="req-top">
+              <div class="req-user-info">
+                <b>Putaran ${label(r)}</b>
+                <small>${dateFull((+r + 1) * ROUND)}</small>
+              </div>
+              <div class="req-amount">
+                <b>${fmt(total)}</b>
+                <small>Taruhan</small>
+              </div>
+            </div>
+            <div class="req-meta" style="border-bottom:0;margin-bottom:6px;padding-bottom:6px">
+              <span>${keys.map(k => `<span class="chip">${esc(decodeKey(k))} <i>${fmt(b[k])}</i></span>`).join(" ")}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <div>${res ? `<span class="badge ${res.win > 0 ? 'ok' : 'rej'}">Hasil ${pad(res.n)}</span>` : `<span class="badge wait">Menunggu hasil</span>`}</div>
+              <div style="font-size:15px;font-weight:800;color:${res && res.win > 0 ? 'var(--jade-l)' : 'var(--mute)'}">${res ? (res.win > 0 ? '+' + fmt(res.win) + ' Rupiah' : 'Kalah') : '—'}</div>
+            </div>
+          </div>
+        `;
+      }).join("")}</div>` : `<p class="td-mute" style="font-size:12.5px">User ini belum memiliki riwayat taruhan.</p>`}
     `;
     const openBtn = $("openUserFromGames");
     if (openBtn) openBtn.onclick = () => openUserDetail(uid);
