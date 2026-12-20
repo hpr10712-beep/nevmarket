@@ -317,7 +317,7 @@ dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
       Admin Panel
     </span>
     <h1>Masuk sebagai Admin</h1>
-    <p>Gunakan email & password admin yang terdaftar di Firebase Authentication.</p>
+    <p>Gunakan akun yang UID-nya terdaftar di node <code>admins</code> pada Realtime Database.</p>
 
     <form class="auth-form" id="loginForm" autocomplete="on">
       <div class="field">
@@ -343,7 +343,7 @@ dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
     </button>
 
     <p class="auth-note">
-      Belum punya akun admin? Buat di Firebase Console → <b>Authentication</b> → Users → <b>Add user</b>, lalu tambahkan emailnya ke <code>ADMIN_EMAILS</code> di script.
+      Admin ditentukan dari node <code>admins/{uid}: true</code> di Firebase Realtime Database.
     </p>
   </div>
 </div>
@@ -507,12 +507,6 @@ const firebaseConfig = {
   measurementId: "G-4C0MYZ19YW"
 };
 
-// ⚠️ WAJIB DIISI: email admin (harus sama dengan email di Firebase Auth)
-const ADMIN_EMAILS = [
-  "hpr10712@gmail.com",
-  // tambahkan email admin lain di sini
-];
-
 const ROUND = 300000;
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
@@ -564,10 +558,19 @@ function toast(msg, bad) {
 }
 
 // ============================================================
-// AUTH
+// AUTH — CEK ADMIN DARI NODE `admins/{uid}`
 // ============================================================
 let adminUser = null;
-const isAdmin = u => u && u.email && ADMIN_EMAILS.map(e => e.toLowerCase()).includes(u.email.toLowerCase());
+
+async function isAdminUid(uid) {
+  try {
+    const snap = await get(ref(db, "admins/" + uid));
+    return snap.exists() && snap.val() === true;
+  } catch (e) {
+    console.error("[ADMIN CHECK]", e);
+    return false;
+  }
+}
 
 function showAuthErr(msg) {
   const el = $("loginErr");
@@ -608,8 +611,7 @@ $("loginForm").addEventListener("submit", async e => {
   setBtnLoading(btn, true, "Memeriksa...");
   try {
     const cred = await signInWithEmailAndPassword(auth, email, password);
-    console.log("[LOGIN] email ok:", cred.user.email);
-    // onAuthStateChanged akan handle sisanya
+    console.log("[LOGIN] email ok:", cred.user.uid);
   } catch (e) {
     console.error("[LOGIN] error:", e.code, e.message);
     const c = e.code || "";
@@ -617,17 +619,17 @@ $("loginForm").addEventListener("submit", async e => {
     if (c === "auth/invalid-credential" || c === "auth/wrong-password") {
       msg = `<b>Email atau password salah.</b><br>Periksa kembali kredensial kamu.`;
     } else if (c === "auth/user-not-found") {
-      msg = `<b>Email tidak terdaftar di Firebase Auth.</b><br>Buat dulu di Firebase Console → Authentication → Users → <b>Add user</b>.`;
+      msg = `<b>Email tidak terdaftar di Firebase Auth.</b>`;
     } else if (c === "auth/invalid-email") {
       msg = `<b>Format email tidak valid.</b>`;
     } else if (c === "auth/too-many-requests") {
-      msg = `<b>Terlalu banyak percobaan.</b><br>Tunggu 5–10 menit lalu coba lagi.`;
+      msg = `<b>Terlalu banyak percobaan.</b><br>Tunggu beberapa menit lalu coba lagi.`;
     } else if (c === "auth/user-disabled") {
-      msg = `<b>Akun ini dinonaktifkan.</b><br>Aktifkan kembali di Firebase Console.`;
+      msg = `<b>Akun ini dinonaktifkan.</b>`;
     } else if (c === "auth/network-request-failed") {
-      msg = `<b>Masalah jaringan.</b><br>Periksa koneksi internet kamu.`;
+      msg = `<b>Masalah jaringan.</b><br>Periksa koneksi internet.`;
     } else if (c === "auth/operation-not-allowed") {
-      msg = `<b>Email/Password belum diaktifkan.</b><br>Firebase Console → Authentication → Sign-in method → <b>Email/Password</b> → Enable.`;
+      msg = `<b>Email/Password belum diaktifkan</b> di Firebase Console.`;
     } else {
       msg = `<b>Login gagal.</b><br>Kode: <code>${esc(c || "unknown")}</code>`;
     }
@@ -636,7 +638,7 @@ $("loginForm").addEventListener("submit", async e => {
   }
 });
 
-// Google login (fallback)
+// Google login
 $("loginGoogleBtn").onclick = async () => {
   clearAuthErr();
   const btn = $("loginGoogleBtn");
@@ -663,32 +665,38 @@ $("loginGoogleBtn").onclick = async () => {
 };
 
 getRedirectResult(auth).then(r => {
-  if (r && r.user) console.log("[LOGIN] redirect result:", r.user.email);
+  if (r && r.user) console.log("[LOGIN] redirect result:", r.user.uid);
 }).catch(e => {
   console.error("[LOGIN] redirect error:", e.code, e.message);
 });
 
-onAuthStateChanged(auth, u => {
-  console.log("[AUTH]", u ? { email: u.email, uid: u.uid } : null);
+onAuthStateChanged(auth, async u => {
+  console.log("[AUTH]", u ? { uid: u.uid, email: u.email } : null);
   if (!u) {
     adminUser = null;
     $("authView").hidden = false;
     $("appView").hidden = true;
     return;
   }
-  if (!isAdmin(u)) {
-    showAuthErr(`<b>Akses ditolak.</b><br>Email <code>${esc(u.email)}</code> tidak ada di daftar admin.<br>Tambahkan ke <code>ADMIN_EMAILS</code> di script admin.`);
-    setTimeout(() => signOut(auth), 3000);
+
+  // Cek apakah UID ada di node admins/{uid} === true
+  const allowed = await isAdminUid(u.uid);
+  if (!allowed) {
+    console.warn("[AUTH] UID bukan admin:", u.uid);
+    showAuthErr(`<b>Akses ditolak.</b><br>UID <code>${esc(u.uid)}</code> tidak ada di node <code>admins</code> dengan nilai <code>true</code>.<br>Tambahkan di Firebase Realtime Database: <code>admins/${esc(u.uid)}: true</code>`);
+    setTimeout(() => signOut(auth), 4000);
     return;
   }
+
+  console.log("[AUTH] admin OK:", u.uid);
   adminUser = u;
   clearAuthErr();
   $("authView").hidden = true;
   $("appView").hidden = false;
-  $("sideAv").textContent = initial(u.email);
-  $("sideAv").style.background = `linear-gradient(145deg, hsl(${hue(u.email)} 75% 62%), hsl(${hue(u.email) + 30} 60% 42%))`;
-  $("sideName").textContent = u.displayName || u.email.split("@")[0];
-  $("sideMail").textContent = u.email;
+  $("sideAv").textContent = initial(u.email || u.uid);
+  $("sideAv").style.background = `linear-gradient(145deg, hsl(${hue(u.email || u.uid)} 75% 62%), hsl(${hue(u.email || u.uid) + 30} 60% 42%))`;
+  $("sideName").textContent = u.displayName || (u.email ? u.email.split("@")[0] : u.uid.slice(0, 8));
+  $("sideMail").textContent = u.email || u.uid;
   initAll();
 });
 
@@ -838,14 +846,13 @@ async function loadDash() {
 }
 
 // ============================================================
-// USERS — load semua tanpa error
+// USERS
 // ============================================================
 let allUsers = [];
 let usersSort = "newest";
 async function loadUsers() {
   $("pageUsers").innerHTML = `<div class="panel"><div class="panel-head"><h2>${ICON.users} Daftar Pengguna</h2></div>${Array(6).fill(`<div class="sk-row"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`).join("")}</div>`;
   try {
-    // Plain get — TIDAK butuh index. Load semua user sekaligus.
     const snap = await get(ref(db, "users"));
     allUsers = [];
     snap.forEach(c => {
@@ -887,8 +894,6 @@ function renderUsers(filter) {
 
   const totalBalance = list.reduce((s, u) => s + u.coins, 0);
   const totalBets = list.reduce((s, u) => s + (+u.stats?.bet || 0), 0);
-
-  // Paginate at 200 for safety
   const shown = list.slice(0, 500);
 
   $("pageUsers").innerHTML = `
@@ -981,10 +986,7 @@ async function openUserDetail(uid) {
     const wds = Object.fromEntries(Object.entries(wdsAll).filter(([, w]) => w.uid === uid));
     const s = u.stats || {};
 
-    // Aggregate bet totals
     const betEntries = Object.entries(bets).sort((a, b) => +b[0] - +a[0]);
-    const totalBetAmt = betEntries.reduce((sum, [, b]) => sum + Object.keys(b).filter(k => k !== "res").reduce((x, k) => x + (+b[k] || 0), 0), 0);
-    const totalWon = betEntries.reduce((sum, [, b]) => sum + (b.res?.win || 0), 0);
 
     $("udName").textContent = u.name || uid.slice(0, 8);
     $("udBody").innerHTML = `
@@ -1067,7 +1069,7 @@ $("cdSave").onclick = async () => {
     else after = amt;
     await update(ref(db, `users/${uid}`), { coins: after });
     await push(ref(db, "auditLog"), {
-      at: Date.now(), admin: adminUser.email, action: "coins_" + mode,
+      at: Date.now(), admin: adminUser.email || adminUser.uid, action: "coins_" + mode,
       uid, userName: coinsDlg._name, before, after, amount: amt, reason,
     });
     toast(`Saldo diubah: ${fmt(before)} → ${fmt(after)}`);
@@ -1127,16 +1129,14 @@ function renderDeposits(items) {
           const dSnap = await get(ref(db, `deposits/${id}`));
           const d = dSnap.val();
           if (!d) throw new Error("Data tidak ditemukan");
-          // Atomik: hanya lanjut kalau status pending
           const tr = await runTransaction(ref(db, `deposits/${id}`), x => !x || x.status !== "pending" ? undefined : { ...x, status: "approved", credited: true });
           if (!tr.committed) throw new Error("Sudah diproses sebelumnya");
-          // Kredit saldo user
           await update(ref(db, `users/${d.uid}`), { coins: increment(d.amount) });
-          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, action: "deposit_approve", id, uid: d.uid, amount: d.amount });
+          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email || adminUser.uid, action: "deposit_approve", id, uid: d.uid, amount: d.amount });
           toast(`Deposit ${fmt(d.amount)} disetujui. Saldo +${fmt(d.amount)}.`);
         } else {
           await update(ref(db, `deposits/${id}`), { status: "rejected" });
-          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, action: "deposit_reject", id });
+          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email || adminUser.uid, action: "deposit_reject", id });
           toast("Deposit ditolak.");
         }
       } catch (e) { toast("Gagal: " + e.message, true); b.disabled = false; }
@@ -1206,14 +1206,13 @@ function renderWithdraws(items) {
         if (!w) throw new Error("Data tidak ditemukan");
         if (act === "app") {
           await update(ref(db, `withdraws/${id}`), { status: "approved" });
-          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, action: "withdraw_approve", id, uid: w.uid, amount: w.amount });
+          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email || adminUser.uid, action: "withdraw_approve", id, uid: w.uid, amount: w.amount });
           toast("Disetujui. Transfer uang secara manual ke rekening pengguna.");
         } else {
-          // Atomik: refund hanya kalau status pending
           const tr = await runTransaction(ref(db, `withdraws/${id}`), x => !x || x.status !== "pending" ? undefined : { ...x, status: "rejected", refunded: true });
           if (!tr.committed) throw new Error("Sudah diproses sebelumnya");
           await update(ref(db, `users/${w.uid}`), { coins: increment(w.amount) });
-          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, action: "withdraw_reject", id, uid: w.uid, amount: w.amount });
+          await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email || adminUser.uid, action: "withdraw_reject", id, uid: w.uid, amount: w.amount });
           toast(`Ditolak. Saldo +${fmt(w.amount)} dikembalikan.`);
         }
       } catch (e) { toast("Gagal: " + e.message, true); b.disabled = false; }
@@ -1222,7 +1221,7 @@ function renderWithdraws(items) {
 }
 
 // ============================================================
-// GAMES — riwayat permainan global
+// GAMES
 // ============================================================
 let gameUnsub = null;
 function loadGames() {
@@ -1244,7 +1243,6 @@ function renderGames(items) {
   const prev = items.find(([r]) => +r === cur - 1);
   const curLeft = Math.max(0, ROUND - (Date.now() % ROUND));
 
-  // Stats from results
   const total = items.length;
   const big = items.filter(([, v]) => +v.n >= 50).length;
   const odd = items.filter(([, v]) => +v.n % 2 === 1).length;
@@ -1344,7 +1342,7 @@ function renderFeed(items) {
 }
 
 // ============================================================
-// AUDIT LOG
+// AUDIT
 // ============================================================
 let auditUnsub = null;
 function loadAudit() {
@@ -1356,7 +1354,6 @@ function loadAudit() {
     items.reverse();
     renderAudit(items);
   }, err => {
-    // Audit log mungkin belum ada — anggap kosong
     if (err.message?.includes("permission")) {
       renderAudit([]);
       return;
