@@ -4,188 +4,537 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin · LotreVa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#1a1005;--paper:#2a1c08;--ink:#f5e4ad;--mute:#b8996a;
-    --line:#5a4210;--gold:#f2c35b;--gold-d:#c9962c;--gold-l:#ffe49a;
-    --jade:#2fae72;--jade-l:#7fe9b1;--red:#e05a5a;--bad:#e0724b;
-    --felt:#1a0e04;--felt-2:#3a2510;--r:16px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.45}
-  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:all .15s}
-  button:disabled{opacity:.4;cursor:not-allowed}
-  input,select,textarea{font:inherit;color:inherit}
-  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;background:var(--felt);padding:2px 6px;border-radius:4px;color:var(--gold-l)}
+:root{
+  --bg:#0b0701; --bg-2:#120b02; --panel:#1a1005; --panel-2:#221508;
+  --line:#3a2812; --line-2:#4a3418; --line-3:#5a4118;
+  --ink:#f4e6b8; --ink-2:#d9cba0; --mute:#8a7a5c; --mute-2:#6a5b42;
+  --gold:#f2c35b; --gold-d:#c9962c; --gold-l:#ffe49a;
+  --jade:#2fae72; --jade-l:#7fe9b1;
+  --red:#e05a5a; --red-l:#ff8a8a; --bad:#e0724b;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.35);
+  --shadow-md:0 6px 16px -4px rgba(0,0,0,.5);
+  --shadow-lg:0 20px 44px -12px rgba(0,0,0,.7);
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:22px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.45;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"cv11","ss01";
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:all .18s var(--ease)}
+button:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+input,select,textarea{font:inherit;color:inherit}
+input:focus,select:focus,textarea:focus{outline:none}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;background:rgba(0,0,0,.4);padding:2px 7px;border-radius:5px;color:var(--gold-l);border:1px solid var(--line)}
+svg{display:block;flex-shrink:0}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.icon.sm{width:16px;height:16px}
+.icon.lg{width:24px;height:24px}
 
-  .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:linear-gradient(180deg,var(--felt-2),var(--felt));border-bottom:1px solid var(--line);box-shadow:0 8px 20px -12px rgba(0,0,0,.8)}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--gold-l)}
-  .logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold-l),var(--gold) 55%,var(--gold-d));color:var(--felt);font-weight:800;font-size:14px}
-  .who{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .who b{color:var(--gold-l)}
+/* ===== AUTH ===== */
+.auth{
+  min-height:100vh;display:grid;place-items:center;padding:24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(242,195,91,.08), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(47,174,114,.06), transparent 50%),
+    var(--bg);
+}
+.auth-card{
+  width:min(420px,100%);
+  background:linear-gradient(160deg, var(--panel-2), var(--panel));
+  border:1px solid var(--line); border-radius:var(--r-xl);
+  padding:40px 32px; text-align:center;
+  box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.auth-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px; border-radius:99px;
+  background:rgba(242,195,91,.12); border:1px solid rgba(242,195,91,.3);
+  color:var(--gold-l); font-size:12px; font-weight:700; letter-spacing:.4px;
+  text-transform:uppercase; margin-bottom:20px;
+}
+.auth-card h1{font-size:28px;line-height:1.15;color:var(--ink);margin-bottom:10px;letter-spacing:-.3px}
+.auth-card p{color:var(--mute);font-size:14px;margin-bottom:26px;line-height:1.55}
+.auth-note{font-size:12px;color:var(--mute-2);margin-top:18px;line-height:1.5}
 
-  .btn{padding:9px 16px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(180deg,var(--gold-l),var(--gold) 55%,var(--gold-d));color:#1a0e04;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.2),0 3px 8px -4px rgba(0,0,0,.6)}
-  .btn:hover{filter:brightness(1.06)}
-  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--mute);box-shadow:none}
-  .btn.ghost:hover{border-color:var(--gold);color:var(--gold-l)}
-  .btn.red{background:linear-gradient(180deg,#ff8a6b,var(--bad));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.15)}
-  .btn.green{background:linear-gradient(180deg,#7fe9b1,var(--jade));color:#04210f;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.15)}
-  .btn.sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+/* ===== APP SHELL ===== */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 
-  .login{max-width:420px;margin:80px auto;padding:32px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(245,215,110,.15),transparent 60%),var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-  .login h1{font-size:26px;margin-bottom:10px;color:var(--gold-l)}
-  .login p{color:var(--mute);margin-bottom:22px;font-size:14px;line-height:1.6}
-  .gico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;padding:2px;margin-right:8px;vertical-align:middle}
-  .gico svg{width:100%;height:100%}
+.sidebar{
+  background:linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;
+}
+.sidebar-brand{
+  padding:22px 20px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--line);
+}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold-l),var(--gold) 55%,var(--gold-d));
+  color:#1a0e04;font-weight:800;font-size:14px;letter-spacing:.3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.2), 0 4px 10px -3px rgba(242,195,91,.4);
+}
+.brand-text{display:grid;line-height:1.15}
+.brand-text b{font-size:15px;color:var(--ink);letter-spacing:.2px}
+.brand-text small{font-size:11px;color:var(--mute);font-weight:600}
 
-  .tabs{display:flex;gap:6px;padding:10px 18px;background:rgba(0,0,0,.3);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs button{padding:10px 18px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);white-space:nowrap;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
-  .tabs button:hover{color:var(--gold-l);background:rgba(245,215,110,.08)}
-  .tabs button.on{color:#1a0e04;background:linear-gradient(180deg,var(--gold-l),var(--gold) 55%,var(--gold-d));border-color:var(--gold-l);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 8px -4px rgba(0,0,0,.6)}
-  .cnt{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;margin-left:2px;line-height:18px;text-align:center}
-  .tabs button.on .cnt{background:#1a0e04;color:var(--gold-l)}
+.sidebar-nav{flex:1;padding:14px 10px;overflow-y:auto}
+.nav-label{
+  font-size:10.5px;color:var(--mute-2);font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;padding:14px 10px 6px;
+}
+.nav-item{
+  width:100%;display:flex;align-items:center;gap:11px;
+  padding:10px 12px;border-radius:var(--r-sm);margin-bottom:2px;
+  color:var(--ink-2);font-size:14px;font-weight:600;
+  position:relative; text-align:left;
+}
+.nav-item:hover{background:rgba(242,195,91,.06);color:var(--ink)}
+.nav-item.on{
+  background:linear-gradient(90deg, rgba(242,195,91,.14) 0%, rgba(242,195,91,.02) 100%);
+  color:var(--gold-l);font-weight:700;
+}
+.nav-item.on::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:60%;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold-d));
+  box-shadow:0 0 12px rgba(242,195,91,.6);
+}
+.nav-item .icon{opacity:.8}
+.nav-item.on .icon{opacity:1}
+.nav-count{
+  margin-left:auto; min-width:20px; padding:2px 7px; border-radius:99px;
+  background:var(--bad); color:#fff; font-size:11px; font-weight:800;
+  text-align:center; line-height:1.4;
+  box-shadow:0 2px 6px rgba(224,114,75,.4);
+}
+.nav-item.on .nav-count{background:#1a0e04;color:var(--gold-l);box-shadow:none}
 
-  .wrap{max-width:1200px;margin:0 auto;padding:18px}
-  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 24px -14px rgba(0,0,0,.6)}
-  .panel h2{font-size:16px;margin-bottom:14px;color:var(--gold-l);letter-spacing:.2px}
-  .panel h3{font-size:12px;margin:16px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.sidebar-user{
+  padding:14px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;
+}
+.user-avatar{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold-l),var(--gold-d));
+  color:#1a0e04;font-weight:800;font-size:13px;flex-shrink:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 2px 6px -2px rgba(0,0,0,.5);
+}
+.user-info{min-width:0;flex:1}
+.user-info b{display:block;font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-info small{font-size:10.5px;color:var(--mute);font-weight:600}
+.logout-btn{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  color:var(--mute);flex-shrink:0;
+}
+.logout-btn:hover{background:rgba(224,90,90,.15);color:var(--red-l)}
 
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-  .stat{padding:14px;border-radius:14px;background:linear-gradient(160deg,#3a2510,#1a0e04);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-  .stat small{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:6px}
-  .stat b{font-size:22px;font-weight:800;color:var(--gold-l);font-variant-numeric:tabular-nums;display:block;line-height:1.15}
-  .stat.hl{background:radial-gradient(circle at 50% 0%,rgba(245,215,110,.15),transparent 60%),linear-gradient(160deg,#3a2510,#1a0e04)}
-  .stat.warn b{color:var(--bad)}
-  .stat.ok b{color:var(--jade-l)}
+/* ===== MAIN ===== */
+.main{min-width:0;padding:24px 28px 40px;max-width:1400px}
 
-  .tbl-wrap{overflow-x:auto;margin:0 -18px;padding:0 18px}
-  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
-  thead th{text-align:left;padding:10px 12px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);border-bottom:2px solid var(--line);background:rgba(0,0,0,.15)}
-  tbody td{padding:11px 12px;border-bottom:1px solid rgba(90,66,16,.5);vertical-align:middle}
-  tbody tr:hover{background:rgba(245,215,110,.04)}
-  tbody tr:last-child td{border-bottom:0}
-  .mute{color:var(--mute)}
-  .num{font-variant-numeric:tabular-nums;text-align:right}
-  .actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-bottom:24px;flex-wrap:wrap;
+}
+.topbar h1{font-size:24px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.topbar p{color:var(--mute);font-size:13px;margin-top:2px}
+.topbar-actions{display:flex;gap:8px}
 
-  .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.3px}
-  .badge.wait{background:rgba(242,195,91,.15);color:var(--gold)}
-  .badge.app{background:rgba(47,174,114,.18);color:var(--jade-l)}
-  .badge.rej{background:rgba(194,80,42,.2);color:var(--bad)}
+/* ===== PAGE ===== */
+.page[hidden]{display:none}
+.page:not([hidden]){animation:pageIn .35s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  .searchbar{display:flex;gap:10px;margin-bottom:14px}
-  .searchbar input{flex:1;padding:11px 14px;border-radius:10px;background:var(--felt);border:1.5px solid var(--line);color:var(--ink);font-size:14px}
-  .searchbar input:focus{outline:none;border-color:var(--gold)}
+/* ===== PANELS ===== */
+.panel{
+  background:linear-gradient(160deg, var(--panel-2) 0%, var(--panel) 100%);
+  border:1px solid var(--line); border-radius:var(--r-lg);
+  padding:20px; margin-bottom:16px;
+  box-shadow:var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.03);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:16px;flex-wrap:wrap;
+}
+.panel-head h2{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:.1px;display:flex;align-items:center;gap:8px}
+.panel-head h2 .icon{color:var(--gold)}
+.panel-head .sub{font-size:12px;color:var(--mute);font-weight:600}
+.panel-head h3{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--mute);text-transform:uppercase;margin:18px 0 10px}
 
-  .empty{text-align:center;padding:32px;color:var(--mute);font-size:14px;border:1px dashed var(--line);border-radius:12px}
+/* ===== STATS ===== */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{
+  position:relative;overflow:hidden;
+  padding:18px;border-radius:var(--r-md);
+  background:linear-gradient(160deg, var(--panel-2) 0%, var(--bg-2) 100%);
+  border:1px solid var(--line);
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+.stat:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:var(--shadow-md)}
+.stat::after{
+  content:"";position:absolute;top:0;right:0;width:60%;height:100%;
+  background:radial-gradient(circle at 100% 0%, rgba(242,195,91,.08), transparent 70%);
+  pointer-events:none;
+}
+.stat-ico{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(242,195,91,.1); color:var(--gold);margin-bottom:14px;
+  border:1px solid rgba(242,195,91,.2);
+}
+.stat small{
+  display:block;font-size:11px;color:var(--mute);font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;
+}
+.stat b{display:block;font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.4px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat.ok .stat-ico{background:rgba(47,174,114,.12);color:var(--jade-l);border-color:rgba(47,174,114,.3)}
+.stat.ok b{color:var(--jade-l)}
+.stat.warn .stat-ico{background:rgba(224,114,75,.14);color:var(--bad);border-color:rgba(224,114,75,.35)}
+.stat.warn b{color:var(--bad)}
+.stat.gold .stat-ico{background:rgba(242,195,91,.18);color:var(--gold-l);border-color:rgba(242,195,91,.35)}
+.stat.gold b{color:var(--gold-l)}
 
-  .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:100;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,var(--felt-2),var(--felt));color:var(--gold-l);font-weight:700;font-size:14px;box-shadow:0 16px 30px -12px rgba(0,0,0,.8),0 0 0 1px rgba(245,215,110,.35);transition:all .3s;max-width:90vw;text-align:center}
-  .toast.show{transform:translate(-50%,0);opacity:1}
-  .toast.bad{background:linear-gradient(180deg,#d9663a,var(--bad));color:#fff}
+/* ===== TABLE ===== */
+.table-wrap{
+  margin:0 -20px; padding:0 20px;
+  overflow-x:auto;
+  scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+}
+.table-wrap::-webkit-scrollbar{height:8px}
+.table-wrap::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
+thead th{
+  text-align:left;padding:10px 14px;font-weight:700;font-size:10.5px;
+  text-transform:uppercase;letter-spacing:.6px;color:var(--mute);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--panel);z-index:1;
+}
+tbody td{padding:12px 14px;border-bottom:1px solid rgba(58,40,18,.6);vertical-align:middle}
+tbody tr{transition:background .18s var(--ease)}
+tbody tr:hover{background:rgba(242,195,91,.04)}
+tbody tr:last-child td{border-bottom:0}
+.td-num{text-align:right;font-variant-numeric:tabular-nums}
+.td-mute{color:var(--mute);font-size:12.5px}
+.td-mono{font-family:ui-monospace,monospace;font-size:11px;color:var(--mute)}
+.td-strong{font-weight:700;color:var(--ink)}
+.td-gold{color:var(--gold-l);font-weight:800}
+.td-jade{color:var(--jade-l);font-weight:700}
+.td-red{color:var(--red-l);font-weight:700}
+.td-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 
-  dialog{padding:0;border:0;border-radius:18px;background:var(--paper);color:var(--ink);width:min(560px,calc(100% - 24px));max-height:88vh;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.85);overflow:hidden}
-  dialog::backdrop{background:rgba(26,14,4,.75);backdrop-filter:blur(4px)}
-  .m-head{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-  .m-head h2{margin:0;font-size:16px;color:var(--gold-l)}
-  .m-body{padding:20px;overflow-y:auto;max-height:calc(88vh - 120px)}
-  .m-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
-  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-  .field label{font-size:11.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
-  .field input,.field textarea,.field select{padding:10px 12px;border-radius:8px;background:var(--felt);border:1.5px solid var(--line);color:var(--ink);font-size:14px}
-  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold)}
-  .close-x{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--mute);font-size:20px;line-height:1}
-  .close-x:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+/* ===== BADGE ===== */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;
+  letter-spacing:.3px;text-transform:uppercase;line-height:1.4;white-space:nowrap;
+}
+.badge.wait{background:rgba(242,195,91,.14);color:var(--gold);border:1px solid rgba(242,195,91,.28)}
+.badge.app{background:rgba(47,174,114,.16);color:var(--jade-l);border:1px solid rgba(47,174,114,.32)}
+.badge.rej{background:rgba(224,90,90,.14);color:var(--red-l);border:1px solid rgba(224,90,90,.3)}
+.badge.info{background:rgba(242,195,91,.1);color:var(--gold-l);border:1px solid rgba(242,195,91,.22)}
+.badge .icon{width:11px;height:11px;stroke-width:2.5}
 
-  .kvs{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:13.5px;margin-bottom:14px}
-  .kvs dt{color:var(--mute);font-weight:700}
-  .kvs dd{font-variant-numeric:tabular-nums}
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 15px;border-radius:var(--r-sm);font-weight:700;font-size:13.5px;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold) 55%,var(--gold-d));
+  color:#1a0e04;letter-spacing:.1px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.18), 0 4px 10px -3px rgba(0,0,0,.5);
+  white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.18), 0 8px 16px -4px rgba(0,0,0,.6)}
+.btn:active{transform:translateY(0)}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn.lg{padding:12px 20px;font-size:15px;border-radius:12px}
+.btn.wide{width:100%}
+.btn .icon{width:15px;height:15px}
+.btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--ink-2);box-shadow:none}
+.btn.ghost:hover{background:rgba(242,195,91,.06);border-color:var(--gold);color:var(--gold-l)}
+.btn.green{background:linear-gradient(180deg,var(--jade-l),var(--jade));color:#032a12;box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 0 rgba(0,0,0,.15), 0 4px 10px -3px rgba(47,174,114,.4)}
+.btn.red{background:linear-gradient(180deg,var(--red-l),var(--red));color:#3a0a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.15), 0 4px 10px -3px rgba(224,90,90,.4)}
+.btn.ico{padding:8px;width:36px;height:36px}
 
-  @media (max-width:600px){
-    .wrap{padding:12px}
-    .panel{padding:14px}
-    .top{padding:10px 14px}
-    .brand{font-size:15px}
-    .tabs{padding:8px 12px}
-    .tabs button{padding:8px 14px;font-size:13px}
-    .tbl-wrap{margin:0 -14px;padding:0 14px}
-    .kvs{grid-template-columns:90px 1fr}
-  }
+/* ===== INPUTS ===== */
+.input{
+  width:100%;padding:10px 14px;border-radius:var(--r-sm);
+  background:var(--bg-2);border:1px solid var(--line-2);color:var(--ink);
+  font-size:14px;transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,195,91,.15)}
+.input::placeholder{color:var(--mute-2)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.search-wrap{position:relative}
+.search-wrap .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mute);pointer-events:none}
+.search-wrap .input{padding-left:38px}
+
+/* ===== EMPTY & SKELETON ===== */
+.empty-state{
+  padding:44px 24px;text-align:center;
+  border:1px dashed var(--line-2);border-radius:var(--r-md);
+  background:rgba(0,0,0,.15);
+}
+.empty-icon{
+  width:52px;height:52px;border-radius:14px;margin:0 auto 14px;
+  display:grid;place-items:center;
+  background:rgba(242,195,91,.08);color:var(--gold);
+  border:1px solid rgba(242,195,91,.2);
+}
+.empty-icon .icon{width:24px;height:24px}
+.empty-state h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.empty-state p{font-size:13px;color:var(--mute);line-height:1.55;max-width:400px;margin:0 auto}
+
+.skeleton{
+  background:linear-gradient(90deg, rgba(255,255,255,.02) 0%, rgba(242,195,91,.06) 50%, rgba(255,255,255,.02) 100%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite linear;
+  border-radius:var(--r-xs);
+  height:16px;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-row{display:grid;grid-template-columns:120px 1fr 80px 100px 60px;gap:14px;padding:12px 14px;border-bottom:1px solid rgba(58,40,18,.6)}
+
+/* ===== DIALOG ===== */
+dialog{
+  padding:0;border:0;border-radius:var(--r-lg);
+  background:linear-gradient(160deg, var(--panel-2), var(--panel));
+  color:var(--ink);width:min(580px,calc(100% - 32px));max-height:88vh;
+  border:1px solid var(--line-2);
+  box-shadow:var(--shadow-lg), 0 0 0 1px rgba(242,195,91,.1);
+  overflow:hidden; animation:modalIn .25s var(--ease);
+}
+dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
+@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+.dlg-head{
+  padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:1px solid var(--line);
+}
+.dlg-head h2{font-size:15px;font-weight:800;color:var(--ink)}
+.dlg-body{padding:20px;overflow-y:auto;max-height:calc(88vh - 132px)}
+.dlg-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.dlg-close{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--mute)}
+.dlg-close:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+
+.kv-grid{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;font-size:13.5px;margin-bottom:18px}
+.kv-grid dt{color:var(--mute);font-weight:700;font-size:12px;letter-spacing:.3px}
+.kv-grid dd{color:var(--ink);font-variant-numeric:tabular-nums;word-break:break-word}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%, 30px);
+  opacity:0;pointer-events:none;z-index:1000;
+  padding:12px 20px;border-radius:var(--r-md);
+  background:linear-gradient(180deg, var(--panel-2), var(--bg-2));
+  color:var(--gold-l);font-weight:700;font-size:14px;
+  box-shadow:var(--shadow-lg), 0 0 0 1px rgba(242,195,91,.3);
+  transition:transform .35s var(--ease), opacity .25s var(--ease);
+  max-width:90vw;text-align:center;
+}
+.toast.show{transform:translate(-50%, 0);opacity:1}
+.toast.bad{background:linear-gradient(180deg, #d9663a, var(--bad));color:#fff;box-shadow:var(--shadow-lg), 0 0 0 1px rgba(224,90,90,.4)}
+
+/* ===== MOBILE ===== */
+.mobile-topnav{
+  display:none;position:sticky;top:0;z-index:50;
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:10px 12px;
+}
+.mobile-topnav .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mobile-topnav .brand-mini{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--gold-l)}
+.mobile-topnav .brand-mark{width:30px;height:30px;font-size:12px;border-radius:9px}
+.mobile-tabs{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  padding-bottom:2px;
+}
+.mobile-tabs::-webkit-scrollbar{display:none}
+.mobile-tabs button{
+  padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700;
+  color:var(--mute);background:var(--panel-2);border:1px solid var(--line);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0;
+}
+.mobile-tabs button.on{
+  background:linear-gradient(180deg,var(--gold-l),var(--gold-d));
+  color:#1a0e04;border-color:var(--gold-l);
+}
+.mobile-tabs .nav-count{background:var(--bad);color:#fff;padding:1px 6px;font-size:10px;border-radius:99px;min-width:16px;text-align:center}
+.mobile-tabs button.on .nav-count{background:#1a0e04;color:var(--gold-l)}
+
+@media (max-width: 900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .mobile-topnav{display:block}
+  .main{padding:16px 14px 32px}
+  .panel{padding:16px}
+  .table-wrap{margin:0 -16px;padding:0 16px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .stat b{font-size:20px}
+  .topbar h1{font-size:20px}
+}
+@media (max-width: 480px){
+  .stat-grid{grid-template-columns:1fr}
+  .dlg-body{padding:16px}
+  .kv-grid{grid-template-columns:96px 1fr;gap:6px 12px;font-size:13px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
 
-<!-- Login -->
-<div id="loginView">
-  <div class="login">
-    <h1>🛡 Admin Panel</h1>
-    <p>Masuk dengan akun Google yang terdaftar sebagai admin. Halaman ini hanya untuk pengelolaan internal.</p>
-    <button class="btn" id="go" style="width:100%;padding:13px 20px;font-size:15px">
-      <span class="gico"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+<!-- ===== AUTH VIEW ===== -->
+<div class="auth" id="authView">
+  <div class="auth-card">
+    <span class="auth-badge">
+      <svg class="icon sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+      Admin Panel
+    </span>
+    <h1>Masuk sebagai Admin</h1>
+    <p>Gunakan akun Google yang terdaftar di whitelist untuk mengelola sistem.</p>
+    <button class="btn lg wide" id="loginBtn">
+      <svg class="icon" viewBox="0 0 48 48" style="width:18px;height:18px"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       Masuk dengan Google
     </button>
-    <p style="margin-top:16px;font-size:12px;color:var(--mute)">Hanya email yang terdaftar di whitelist yang bisa mengakses.</p>
+    <p class="auth-note">Hanya email di whitelist yang dapat mengakses panel ini. Aktivitas admin tercatat di audit log.</p>
   </div>
 </div>
 
-<!-- Admin Shell -->
-<div id="adminShell" hidden>
-  <header class="top">
-    <div class="brand"><span class="logo">LV</span><span>Admin Panel</span></div>
-    <div class="who" id="who"></div>
-  </header>
-  <nav class="tabs" id="tabs">
-    <button data-t="dash" class="on">📊 Dashboard</button>
-    <button data-t="users">👥 Pengguna</button>
-    <button data-t="dep">💰 Deposit <span class="cnt" id="cntDep" hidden>0</span></button>
-    <button data-t="wd">💸 Withdraw <span class="cnt" id="cntWd" hidden>0</span></button>
-    <button data-t="rounds">🎲 Putaran</button>
-    <button data-t="feed">🏆 Feed</button>
-  </nav>
-  <main class="wrap">
-    <section id="viewDash"></section>
-    <section id="viewUsers" hidden></section>
-    <section id="viewDep" hidden></section>
-    <section id="viewWd" hidden></section>
-    <section id="viewRounds" hidden></section>
-    <section id="viewFeed" hidden></section>
+<!-- ===== APP ===== -->
+<div class="app" id="appView" hidden>
+
+  <!-- Mobile top nav -->
+  <div class="mobile-topnav">
+    <div class="row">
+      <div class="brand-mini"><span class="brand-mark">LV</span>Admin</div>
+      <button class="btn ghost ico" id="mobileLogout" aria-label="Keluar">
+        <svg class="icon sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      </button>
+    </div>
+    <div class="mobile-tabs" id="mobileTabs"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">LV</div>
+      <div class="brand-text"><b>Admin Panel</b><small>LotreVa</small></div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-label">Menu</div>
+      <button class="nav-item on" data-t="dash">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-t="users">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Pengguna
+      </button>
+      <div class="nav-label">Keuangan</div>
+      <button class="nav-item" data-t="dep">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12l4 4 4-4"/></svg>
+        Deposit
+        <span class="nav-count" id="navDepCount" hidden>0</span>
+      </button>
+      <button class="nav-item" data-t="wd">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="M8 12l4-4 4 4"/></svg>
+        Withdraw
+        <span class="nav-count" id="navWdCount" hidden>0</span>
+      </button>
+      <div class="nav-label">Sistem</div>
+      <button class="nav-item" data-t="rounds">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 4v4h4"/><path d="M21 20v-4h-4"/></svg>
+        Putaran
+      </button>
+      <button class="nav-item" data-t="feed">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 0 0 4h2"/><path d="M18 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 4h12v7a6 6 0 0 1-12 0V4z"/><path d="M12 17v3"/><path d="M8 20h8"/></svg>
+        Feed
+      </button>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sideAv">?</div>
+      <div class="user-info"><b id="sideName">—</b><small id="sideMail">—</small></div>
+      <button class="logout-btn" id="sideLogout" title="Keluar">
+        <svg class="icon sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub">Ringkasan sistem secara realtime</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn ghost sm" id="refreshBtn">
+          <svg class="icon sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+          Muat ulang
+        </button>
+      </div>
+    </div>
+
+    <section class="page" id="pageDash"></section>
+    <section class="page" id="pageUsers" hidden></section>
+    <section class="page" id="pageDep" hidden></section>
+    <section class="page" id="pageWd" hidden></section>
+    <section class="page" id="pageRounds" hidden></section>
+    <section class="page" id="pageFeed" hidden></section>
   </main>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<!-- Modals -->
+<!-- ===== USER DETAIL DIALOG ===== -->
 <dialog id="userDlg">
-  <div class="m-head"><h2 id="udName">Pengguna</h2><button class="close-x" id="udClose">×</button></div>
-  <div class="m-body" id="udBody"></div>
-  <div class="m-foot">
+  <div class="dlg-head"><h2 id="udName">Detail Pengguna</h2><button class="dlg-close" id="udClose">
+    <svg class="icon sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button></div>
+  <div class="dlg-body" id="udBody"></div>
+  <div class="dlg-foot">
     <button class="btn ghost sm" id="udClose2">Tutup</button>
-    <button class="btn sm" id="udEditCoins">Ubah saldo</button>
+    <button class="btn sm" id="udEditCoins">
+      <svg class="icon sm" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+      Ubah saldo
+    </button>
   </div>
 </dialog>
 
+<!-- ===== EDIT COINS DIALOG ===== -->
 <dialog id="coinsDlg">
-  <div class="m-head"><h2>Ubah Saldo</h2><button class="close-x" id="cdClose">×</button></div>
-  <div class="m-body">
-    <p class="mute" style="font-size:13px;margin-bottom:14px">Saldo saat ini: <b id="cdCur" style="color:var(--gold-l)">0</b> Rupiah</p>
+  <div class="dlg-head"><h2>Ubah Saldo</h2><button class="dlg-close" id="cdClose">
+    <svg class="icon sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button></div>
+  <div class="dlg-body">
+    <p style="color:var(--mute);font-size:13px;margin-bottom:18px">Saldo saat ini: <b id="cdCur" style="color:var(--gold-l);font-size:16px">0</b> Rupiah</p>
     <div class="field">
       <label>Mode</label>
-      <select id="cdMode">
+      <select class="input" id="cdMode">
         <option value="add">Tambah (+)</option>
-        <option value="sub">Kurangi (-)</option>
+        <option value="sub">Kurangi (−)</option>
         <option value="set">Set ke nilai persis</option>
       </select>
     </div>
     <div class="field">
       <label>Jumlah (Rupiah)</label>
-      <input id="cdAmt" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
+      <input class="input" id="cdAmt" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
     </div>
     <div class="field">
-      <label>Alasan (wajib, untuk audit)</label>
-      <textarea id="cdReason" rows="2" placeholder="Contoh: koreksi saldo / bonus kompensasi"></textarea>
+      <label>Alasan (wajib — untuk audit)</label>
+      <textarea class="input" id="cdReason" rows="2" placeholder="Contoh: koreksi saldo / bonus kompensasi"></textarea>
     </div>
   </div>
-  <div class="m-foot">
+  <div class="dlg-foot">
     <button class="btn ghost sm" id="cdCancel">Batal</button>
     <button class="btn sm" id="cdSave">Simpan</button>
   </div>
@@ -193,10 +542,9 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, get, update, push, remove, onValue, query, orderByKey, orderByChild, limitToLast, equalTo, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, get, update, push, remove, onValue, query, orderByKey, limitToLast, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// === SAMA dengan file user ===
 const firebaseConfig = {
   apiKey: "AIzaSyBEPzUM9EresZ-yvphzDusVs7AUqdLuCNQ",
   authDomain: "mygame-68b24.firebaseapp.com",
@@ -208,11 +556,8 @@ const firebaseConfig = {
   measurementId: "G-4C0MYZ19YW"
 };
 
-// ⚠️ WAJIB DIISI: daftar email admin. Harus sama dengan di Firebase Rules (lihat catatan).
-const ADMIN_EMAILS = [
-  "hpr10712@gmail.com",   // CS / admin dari file user — GANTI jika perlu
-  // "admin2@example.com",
-];
+// ⚠️ WAJIB: isi email admin di sini. Harus selaras dengan Firebase Rules.
+const ADMIN_EMAILS = ["hpr10712@gmail.com"];
 
 const ROUND = 300000;
 const app = initializeApp(firebaseConfig);
@@ -225,14 +570,31 @@ const fmt = n => Number(n || 0).toLocaleString("id-ID");
 const pad = n => String(n).padStart(2, "0");
 const roundOf = t => Math.floor(t / ROUND);
 const label = r => new Date((+r + 1) * ROUND).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-const dateFull = t => t ? new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
+const dateFull = t => t ? new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const ago = t => {
   const s = Math.max(0, Math.floor((Date.now() - t) / 1000));
-  if (s < 60) return s + " detik lalu";
-  if (s < 3600) return Math.floor(s / 60) + " menit lalu";
-  if (s < 86400) return Math.floor(s / 3600) + " jam lalu";
-  return Math.floor(s / 86400) + " hari lalu";
+  if (s < 60) return s + "d lalu";
+  if (s < 3600) return Math.floor(s / 60) + "m lalu";
+  if (s < 86400) return Math.floor(s / 3600) + "j lalu";
+  return Math.floor(s / 86400) + "h lalu";
+};
+const initial = s => (String(s ?? "?").trim()[0] || "?").toUpperCase();
+const hue = s => { let h = 0; for (const c of String(s ?? "")) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+
+const ICON = {
+  alert: `<svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>`,
+  inbox: `<svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>`,
+  check: `<svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>`,
+  x: `<svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+  clock: `<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+  users: `<svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  coin: `<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.5 0-2.5.8-2.5 1.8 0 1 .7 1.4 2.5 1.7 1.8.3 2.5.7 2.5 1.7 0 1-1 1.8-2.5 1.8a3 3 0 0 1-3-1.5"/><path d="M12 6v12"/></svg>`,
+  refresh: `<svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>`,
+  deposit: `<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12l4 4 4-4"/></svg>`,
+  withdraw: `<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="M8 12l4-4 4 4"/></svg>`,
+  trophy: `<svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 0 0 4h2"/><path d="M18 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 4h12v7a6 6 0 0 1-12 0V4z"/><path d="M12 17v3"/><path d="M8 20h8"/></svg>`,
+  search: `<svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>`,
 };
 
 function toast(msg, bad) {
@@ -240,14 +602,14 @@ function toast(msg, bad) {
   t.textContent = msg;
   t.className = "toast show" + (bad ? " bad" : "");
   clearTimeout(toast.h);
-  toast.h = setTimeout(() => t.className = "toast", 3000);
+  toast.h = setTimeout(() => t.className = "toast", 3200);
 }
 
-// ====== AUTH ======
+// ===== AUTH =====
 let adminUser = null;
 const isAdmin = u => u && ADMIN_EMAILS.map(e => e.toLowerCase()).includes((u.email || "").toLowerCase());
 
-$("go").onclick = async () => {
+$("loginBtn").onclick = async () => {
   try { await signInWithPopup(auth, gp); }
   catch (e) {
     const c = e.code || "";
@@ -260,40 +622,84 @@ $("go").onclick = async () => {
 };
 
 onAuthStateChanged(auth, u => {
-  if (!u) { adminUser = null; $("loginView").hidden = false; $("adminShell").hidden = true; return; }
+  if (!u) { adminUser = null; $("authView").hidden = false; $("appView").hidden = true; return; }
   if (!isAdmin(u)) {
-    toast("Akses ditolak: akun ini bukan admin", true);
+    toast("Akses ditolak: akun bukan admin", true);
     signOut(auth);
     return;
   }
   adminUser = u;
-  $("loginView").hidden = true;
-  $("adminShell").hidden = false;
-  $("who").innerHTML = `👤 <b>${esc(u.email)}</b> <button class="btn ghost sm" id="logoutBtn">Keluar</button>`;
-  $("logoutBtn").onclick = () => signOut(auth);
+  $("authView").hidden = true;
+  $("appView").hidden = false;
+  $("sideAv").textContent = initial(u.email);
+  $("sideAv").style.background = `linear-gradient(145deg, hsl(${hue(u.email)} 75% 62%), hsl(${hue(u.email) + 30} 60% 42%))`;
+  $("sideName").textContent = (u.displayName || u.email.split("@")[0]);
+  $("sideMail").textContent = u.email;
   initAll();
 });
 
-// ====== TABS ======
-$("tabs").onclick = e => {
-  const b = e.target.closest("button[data-t]");
-  if (!b) return;
-  const t = b.dataset.t;
-  for (const x of $("tabs").children) x.classList.toggle("on", x === b);
+$("sideLogout").onclick = $("mobileLogout").onclick = () => signOut(auth);
+
+// ===== NAVIGATION =====
+const PAGE_META = {
+  dash: { title: "Dashboard", sub: "Ringkasan sistem secara realtime" },
+  users: { title: "Pengguna", sub: "Kelola dan pantau seluruh pemain" },
+  dep: { title: "Deposit", sub: "Setujui atau tolak permintaan deposit" },
+  wd: { title: "Withdraw", sub: "Setujui atau tolak permintaan withdraw" },
+  rounds: { title: "Putaran", sub: "Pantau hasil undian setiap 5 menit" },
+  feed: { title: "Feed", sub: "Kelola feed kemenangan yang tampil ke pengguna" },
+};
+let currentTab = "dash";
+function switchTab(t) {
+  if (!PAGE_META[t]) t = "dash";
+  currentTab = t;
   ["dash", "users", "dep", "wd", "rounds", "feed"].forEach(k => {
-    const viewId = "view" + k[0].toUpperCase() + k.slice(1);
-    $(viewId).hidden = t !== k;
+    const id = "page" + k[0].toUpperCase() + k.slice(1);
+    $(id).hidden = k !== t;
   });
-  if (t === "dash") loadDash();
-  if (t === "users") loadUsers();
-  if (t === "dep") loadDeposits();
-  if (t === "wd") loadWithdraws();
-  if (t === "rounds") loadRounds();
-  if (t === "feed") loadFeed();
+  document.querySelectorAll("#sidebarNav .nav-item").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll("#mobileTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  $("pageTitle").textContent = PAGE_META[t].title;
+  $("pageSub").textContent = PAGE_META[t].sub;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  ({ dash: loadDash, users: loadUsers, dep: loadDeposits, wd: loadWithdraws, rounds: loadRounds, feed: loadFeed })[t]();
+}
+
+$("sidebarNav").onclick = e => {
+  const b = e.target.closest("[data-t]");
+  if (b) switchTab(b.dataset.t);
 };
 
-// ====== DASHBOARD ======
+$("refreshBtn").onclick = () => switchTab(currentTab);
+
+// Mobile tabs built dynamically
+function buildMobileTabs() {
+  const order = ["dash", "users", "dep", "wd", "rounds", "feed"];
+  const icons = {
+    dash: `<svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+    users: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    dep: `<svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12l4 4 4-4"/></svg>`,
+    wd: `<svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16V8"/><path d="M8 12l4-4 4 4"/></svg>`,
+    rounds: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 4v4h4"/><path d="M21 20v-4h-4"/></svg>`,
+    feed: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 0 0 4h2"/><path d="M18 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 4h12v7a6 6 0 0 1-12 0V4z"/><path d="M12 17v3"/><path d="M8 20h8"/></svg>`,
+  };
+  const labels = { dash: "Dashboard", users: "Pengguna", dep: "Deposit", wd: "Withdraw", rounds: "Putaran", feed: "Feed" };
+  $("mobileTabs").innerHTML = order.map(k =>
+    `<button data-t="${k}"${k === "dash" ? ' class="on"' : ""}>${icons[k]}${labels[k]}${["dep", "wd"].includes(k) ? `<span class="nav-count" id="mob${k[0].toUpperCase() + k.slice(1)}Count" hidden>0</span>` : ""}</button>`
+  ).join("");
+  $("mobileTabs").onclick = e => {
+    const b = e.target.closest("[data-t]");
+    if (b) switchTab(b.dataset.t);
+  };
+}
+
+// ===== DASHBOARD =====
 async function loadDash() {
+  $("pageDash").innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>${ICON.coin} Ringkasan</h2></div>
+      <div class="stat-grid">${Array(4).fill(`<div class="stat"><div class="skeleton" style="width:60%;height:12px;margin-bottom:12px"></div><div class="skeleton" style="width:40%;height:26px"></div></div>`).join("")}</div>
+    </div>`;
   try {
     const [usersSnap, depSnap, wdSnap, onlineSnap, roundsSnap] = await Promise.all([
       get(ref(db, "users")),
@@ -314,11 +720,11 @@ async function loadDash() {
     const pendWd = Object.values(wds).filter(w => w.status === "pending").length;
     const onlineN = Object.keys(online).length;
     const lastR = Object.keys(rounds).pop();
-    const lastN = lastR ? rounds[lastR].n : "--";
+    const lastN = lastR ? rounds[lastR].n : null;
 
     const today = new Date().toISOString().slice(0, 10);
-    const depToday = Object.values(deps).filter(d => new Date(d.at).toISOString().slice(0, 10) === today && d.status === "approved");
-    const wdToday = Object.values(wds).filter(w => new Date(w.at).toISOString().slice(0, 10) === today && w.status === "approved");
+    const depToday = Object.values(deps).filter(d => d.at && new Date(d.at).toISOString().slice(0, 10) === today && d.status === "approved");
+    const wdToday = Object.values(wds).filter(w => w.at && new Date(w.at).toISOString().slice(0, 10) === today && w.status === "approved");
     const sumDep = depToday.reduce((s, d) => s + (+d.amount || 0), 0);
     const sumWd = wdToday.reduce((s, w) => s + (+w.amount || 0), 0);
 
@@ -327,91 +733,155 @@ async function loadDash() {
       ...Object.entries(wds).map(([id, w]) => ({ ...w, t: "Withdraw", id })),
     ].filter(r => r.at).sort((a, b) => b.at - a.at).slice(0, 8);
 
-    $("viewDash").innerHTML = `
+    $("pageDash").innerHTML = `
       <div class="panel">
-        <h2>Ringkasan Sistem</h2>
-        <div class="stats">
-          <div class="stat"><small>Total pengguna</small><b>${fmt(totalUsers)}</b></div>
-          <div class="stat hl"><small>Total saldo beredar</small><b>${fmt(totalCoins)}</b></div>
-          <div class="stat ok"><small>Pemain online</small><b>${fmt(onlineN)}</b></div>
-          <div class="stat"><small>Putaran terakhir</small><b>${lastR ? label(lastR) : "--"}</b></div>
+        <div class="panel-head">
+          <h2>${ICON.coin} Ringkasan Sistem</h2>
+          <span class="sub">Real-time</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat gold">
+            <div class="stat-ico">${ICON.users}</div>
+            <small>Total Pengguna</small>
+            <b>${fmt(totalUsers)}</b>
+          </div>
+          <div class="stat gold">
+            <div class="stat-ico">${ICON.coin}</div>
+            <small>Saldo Beredar</small>
+            <b>${fmt(totalCoins)}</b>
+          </div>
+          <div class="stat ok">
+            <div class="stat-ico">${ICON.users}</div>
+            <small>Pemain Online</small>
+            <b>${fmt(onlineN)}</b>
+          </div>
+          <div class="stat">
+            <div class="stat-ico">${ICON.clock}</div>
+            <small>Putaran Terakhir</small>
+            <b>${lastR ? label(lastR) : "—"}</b>
+          </div>
         </div>
       </div>
+
       <div class="panel">
-        <h2>Antrian Perlu Tindakan</h2>
-        <div class="stats">
-          <div class="stat ${pendDep ? 'warn' : ''}"><small>Deposit pending</small><b>${pendDep}</b></div>
-          <div class="stat ${pendWd ? 'warn' : ''}"><small>Withdraw pending</small><b>${pendWd}</b></div>
-          <div class="stat ok"><small>Deposit hari ini (approved)</small><b>${fmt(sumDep)}</b></div>
-          <div class="stat"><small>Withdraw hari ini (approved)</small><b>${fmt(sumWd)}</b></div>
+        <div class="panel-head"><h2>${ICON.alert} Antrian Perlu Tindakan</h2></div>
+        <div class="stat-grid">
+          <div class="stat ${pendDep ? 'warn' : ''}">
+            <div class="stat-ico">${ICON.deposit}</div>
+            <small>Deposit Pending</small>
+            <b>${pendDep}</b>
+          </div>
+          <div class="stat ${pendWd ? 'warn' : ''}">
+            <div class="stat-ico">${ICON.withdraw}</div>
+            <small>Withdraw Pending</small>
+            <b>${pendWd}</b>
+          </div>
+          <div class="stat ok">
+            <div class="stat-ico">${ICON.check}</div>
+            <small>Deposit Hari Ini</small>
+            <b>${fmt(sumDep)}</b>
+          </div>
+          <div class="stat">
+            <div class="stat-ico">${ICON.check}</div>
+            <small>Withdraw Hari Ini</small>
+            <b>${fmt(sumWd)}</b>
+          </div>
         </div>
       </div>
+
       <div class="panel">
-        <h2>Permintaan Terbaru</h2>
-        ${recent.length ? `<div class="tbl-wrap"><table>
-          <thead><tr><th>Waktu</th><th>Jenis</th><th>Pengguna</th><th class="num">Jumlah</th><th>Status</th></tr></thead>
-          <tbody>
-            ${recent.map(r => `
-              <tr>
-                <td>${ago(r.at)}</td>
-                <td>${r.t}</td>
-                <td>${esc(r.name || (r.uid || "").slice(0, 8) || "-")}</td>
-                <td class="num">${fmt(r.amount)}</td>
-                <td><span class="badge ${r.status === 'approved' ? 'app' : r.status === 'rejected' ? 'rej' : 'wait'}">${r.status}</span></td>
-              </tr>
-            `).join("")}
+        <div class="panel-head"><h2>${ICON.clock} Permintaan Terbaru</h2></div>
+        ${recent.length ? `<div class="table-wrap"><table>
+          <thead><tr><th>Waktu</th><th>Jenis</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>Status</th></tr></thead>
+          <tbody>${recent.map(r => `
+            <tr>
+              <td class="td-mute">${ago(r.at)}</td>
+              <td><span class="badge info">${esc(r.t)}</span></td>
+              <td class="td-strong">${esc(r.name || (r.uid || "").slice(0, 8) || "—")}</td>
+              <td class="td-num td-gold">${fmt(r.amount)}</td>
+              <td><span class="badge ${r.status === 'approved' ? 'app' : r.status === 'rejected' ? 'rej' : 'wait'}">${r.status}</span></td>
+            </tr>`).join("")}
           </tbody>
-        </table></div>` : `<div class="empty">Belum ada permintaan.</div>`}
+        </table></div>` : `<div class="empty-state">
+          <div class="empty-icon">${ICON.inbox}</div>
+          <h3>Belum ada permintaan</h3>
+          <p>Permintaan deposit dan withdraw akan muncul di sini.</p>
+        </div>`}
       </div>
+
       <div class="panel">
-        <h2>Hasil Terakhir</h2>
-        ${lastR ? `<div style="display:flex;align-items:center;gap:14px;font-size:15px;flex-wrap:wrap">
-          <span class="mute">Putaran ${label(lastR)}:</span>
-          <b style="font-size:32px;color:var(--gold-l);font-family:Georgia,serif;letter-spacing:2px">${pad(lastN)}</b>
-          <span class="mute" style="font-size:12px">${dateFull(rounds[lastR].t)}</span>
-        </div>` : `<div class="empty">Belum ada hasil.</div>`}
+        <div class="panel-head"><h2>${ICON.trophy} Hasil Putaran Terakhir</h2></div>
+        ${lastN !== null ? `<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+          <div style="font-size:56px;font-weight:800;color:var(--gold-l);font-family:Georgia,serif;letter-spacing:3px;line-height:1;text-shadow:0 2px 8px rgba(242,195,91,.3)">${pad(lastN)}</div>
+          <div>
+            <div style="font-size:13px;color:var(--mute);font-weight:600">Putaran ${label(lastR)}</div>
+            <div style="font-size:12px;color:var(--mute-2)">${dateFull(rounds[lastR].t)}</div>
+          </div>
+        </div>` : `<div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Belum ada hasil</h3><p>Hasil undian akan muncul saat putaran pertama selesai.</p></div>`}
       </div>
     `;
-  } catch (e) { $("viewDash").innerHTML = `<div class="panel"><div class="empty">Gagal memuat: ${esc(e.message)}</div></div>`; }
+  } catch (e) {
+    $("pageDash").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(e.message)}</p></div></div>`;
+  }
 }
 
-// ====== USERS ======
+// ===== USERS (fixed: no index required) =====
 let allUsers = [];
 async function loadUsers() {
-  $("viewUsers").innerHTML = `<div class="panel"><h2>Daftar Pengguna</h2><div class="empty">Memuat…</div></div>`;
+  $("pageUsers").innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>${ICON.users} Daftar Pengguna</h2></div>
+      ${Array(6).fill(`<div class="sk-row"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`).join("")}
+    </div>`;
   try {
-    const snap = await get(query(ref(db, "users"), orderByChild("coins"), limitToLast(300)));
+    // ✅ Plain get — tidak butuh .indexOn di rules
+    const snap = await get(ref(db, "users"));
     allUsers = [];
     snap.forEach(c => allUsers.push({ uid: c.key, ...(c.val() || {}) }));
     allUsers.sort((a, b) => (+b.coins || 0) - (+a.coins || 0));
     renderUsers("");
-  } catch (e) { $("viewUsers").innerHTML = `<div class="panel"><div class="empty">Gagal: ${esc(e.message)}</div></div>`; }
+  } catch (e) {
+    $("pageUsers").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat pengguna</h3><p>${esc(e.message)}</p><p style="margin-top:8px;font-size:12px">Pastikan Firebase Rules memberi <code>.read</code> pada node <code>users</code> untuk admin.</p></div></div>`;
+  }
 }
 
 function renderUsers(filter) {
   const q = filter.trim().toLowerCase();
   const list = q ? allUsers.filter(u => (u.name || "").toLowerCase().includes(q) || (u.uid || "").toLowerCase().includes(q)) : allUsers;
-  $("viewUsers").innerHTML = `
+  $("pageUsers").innerHTML = `
     <div class="panel">
-      <h2>Daftar Pengguna (${fmt(list.length)} dari ${fmt(allUsers.length)})</h2>
-      <div class="searchbar">
-        <input id="uSearch" type="search" placeholder="Cari username atau UID…" value="${esc(filter)}">
+      <div class="panel-head">
+        <h2>${ICON.users} Daftar Pengguna</h2>
+        <span class="sub">${fmt(list.length)} dari ${fmt(allUsers.length)}</span>
       </div>
-      ${list.length ? `<div class="tbl-wrap"><table>
-        <thead><tr><th>Username</th><th>UID</th><th class="num">Saldo</th><th class="num">Menang</th><th>Bergabung</th><th></th></tr></thead>
+      <div class="search-wrap" style="margin-bottom:16px">
+        ${ICON.search}
+        <input class="input" id="uSearch" type="search" placeholder="Cari username atau UID…" value="${esc(filter)}">
+      </div>
+      ${list.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Username</th><th>UID</th><th class="td-num">Saldo</th><th class="td-num">Menang</th><th>Bergabung</th><th></th></tr></thead>
         <tbody>
           ${list.map(u => `
             <tr>
-              <td><b>${esc(u.name || "-")}</b></td>
-              <td class="mute" style="font-family:monospace;font-size:11px">${esc((u.uid || "").slice(0, 12))}…</td>
-              <td class="num"><b style="color:var(--gold-l)">${fmt(u.coins)}</b></td>
-              <td class="num">${fmt((u.stats || {}).wins || 0)}×</td>
-              <td class="mute">${u.created ? dateFull(u.created).split(",")[0] : "-"}</td>
-              <td><button class="btn sm" data-uid="${esc(u.uid)}">Detail</button></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="user-avatar" style="width:30px;height:30px;font-size:12px;background:linear-gradient(145deg, hsl(${hue(u.name || u.uid)} 75% 62%), hsl(${hue(u.name || u.uid) + 30} 60% 42%))">${esc(initial(u.name || u.uid))}</div>
+                  <b style="color:var(--ink)">${esc(u.name || "—")}</b>
+                </div>
+              </td>
+              <td class="td-mono">${esc((u.uid || "").slice(0, 12))}…</td>
+              <td class="td-num td-gold">${fmt(u.coins)}</td>
+              <td class="td-num">${fmt((u.stats || {}).wins || 0)}×</td>
+              <td class="td-mute">${u.created ? dateFull(u.created).split(",")[0] : "—"}</td>
+              <td class="td-actions"><button class="btn ghost sm" data-uid="${esc(u.uid)}">Detail</button></td>
             </tr>
           `).join("")}
         </tbody>
-      </table></div>` : `<div class="empty">Tidak ada pengguna cocok.</div>`}
+      </table></div>` : `<div class="empty-state">
+        <div class="empty-icon">${ICON.users}</div>
+        <h3>Tidak ada pengguna cocok</h3>
+        <p>Coba cari dengan kata kunci berbeda.</p>
+      </div>`}
     </div>
   `;
   $("uSearch").oninput = e => {
@@ -419,71 +889,78 @@ function renderUsers(filter) {
     clearTimeout(renderUsers.h);
     renderUsers.h = setTimeout(() => renderUsers(v), 200);
   };
-  $("viewUsers").querySelectorAll("[data-uid]").forEach(b => b.onclick = () => openUserDetail(b.dataset.uid));
+  $("pageUsers").querySelectorAll("[data-uid]").forEach(b => b.onclick = () => openUserDetail(b.dataset.uid));
 }
 
 async function openUserDetail(uid) {
+  $("udBody").innerHTML = `<div class="skeleton" style="height:200px"></div>`;
+  $("userDlg").showModal();
   try {
     const [uSnap, betsSnap, depSnap, wdSnap] = await Promise.all([
       get(ref(db, "users/" + uid)),
       get(query(ref(db, "bets5/" + uid), orderByKey(), limitToLast(10))),
-      get(query(ref(db, "deposits"), orderByChild("uid"), equalTo(uid))),
-      get(query(ref(db, "withdraws"), orderByChild("uid"), equalTo(uid))),
+      get(ref(db, "deposits")),
+      get(ref(db, "withdraws")),
     ]);
     const u = uSnap.val() || {};
     const bets = betsSnap.val() || {};
-    const deps = depSnap.val() || {};
-    const wds = wdSnap.val() || {};
+    const depsAll = depSnap.val() || {};
+    const wdsAll = wdSnap.val() || {};
+    const deps = Object.fromEntries(Object.entries(depsAll).filter(([, d]) => d.uid === uid));
+    const wds = Object.fromEntries(Object.entries(wdsAll).filter(([, w]) => w.uid === uid));
     const s = u.stats || {};
 
     $("udName").textContent = u.name || uid.slice(0, 8);
     $("udBody").innerHTML = `
-      <dl class="kvs">
-        <dt>UID</dt><dd style="font-family:monospace;font-size:11.5px;word-break:break-all">${esc(uid)}</dd>
-        <dt>Username</dt><dd><b>${esc(u.name || "-")}</b></dd>
+      <dl class="kv-grid">
+        <dt>UID</dt><dd style="font-family:monospace;font-size:11.5px">${esc(uid)}</dd>
+        <dt>Username</dt><dd><b>${esc(u.name || "—")}</b></dd>
         <dt>Saldo</dt><dd><b style="color:var(--gold-l);font-size:16px">${fmt(u.coins)} Rupiah</b></dd>
         <dt>Bergabung</dt><dd>${dateFull(u.created)}</dd>
-        <dt>Bonus harian</dt><dd>${u.daily || "-"}</dd>
-        <dt>Total taruhan</dt><dd>${fmt(s.bet || 0)} Rupiah</dd>
-        <dt>Total menang</dt><dd>${fmt(s.win || 0)} Rupiah</dd>
-        <dt>Kali menang</dt><dd>${fmt(s.wins || 0)}×</dd>
-        <dt>Rekening</dt><dd>${u.bankAccount ? `${esc(u.bankAccount.type)} · ${esc(u.bankAccount.num)}<br><small>a.n. ${esc(u.bankAccount.name)}</small>` : "<span class='mute'>Belum ada</span>"}</dd>
+        <dt>Bonus Harian</dt><dd>${u.daily || "—"}</dd>
+        <dt>Total Taruhan</dt><dd>${fmt(s.bet || 0)} Rupiah</dd>
+        <dt>Total Menang</dt><dd class="td-jade">${fmt(s.win || 0)} Rupiah</dd>
+        <dt>Kali Menang</dt><dd>${fmt(s.wins || 0)}×</dd>
+        <dt>Rekening</dt><dd>${u.bankAccount ? `${esc(u.bankAccount.type)} · ${esc(u.bankAccount.num)}<br><small class="td-mute">a.n. ${esc(u.bankAccount.name)}</small>` : `<span class="td-mute">Belum ada</span>`}</dd>
       </dl>
-      <h3>10 Taruhan Terakhir</h3>
-      ${Object.keys(bets).length ? `<div class="tbl-wrap"><table style="min-width:auto">
-        <thead><tr><th>Putaran</th><th class="num">Total</th><th>Hasil</th></tr></thead>
+
+      <h3 style="font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 10px;font-weight:700">10 Taruhan Terakhir</h3>
+      ${Object.keys(bets).length ? `<div class="table-wrap" style="margin:0 -20px;padding:0 20px"><table style="min-width:auto">
+        <thead><tr><th>Putaran</th><th class="td-num">Total</th><th>Hasil</th></tr></thead>
         <tbody>
           ${Object.entries(bets).sort((a, b) => b[0] - a[0]).map(([r, b]) => {
             const total = Object.keys(b).filter(k => k !== "res").reduce((s, k) => s + (+b[k] || 0), 0);
             const res = b.res;
             return `<tr>
-              <td>${label(r)}</td>
-              <td class="num">${fmt(total)}</td>
+              <td class="td-mute">${label(r)}</td>
+              <td class="td-num">${fmt(total)}</td>
               <td>${res ? `<span class="badge ${res.win > 0 ? 'app' : 'rej'}">${res.win > 0 ? '+' + fmt(res.win) : 'Kalah'}</span>` : `<span class="badge wait">Menunggu</span>`}</td>
             </tr>`;
           }).join("")}
         </tbody>
-      </table></div>` : `<div class="mute" style="padding:8px;font-size:13px">Belum ada taruhan.</div>`}
-      <h3>Deposit (${Object.keys(deps).length})</h3>
-      ${Object.keys(deps).length ? `<div class="tbl-wrap"><table style="min-width:auto">
-        <thead><tr><th>Waktu</th><th class="num">Jumlah</th><th>Status</th></tr></thead>
+      </table></div>` : `<p class="td-mute" style="font-size:13px;padding:8px 0">Belum ada taruhan.</p>`}
+
+      <h3 style="font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 10px;font-weight:700">Deposit (${Object.keys(deps).length})</h3>
+      ${Object.keys(deps).length ? `<div class="table-wrap" style="margin:0 -20px;padding:0 20px"><table style="min-width:auto">
+        <thead><tr><th>Waktu</th><th class="td-num">Jumlah</th><th>Status</th></tr></thead>
         <tbody>
           ${Object.entries(deps).sort((a, b) => b[1].at - a[1].at).slice(0, 5).map(([, d]) => `
-            <tr><td>${dateFull(d.at)}</td><td class="num">${fmt(d.amount)}</td>
+            <tr><td class="td-mute">${dateFull(d.at)}</td><td class="td-num">${fmt(d.amount)}</td>
             <td><span class="badge ${d.status === 'approved' ? 'app' : d.status === 'rejected' ? 'rej' : 'wait'}">${d.status}</span></td></tr>
           `).join("")}
         </tbody>
-      </table></div>` : `<div class="mute" style="padding:8px;font-size:13px">Belum ada deposit.</div>`}
-      <h3>Withdraw (${Object.keys(wds).length})</h3>
-      ${Object.keys(wds).length ? `<div class="tbl-wrap"><table style="min-width:auto">
-        <thead><tr><th>Waktu</th><th class="num">Jumlah</th><th>Status</th></tr></thead>
+      </table></div>` : `<p class="td-mute" style="font-size:13px;padding:8px 0">Belum ada deposit.</p>`}
+
+      <h3 style="font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 10px;font-weight:700">Withdraw (${Object.keys(wds).length})</h3>
+      ${Object.keys(wds).length ? `<div class="table-wrap" style="margin:0 -20px;padding:0 20px"><table style="min-width:auto">
+        <thead><tr><th>Waktu</th><th class="td-num">Jumlah</th><th>Status</th></tr></thead>
         <tbody>
           ${Object.entries(wds).sort((a, b) => b[1].at - a[1].at).slice(0, 5).map(([, w]) => `
-            <tr><td>${dateFull(w.at)}</td><td class="num">${fmt(w.amount)}</td>
+            <tr><td class="td-mute">${dateFull(w.at)}</td><td class="td-num">${fmt(w.amount)}</td>
             <td><span class="badge ${w.status === 'approved' ? 'app' : w.status === 'rejected' ? 'rej' : 'wait'}">${w.status}</span></td></tr>
           `).join("")}
         </tbody>
-      </table></div>` : `<div class="mute" style="padding:8px;font-size:13px">Belum ada withdraw.</div>`}
+      </table></div>` : `<p class="td-mute" style="font-size:13px;padding:8px 0">Belum ada withdraw.</p>`}
     `;
     $("udEditCoins").onclick = () => {
       $("cdCur").textContent = fmt(u.coins);
@@ -494,8 +971,9 @@ async function openUserDetail(uid) {
       coinsDlg._uid = uid;
       coinsDlg.showModal();
     };
-    userDlg.showModal();
-  } catch (e) { toast("Gagal memuat detail: " + e.message, true); }
+  } catch (e) {
+    $("udBody").innerHTML = `<div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(e.message)}</p></div>`;
+  }
 }
 
 $("cdSave").onclick = async () => {
@@ -513,27 +991,30 @@ $("cdSave").onclick = async () => {
     else if (mode === "sub") after = Math.max(0, before - amt);
     else after = amt;
     await update(ref(db, `users/${uid}`), { coins: after });
-    await push(ref(db, "auditLog"), {
-      at: Date.now(), admin: adminUser.email, uid, action: "coins_" + mode,
-      before, after, amount: amt, reason,
-    });
+    await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, uid, action: "coins_" + mode, before, after, amount: amt, reason });
     toast(`Saldo diubah: ${fmt(before)} → ${fmt(after)}`);
     coinsDlg.close();
     loadUsers();
   } catch (e) { toast("Gagal: " + e.message, true); }
 };
 
-// ====== DEPOSITS ======
+// ===== DEPOSITS (fixed: no index) =====
 let depUnsub = null;
 function loadDeposits() {
   if (depUnsub) depUnsub();
-  const q = query(ref(db, "deposits"), orderByChild("at"), limitToLast(200));
-  depUnsub = onValue(q, snap => {
+  $("pageDep").innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>${ICON.deposit} Deposit</h2></div>
+      ${Array(5).fill(`<div class="sk-row"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`).join("")}
+    </div>`;
+  depUnsub = onValue(ref(db, "deposits"), snap => {
     const items = [];
     snap.forEach(c => items.push({ id: c.key, ...(c.val() || {}) }));
     items.sort((a, b) => (+b.at || 0) - (+a.at || 0));
     renderDeposits(items);
-  }, err => toast("Akses ditolak: " + err.message, true));
+  }, err => {
+    $("pageDep").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(err.message)}</p></div></div>`;
+  });
 }
 
 function renderDeposits(items) {
@@ -541,55 +1022,67 @@ function renderDeposits(items) {
   const done = items.filter(d => d.status !== "pending");
   const row = d => `
     <tr>
-      <td>${dateFull(d.at)}<br><small class="mute">${d.at ? ago(d.at) : ""}</small></td>
-      <td><b>${esc(d.name || "-")}</b><br><small class="mute" style="font-family:monospace;font-size:10.5px">${esc((d.uid || "").slice(0, 10))}…</small></td>
-      <td class="num"><b style="color:var(--gold-l)">${fmt(d.amount)}</b></td>
-      <td>${d.txid ? `<code>${esc(d.txid)}</code>` : `<span class="mute">—</span>`}</td>
+      <td>
+        <div style="font-size:13px">${dateFull(d.at)}</div>
+        <div class="td-mute" style="font-size:11.5px">${d.at ? ago(d.at) : ""}</div>
+      </td>
+      <td class="td-strong">${esc(d.name || "—")}<div class="td-mono">${esc((d.uid || "").slice(0, 10))}…</div></td>
+      <td class="td-num td-gold">${fmt(d.amount)}</td>
+      <td>${d.txid ? `<code>${esc(d.txid)}</code>` : `<span class="td-mute">—</span>`}</td>
       <td><span class="badge ${d.status === 'approved' ? 'app' : d.status === 'rejected' ? 'rej' : 'wait'}">${d.status}</span></td>
       <td>
-        ${d.status === "pending" ? `<div class="actions">
-          <button class="btn green sm" data-act="app" data-id="${esc(d.id)}">Setujui + Kredit</button>
-          <button class="btn red sm" data-act="rej" data-id="${esc(d.id)}">Tolak</button>
-        </div>` : `<span class="mute">${d.credited ? "✓ Terkredit" : (d.status === "rejected" ? "—" : "⚠ Belum terkredit")}</span>`}
+        ${d.status === "pending" ? `<div class="td-actions">
+          <button class="btn green sm" data-act="app" data-id="${esc(d.id)}">${ICON.check} Setujui</button>
+          <button class="btn red sm" data-act="rej" data-id="${esc(d.id)}">${ICON.x} Tolak</button>
+        </div>` : `<span class="td-mute" style="font-size:12px">${d.credited ? "✓ Terkredit" : (d.status === "rejected" ? "—" : "⚠ Belum terkredit")}</span>`}
       </td>
     </tr>
   `;
-  $("viewDep").innerHTML = `
+  $("pageDep").innerHTML = `
     <div class="panel">
-      <h2>Deposit Pending (${pend.length})</h2>
-      ${pend.length ? `<div class="tbl-wrap"><table>
-        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="num">Jumlah</th><th>TX ID</th><th>Status</th><th></th></tr></thead>
+      <div class="panel-head">
+        <h2>${ICON.clock} Pending (${pend.length})</h2>
+        <span class="sub">Perlu tindakan</span>
+      </div>
+      ${pend.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>TX ID</th><th>Status</th><th></th></tr></thead>
         <tbody>${pend.map(row).join("")}</tbody>
-      </table></div>` : `<div class="empty">Tidak ada deposit pending. 🎉</div>`}
+      </table></div>` : `<div class="empty-state">
+        <div class="empty-icon">${ICON.check}</div>
+        <h3>Tidak ada deposit pending</h3>
+        <p>Semua permintaan sudah diproses.</p>
+      </div>`}
     </div>
     <div class="panel">
-      <h2>Riwayat Deposit (${done.length})</h2>
-      ${done.length ? `<div class="tbl-wrap"><table>
-        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="num">Jumlah</th><th>TX ID</th><th>Status</th><th></th></tr></thead>
+      <div class="panel-head"><h2>${ICON.check} Riwayat (${done.length})</h2></div>
+      ${done.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>TX ID</th><th>Status</th><th></th></tr></thead>
         <tbody>${done.slice(0, 50).map(row).join("")}</tbody>
-      </table></div>` : `<div class="empty">Belum ada riwayat.</div>`}
+      </table></div>` : `<div class="empty-state">
+        <div class="empty-icon">${ICON.inbox}</div>
+        <h3>Belum ada riwayat</h3>
+        <p>Deposit yang sudah diproses akan tampil di sini.</p>
+      </div>`}
     </div>
   `;
-  $("viewDep").querySelectorAll("[data-act]").forEach(b => {
+  $("pageDep").querySelectorAll("[data-act]").forEach(b => {
     b.onclick = async () => {
       const id = b.dataset.id;
       const act = b.dataset.act;
       b.disabled = true;
       try {
         if (act === "app") {
-          // Setujui + kredit langsung (atomik: credited=true memblokir klaim user)
           const dSnap = await get(ref(db, `deposits/${id}`));
           const d = dSnap.val();
           if (!d) throw new Error("Data tidak ditemukan");
           const tr = await runTransaction(ref(db, `deposits/${id}`), x => {
-            if (!x) return undefined;
-            if (x.status !== "pending") return undefined;
+            if (!x || x.status !== "pending") return undefined;
             return { ...x, status: "approved", credited: true };
           });
           if (!tr.committed) throw new Error("Sudah diproses");
           await update(ref(db, `users/${d.uid}`), { coins: increment(d.amount) });
           await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, action: "deposit_approve", id, uid: d.uid, amount: d.amount });
-          toast(`Deposit ${fmt(d.amount)} disetujui. Saldo user +${fmt(d.amount)}.`);
+          toast(`Deposit ${fmt(d.amount)} disetujui. Saldo +${fmt(d.amount)}.`);
         } else {
           await update(ref(db, `deposits/${id}`), { status: "rejected" });
           await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, action: "deposit_reject", id });
@@ -600,17 +1093,23 @@ function renderDeposits(items) {
   });
 }
 
-// ====== WITHDRAWS ======
+// ===== WITHDRAWS (fixed: no index) =====
 let wdUnsub = null;
 function loadWithdraws() {
   if (wdUnsub) wdUnsub();
-  const q = query(ref(db, "withdraws"), orderByChild("at"), limitToLast(200));
-  wdUnsub = onValue(q, snap => {
+  $("pageWd").innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>${ICON.withdraw} Withdraw</h2></div>
+      ${Array(5).fill(`<div class="sk-row"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`).join("")}
+    </div>`;
+  wdUnsub = onValue(ref(db, "withdraws"), snap => {
     const items = [];
     snap.forEach(c => items.push({ id: c.key, ...(c.val() || {}) }));
     items.sort((a, b) => (+b.at || 0) - (+a.at || 0));
     renderWithdraws(items);
-  }, err => toast("Akses ditolak: " + err.message, true));
+  }, err => {
+    $("pageWd").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(err.message)}</p></div></div>`;
+  });
 }
 
 function renderWithdraws(items) {
@@ -618,41 +1117,63 @@ function renderWithdraws(items) {
   const done = items.filter(w => w.status !== "pending");
   const row = w => `
     <tr>
-      <td>${dateFull(w.at)}<br><small class="mute">${w.at ? ago(w.at) : ""}</small></td>
-      <td><b>${esc(w.name || "-")}</b><br><small class="mute" style="font-family:monospace;font-size:10.5px">${esc((w.uid || "").slice(0, 10))}…</small></td>
-      <td class="num"><b style="color:var(--gold-l)">${fmt(w.amount)}</b></td>
-      <td>${w.bank ? `${esc(w.bank.type)}<br><small style="font-family:monospace">${esc(w.bank.num)}</small><br><small class="mute">a.n. ${esc(w.bank.name)}</small>` : esc(w.dest || "-")}</td>
+      <td>
+        <div style="font-size:13px">${dateFull(w.at)}</div>
+        <div class="td-mute" style="font-size:11.5px">${w.at ? ago(w.at) : ""}</div>
+      </td>
+      <td class="td-strong">${esc(w.name || "—")}<div class="td-mono">${esc((w.uid || "").slice(0, 10))}…</div></td>
+      <td class="td-num td-gold">${fmt(w.amount)}</td>
+      <td>${w.bank ? `<div style="font-size:12.5px"><b>${esc(w.bank.type)}</b></div><div class="td-mono">${esc(w.bank.num)}</div><div class="td-mute" style="font-size:11px">a.n. ${esc(w.bank.name)}</div>` : `<span class="td-mute">${esc(w.dest || "—")}</span>`}</td>
       <td><span class="badge ${w.status === 'approved' ? 'app' : w.status === 'rejected' ? 'rej' : 'wait'}">${w.status}</span></td>
       <td>
-        ${w.status === "pending" ? `<div class="actions">
-          <button class="btn green sm" data-act="app" data-id="${esc(w.id)}">Setujui</button>
-          <button class="btn red sm" data-act="rej" data-id="${esc(w.id)}">Tolak + Refund</button>
-        </div>` : `<span class="mute">${w.refunded ? "✓ Refund" : (w.status === "approved" ? "✓ Transfer manual" : "—")}</span>`}
+        ${w.status === "pending" ? `<div class="td-actions">
+          <button class="btn green sm" data-act="app" data-id="${esc(w.id)}">${ICON.check} Setujui</button>
+          <button class="btn red sm" data-act="rej" data-id="${esc(w.id)}">${ICON.x} Tolak</button>
+        </div>` : `<span class="td-mute" style="font-size:12px">${w.refunded ? "✓ Refund" : (w.status === "approved" ? "✓ Transfer manual" : "—")}</span>`}
       </td>
     </tr>
   `;
-  $("viewWd").innerHTML = `
-    <div class="panel">
-      <h2>Withdraw Pending (${pend.length})</h2>
-      <p class="mute" style="font-size:12.5px;margin-bottom:14px">⚠️ Setelah klik <b>Setujui</b>, kamu tetap perlu <b>transfer uang manual</b> ke rekening pengguna di luar sistem. Sistem tidak mengirim uang otomatis.</p>
-      ${pend.length ? `<div class="tbl-wrap"><table>
-        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="num">Jumlah</th><th>Tujuan</th><th>Status</th><th></th></tr></thead>
-        <tbody>${pend.map(row).join("")}</tbody>
-      </table></div>` : `<div class="empty">Tidak ada withdraw pending. 🎉</div>`}
+  $("pageWd").innerHTML = `
+    <div class="panel" style="border-color:rgba(242,195,91,.35);background:linear-gradient(160deg,rgba(242,195,91,.06),transparent),linear-gradient(160deg, var(--panel-2), var(--panel))">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div class="stat-ico" style="background:rgba(242,195,91,.14);color:var(--gold);width:40px;height:40px;flex-shrink:0">${ICON.alert}</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--ink);margin-bottom:4px">Transfer Uang Manual</div>
+          <div style="font-size:13px;color:var(--mute);line-height:1.55">Setelah klik <b style="color:var(--gold-l)">Setujui</b>, kamu tetap perlu transfer uang <b style="color:var(--gold-l)">secara manual</b> ke rekening pengguna di luar sistem. Sistem tidak mengirim uang otomatis.</div>
+        </div>
+      </div>
     </div>
     <div class="panel">
-      <h2>Riwayat Withdraw (${done.length})</h2>
-      ${done.length ? `<div class="tbl-wrap"><table>
-        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="num">Jumlah</th><th>Tujuan</th><th>Status</th><th></th></tr></thead>
+      <div class="panel-head">
+        <h2>${ICON.clock} Pending (${pend.length})</h2>
+        <span class="sub">Perlu tindakan</span>
+      </div>
+      ${pend.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>Tujuan</th><th>Status</th><th></th></tr></thead>
+        <tbody>${pend.map(row).join("")}</tbody>
+      </table></div>` : `<div class="empty-state">
+        <div class="empty-icon">${ICON.check}</div>
+        <h3>Tidak ada withdraw pending</h3>
+        <p>Semua permintaan sudah diproses.</p>
+      </div>`}
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>${ICON.check} Riwayat (${done.length})</h2></div>
+      ${done.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Jumlah</th><th>Tujuan</th><th>Status</th><th></th></tr></thead>
         <tbody>${done.slice(0, 50).map(row).join("")}</tbody>
-      </table></div>` : `<div class="empty">Belum ada riwayat.</div>`}
+      </table></div>` : `<div class="empty-state">
+        <div class="empty-icon">${ICON.inbox}</div>
+        <h3>Belum ada riwayat</h3>
+        <p>Withdraw yang sudah diproses akan tampil di sini.</p>
+      </div>`}
     </div>
   `;
-  $("viewWd").querySelectorAll("[data-act]").forEach(b => {
+  $("pageWd").querySelectorAll("[data-act]").forEach(b => {
     b.onclick = async () => {
       const id = b.dataset.id;
       const act = b.dataset.act;
-      if (act === "rej" && !confirm("Tolak withdraw ini? Saldo akan langsung dikembalikan ke pengguna.")) return;
+      if (act === "rej" && !confirm("Tolak withdraw ini? Saldo akan dikembalikan ke pengguna.")) return;
       b.disabled = true;
       try {
         const wSnap = await get(ref(db, `withdraws/${id}`));
@@ -661,65 +1182,82 @@ function renderWithdraws(items) {
         if (act === "app") {
           await update(ref(db, `withdraws/${id}`), { status: "approved" });
           await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, action: "withdraw_approve", id, uid: w.uid, amount: w.amount });
-          toast("Disetujui. ⚠️ Jangan lupa transfer uangnya secara manual!");
+          toast("Disetujui. Transfer uang secara manual ke rekening pengguna.");
         } else {
           const tr = await runTransaction(ref(db, `withdraws/${id}`), x => {
-            if (!x) return undefined;
-            if (x.status !== "pending") return undefined;
+            if (!x || x.status !== "pending") return undefined;
             return { ...x, status: "rejected", refunded: true };
           });
           if (!tr.committed) throw new Error("Sudah diproses");
           await update(ref(db, `users/${w.uid}`), { coins: increment(w.amount) });
           await push(ref(db, "auditLog"), { at: Date.now(), admin: adminUser.email, action: "withdraw_reject", id, uid: w.uid, amount: w.amount });
-          toast(`Ditolak. Saldo user +${fmt(w.amount)} dikembalikan.`);
+          toast(`Ditolak. Saldo +${fmt(w.amount)} dikembalikan.`);
         }
       } catch (e) { toast("Gagal: " + e.message, true); b.disabled = false; }
     };
   });
 }
 
-// ====== ROUNDS ======
+// ===== ROUNDS =====
 let roundUnsub = null;
 function loadRounds() {
   if (roundUnsub) roundUnsub();
-  const cur = roundOf(Date.now());
-  const q = query(ref(db, "results5"), orderByKey(), limitToLast(30));
-  roundUnsub = onValue(q, snap => {
+  $("pageRounds").innerHTML = `<div class="panel"><div class="panel-head"><h2>${ICON.refresh} Putaran</h2></div><div class="skeleton" style="height:80px;margin-bottom:16px"></div><div class="skeleton" style="height:200px"></div></div>`;
+  roundUnsub = onValue(query(ref(db, "results5"), orderByKey(), limitToLast(30)), snap => {
     const items = [];
     snap.forEach(c => items.push([c.key, c.val()]));
     items.reverse();
-    renderRounds(items, cur);
-  }, err => toast("Akses ditolak: " + err.message, true));
+    renderRounds(items);
+  }, err => {
+    $("pageRounds").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(err.message)}</p></div></div>`;
+  });
 }
 
-function renderRounds(items, cur) {
+function renderRounds(items) {
+  const cur = roundOf(Date.now());
   const curHas = items.find(([r]) => +r === cur);
   const prev = items.find(([r]) => +r === cur - 1);
   const curLeft = Math.max(0, ROUND - (Date.now() % ROUND));
-  $("viewRounds").innerHTML = `
+  $("pageRounds").innerHTML = `
     <div class="panel">
-      <h2>Putaran Saat Ini</h2>
-      <div class="stats">
-        <div class="stat"><small>Putaran sekarang</small><b>${label(cur)}</b></div>
-        <div class="stat"><small>Sisa waktu</small><b>${pad(Math.floor(curLeft / 60000))}:${pad(Math.floor((curLeft % 60000) / 1000))}</b></div>
-        <div class="stat ${curHas ? 'ok' : ''}"><small>Hasil putaran ini</small><b>${curHas ? pad(curHas[1].n) : "—"}</b></div>
-        <div class="stat"><small>Putaran sebelumnya</small><b>${prev ? pad(prev[1].n) : "—"}</b></div>
+      <div class="panel-head"><h2>${ICON.clock} Putaran Saat Ini</h2></div>
+      <div class="stat-grid">
+        <div class="stat gold">
+          <div class="stat-ico">${ICON.clock}</div>
+          <small>Putaran Sekarang</small>
+          <b>${label(cur)}</b>
+        </div>
+        <div class="stat">
+          <div class="stat-ico">${ICON.clock}</div>
+          <small>Sisa Waktu</small>
+          <b>${pad(Math.floor(curLeft / 60000))}:${pad(Math.floor((curLeft % 60000) / 1000))}</b>
+        </div>
+        <div class="stat ${curHas ? 'ok' : ''}">
+          <div class="stat-ico">${ICON.check}</div>
+          <small>Hasil Putaran Ini</small>
+          <b>${curHas ? pad(curHas[1].n) : "—"}</b>
+        </div>
+        <div class="stat">
+          <div class="stat-ico">${ICON.trophy}</div>
+          <small>Putaran Sebelumnya</small>
+          <b>${prev ? pad(prev[1].n) : "—"}</b>
+        </div>
       </div>
-      <p class="mute" style="font-size:12.5px;margin-top:12px">Hasil undian ditentukan oleh klien pertama yang menulis ke <code>results5/{round}</code>. Admin tidak bisa memaksa hasil dari panel ini (harus tulis langsung ke DB).</p>
+      <p class="td-mute" style="font-size:12.5px;margin-top:14px;line-height:1.55">Hasil undian ditentukan oleh klien pertama yang menulis ke <code>results5/{round}</code>. Admin tidak dapat memaksa hasil dari panel ini.</p>
     </div>
     <div class="panel">
-      <h2>30 Hasil Terakhir</h2>
-      ${items.length ? `<div class="tbl-wrap"><table>
-        <thead><tr><th>Putaran</th><th>Waktu</th><th class="num">Angka</th><th class="num">Jumlah digit</th><th>Kategori</th></tr></thead>
+      <div class="panel-head"><h2>${ICON.refresh} 30 Hasil Terakhir</h2></div>
+      ${items.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Putaran</th><th>Waktu</th><th class="td-num">Angka</th><th class="td-num">Jumlah</th><th>Kategori</th></tr></thead>
         <tbody>
           ${items.map(([r, v]) => {
             const n = pad(v.n);
             const big = +v.n >= 50, odd = +v.n % 2 === 1;
             return `<tr>
-              <td>${label(r)}</td>
-              <td class="mute">${dateFull(v.t)}</td>
-              <td class="num"><b style="font-size:18px;color:var(--gold-l);font-family:Georgia,serif">${n}</b></td>
-              <td class="num">${+n[0] + +n[1]}</td>
+              <td class="td-strong">${label(r)}</td>
+              <td class="td-mute">${dateFull(v.t)}</td>
+              <td class="td-num"><span style="font-family:Georgia,serif;font-size:20px;font-weight:800;color:var(--gold-l);letter-spacing:2px">${n}</span></td>
+              <td class="td-num">${+n[0] + +n[1]}</td>
               <td>
                 <span class="badge ${big ? 'app' : 'wait'}">${big ? 'Besar' : 'Kecil'}</span>
                 <span class="badge ${odd ? 'app' : 'wait'}">${odd ? 'Ganjil' : 'Genap'}</span>
@@ -727,74 +1265,102 @@ function renderRounds(items, cur) {
             </tr>`;
           }).join("")}
         </tbody>
-      </table></div>` : `<div class="empty">Belum ada hasil.</div>`}
+      </table></div>` : `<div class="empty-state">
+        <div class="empty-icon">${ICON.alert}</div>
+        <h3>Belum ada hasil</h3>
+        <p>Hasil undian akan muncul saat putaran selesai.</p>
+      </div>`}
     </div>
   `;
 }
 
-// ====== FEED ======
+// ===== FEED =====
 let feedUnsub = null;
 function loadFeed() {
   if (feedUnsub) feedUnsub();
-  const q = query(ref(db, "feed"), orderByKey(), limitToLast(50));
-  feedUnsub = onValue(q, snap => {
+  $("pageFeed").innerHTML = `<div class="panel"><div class="panel-head"><h2>${ICON.trophy} Feed</h2></div>${Array(5).fill(`<div class="sk-row"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`).join("")}</div>`;
+  feedUnsub = onValue(query(ref(db, "feed"), orderByKey(), limitToLast(50)), snap => {
     const items = [];
     snap.forEach(c => items.push({ id: c.key, ...(c.val() || {}) }));
     items.reverse();
     renderFeed(items);
-  }, err => toast("Akses ditolak: " + err.message, true));
+  }, err => {
+    $("pageFeed").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(err.message)}</p></div></div>`;
+  });
 }
 
 function renderFeed(items) {
-  $("viewFeed").innerHTML = `
+  $("pageFeed").innerHTML = `
     <div class="panel">
-      <h2>Feed Kemenangan (${items.length})</h2>
-      ${items.length ? `<div class="tbl-wrap"><table>
-        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="num">Angka</th><th class="num">Menang</th><th></th></tr></thead>
+      <div class="panel-head">
+        <h2>${ICON.trophy} Feed Kemenangan</h2>
+        <span class="sub">${fmt(items.length)} entri</span>
+      </div>
+      ${items.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Waktu</th><th>Pengguna</th><th class="td-num">Angka</th><th class="td-num">Menang</th><th></th></tr></thead>
         <tbody>
           ${items.map(f => `
             <tr>
-              <td>${f.t ? ago(f.t) : "-"}<br><small class="mute">${dateFull(f.t)}</small></td>
-              <td><b>${esc(f.u || "-")}</b></td>
-              <td class="num"><span style="font-family:Georgia,serif;font-size:16px;color:var(--gold-l)">${pad(f.n)}</span></td>
-              <td class="num"><b style="color:var(--jade-l)">+${fmt(f.win)}</b></td>
-              <td><button class="btn red sm" data-del="${esc(f.id)}">Hapus</button></td>
+              <td>
+                <div style="font-size:13px">${f.t ? ago(f.t) : "—"}</div>
+                <div class="td-mute" style="font-size:11.5px">${dateFull(f.t)}</div>
+              </td>
+              <td class="td-strong">${esc(f.u || "—")}</td>
+              <td class="td-num"><span style="font-family:Georgia,serif;font-size:18px;font-weight:800;color:var(--gold-l);letter-spacing:1px">${pad(f.n)}</span></td>
+              <td class="td-num td-jade">+${fmt(f.win)}</td>
+              <td class="td-actions"><button class="btn red sm" data-del="${esc(f.id)}">${ICON.x} Hapus</button></td>
             </tr>
           `).join("")}
         </tbody>
-      </table></div>` : `<div class="empty">Belum ada entri feed.</div>`}
+      </table></div>` : `<div class="empty-state">
+        <div class="empty-icon">${ICON.trophy}</div>
+        <h3>Belum ada entri feed</h3>
+        <p>Entri feed akan muncul saat ada pemain yang menang.</p>
+      </div>`}
     </div>
   `;
-  $("viewFeed").querySelectorAll("[data-del]").forEach(b => {
+  $("pageFeed").querySelectorAll("[data-del]").forEach(b => {
     b.onclick = async () => {
       if (!confirm("Hapus entri feed ini?")) return;
-      try {
-        await remove(ref(db, "feed/" + b.dataset.del));
-        toast("Entri dihapus");
-      } catch (e) { toast("Gagal: " + e.message, true); }
+      try { await remove(ref(db, "feed/" + b.dataset.del)); toast("Entri dihapus"); }
+      catch (e) { toast("Gagal: " + e.message, true); }
     };
   });
 }
 
-// ====== INIT ======
+// ===== INIT =====
 function initAll() {
+  buildMobileTabs();
   loadDash();
-  // Badge counter realtime (muncul di tab Deposit & Withdraw)
+  // Badge counter realtime
+  const updateBadges = (depPend, wdPend) => {
+    [["navDepCount", "mobDepCount", depPend], ["navWdCount", "mobWdCount", wdPend]].forEach(([id1, id2, n]) => {
+      [$(id1), $(id2)].forEach(el => {
+        if (!el) return;
+        el.hidden = !n;
+        el.textContent = n;
+      });
+    });
+  };
   onValue(ref(db, "deposits"), s => {
     const v = s.val() || {};
-    const p = Object.values(v).filter(d => d.status === "pending").length;
-    $("cntDep").hidden = !p;
-    $("cntDep").textContent = p;
+    updateBadges(
+      Object.values(v).filter(d => d.status === "pending").length,
+      Object.values((window._wdsCache || {})).filter(w => w.status === "pending").length
+    );
+    window._depsCache = v;
   });
   onValue(ref(db, "withdraws"), s => {
     const v = s.val() || {};
-    const p = Object.values(v).filter(w => w.status === "pending").length;
-    $("cntWd").hidden = !p;
-    $("cntWd").textContent = p;
+    window._wdsCache = v;
+    updateBadges(
+      Object.values((window._depsCache || {})).filter(d => d.status === "pending").length,
+      Object.values(v).filter(w => w.status === "pending").length
+    );
   });
 }
 
-// Modal close handlers
+// Dialog closes
 $("udClose").onclick = $("udClose2").onclick = () => userDlg.close();
 $("cdClose").onclick = $("cdCancel").onclick = () => coinsDlg.close();
 </script>
