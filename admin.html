@@ -473,6 +473,11 @@ dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
         <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/></svg>
         Audit Log
       </button>
+      <div class="nav-label">Konten</div>
+      <button class="nav-item" data-t="images">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Gambar Situs
+      </button>
     </nav>
     <div class="sidebar-user">
       <div class="user-avatar" id="sideAv">?</div>
@@ -504,6 +509,7 @@ dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
     <section class="page" id="pageGames" hidden></section>
     <section class="page" id="pageFeed" hidden></section>
     <section class="page" id="pageAudit" hidden></section>
+    <section class="page" id="pageImages" hidden></section>
   </main>
 </div>
 
@@ -754,19 +760,20 @@ $("sideLogout").onclick = $("mobileLogout").onclick = () => signOut(auth);
 
 // ===== NAVIGATION =====
 const PAGE_META = {
-  dash:  { title: "Dashboard",         sub: "Ringkasan sistem secara realtime",       load: loadDash },
-  users: { title: "Pengguna",          sub: "Semua pemain terdaftar di sistem",       load: loadUsers },
-  dep:   { title: "Deposit",           sub: "Setujui atau tolak permintaan deposit",  load: loadDeposits },
-  wd:    { title: "Withdraw",          sub: "Setujui atau tolak permintaan withdraw", load: loadWithdraws },
-  games: { title: "Riwayat Permainan", sub: "Hasil undian & riwayat taruhan pengguna", load: loadGames },
-  feed:  { title: "Feed",              sub: "Kemenangan yang tampil ke pengguna",     load: loadFeed },
-  audit: { title: "Audit Log",         sub: "Jejak aktivitas admin",                  load: loadAudit },
+  dash:   { title: "Dashboard",         sub: "Ringkasan sistem secara realtime",       load: loadDash },
+  users:  { title: "Pengguna",          sub: "Semua pemain terdaftar di sistem",       load: loadUsers },
+  dep:    { title: "Deposit",           sub: "Setujui atau tolak permintaan deposit",  load: loadDeposits },
+  wd:     { title: "Withdraw",          sub: "Setujui atau tolak permintaan withdraw", load: loadWithdraws },
+  games:  { title: "Riwayat Permainan", sub: "Hasil undian & riwayat taruhan pengguna", load: loadGames },
+  feed:   { title: "Feed",              sub: "Kemenangan yang tampil ke pengguna",     load: loadFeed },
+  audit:  { title: "Audit Log",         sub: "Jejak aktivitas admin",                  load: loadAudit },
+  images: { title: "Gambar Situs",      sub: "Upload gambar untuk aplikasi pengguna",  load: loadImages },
 };
 let currentTab = "dash";
 function switchTab(t) {
   if (!PAGE_META[t]) t = "dash";
   currentTab = t;
-  ["dash","users","dep","wd","games","feed","audit"].forEach(k => {
+  ["dash","users","dep","wd","games","feed","audit","images"].forEach(k => {
     const id = "page" + k[0].toUpperCase() + k.slice(1);
     $(id).hidden = k !== t;
   });
@@ -781,7 +788,7 @@ $("sidebarNav").onclick = e => { const b = e.target.closest("[data-t]"); if (b) 
 $("refreshBtn").onclick = () => switchTab(currentTab);
 
 function buildMobileTabs() {
-  const order = ["dash","users","dep","wd","games","feed","audit"];
+  const order = ["dash","users","dep","wd","games","feed","audit","images"];
   const icons = {
     dash: `<svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
     users: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
@@ -790,8 +797,9 @@ function buildMobileTabs() {
     games: `<svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
     feed: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 0 0 4h2"/><path d="M18 9h2a2 2 0 0 1 0 4h-2"/><path d="M6 4h12v7a6 6 0 0 1-12 0V4z"/><path d="M12 17v3"/><path d="M8 20h8"/></svg>`,
     audit: `<svg class="icon sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>`,
+    images: `<svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`,
   };
-  const labels = { dash: "Dashboard", users: "Pengguna", dep: "Deposit", wd: "Withdraw", games: "Games", feed: "Feed", audit: "Audit" };
+  const labels = { dash: "Dashboard", users: "Pengguna", dep: "Deposit", wd: "Withdraw", games: "Games", feed: "Feed", audit: "Audit", images: "Gambar" };
   $("mobileTabs").innerHTML = order.map(k =>
     `<button data-t="${k}"${k === "dash" ? ' class="on"' : ""}>${icons[k]}${labels[k]}${["dep","wd"].includes(k) ? `<span class="nav-count" id="mob${k[0].toUpperCase()+k.slice(1)}Count" hidden>0</span>` : ""}</button>`
   ).join("");
@@ -1778,6 +1786,158 @@ function renderAudit(items) {
           </tr>`).join("")}</tbody>
       </table></div>` : `<div class="empty-state"><div class="empty-icon">${ICON.doc}</div><h3>Belum ada aktivitas</h3><p>Aktivitas admin (approve, reject, edit saldo) akan tercatat di sini.</p></div>`}
     </div>`;
+}
+
+// ===== UPLOAD GAMBAR SITUS (config/images) =====
+const IMG_KEYS = [
+  { key: "icon",     label: "Icon Website",    desc: "Favicon + apple-touch-icon + logo header. PNG transparan disarankan. Otomatis di-resize ke 256px." },
+  { key: "img2d",    label: "Lotre 2D",        desc: "Gambar kartu tab game 2D. Otomatis resize max 640px." },
+  { key: "imgColok", label: "Colok",           desc: "Gambar kartu tab game Colok. Otomatis resize max 640px." },
+  { key: "imgBK",    label: "Besar/Kecil",     desc: "Gambar kartu tab game Besar/Kecil. Otomatis resize max 640px." },
+  { key: "imgGG",    label: "Ganjil/Genap",    desc: "Gambar kartu tab game Ganjil/Genap. Otomatis resize max 640px." },
+  { key: "qr",       label: "QR Pembayaran",   desc: "QR statis untuk deposit. Kualitas tinggi 92% agar QR tetap tajam." },
+];
+
+let imgItems = {};
+let imgUnsub = null;
+
+function fmtBytes(n) {
+  n = +n || 0;
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / (1024 * 1024)).toFixed(2) + " MB";
+}
+function imgDataSize(v) {
+  if (!v || typeof v !== "string") return 0;
+  return Math.round(v.length * 0.75);
+}
+
+function loadImages() {
+  if (imgUnsub) imgUnsub();
+  $("pageImages").innerHTML = `<div class="panel"><div class="panel-head"><h2>${ICON.doc} Gambar Situs</h2></div><div class="skeleton" style="height:180px"></div></div>`;
+  imgUnsub = onValue(ref(db, "config/images"), snap => {
+    imgItems = snap.val() || {};
+    renderImages();
+  }, err => {
+    $("pageImages").innerHTML = `<div class="panel"><div class="empty-state"><div class="empty-icon">${ICON.alert}</div><h3>Gagal memuat</h3><p>${esc(err.message)}</p></div></div>`;
+  });
+}
+
+function renderImages() {
+  const totalSize = IMG_KEYS.reduce((s, c) => s + imgDataSize(imgItems[c.key]), 0);
+  const cards = IMG_KEYS.map(cfg => {
+    const val = imgItems[cfg.key] || "";
+    const has = !!val;
+    const size = imgDataSize(val);
+    return `
+      <div class="panel" style="margin:0">
+        <div class="panel-head" style="margin-bottom:12px">
+          <h2>${esc(cfg.label)}</h2>
+          ${has ? `<span class="badge ok">${fmtBytes(size)}</span>` : `<span class="badge info">Kosong</span>`}
+        </div>
+        <p class="td-mute" style="font-size:12px;margin-bottom:12px;line-height:1.5">${esc(cfg.desc)}</p>
+        <div style="border-radius:12px;overflow:hidden;background:var(--bg-2);border:1px dashed var(--line);min-height:160px;display:grid;place-items:center;margin-bottom:12px">
+          ${has ? `<img src="${esc(val)}" alt="${esc(cfg.label)}" style="max-width:100%;max-height:240px;display:block">` : `<p style="color:var(--mute);font-size:12px;padding:24px;text-align:center">Belum ada gambar</p>`}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <input type="file" accept="image/*" id="imgIn_${cfg.key}" hidden>
+          <button class="btn sm" data-pick="${cfg.key}">${ICON.refresh} ${has ? "Ganti" : "Upload"}</button>
+          ${has ? `<button class="btn ghost sm" data-del="${cfg.key}">${ICON.x} Hapus</button>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+
+  $("pageImages").innerHTML = `
+    <div class="panel" style="border-color:rgba(242,195,91,.35)">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div class="stat-ico" style="background:rgba(242,195,91,.14);color:var(--gold);width:38px;height:38px;flex-shrink:0">${ICON.alert}</div>
+        <div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:3px">Penyimpanan Gambar</div>
+          <div style="font-size:12.5px;color:var(--mute);line-height:1.5">Gambar disimpan sebagai data URL di <code>config/images/*</code>. Total saat ini: <b style="color:var(--gold-l)">${fmtBytes(totalSize)}</b>. Disarankan total &lt; 1.5 MB. Gambar otomatis dikompres di browser sebelum disimpan. Perubahan langsung terlihat di aplikasi pengguna (real-time).</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">${cards}</div>
+  `;
+
+  $("pageImages").querySelectorAll("[data-pick]").forEach(b => {
+    b.onclick = () => { const inp = $("imgIn_" + b.dataset.pick); if (inp) inp.click(); };
+  });
+  IMG_KEYS.forEach(cfg => {
+    const inp = $("imgIn_" + cfg.key);
+    if (inp) inp.onchange = e => {
+      const f = e.target.files[0];
+      if (f) uploadImage(cfg.key, f);
+      inp.value = "";
+    };
+  });
+  $("pageImages").querySelectorAll("[data-del]").forEach(b => {
+    b.onclick = () => deleteImage(b.dataset.del);
+  });
+}
+
+function compressImage(file, maxDim, isPng, quality) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          const scale = Math.min(1, maxDim / Math.max(w, h));
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, w, h);
+          const mime = isPng ? "image/png" : "image/jpeg";
+          resolve(c.toDataURL(mime, isPng ? undefined : quality));
+        } catch (err) { reject(err); }
+      };
+      img.onerror = () => reject(new Error("File bukan gambar valid"));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error("Gagal membaca file"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadImage(key, file) {
+  if (!/^image\//.test(file.type)) return toast("File harus berupa gambar", true);
+  if (file.size > 5 * 1024 * 1024) return toast("Maks 5 MB per gambar", true);
+  try {
+    toast("Mengompres & upload…");
+    const isPng = key === "icon";
+    const maxDim = key === "icon" ? 256 : 640;
+    const quality = key === "qr" ? 0.92 : 0.82;
+    const dataUrl = await compressImage(file, maxDim, isPng, quality);
+    if (dataUrl.length > 900000) {
+      return toast(`Gambar terlalu besar (~${fmtBytes(Math.round(dataUrl.length * 0.75))}). Coba resolusi lebih kecil atau kompres lebih.`, true);
+    }
+    await set(ref(db, "config/images/" + key), dataUrl);
+    await push(ref(db, "auditLog"), {
+      at: Date.now(), admin: adminUser.email || adminUser.uid,
+      action: "image_upload", key, size: dataUrl.length
+    }).catch(() => {});
+    toast(`${key} berhasil diupload (${fmtBytes(Math.round(dataUrl.length * 0.75))})`);
+  } catch (e) {
+    toast("Gagal upload: " + (e.message || "unknown"), true);
+  }
+}
+
+async function deleteImage(key) {
+  if (!confirm(`Hapus gambar "${key}"? Aplikasi akan kembali ke fallback (SVG default).`)) return;
+  try {
+    await set(ref(db, "config/images/" + key), null);
+    await push(ref(db, "auditLog"), {
+      at: Date.now(), admin: adminUser.email || adminUser.uid,
+      action: "image_delete", key
+    }).catch(() => {});
+    toast("Gambar dihapus");
+  } catch (e) { toast("Gagal: " + e.message, true); }
 }
 
 // ===== INIT =====
