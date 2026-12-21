@@ -1,0 +1,1944 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kantong</title>
+<meta name="claude:search" content="Kantong adalah dompet digital berbahasa Indonesia untuk isi saldo dengan konfirmasi admin, transfer antar pengguna, dan beli pulsa.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<style>
+/* Tata letak: HP satu kolom dengan tab bawah (QRIS di tengah); layar lebar sidebar kiri + dua kolom.
+   Gagasan visual: kartu saldo berbentuk kantong jins. Denim indigo, jahitan benang kuning. */
+:root{
+  --bg:#F1F2F8; --surface:#FFFFFF; --sunk:#E8EAF4; --ink:#12172E; --ink2:#444B6B; --ink3:#5F6686;
+  --line:#DADDEB; --line2:#C3C8DC;
+  --denim:#26357A; --denim2:#1A2562; --on-denim:#F3F5FF; --on-denim2:#C3CAF0; --thread:#F0A53A;
+  --accent:#26357A; --on-accent:#FFFFFF; --accent-soft:#E4E8FA; --focus:#3F57D9;
+  --pos:#0F7A56; --pos-bg:#DDF3EA; --warn:#8A5200; --warn-bg:#FFEFCF; --bad:#B3261E; --bad-bg:#FCE6E3; --on-bad:#FFFFFF;
+  --t0b:#E4E8FA; --t0f:#26357A; --t1b:#D8F1EE; --t1f:#0E6B62; --t2b:#FBEBCB; --t2f:#8A5200; --t3b:#F9DFE4; --t3f:#A3213C; --t4b:#E3F0D2; --t4f:#3D6A12;
+  --qr-bg:#FFFFFF; --qr-fg:#0B0F24; --scrim:rgba(8,11,28,.55);
+  --shadow:0 1px 2px rgba(18,23,46,.06),0 10px 28px -14px rgba(18,23,46,.22);
+  --f-display:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B0F22; --surface:#141A36; --sunk:#1B2247; --ink:#EEF0FA; --ink2:#B6BCD8; --ink3:#8F97B9;
+  --line:#262E58; --line2:#37417A;
+  --denim:#2C3E96; --denim2:#212F7A; --on-denim:#F4F6FF; --on-denim2:#C7CEF5; --thread:#F4B24F;
+  --accent:#A3B4FF; --on-accent:#0B0F22; --accent-soft:#1F2757; --focus:#B3C0FF;
+  --pos:#4FD3A0; --pos-bg:#11382B; --warn:#F2B64F; --warn-bg:#3B2D10; --bad:#FF8F85; --bad-bg:#3D1C1C; --on-bad:#2A0A08;
+  --t0b:#222B63; --t0f:#B7C3FF; --t1b:#0F3834; --t1f:#7FE0D2; --t2b:#3B2D10; --t2f:#F2B64F; --t3b:#43202B; --t3f:#FFA5B6; --t4b:#25380F; --t4f:#B5E27A;
+  --scrim:rgba(2,4,14,.7); --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.75); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B0F22; --surface:#141A36; --sunk:#1B2247; --ink:#EEF0FA; --ink2:#B6BCD8; --ink3:#8F97B9;
+  --line:#262E58; --line2:#37417A;
+  --denim:#2C3E96; --denim2:#212F7A; --on-denim:#F4F6FF; --on-denim2:#C7CEF5; --thread:#F4B24F;
+  --accent:#A3B4FF; --on-accent:#0B0F22; --accent-soft:#1F2757; --focus:#B3C0FF;
+  --pos:#4FD3A0; --pos-bg:#11382B; --warn:#F2B64F; --warn-bg:#3B2D10; --bad:#FF8F85; --bad-bg:#3D1C1C; --on-bad:#2A0A08;
+  --t0b:#222B63; --t0f:#B7C3FF; --t1b:#0F3834; --t1f:#7FE0D2; --t2b:#3B2D10; --t2f:#F2B64F; --t3b:#43202B; --t3f:#FFA5B6; --t4b:#25380F; --t4f:#B5E27A;
+  --scrim:rgba(2,4,14,.7); --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.75); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
+[hidden]{display:none!important}
+.i{width:20px;height:20px;flex:none}
+.num{font-variant-numeric:tabular-nums}.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.h1{font:700 28px/1.15 var(--f-display);letter-spacing:-.02em;text-wrap:balance}
+.h2{font:700 20px/1.25 var(--f-display);letter-spacing:-.01em}
+.h3{font:700 15px/1.3 var(--f-body)}
+.muted{color:var(--ink2)}.faint{color:var(--ink3)}.small{font-size:13px}.tiny{font-size:12px}.center{text-align:center}.right{text-align:right}
+.eyebrow{font:700 11.5px/1.2 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.stack.s{gap:8px}.stack.l{gap:24px}
+.flex{display:flex;align-items:center;gap:12px}.flex.wrap{flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid transparent;
+  background:var(--accent);color:var(--on-accent);font:700 15px/1 var(--f-body);cursor:pointer;text-decoration:none;transition:transform .08s,filter .15s,background .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.btn.block{width:100%}.btn.sm{min-height:38px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.soft{background:var(--accent-soft);color:var(--accent)}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn.danger-solid{background:var(--bad);color:var(--on-bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+.x{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--sunk);color:var(--ink2);cursor:pointer;flex:none}
+
+/* isian */
+.field{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.lbl,.field>label{font:700 13px/1.2 var(--f-body);color:var(--ink2)}
+.inp{width:100%;min-height:50px;padding:0 14px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line2);border-radius:12px;font:500 16px/1.3 var(--f-body)}
+textarea.inp{padding:12px 14px;min-height:88px;resize:vertical;font:500 13px/1.4 var(--f-mono);word-break:break-all}
+.inp::placeholder{color:var(--ink3);opacity:1}
+.inp:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 28%,transparent)}
+.inp[aria-invalid="true"]{border-color:var(--bad)}
+.hint{font-size:13px;color:var(--ink3)}.err{font-size:13px;font-weight:600;color:var(--bad);min-height:0}.err:empty{display:none}
+.money{position:relative}.money .cur{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:700 17px var(--f-body);color:var(--ink3);pointer-events:none}
+.money .inp{padding-left:48px;min-height:58px;font:700 24px/1 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pw{position:relative}.pw .inp{padding-right:54px}.pw .x{position:absolute;right:5px;top:5px;background:transparent}
+.who{min-height:22px;font-size:13px;font-weight:600}.who.ok{color:var(--pos)}.who.no{color:var(--bad)}.who.warn{color:var(--warn)}
+
+/* kartu, pil, avatar */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font:700 12px/1.5 var(--f-body);background:var(--sunk);color:var(--ink2);white-space:nowrap}
+.pill.pos{background:var(--pos-bg);color:var(--pos)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;font:700 14px/1 var(--f-body);background:var(--t0b);color:var(--t0f)}
+.av.t1{background:var(--t1b);color:var(--t1f)}.av.t2{background:var(--t2b);color:var(--t2f)}.av.t3{background:var(--t3b);color:var(--t3f)}.av.t4{background:var(--t4b);color:var(--t4f)}
+.av.lg{width:60px;height:60px;font-size:20px}.av.sm{width:34px;height:34px;font-size:12px}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:13px;line-height:1.45;font-weight:500}
+.note .i{width:18px;height:18px;margin-top:1px}.note.info{background:var(--accent-soft);color:var(--ink)}.note.info .i{color:var(--accent)}
+.sim{font:700 10.5px/1 var(--f-body);letter-spacing:.1em;padding:5px 8px;border:1.5px dashed var(--thread);border-radius:6px;color:var(--ink2);white-space:nowrap}
+.logo{display:inline-flex;align-items:center;gap:10px;font:800 21px/1 var(--f-display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.logo svg{width:30px;height:30px;color:var(--denim)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo svg{color:var(--accent)}}
+:root[data-theme="dark"] .logo svg{color:var(--accent)}
+
+/* kerangka */
+.shell{display:block;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
+.side{display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabbar ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;max-width:520px;margin:0 auto}
+.tab{display:grid;justify-items:center;gap:3px;padding:6px 2px;border-radius:12px;color:var(--ink3);text-decoration:none;font:700 11px/1.2 var(--f-body)}
+.tab[aria-current="page"]{color:var(--accent)}
+.tab.mid{padding-top:0}.tab.mid .ring{display:grid;place-items:center;width:52px;height:52px;margin-top:-20px;border-radius:50%;background:var(--denim);color:#fff;border:4px solid var(--surface);box-shadow:0 6px 14px -6px rgba(18,23,46,.6)}
+.tab.mid[aria-current="page"] .ring{outline:2px solid var(--thread);outline-offset:1px}
+.main{min-width:0;max-width:760px;margin:0 auto}
+.vh{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
+.vh .x{background:var(--surface);border:1px solid var(--line)}
+.sub{color:var(--ink2);margin-top:4px}
+.dash{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:900px){
+  .shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:36px;max-width:1140px;margin:0 auto;padding-block:28px}
+  .top,.tabbar{display:none}
+  .main{max-width:none;margin:0;width:100%}
+  .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:calc(28px + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - 56px)}
+  .nav{display:grid;gap:4px;list-style:none}
+  .nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-weight:700}
+  .nav a:hover{background:var(--sunk)}
+  .nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+  .me{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  .dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .toast{bottom:28px!important}
+}
+
+/* kartu saldo: kantong jins */
+.pocket{position:relative;color:var(--on-denim);padding:24px 24px 38px;border-radius:22px 22px 56px 56px/22px 22px 44px 44px;overflow:hidden;box-shadow:var(--shadow);
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px),linear-gradient(180deg,var(--denim),var(--denim2))}
+.pocket::before{content:"";position:absolute;inset:9px;border:1.6px dashed var(--thread);border-radius:14px 14px 46px 46px/14px 14px 34px 34px;pointer-events:none}
+.pocket .eyebrow{color:var(--on-denim2)}
+.pocket .bal{font:800 clamp(34px,9.5vw,46px)/1.05 var(--f-display);letter-spacing:-.025em;margin:10px 0 14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pocket .eye{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--on-denim);cursor:pointer}
+.pocket .mo{font-size:13px;color:var(--on-denim2);display:flex;gap:6px 18px;flex-wrap:wrap}.pocket .mo b{color:var(--on-denim);font-weight:700}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.qa a{display:grid;justify-items:center;gap:8px;padding:14px 4px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 12.5px/1.2 var(--f-body);text-align:center}
+.qa a:hover{border-color:var(--line2)}
+.qa .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+
+/* daftar transaksi */
+.tx+.tx{border-top:1px solid var(--line)}
+.tx{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 0;text-align:left;background:none;border:0;cursor:pointer;color:inherit}
+.tx .meta{flex:1;min-width:0}.tx .t1{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx .t2{font-size:13px;color:var(--ink3)}
+.tx .amt{font:700 15px/1.2 var(--f-display);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.amt.in{color:var(--pos)}.amt.wait{color:var(--warn)}.amt.dim{color:var(--ink3);text-decoration:line-through}
+.ico{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;flex:none;background:var(--sunk);color:var(--ink2)}
+.ico.in{background:var(--pos-bg);color:var(--pos)}.ico.qr{background:var(--accent-soft);color:var(--accent)}.ico.warn{background:var(--warn-bg);color:var(--warn)}.ico.bad{background:var(--bad-bg);color:var(--bad)}
+.day{font:700 11.5px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding:16px 0 4px}.day:first-child{padding-top:0}
+.empty{text-align:center;padding:30px 12px;color:var(--ink3)}.empty .h3{color:var(--ink);margin-bottom:4px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.sum>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.sum b{display:block;font:700 18px/1.2 var(--f-display);margin-top:4px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line2);background:var(--surface);font:700 13px/1 var(--f-body);color:var(--ink2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.seg{display:inline-grid;grid-auto-flow:column;gap:4px;padding:4px;border-radius:13px;background:var(--sunk)}
+.seg button{min-height:40px;padding:0 22px;border:0;border-radius:10px;background:transparent;font:700 14px/1 var(--f-body);color:var(--ink2);cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+
+/* pilihan metode */
+.opt{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.opt .dot{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none}
+.opt:has(input:checked) .dot{border:7px solid var(--accent)}
+.opt .ico{width:38px;height:38px;border-radius:11px}
+.opts{display:grid;gap:8px}
+.opts{grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.opts.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* struk */
+.receipt{padding:4px 16px;border-radius:14px;background:var(--sunk)}
+.receipt .r{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1.5px dashed var(--line2);font-size:14px}
+.receipt .r:last-child{border:0}
+.receipt dt{color:var(--ink2);flex:none}.receipt dd{font-weight:700;text-align:right;min-width:0;overflow-wrap:anywhere}
+.big{font:800 34px/1.1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.okmark{display:grid;place-items:center;width:76px;height:76px;margin:0 auto;border-radius:50%;background:var(--pos-bg);color:var(--pos)}
+.okmark svg{width:40px;height:40px}.okmark path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .15s forwards ease-out}
+.paycode{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px dashed var(--thread);border-radius:14px}
+.paycode code{display:block;font:500 19px/1.3 var(--f-mono);letter-spacing:.02em;overflow-wrap:anywhere;color:var(--ink)}
+.steps{display:grid;gap:8px;padding-left:20px;color:var(--ink2);font-size:14px}.steps b{color:var(--ink)}
+.qrbox{display:grid;place-items:center;width:min(100%,264px);margin:0 auto;padding:14px;border-radius:18px;background:var(--qr-bg);box-shadow:0 0 0 1px var(--line)}
+.qrbox svg{display:block;width:100%;height:auto}.qrbox path{fill:var(--qr-fg)}.qrbox .miss{padding:34px 8px;font-size:13px;color:#4A5170;text-align:center}
+.codebox{padding:10px 12px;border-radius:10px;background:var(--sunk);font:500 12px/1.45 var(--f-mono);color:var(--ink2);word-break:break-all;max-height:84px;overflow:auto;text-align:left}
+.mcard{display:flex;align-items:center;gap:12px;padding:12px 0}.mcard+.mcard{border-top:1px solid var(--line)}
+.mcard .thumb{width:52px;height:52px;padding:4px;border-radius:10px;background:var(--qr-bg);box-shadow:0 0 0 1px var(--line);flex:none}.thumb svg{display:block;width:100%;height:100%}.thumb path{fill:var(--qr-fg)}
+.rowbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0;background:none;border:0;cursor:pointer;text-align:left;font-weight:700}
+.rowbtn+.rowbtn{border-top:1px solid var(--line)}.rowbtn .i:last-child{margin-left:auto;color:var(--ink3)}
+.recent{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.recent button{display:grid;justify-items:center;gap:6px;min-width:64px;background:none;border:0;cursor:pointer;font:700 12px/1.2 var(--f-body);color:var(--ink2)}
+
+/* auth */
+.auth{display:grid;gap:26px;align-content:center;max-width:980px;margin:0 auto;padding-block:26px;min-height:calc(100dvh - 8px)}
+.bp{display:grid;gap:18px}.bp .feat{display:grid;gap:12px;list-style:none;color:var(--ink2)}.bp .feat li{display:flex;gap:12px;align-items:flex-start}
+.bp .feat .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);flex:none}
+.bp .lead{font:700 clamp(28px,6vw,40px)/1.1 var(--f-display);letter-spacing:-.025em;text-wrap:balance}
+.demo{border:1.5px dashed var(--thread);border-radius:16px;padding:16px;display:grid;gap:10px}
+.demo .acc{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left}
+.demo .acc:hover{border-color:var(--line2)}
+@media (min-width:900px){.auth{grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}}
+
+/* lembar, kunci PIN, toast */
+.scrim{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:var(--scrim);animation:fade .18s;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.sheet{width:100%;max-width:460px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--surface);color:var(--ink);border-radius:24px 24px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom,0px));animation:rise .24s cubic-bezier(.2,.8,.2,1)}
+.sheet:focus{outline:none}.sh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+@media (min-width:600px){.scrim{align-items:center}.sheet{border-radius:24px;padding-bottom:22px}}
+.pin-dots{display:flex;gap:16px;justify-content:center;margin:20px 0 8px}
+.pin-dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--line2)}.pin-dots i.on{background:var(--ink);border-color:var(--ink)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.key{display:grid;place-items:center;min-height:58px;border:0;border-radius:14px;background:var(--sunk);font:700 22px/1 var(--f-display);cursor:pointer;color:var(--ink)}
+.key:active{background:var(--line)}.key:disabled{opacity:.4}.key.blank{visibility:hidden}
+.shake{animation:shake .32s}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:90;max-width:min(92vw,440px);padding:11px 18px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font:700 14px/1.35 var(--f-body);text-align:center;opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{transform:translateY(24px);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}}
+.card{border-radius:20px}.btn{border-radius:14px}
+.qa{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.qa a{display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:12px 2px!important;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-decoration:none;font:700 12px/1.3 var(--f-body);text-align:center}
+.qa a .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dest label{position:relative;cursor:pointer}.dest input{position:absolute;opacity:0}
+.dest span{display:grid;place-content:center;gap:2px;min-height:64px;text-align:center;border:1.5px solid var(--line2);border-radius:14px;font-weight:800}.dest small{font-weight:500;font-size:11px;color:var(--ink3)}
+.dest input:checked+span{border:2px dashed var(--thread);background:var(--accent-soft);color:var(--accent)}.dest input:focus-visible+span{outline:2px solid var(--focus)}
+.pop{display:grid;justify-items:center;gap:12px;text-align:center;overflow-wrap:anywhere}.pop .stack{width:100%}
+.pop-ic{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--accent-soft);color:var(--accent);outline:2px dashed var(--thread);outline-offset:4px;margin-top:8px}.pop-ic .i{width:34px;height:34px}
+.pop.ok .pop-ic{background:var(--pos-bg);color:var(--pos)}.pop.bad .pop-ic{background:var(--bad-bg);color:var(--bad)}
+.scrim:has(.pop){align-items:center;padding:20px}.scrim:has(.pop) .sheet{max-width:360px;border-radius:24px;padding-bottom:20px}
+</style>
+<div id="app">
+  <section id="auth" hidden></section>
+  <div id="shell" class="shell" hidden>
+    <aside class="side" id="side"></aside>
+    <div class="main">
+      <header class="top" id="top"></header>
+      <main id="view"></main>
+    </div>
+    <nav class="tabbar" id="tabbar" aria-label="Menu utama"></nav>
+  </div>
+</div>
+<div id="sheet-root"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Kantong membutuhkan JavaScript untuk berjalan.</p></noscript>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ============================================================
+   INTI KANTONG
+   Logika murni tanpa DOM. Dipakai oleh halaman dan oleh uji di Node.
+   ============================================================ */
+const KC = (() => {
+  'use strict';
+
+  /* ---------- Batas simulasi ---------- */
+  const LIMITS = {
+    minDeposit: 10000,
+    maxDeposit: 10000000,
+    maxBalance: 20000000,
+    minTransfer: 1000,
+    maxTransfer: 10000000,
+    minQris: 500,
+    maxQris: 10000000,
+    depositTtl: 24 * 60 * 60 * 1000,
+    noteMax: 60,
+  };
+
+  const METHODS = [
+    { id: 'va-bca', group: 'Transfer bank', label: 'BCA Virtual Account', short: 'BCA', code: '014', kind: 'va' },
+    { id: 'va-mandiri', group: 'Transfer bank', label: 'Mandiri Virtual Account', short: 'Mandiri', code: '008', kind: 'va' },
+    { id: 'va-bni', group: 'Transfer bank', label: 'BNI Virtual Account', short: 'BNI', code: '009', kind: 'va' },
+    { id: 'va-bri', group: 'Transfer bank', label: 'BRI Virtual Account', short: 'BRI', code: '002', kind: 'va' },
+    { id: 'store-alfamart', group: 'Minimarket', label: 'Alfamart', short: 'Alfamart', kind: 'store' },
+    { id: 'store-indomaret', group: 'Minimarket', label: 'Indomaret', short: 'Indomaret', kind: 'store' },
+  ];
+
+  const QRIS_GUID = 'ID.KANTONG.DEMO';
+
+  const DEMO_MERCHANTS = [
+    { ref: 'MERCH-KOPI01', name: 'KOPI SENJA', city: 'JAKARTA SELATAN', nmid: 'ID1026000100011', mcc: '5814', kind: 'static' },
+    { ref: 'MERCH-WARUNG02', name: 'WARUNG BU TINI', city: 'BANDUNG', nmid: 'ID1026000100022', mcc: '5812', kind: 'static' },
+    { ref: 'MERCH-BUKU03', name: 'TOKO BUKU PELANGI', city: 'YOGYAKARTA', nmid: 'ID1026000100033', mcc: '5942', kind: 'dynamic', amount: 87500, bill: 'INV-1220-0031' },
+    { ref: 'MERCH-PARKIR04', name: 'PARKIR TAMAN KOTA', city: 'SURABAYA', nmid: 'ID1026000100044', mcc: '7523', kind: 'dynamic', amount: 5000, bill: 'PRK-0457' },
+  ];
+
+  const MCC = { '5812': 'Restoran', '5814': 'Kafe dan makanan cepat saji', '5942': 'Toko buku', '7523': 'Parkir', '5499': 'Toko makanan' };
+  const mccLabel = (c) => MCC[c] || 'Merchant';
+
+  const ok = (v = {}) => ({ ok: true, ...v });
+  const fail = (error, field) => ({ ok: false, error, field });
+
+  /* ---------- Format ---------- */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const group = (n) => String(Math.abs(Math.trunc(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const rp = (n) => (n < 0 ? '\u2212' : '') + 'Rp ' + group(n);
+  const rpSigned = (dir, n) => (dir >= 0 ? '+' : '\u2212') + 'Rp ' + group(n);
+  const digits = (s) => String(s == null ? '' : s).replace(/\D/g, '');
+  const parseAmount = (s) => { const d = digits(s).slice(0, 10); return d ? parseInt(d, 10) : 0; };
+  const spaced4 = (s) => String(s).replace(/(\d{4})(?=\d)/g, '$1 ');
+
+  const dayKey = (ts) => { const d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+  const fmtDate = (ts) => { const d = new Date(ts); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+  const fmtTime = (ts) => { const d = new Date(ts); return pad2(d.getHours()) + '.' + pad2(d.getMinutes()); };
+  const fmtDateTime = (ts) => fmtDate(ts) + ', ' + fmtTime(ts);
+  const dayLabel = (ts, now = Date.now()) => {
+    const k = dayKey(ts);
+    if (k === dayKey(now)) return 'Hari ini';
+    const y = new Date(now); y.setDate(y.getDate() - 1);
+    if (k === dayKey(y.getTime())) return 'Kemarin';
+    return fmtDate(ts);
+  };
+
+  function normPhone(raw) {
+    let s = String(raw == null ? '' : raw).replace(/[\s\-().]/g, '');
+    if (s.startsWith('+62')) s = '0' + s.slice(3);
+    else if (s.startsWith('62')) s = '0' + s.slice(2);
+    return /^08\d{8,11}$/.test(s) ? s : '';
+  }
+  const fmtPhone = (p) => String(p).replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3');
+  const initials = (name) => String(name || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || '?';
+  const tone = (name) => { let h = 0; for (const c of String(name || '')) h = (h * 31 + c.charCodeAt(0)) % 997; return h % 5; };
+
+  /* ---------- Acak & kripto ---------- */
+  const enc = new TextEncoder();
+  const toHex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  function randInt(n) {
+    if (globalThis.crypto && crypto.getRandomValues) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+    return Math.floor(Math.random() * n);
+  }
+  const randHex = (bytes) => { let s = ''; for (let i = 0; i < bytes; i++) s += randInt(256).toString(16).padStart(2, '0'); return s; };
+  const randDigits = (n) => { let s = ''; for (let i = 0; i < n; i++) s += randInt(10); return s; };
+
+  const ID_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function newId(now = Date.now()) {
+    const d = new Date(now);
+    const stamp = String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    let s = '';
+    for (let i = 0; i < 6; i++) s += ID_CHARS[randInt(ID_CHARS.length)];
+    return 'KTG' + stamp + '-' + s;
+  }
+
+  /* SHA-256 murni JS, dipakai hanya bila crypto.subtle tidak tersedia */
+  const K256 = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ];
+  function sha256Hex(str) {
+    const msg = Array.from(enc.encode(str));
+    const bitLen = msg.length * 8;
+    msg.push(0x80);
+    while (msg.length % 64 !== 56) msg.push(0);
+    const hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+    for (let i = 3; i >= 0; i--) msg.push((hi >>> (i * 8)) & 255);
+    for (let i = 3; i >= 0; i--) msg.push((lo >>> (i * 8)) & 255);
+    let h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const w = new Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < msg.length; off += 64) {
+      for (let i = 0; i < 16; i++) {
+        w[i] = (msg[off + 4 * i] << 24) | (msg[off + 4 * i + 1] << 16) | (msg[off + 4 * i + 2] << 8) | msg[off + 4 * i + 3];
+      }
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      let [a, b, c, d, e, f, g, hh] = h;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (hh + S1 + ch + K256[i] + w[i]) | 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) | 0;
+        hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      h = [(h[0] + a) | 0, (h[1] + b) | 0, (h[2] + c) | 0, (h[3] + d) | 0, (h[4] + e) | 0, (h[5] + f) | 0, (h[6] + g) | 0, (h[7] + hh) | 0];
+    }
+    return h.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+
+  const hasSubtle = () => !!(globalThis.crypto && crypto.subtle && crypto.subtle.importKey && crypto.subtle.deriveBits);
+  async function derive(secret, salt, kind) {
+    if (kind === 'p1') {
+      if (!hasSubtle()) throw new Error('kdf-unsupported');
+      const key = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 120000 }, key, 256);
+      return toHex(bits);
+    }
+    let h = sha256Hex(salt + ':' + secret);
+    for (let i = 0; i < 3000; i++) h = sha256Hex(h + salt);
+    return h;
+  }
+  const safeEq = (a, b) => {
+    if (a.length !== b.length) return false;
+    let r = 0;
+    for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return r === 0;
+  };
+  async function makeCred(secret) {
+    const salt = randHex(16);
+    const kdf = hasSubtle() ? 'p1' : 's1';
+    return { salt, kdf, hash: await derive(String(secret), salt, kdf) };
+  }
+  async function checkCred(secret, cred) {
+    if (!cred) return false;
+    try { return safeEq(await derive(String(secret), cred.salt, cred.kdf), cred.hash); } catch (e) { return false; }
+  }
+
+  /* ---------- Data & saldo ---------- */
+  const emptyDB = () => ({ v: 1, users: {}, txs: [] });
+
+  function balanceOf(txs, phone) {
+    let b = 0;
+    for (const t of txs) {
+      if (t.status !== 'success' && !(t.type === 'wd' && t.status === 'pending')) continue;
+      if (t.to === phone) b += t.amount;
+      if (t.from === phone) b -= t.amount + (t.fee || 0);
+    }
+    return b;
+  }
+  const userTxs = (db, phone) => db.txs.filter((t) => t.from === phone || t.to === phone).sort((a, b) => b.ts - a.ts);
+
+  function monthSummary(txs, phone, now = Date.now()) {
+    const ref = new Date(now);
+    let inn = 0, out = 0;
+    for (const t of txs) {
+      if (t.status !== 'success') continue;
+      const d = new Date(t.doneAt || t.ts);
+      if (d.getFullYear() !== ref.getFullYear() || d.getMonth() !== ref.getMonth()) continue;
+      if (t.to === phone) inn += t.amount;
+      if (t.from === phone) out += t.amount + (t.fee || 0);
+    }
+    return { in: inn, out };
+  }
+
+  const STATUS = { success: 'Berhasil', pending: 'Menunggu konfirmasi', cancelled: 'Dibatalkan', expired: 'Kedaluwarsa', rejected: 'Ditolak' };
+  const statusLabel = (s) => STATUS[s] || s;
+  const KIND = { deposit: 'Isi saldo', transfer: 'Transfer', qris: 'QRIS' };
+
+  function txView(tx, me, users) {
+    const nm = (p) => (p && users[p] ? users[p].name : 'Pengguna Kantong');
+    const m = tx.meta || {};
+    if (tx.type === 'deposit') {
+      return { dir: 1, kind: 'deposit', icon: 'in', typeLabel: 'Isi saldo', party: m.label || 'Isi saldo', sub: m.label || '' };
+    }
+    if (tx.type === 'wd') return { dir: -1, kind: 'wd', icon: 'out', typeLabel: 'Top up', party: 'Top up ' + m.label, sub: m.dest };
+    if (tx.type === 'transfer') {
+      if (tx.to === me) return { dir: 1, kind: 'transfer', icon: 'in', typeLabel: 'Transfer masuk', party: nm(tx.from), sub: 'Dari ' + nm(tx.from) };
+      return { dir: -1, kind: 'transfer', icon: 'out', typeLabel: 'Transfer keluar', party: nm(tx.to), sub: 'Ke ' + nm(tx.to) };
+    }
+    if (tx.to === me) return { dir: 1, kind: 'qris', icon: 'qr', typeLabel: 'Terima QRIS', party: nm(tx.from), sub: 'Dari ' + nm(tx.from) };
+    return { dir: -1, kind: 'qris', icon: 'qr', typeLabel: 'Bayar QRIS', party: m.merchant || 'Merchant', sub: m.merchant || 'Merchant' };
+  }
+
+  function matchTx(tx, me, users, q) {
+    q = String(q || '').trim().toLowerCase();
+    if (!q) return true;
+    const v = txView(tx, me, users), m = tx.meta || {};
+    const other = tx.from === me ? tx.to : tx.from;
+    const hay = [tx.id, v.party, v.typeLabel, m.note, m.label, m.merchant, other, other && users[other] ? users[other].name : '']
+      .filter(Boolean).join(' ').toLowerCase();
+    if (hay.includes(q)) return true;
+    return /^(rp\s*)?[\d.]+$/i.test(q) && String(tx.amount).includes(digits(q));
+  }
+
+  function recentRecipients(db, me, limit = 5) {
+    const seen = new Set(), out = [];
+    for (const t of userTxs(db, me)) {
+      if (t.type === 'transfer' && t.from === me && !seen.has(t.to) && db.users[t.to]) { seen.add(t.to); out.push(t.to); }
+    }
+    for (const p of Object.keys(db.users)) if (p !== me && !seen.has(p)) { seen.add(p); out.push(p); }
+    return out.slice(0, limit).map((p) => db.users[p]);
+  }
+
+  /* ---------- Akun ---------- */
+  function weakPin(p) {
+    if (/^(\d)\1{5}$/.test(p)) return true;
+    return '0123456789'.includes(p) || '9876543210'.includes(p);
+  }
+  async function makeUser({ name, phone, password, pin, demo = false, createdAt = Date.now() }) {
+    const pw = await makeCred(password);
+    const pn = await makeCred(pin);
+    return { phone, name, createdAt, demo, pw, pin: pn };
+  }
+
+  async function register(db, input, now = Date.now()) {
+    const name = String(input.name || '').trim().replace(/\s+/g, ' ');
+    const phone = normPhone(input.phone);
+    const password = String(input.password || '');
+    const pin = String(input.pin || '');
+    if (name.length < 2) return fail('Isi nama lengkap, minimal 2 huruf.', 'name');
+    if (name.length > 40) return fail('Nama terlalu panjang. Maksimal 40 karakter.', 'name');
+    if (!phone) return fail('Nomor HP tidak valid. Contoh: 0812 3456 7890.', 'phone');
+    if (db.users[phone]) return fail('Nomor ini sudah terdaftar. Silakan masuk.', 'phone');
+    if (password.length < 8) return fail('Kata sandi minimal 8 karakter.', 'password');
+    if (!/^\d{6}$/.test(pin)) return fail('PIN harus 6 angka.', 'pin');
+    if (input.pin2 !== undefined && String(input.pin2) !== pin) return fail('Ulangi PIN tidak sama dengan PIN di atas.', 'pin2');
+    if (weakPin(pin)) return fail('PIN terlalu mudah ditebak. Hindari angka berurutan atau berulang.', 'pin');
+    const user = await makeUser({ name, phone, password, pin, createdAt: now });
+    db.users[phone] = user;
+    return ok({ user });
+  }
+
+  async function login(db, phoneRaw, password) {
+    const phone = normPhone(phoneRaw);
+    const user = phone ? db.users[phone] : null;
+    const bad = fail('Nomor HP atau kata sandi salah.');
+    if (!user) { try { await makeCred(String(password || '')); } catch (e) { /* meratakan waktu respons */ } return bad; }
+    return (await checkCred(password || '', user.pw)) ? ok({ user }) : bad;
+  }
+  const verifyPin = (user, pin) => checkCred(pin, user && user.pin);
+
+  /* ---------- Percobaan & penguncian ---------- */
+  const MAX_TRIES = 5, LOCK_MS = 60000;
+  const lockLeft = (user, kind, now = Date.now()) => {
+    const g = user && user.guard && user.guard[kind];
+    return g && g.until > now ? g.until - now : 0;
+  };
+  const lockMsg = (ms) => 'Terlalu banyak percobaan salah. Coba lagi dalam ' + Math.ceil(ms / 1000) + ' detik.';
+  async function guarded(user, kind, test, wrongMsg, now) {
+    const left = lockLeft(user, kind, now);
+    if (left) return { ok: false, locked: true, wait: left, error: lockMsg(left) };
+    const g = (user.guard = user.guard || {});
+    const s = (g[kind] = g[kind] || { n: 0, until: 0 });
+    if (await test()) { s.n = 0; s.until = 0; return ok(); }
+    s.n += 1;
+    if (s.n >= MAX_TRIES) { s.n = 0; s.until = now + LOCK_MS; return { ok: false, locked: true, wait: LOCK_MS, error: lockMsg(LOCK_MS) }; }
+    const sisa = MAX_TRIES - s.n;
+    return { ok: false, left: sisa, error: wrongMsg + ' Sisa percobaan: ' + sisa + '.' };
+  }
+  const tryPin = (db, phone, pin, now = Date.now()) => {
+    const u = db.users[phone];
+    return u ? guarded(u, 'pin', () => verifyPin(u, pin), 'PIN salah.', now) : Promise.resolve(fail('Akun tidak ditemukan.'));
+  };
+  async function tryLogin(db, phoneRaw, password, now = Date.now()) {
+    const phone = normPhone(phoneRaw);
+    const user = phone ? db.users[phone] : null;
+    if (!user) { try { await makeCred(String(password || '')); } catch (e) { /* meratakan waktu respons */ } return fail('Nomor HP atau kata sandi salah.'); }
+    const r = await guarded(user, 'pw', () => checkCred(password || '', user.pw), 'Nomor HP atau kata sandi salah.', now);
+    return r.ok ? ok({ user }) : r;
+  }
+
+  async function changePin(db, phone, oldPin, newPin, now = Date.now()) {
+    const u = db.users[phone];
+    if (!u) return fail('Akun tidak ditemukan.');
+    const g = await tryPin(db, phone, oldPin, now);
+    if (!g.ok) return { ...g, field: 'old', error: g.locked ? g.error : 'PIN lama salah. Sisa percobaan: ' + g.left + '.' };
+    if (!/^\d{6}$/.test(String(newPin))) return fail('PIN baru harus 6 angka.', 'new');
+    if (weakPin(String(newPin))) return fail('PIN baru terlalu mudah ditebak.', 'new');
+    u.pin = await makeCred(String(newPin));
+    return ok();
+  }
+  async function changePassword(db, phone, oldPw, newPw) {
+    const u = db.users[phone];
+    if (!u) return fail('Akun tidak ditemukan.');
+    if (!(await checkCred(oldPw, u.pw))) return fail('Kata sandi lama salah.', 'old');
+    if (String(newPw).length < 8) return fail('Kata sandi baru minimal 8 karakter.', 'new');
+    u.pw = await makeCred(String(newPw));
+    return ok();
+  }
+
+  /* ---------- Isi saldo ---------- */
+  function createDeposit(db, phone, amount, methodId, now = Date.now()) {
+    if (!db.users[phone]) return fail('Akun tidak ditemukan.');
+    if (!Number.isInteger(amount) || amount < LIMITS.minDeposit) return fail('Minimal isi saldo ' + rp(LIMITS.minDeposit) + '.', 'amount');
+    if (amount > LIMITS.maxDeposit) return fail('Maksimal ' + rp(LIMITS.maxDeposit) + ' sekali isi saldo.', 'amount');
+    const m = METHODS.find((x) => x.id === methodId);
+    if (!m) return fail('Pilih metode pembayaran.', 'method');
+    const room = LIMITS.maxBalance - balanceOf(db.txs, phone);
+    if (amount > room) return fail('Saldo maksimal ' + rp(LIMITS.maxBalance) + '. Kamu masih bisa mengisi ' + rp(Math.max(room, 0)) + '.', 'amount');
+    const payCode = m.kind === 'va' ? '8' + m.code + phone.slice(1) : randDigits(12);
+    const tx = {
+      id: newId(now), type: 'deposit', status: 'pending', ts: now, amount, fee: 0, from: null, to: phone,
+      meta: { method: m.id, label: m.label, payCode, payLabel: m.kind === 'va' ? 'Nomor Virtual Account' : 'Kode pembayaran', expiresAt: now + LIMITS.depositTtl },
+    };
+    db.txs.push(tx);
+    return ok({ tx });
+  }
+  const findOwn = (db, id, phone) => db.txs.find((t) => t.id === id && t.type === 'deposit' && t.to === phone);
+
+  function settleDeposit(db, id, phone, now = Date.now()) {
+    const tx = findOwn(db, id, phone);
+    if (!tx) return fail('Isi saldo tidak ditemukan.');
+    if (tx.status !== 'pending') return fail('Isi saldo ini sudah ' + statusLabel(tx.status).toLowerCase() + '.');
+    if (now > tx.meta.expiresAt) { tx.status = 'expired'; return fail('Batas waktu pembayaran sudah lewat.'); }
+    if (balanceOf(db.txs, phone) + tx.amount > LIMITS.maxBalance) return fail('Saldo akan melebihi batas ' + rp(LIMITS.maxBalance) + '.');
+    tx.status = 'success'; tx.doneAt = now;
+    return ok({ tx });
+  }
+  function cancelDeposit(db, id, phone) {
+    const tx = findOwn(db, id, phone);
+    if (!tx) return fail('Isi saldo tidak ditemukan.');
+    if (tx.status !== 'pending') return fail('Isi saldo ini sudah ' + statusLabel(tx.status).toLowerCase() + '.');
+    tx.status = 'cancelled';
+    return ok({ tx });
+  }
+  function expireDeposits(db, now = Date.now()) {
+    let n = 0;
+    for (const t of db.txs) if (t.type === 'deposit' && t.status === 'pending' && now > t.meta.expiresAt) { t.status = 'expired'; n++; }
+    return n;
+  }
+  const pendingDeposits = (db, phone) => db.txs.filter((t) => t.type === 'deposit' && t.to === phone && t.status === 'pending').sort((a, b) => b.ts - a.ts);
+
+  /* ---------- Transfer ---------- */
+  function checkTransfer(db, from, toRaw, amount, note) {
+    if (!db.users[from]) return fail('Akun tidak ditemukan.');
+    const to = normPhone(toRaw);
+    if (!to) return fail('Nomor HP penerima tidak valid.', 'to');
+    if (to === from) return fail('Kamu tidak bisa transfer ke nomor sendiri.', 'to');
+    if (!db.users[to]) return fail('Nomor ini belum terdaftar di Kantong.', 'to');
+    if (!Number.isInteger(amount) || amount < LIMITS.minTransfer) return fail('Minimal transfer ' + rp(LIMITS.minTransfer) + '.', 'amount');
+    if (amount > LIMITS.maxTransfer) return fail('Maksimal ' + rp(LIMITS.maxTransfer) + ' sekali transfer.', 'amount');
+    const n = String(note || '').trim();
+    if (n.length > LIMITS.noteMax) return fail('Catatan maksimal ' + LIMITS.noteMax + ' karakter.', 'note');
+    if (balanceOf(db.txs, from) < amount) return fail('Saldo tidak cukup.', 'amount');
+    return ok({ to, amount, note: n, toUser: db.users[to] });
+  }
+  function transfer(db, from, toRaw, amount, note, now = Date.now()) {
+    const c = checkTransfer(db, from, toRaw, amount, note);
+    if (!c.ok) return c;
+    const tx = { id: newId(now), type: 'transfer', status: 'success', ts: now, doneAt: now, amount, fee: 0, from, to: c.to, meta: { note: c.note } };
+    db.txs.push(tx);
+    return ok({ tx });
+  }
+
+  /* ---------- QRIS (format EMV, simulasi) ---------- */
+  function crc16(str) {
+    let crc = 0xffff;
+    for (let i = 0; i < str.length; i++) {
+      crc ^= (str.charCodeAt(i) & 0xff) << 8;
+      for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xffff) : ((crc << 1) & 0xffff);
+    }
+    return crc.toString(16).toUpperCase().padStart(4, '0');
+  }
+  const tlv = (tag, value) => tag + pad2(value.length) + value;
+  const ascii = (s, max) => String(s || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9 .,&'-]/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, max).trim();
+
+  function buildQris({ ref, name, city, nmid, mcc, amount, kind, bill }) {
+    const dynamic = kind === 'dynamic' && amount > 0;
+    let s = tlv('00', '01') + tlv('01', dynamic ? '12' : '11');
+    s += tlv('26', tlv('00', QRIS_GUID) + tlv('01', ref) + tlv('02', nmid) + tlv('03', 'UMI'));
+    s += tlv('52', mcc || '5499') + tlv('53', '360');
+    if (dynamic) s += tlv('54', String(amount));
+    s += tlv('58', 'ID') + tlv('59', ascii(name, 25) || 'MERCHANT') + tlv('60', ascii(city, 15) || 'INDONESIA');
+    if (bill) s += tlv('62', tlv('01', ascii(bill, 25)));
+    s += '6304';
+    return s + crc16(s);
+  }
+  const merchantQris = (m) => buildQris(m);
+  const userQris = (user, amount) => buildQris({
+    ref: user.phone, name: user.name, city: 'INDONESIA', nmid: 'ID1026' + user.phone.slice(-9), mcc: '5499',
+    amount: amount || 0, kind: amount ? 'dynamic' : 'static',
+  });
+
+  function parseTLV(s) {
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+      if (i + 4 > s.length) return null;
+      const tag = s.slice(i, i + 2), ls = s.slice(i + 2, i + 4);
+      if (!/^\d{2}$/.test(tag) || !/^\d{2}$/.test(ls)) return null;
+      const len = parseInt(ls, 10), val = s.slice(i + 4, i + 4 + len);
+      if (val.length !== len) return null;
+      out.push([tag, val]);
+      i += 4 + len;
+    }
+    return out;
+  }
+
+  function parseQris(input) {
+    const raw = String(input == null ? '' : input).replace(/[\r\n\t]+/g, '').trim();
+    const bad = (code, error) => ({ ok: false, code, error });
+    if (!raw.startsWith('000201') || raw.length < 30) return bad('format', 'Kode ini bukan format QRIS.');
+    const top = parseTLV(raw);
+    if (!top || top[top.length - 1][0] !== '63' || top[top.length - 1][1].length !== 4) return bad('format', 'Kode ini bukan format QRIS.');
+    if (crc16(raw.slice(0, -4)) !== raw.slice(-4).toUpperCase()) return bad('crc', 'Kode QRIS rusak atau terpotong. Salin ulang kodenya.');
+    const f = {};
+    for (const [t, v] of top) if (!(t in f)) f[t] = v;
+    let tpl = null, foreign = false;
+    for (const [t, v] of top) {
+      if (+t < 26 || +t > 51) continue;
+      const sub = parseTLV(v);
+      if (!sub) continue;
+      const m = {};
+      for (const [st, sv] of sub) if (!(st in m)) m[st] = sv;
+      if (m['00'] === QRIS_GUID) { tpl = m; break; }
+      foreign = true;
+    }
+    if (!tpl) {
+      return bad('foreign', foreign
+        ? 'Kode QRIS ini valid, tetapi bukan dari merchant simulasi Kantong. Kantong tidak bisa membayar ke merchant sungguhan.'
+        : 'Kode ini bukan QRIS simulasi Kantong.');
+    }
+    if (f['53'] !== '360') return bad('currency', 'Mata uang kode ini bukan rupiah.');
+    if (f['58'] !== 'ID') return bad('country', 'Kode ini bukan untuk Indonesia.');
+    let amount = null;
+    if (f['54'] != null) {
+      if (!/^\d+(\.0{1,2})?$/.test(f['54'])) return bad('amount', 'Nominal di kode ini tidak valid.');
+      amount = parseInt(f['54'], 10);
+      if (!(amount > 0)) return bad('amount', 'Nominal di kode ini tidak valid.');
+    }
+    let bill = '';
+    if (f['62']) { const s62 = parseTLV(f['62']); const b = s62 && s62.find((x) => x[0] === '01'); if (b) bill = b[1]; }
+    if (!tpl['01']) return bad('format', 'Kode QRIS tidak memuat tujuan pembayaran.');
+    return {
+      ok: true, kind: f['01'] === '12' && amount ? 'dynamic' : 'static', ref: tpl['01'], nmid: tpl['02'] || '',
+      mcc: f['52'] || '', name: f['59'] || 'Merchant', city: f['60'] || '', amount, bill, raw,
+    };
+  }
+
+  function checkQris(db, from, qr, enteredAmount) {
+    if (!db.users[from]) return fail('Akun tidak ditemukan.');
+    const amount = qr.kind === 'dynamic' && qr.amount ? qr.amount : enteredAmount;
+    if (!Number.isInteger(amount) || amount < LIMITS.minQris) return fail('Minimal pembayaran ' + rp(LIMITS.minQris) + '.', 'amount');
+    if (amount > LIMITS.maxQris) return fail('Maksimal ' + rp(LIMITS.maxQris) + ' sekali bayar.', 'amount');
+    let to = null;
+    if (/^08\d{8,11}$/.test(qr.ref)) {
+      if (!db.users[qr.ref]) return fail('Penerima kode ini tidak ada di data Kantong browser ini.');
+      if (qr.ref === from) return fail('Kamu tidak bisa membayar ke QRIS milik sendiri.');
+      to = qr.ref;
+    } else if (!/^MERCH-/.test(qr.ref)) {
+      return fail('Merchant tidak dikenali.');
+    }
+    if (balanceOf(db.txs, from) < amount) return fail('Saldo tidak cukup.', 'amount');
+    if (to && balanceOf(db.txs, to) + amount > LIMITS.maxBalance) return fail('Saldo penerima akan melebihi ' + rp(LIMITS.maxBalance) + '. Pembayaran tidak bisa diproses.');
+    return ok({ amount, to });
+  }
+  function payQris(db, from, qr, enteredAmount, now = Date.now()) {
+    const c = checkQris(db, from, qr, enteredAmount);
+    if (!c.ok) return c;
+    const tx = {
+      id: newId(now), type: 'qris', status: 'success', ts: now, doneAt: now, amount: c.amount, fee: 0, from, to: c.to,
+      meta: { merchant: qr.name, city: qr.city, nmid: qr.nmid, mcc: qr.mcc, kind: qr.kind, bill: qr.bill || '', ref: qr.ref },
+    };
+    db.txs.push(tx);
+    return ok({ tx });
+  }
+
+  /* ---------- Akun demo ---------- */
+  const DEMO_A = '081234560001', DEMO_B = '081234560002';
+  async function seedDemo(db, now = Date.now()) {
+    const DAY = 86400000, HOUR = 3600000;
+    const hadA = !!db.users[DEMO_A], hadB = !!db.users[DEMO_B];
+    if (!hadA) db.users[DEMO_A] = await makeUser({ name: 'Rani Pratama', phone: DEMO_A, password: 'demo1234', pin: '123456', demo: true, createdAt: now - 12 * DAY });
+    if (!hadB) db.users[DEMO_B] = await makeUser({ name: 'Dimas Aditya', phone: DEMO_B, password: 'demo1234', pin: '123456', demo: true, createdAt: now - 12 * DAY });
+    if (!hadA && !hadB) {
+      const push = (type, ago, amount, from, to, meta, status = 'success') => {
+        const ts = now - ago;
+        const tx = { id: newId(ts), type, status, ts, amount, fee: 0, from, to, meta };
+        if (status === 'success') tx.doneAt = ts + 90000;
+        db.txs.push(tx);
+      };
+      push('deposit', 9 * DAY, 300000, null, DEMO_B, { method: 'va-mandiri', label: 'Mandiri Virtual Account', payCode: '8008' + DEMO_B.slice(1), payLabel: 'Nomor Virtual Account', expiresAt: now - 8 * DAY });
+      push('deposit', 8 * DAY, 500000, null, DEMO_A, { method: 'va-bca', label: 'BCA Virtual Account', payCode: '8014' + DEMO_A.slice(1), payLabel: 'Nomor Virtual Account', expiresAt: now - 7 * DAY });
+      push('deposit', 5 * DAY, 250000, null, DEMO_A, { method: 'store-indomaret', label: 'Indomaret', payCode: '482915067341', payLabel: 'Kode pembayaran', expiresAt: now - 4 * DAY });
+      push('transfer', 4 * DAY, 75000, DEMO_A, DEMO_B, { note: 'Patungan makan siang' });
+      push('qris', 3 * DAY, 32500, DEMO_A, null, { merchant: 'KOPI SENJA', city: 'JAKARTA SELATAN', nmid: 'ID1026000100011', mcc: '5814', kind: 'static', bill: '', ref: 'MERCH-KOPI01' });
+      push('transfer', 2 * DAY, 50000, DEMO_B, DEMO_A, { note: 'Ganti tiket konser' });
+      push('qris', 1 * DAY, 18000, DEMO_A, null, { merchant: 'WARUNG BU TINI', city: 'BANDUNG', nmid: 'ID1026000100022', mcc: '5812', kind: 'static', bill: '', ref: 'MERCH-WARUNG02' });
+      push('deposit', 2 * HOUR, 100000, null, DEMO_A, { method: 'va-bni', label: 'BNI Virtual Account', payCode: '8009' + DEMO_A.slice(1), payLabel: 'Nomor Virtual Account', expiresAt: now + 22 * HOUR }, 'pending');
+    }
+    return { a: DEMO_A, b: DEMO_B };
+  }
+
+  return {
+    LIMITS, METHODS, QRIS_GUID, DEMO_MERCHANTS, DEMO_A, DEMO_B, KIND,
+    rp, rpSigned, group, digits, parseAmount, spaced4, mccLabel,
+    fmtDate, fmtTime, fmtDateTime, dayKey, dayLabel, normPhone, fmtPhone, initials, tone,
+    sha256Hex, newId, crc16, weakPin,
+    emptyDB, balanceOf, userTxs, monthSummary, statusLabel, txView, matchTx, recentRecipients,
+    makeUser, register, login, verifyPin, changePin, changePassword, tryPin, tryLogin, lockLeft,
+    createDeposit, settleDeposit, cancelDeposit, expireDeposits, pendingDeposits,
+    checkTransfer, transfer,
+    buildQris, merchantQris, userQris, parseQris, checkQris, payQris,
+    seedDemo,
+  };
+})();
+</script>
+<script>
+/* ===== Kantong: fondasi aplikasi (bagian 1 dari 3) ===== */
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+class Raw { constructor(s) { this.s = s; } }
+const raw = (s) => new Raw(s);
+const val = (v) => (v instanceof Raw ? v.s : Array.isArray(v) ? v.map(val).join('') : v === false || v == null ? '' : esc(v));
+const html = (st, ...vs) => new Raw(st.reduce((o, s, i) => o + s + (i < vs.length ? val(vs[i]) : ''), ''));
+const put = (el, t) => { el.innerHTML = t instanceof Raw ? t.s : esc(t); };
+
+/* ---------- ikon ---------- */
+const P = {
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9.5a.5.5 0 0 0 .5.5H10v-6h4v6h4.5a.5.5 0 0 0 .5-.5V10"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  send: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+  down: '<path d="M17 7 7 17"/><path d="M16 17H7V8"/>',
+  qr: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM19.5 14v.01M14 20h2.5M19.5 17v3.5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+  eyeoff: '<path d="M4 4l16 16"/><path d="M6.5 7.3A16.5 16.5 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 3.2-.6M10.6 5.6c.4-.1.9-.1 1.4-.1 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4"/><path d="M9.9 10a2.8 2.8 0 0 0 4 4"/>',
+  copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  bank: '<path d="M3.5 9.5 12 4l8.5 5.5"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17"/>',
+  store: '<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  logout: '<path d="M14 4.5h4.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+  right: '<path d="m9.5 6 6 6-6 6"/>',
+  left: '<path d="m14.5 6-6 6 6 6"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>',
+  shield: '<path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.3 7 9 4.1-1.7 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  back: '<path d="M8.5 5.5h10A1.5 1.5 0 0 1 20 7v10a1.5 1.5 0 0 1-1.5 1.5h-10L3.5 12l5-6.5Z"/><path d="m12 9.5 4 4M16 9.5l-4 4"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+  scan: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/>',
+  alert: '<path d="M12 4.5 3.5 19h17L12 4.5Z"/><path d="M12 10v4M12 16.5v.01"/>',
+  reset: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9"/><path d="M19.5 4.5V9H15"/>',
+};
+const ic = (n, cls = '') => raw(`<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`);
+const logo = raw('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6.5A1.5 1.5 0 0 1 6.5 5h19A1.5 1.5 0 0 1 27 6.5V17c0 5.5-4.5 10-11 10S5 22.5 5 17V6.5Z" fill="currentColor"/><path d="M9 10h14" stroke="#F0A53A" stroke-width="1.8" stroke-dasharray="2.6 2.6" stroke-linecap="round"/></svg>');
+
+/* ---------- penyimpanan (cadangan memori bila browser menolak) ---------- */
+const KEY = 'kantong.v1', PKEY = 'kantong.prefs', SKEY = 'kantong.session';
+let memOnly = false, memDB = null, memPrefs = {}, memSess = null;
+try { localStorage.setItem('kantong.probe', '1'); localStorage.removeItem('kantong.probe'); } catch (e) { memOnly = true; }
+let db = null, me = null, ui = {}, cur = '', carry = null;
+const U = () => (me && db.users[me]) || null;
+
+function loadDB() {
+  if (memOnly) return memDB || (memDB = KC.emptyDB());
+  try {
+    const s = localStorage.getItem(KEY);
+    if (s) { const d = JSON.parse(s); if (d && d.v === 1 && d.users && Array.isArray(d.txs)) return d; }
+  } catch (e) { /* data rusak: mulai dari kosong */ }
+  return KC.emptyDB();
+}
+function saveDB() {
+  if (!memOnly) { try { localStorage.setItem(KEY, JSON.stringify(db)); return; } catch (e) { memOnly = true; } }
+  memDB = db; storageNote();
+}
+function mutate(fn) { if (!memOnly) db = loadDB(); const r = fn(db); saveDB(); return r; }
+const pref = (k, d) => { try { const o = JSON.parse(localStorage.getItem(PKEY) || '{}'); return k in o ? o[k] : d; } catch (e) { return k in memPrefs ? memPrefs[k] : d; } };
+const setPref = (k, v) => { memPrefs[k] = v; try { const o = JSON.parse(localStorage.getItem(PKEY) || '{}'); o[k] = v; localStorage.setItem(PKEY, JSON.stringify(o)); } catch (e) { /* abaikan */ } };
+const getSess = () => { try { return sessionStorage.getItem(SKEY) || memSess; } catch (e) { return memSess; } };
+const setSess = (p) => { memSess = p; try { if (p) sessionStorage.setItem(SKEY, p); else sessionStorage.removeItem(SKEY); } catch (e) { /* abaikan */ } };
+function storageNote() {
+  if (memOnly && !$('#mem-note')) {
+    const n = document.createElement('div');
+    n.id = 'mem-note'; n.className = 'note'; n.style.cssText = 'max-width:760px;margin:12px auto 0';
+    n.innerHTML = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P.alert + '</svg><span>Browser ini menolak penyimpanan. Data hanya bertahan selama halaman terbuka.</span>';
+    $('#app').prepend(n);
+  }
+}
+
+/* ---------- util tampilan ---------- */
+const firstName = (n) => String(n || '').split(' ')[0];
+const greeting = (d = new Date()) => { const h = d.getHours(); return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam'; };
+const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const avatar = (u, cls = '') => html`<span class="av t${KC.tone(u ? u.name : '')} ${cls}" aria-hidden="true">${KC.initials(u ? u.name : '?')}</span>`;
+function countdown(ms) {
+  if (ms <= 0) return '00:00:00';
+  const s = Math.floor(ms / 1000), p = (n) => String(n).padStart(2, '0');
+  return p(Math.floor(s / 3600)) + ':' + p(Math.floor((s % 3600) / 60)) + ':' + p(s % 60);
+}
+const waitFor = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3000);
+}
+async function copy(text, label, selSel) {
+  try { await navigator.clipboard.writeText(text); toast((label || 'Teks') + ' disalin'); }
+  catch (e) {
+    const el = selSel && $(selSel);
+    if (el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Belum bisa menyalin otomatis. Teks sudah dipilih, salin manual.'); }
+    else toast('Tidak bisa menyalin otomatis di browser ini.');
+  }
+}
+function setErr(sel, msg, fieldSel) {
+  const e = $(sel); if (e) e.textContent = msg || '';
+  $$('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+  if (msg && fieldSel) { const f = $(fieldSel); if (f) { f.setAttribute('aria-invalid', 'true'); f.focus(); } }
+}
+function fmtMoneyInput(el) {
+  const before = el.value.slice(0, el.selectionStart == null ? el.value.length : el.selectionStart);
+  const keep = before.replace(/\D/g, '').length;
+  const d = KC.digits(el.value).replace(/^0+(?=\d)/, '').slice(0, 9);
+  el.value = d ? KC.group(parseInt(d, 10)) : '';
+  let n = 0, i = 0;
+  for (; i < el.value.length && n < keep; i++) if (/\d/.test(el.value[i])) n++;
+  try { el.setSelectionRange(i, i); } catch (e) { /* tipe input tanpa seleksi */ }
+}
+
+/* ---------- kode QR (pustaka dimuat dari CDN; aman bila belum ada) ---------- */
+function qrSvg(text) {
+  if (typeof window.qrcode !== 'function') return null;
+  try {
+    const q = window.qrcode(0, 'M'); q.addData(String(text)); q.make();
+    const n = q.getModuleCount(); let d = '';
+    for (let r = 0; r < n; r++) {
+      let c = 0;
+      while (c < n) { if (q.isDark(r, c)) { const s = c; while (c < n && q.isDark(r, c)) c++; d += 'M' + s + ' ' + r + 'h' + (c - s) + 'v1h-' + (c - s) + 'z'; } else c++; }
+    }
+    return '<svg viewBox="-4 -4 ' + (n + 8) + ' ' + (n + 8) + '" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><path d="' + d + '"/></svg>';
+  } catch (e) { return null; }
+}
+function hydrateQR(root) {
+  const list = $$('[data-qr]', root || document);
+  if (root && root.matches && root.matches('[data-qr]')) list.unshift(root);
+  list.forEach((el) => {
+    if (el.dataset.done === el.dataset.qr) return;
+    const svg = qrSvg(el.dataset.qr);
+    if (svg) { el.innerHTML = svg; el.dataset.done = el.dataset.qr; }
+    else if (!el.firstChild) el.innerHTML = el.classList.contains('thumb') ? '' : '<p class="miss">Gambar QR belum termuat. Pakai kode teks di bawah.</p>';
+  });
+}
+let qrFallback = false;
+function loadQrFallback() {
+  if (qrFallback || typeof window.qrcode === 'function') return;
+  qrFallback = true;
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+  document.head.appendChild(s);
+}
+const qrTag = document.getElementById('lib-qr');
+if (qrTag) qrTag.addEventListener('error', loadQrFallback);
+(function pollQr(n) {
+  if (typeof window.qrcode === 'function') { hydrateQR(document); return; }
+  if (n === 12) loadQrFallback();
+  if (n < 60) setTimeout(() => pollQr(n + 1), 400);
+})(0);
+async function decodeQrFile(file) {
+  if (typeof window.jsQR !== 'function') throw new Error('lib');
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('img')); i.src = url; });
+    for (const max of [1024, 640, 1600]) {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d', { willReadFrequently: true });
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(img, 0, 0, w, h);
+      const r = window.jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'attemptBoth' });
+      if (r && r.data) return r.data;
+    }
+    return null;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- lembar (dialog) dan PIN ---------- */
+let sheetEl = null, sheetKey = null, sheetClose = null, lastFocus = null, sheetLocked = false;
+function openSheet(content, { label = 'Dialog', onClose, onKey } = {}) {
+  closeSheet(true);
+  lastFocus = document.activeElement;
+  const scrim = document.createElement('div'); scrim.className = 'scrim';
+  const sh = document.createElement('div'); sh.className = 'sheet'; sh.tabIndex = -1;
+  sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', label);
+  put(sh, content); scrim.appendChild(sh);
+  $('#sheet-root').appendChild(scrim);
+  document.body.style.overflow = 'hidden';
+  scrim.addEventListener('mousedown', (e) => { if (e.target === scrim && !sheetLocked) closeSheet(); });
+  sheetEl = sh; sheetKey = onKey || null; sheetClose = onClose || null; sheetLocked = false;
+  const f = $('[autofocus]', sh) || $('input:not([type=hidden]), textarea', sh); (f || sh).focus({ preventScroll: true });
+  hydrateQR(sh);
+  return sh;
+}
+function closeSheet(silent) {
+  if (!sheetEl) return;
+  const cb = sheetClose; const lf = lastFocus;
+  $('#sheet-root').innerHTML = ''; document.body.style.overflow = '';
+  sheetEl = null; sheetKey = null; sheetClose = null; sheetLocked = false;
+  if (cb) cb();
+  if (!silent && lf && lf.focus && document.contains(lf)) lf.focus({ preventScroll: true });
+}
+function pinSheet({ title, sub, verify }) {
+  return new Promise((resolve) => {
+    let pin = '', busy = false, done = false, timer = null;
+    const key = (n) => html`<button type="button" class="key" data-k="${n}">${n}</button>`;
+    const body = html`
+      <div class="sh-head"><h2 class="h2">${title}</h2><button type="button" class="x" data-act="sheet-close" aria-label="Tutup">${ic('x')}</button></div>
+      ${sub ? html`<p class="muted small">${sub}</p>` : ''}
+      <div class="pin-dots" id="pin-dots" role="img" aria-label="PIN, 0 dari 6 angka terisi"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="err center" id="pin-err" role="alert"></p>
+      <div class="keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(key)}<span class="key blank"></span>${key(0)}<button type="button" class="key" data-k="del" aria-label="Hapus angka terakhir">${ic('back')}</button></div>`;
+    const finish = (v) => { if (done) return; done = true; clearInterval(timer); closeSheet(true); resolve(v); };
+    const dots = () => { const el = $('#pin-dots'); $$('i', el).forEach((d, i) => d.classList.toggle('on', i < pin.length)); el.setAttribute('aria-label', 'PIN, ' + pin.length + ' dari 6 angka terisi'); };
+    const keys = (on) => $$('.key[data-k]', sheetEl).forEach((b) => { b.disabled = !on; });
+    const press = async (k) => {
+      if (busy || done) return;
+      if (k === 'del') { pin = pin.slice(0, -1); dots(); return; }
+      if (pin.length >= 6) return;
+      pin += k; dots(); setErr('#pin-err', '');
+      if (pin.length < 6) return;
+      busy = true; keys(false); sheetLocked = true;
+      const r = await verify(pin);
+      busy = false; sheetLocked = false;
+      if (done || !sheetEl) return;
+      if (r && r.ok) { finish(true); return; }
+      pin = ''; dots();
+      const dEl = $('#pin-dots'); dEl.classList.remove('shake'); void dEl.offsetWidth; dEl.classList.add('shake');
+      if (r && r.locked) {
+        const until = Date.now() + (r.wait || 60000);
+        const tick = () => {
+          const left = until - Date.now();
+          if (left <= 0) { clearInterval(timer); setErr('#pin-err', ''); keys(true); return; }
+          setErr('#pin-err', 'Terlalu banyak percobaan salah. Coba lagi dalam ' + Math.ceil(left / 1000) + ' detik.');
+        };
+        tick(); timer = setInterval(tick, 500);
+      } else { setErr('#pin-err', (r && r.error) || 'PIN salah.'); keys(true); }
+    };
+    openSheet(body, {
+      label: title,
+      onClose: () => { if (!done) { done = true; clearInterval(timer); resolve(false); } },
+      onKey: (e) => {
+        if (/^\d$/.test(e.key)) { press(e.key); return true; }
+        if (e.key === 'Backspace') { press('del'); return true; }
+        return false;
+      },
+    });
+    sheetEl.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b && !b.disabled) press(b.dataset.k); });
+  });
+}
+async function pinCheck(pin) {
+  const r = await KC.tryPin(db, me, pin);
+  const g = db.users[me] && db.users[me].guard;
+  mutate((d) => { if (d.users[me] && g) d.users[me].guard = g; });
+  return r;
+}
+
+/* ---------- registri aksi, rute, kerangka ---------- */
+const VIEWS = {}, ACT = {}, INP = {}, FORM = {};
+const PUBLIC = ['masuk', 'daftar'];
+const NAV = [['beranda', 'Beranda', 'home'], ['isi-saldo', 'Isi saldo', 'plus'], ['transfer', 'Transfer', 'send'], ['topup', 'Top up', 'bank'], ['riwayat', 'Riwayat', 'clock'], ['profil', 'Profil', 'user']];
+const TABS = ['beranda', 'isi-saldo', 'topup', 'transfer', 'profil'];
+
+function buildChrome() {
+  const u = U(); if (!u) return;
+  put($('#side'), html`
+    <a class="logo" href="#beranda">${logo}Kantong</a>
+    <nav aria-label="Menu utama"><ul class="nav">${NAV.map(([id, label, icon]) => html`<li><a href="#${id}" data-nav="${id}">${ic(icon)}${label}</a></li>`)}</ul></nav>
+    <div class="grow"></div>
+    <div class="me">${avatar(u)}<div class="grow"><div class="h3 clip">${u.name}</div><div class="small faint">${KC.fmtPhone(u.phone)}</div></div></div>
+    <button class="btn ghost" data-act="logout">${ic('logout')}Keluar</button>`);
+  put($('#top'), html`<a class="logo" href="#beranda">${logo}Kantong</a>`);
+  put($('#tabbar'), html`<ul>${TABS.map((id) => {
+    const [, label, icon] = NAV.find((n) => n[0] === id);
+    return id === 'topup'
+      ? html`<li><a class="tab mid" href="#topup" data-nav="topup"><span class="ring">${ic('bank')}</span>Top up</a></li>`
+      : html`<li><a class="tab" href="#${id}" data-nav="${id}">${ic(icon)}${label}</a></li>`;
+  })}</ul>`);
+}
+function markNav(name) {
+  $$('[data-nav]').forEach((a) => { if (a.dataset.nav === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function route() {
+  let name = location.hash.slice(1);
+  if (!VIEWS[name]) name = me ? 'beranda' : 'masuk';
+  if (!me && !PUBLIC.includes(name)) name = 'masuk';
+  if (me && PUBLIC.includes(name)) name = 'beranda';
+  if (location.hash.slice(1) !== name) { location.replace('#' + name); return; }
+  closeSheet(true);
+  show(name);
+}
+function show(name) {
+  const changed = name !== cur; cur = name;
+  if (changed) { ui = carry || {}; carry = null; }
+  const pub = PUBLIC.includes(name);
+  $('#auth').hidden = !pub; $('#shell').hidden = pub;
+  const root = pub ? $('#auth') : $('#view');
+  const v = VIEWS[name];
+  put(root, v.render());
+  if (!pub) markNav(name);
+  if (v.mount) v.mount(root);
+  hydrateQR(root);
+  if (changed) { window.scrollTo(0, 0); root.setAttribute('tabindex', '-1'); root.focus({ preventScroll: true }); }
+}
+const redraw = () => show(cur);
+const go = (name) => { if (location.hash.slice(1) === name) route(); else location.hash = name; };
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const fn = ACT[el.dataset.act];
+  if (fn) { e.preventDefault(); fn(el, e); }
+});
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.matches && el.matches('[data-money]')) fmtMoneyInput(el);
+  if (el.dataset && el.dataset.in && INP[el.dataset.in]) INP[el.dataset.in](el, e);
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('form[data-form]');
+  if (f && FORM[f.dataset.form]) { e.preventDefault(); FORM[f.dataset.form](f, e); }
+});
+document.addEventListener('keydown', (e) => {
+  if (!sheetEl) return;
+  if (e.key === 'Escape' && !sheetLocked) { closeSheet(); return; }
+  if (sheetKey && !e.metaKey && !e.ctrlKey && !e.altKey && sheetKey(e)) { e.preventDefault(); return; }
+  if (e.key === 'Tab') {
+    const f = $$('button:not(:disabled), [href], input, textarea, select, [tabindex]:not([tabindex="-1"])', sheetEl).filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === a || document.activeElement === sheetEl)) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  }
+});
+ACT['sheet-close'] = () => closeSheet();
+ACT.copy = (el) => copy(el.dataset.text, el.dataset.label, el.dataset.sel);
+ACT.back = () => history.length > 1 ? history.back() : go('beranda');
+ACT['toggle-pw'] = (el) => {
+  const i = $('#' + el.dataset.for), show = i.type === 'password';
+  i.type = show ? 'text' : 'password'; el.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'); put(el, ic(show ? 'eyeoff' : 'eye'));
+};
+
+/* ===== Kantong: akun, beranda, riwayat, profil (bagian 2 dari 3) ===== */
+let flash = '';
+INP.digits = (el) => { el.value = KC.digits(el.value).slice(0, 6); };
+
+function enter(phone, msg) {
+  me = phone; setSess(phone); lastAct = Date.now(); ui = {}; flash = '';
+  buildChrome();
+  if (location.hash.slice(1) === 'beranda') route(); else location.hash = 'beranda';
+  if (msg) toast(msg);
+}
+function leave(msg) {
+  me = null; setSess(null); ui = {}; flash = msg || '';
+  put($('#side'), ''); put($('#top'), ''); put($('#tabbar'), '');
+  closeSheet(true);
+  if (location.hash.slice(1) === 'masuk') route(); else location.hash = 'masuk';
+}
+async function seedDemoDB() {
+  const d = memOnly ? db : loadDB();
+  await KC.seedDemo(d); d.seeded = true; db = d; saveDB();
+}
+async function loginCheck(phone, pw) {
+  const r = await KC.tryLogin(db, phone, pw);
+  const u = db.users[KC.normPhone(phone)];
+  if (u && u.guard) { const g = u.guard, p = u.phone; mutate((d) => { if (d.users[p]) d.users[p].guard = g; }); }
+  return r;
+}
+
+/* ---------- masuk ---------- */
+const demoBox = () => {
+  const demos = [KC.DEMO_A, KC.DEMO_B].map((p) => db.users[p]).filter(Boolean);
+  return html`<p class="eyebrow">Coba tanpa daftar</p>
+    ${demos.length ? html`
+      <div class="stack s">${demos.map((u) => html`
+        <button type="button" class="acc" data-act="demo" data-phone="${u.phone}">${avatar(u)}
+          <span class="grow"><b class="clip" style="display:block">${u.name}</b><span class="small faint num">${KC.fmtPhone(u.phone)} · Saldo ${KC.rp(KC.balanceOf(db.txs, u.phone))}</span></span>${ic('right')}</button>`)}</div>
+      <p class="small muted">Akun demo memakai kata sandi <code class="mono">demo1234</code> dan PIN <code class="mono">123456</code>. Masuk di dua tab untuk mencoba transfer antar akun.</p>`
+    : html`<p class="small muted">Menyiapkan akun demo...</p>`}`;
+};
+VIEWS.masuk = {
+  render() {
+    const note = flash; flash = '';
+    return html`
+    <div class="auth">
+      <div class="bp">
+        <a class="logo" href="#masuk" style="font-size:26px">${logo}Kantong</a>
+        <h1 class="lead">Simpan, kirim, dan bayar dari satu kantong.</h1>
+        <ul class="feat">
+          <li><span class="ic">${ic('plus')}</span><span><b>Isi saldo</b> lewat DANA, GoPay, ShopeePay, bank, atau QRIS.</span></li>
+          <li><span class="ic">${ic('send')}</span><span><b>Transfer</b> ke nomor HP sesama pengguna, tanpa biaya.</span></li>
+          <li><span class="ic">${ic('send')}</span><span><b>Top up</b> DANA, GoPay, ShopeePay, bank, dan pulsa.</span></li>
+        </ul>
+        
+      </div>
+      <div class="stack l">
+        <form class="card stack" data-form="login" novalidate>
+          <h2 class="h2">Masuk ke Kantong</h2>
+          ${note ? html`<div class="note info">${ic('info')}<span>${note}</span></div>` : ''}
+          <div class="field"><label for="l-phone">Nomor HP</label><input id="l-phone" class="inp" inputmode="tel" autocomplete="username" placeholder="0812 3456 7890"></div>
+          <div class="field"><label for="l-pw">Kata sandi</label><div class="pw"><input id="l-pw" class="inp" type="password" autocomplete="current-password"><button type="button" class="x" data-act="toggle-pw" data-for="l-pw" aria-label="Tampilkan kata sandi">${ic('eye')}</button></div></div>
+          <p class="err" id="l-err" role="alert"></p>
+          <button class="btn block" type="submit">Masuk</button>
+          <p class="center small muted">Belum punya akun? <a href="#daftar">Daftar</a></p>
+        </form>
+        
+      </div>
+    </div>`;
+  },
+  mount() { const i = $('#l-phone'); if (i && window.innerWidth > 700) i.focus({ preventScroll: true }); },
+};
+FORM.login = async (f) => {
+  const phone = $('#l-phone').value, pw = $('#l-pw').value;
+  if (!KC.normPhone(phone)) return setErr('#l-err', 'Masukkan nomor HP yang valid. Contoh: 0812 3456 7890.', '#l-phone');
+  if (!pw) return setErr('#l-err', 'Masukkan kata sandi.', '#l-pw');
+  const btn = $('button[type=submit]', f); btn.disabled = true; setErr('#l-err', '');
+  const r = await loginCheck(phone, pw);
+  btn.disabled = false;
+  if (!r.ok) return setErr('#l-err', r.error, '#l-pw');
+  enter(r.user.phone, 'Halo, ' + firstName(r.user.name) + '. Selamat datang kembali.');
+};
+ACT.demo = async (el) => {
+  el.disabled = true;
+  const r = await loginCheck(el.dataset.phone, 'demo1234');
+  el.disabled = false;
+  if (!r.ok) return toast('Kata sandi akun demo sudah diubah. Masuk lewat formulir.');
+  enter(r.user.phone, 'Masuk sebagai ' + r.user.name + ' (akun demo)');
+};
+
+/* ---------- daftar ---------- */
+VIEWS.daftar = {
+  render() {
+    return html`
+    <div class="auth" style="max-width:520px">
+      <form class="card stack" data-form="register" novalidate>
+        <a class="logo" href="#masuk">${logo}Kantong</a>
+        <div><h1 class="h2">Buat akun Kantong</h1><p class="sub small">Gratis. Saldo awal Rp 0, isi saldo setelah masuk.</p></div>
+        <div class="field"><label for="r-name">Nama lengkap</label><input id="r-name" class="inp" autocomplete="name" maxlength="40" placeholder="Sesuai nama di KTP"></div>
+        <div class="field"><label for="r-phone">Nomor HP</label><input id="r-phone" class="inp" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890"><span class="hint">Nomor ini dipakai orang lain untuk mengirim uang ke kamu.</span></div>
+        <div class="field"><label for="r-pw">Kata sandi</label><div class="pw"><input id="r-pw" class="inp" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"><button type="button" class="x" data-act="toggle-pw" data-for="r-pw" aria-label="Tampilkan kata sandi">${ic('eye')}</button></div></div>
+        <div class="field"><label for="r-pin">PIN transaksi (6 angka)</label><input id="r-pin" class="inp mono" type="password" inputmode="numeric" maxlength="6" autocomplete="off" data-in="digits" placeholder="••••••"><span class="hint">Dipakai untuk mengonfirmasi transfer dan pembayaran.</span></div>
+        <div class="field"><label for="r-pin2">Ulangi PIN</label><input id="r-pin2" class="inp mono" type="password" inputmode="numeric" maxlength="6" autocomplete="off" data-in="digits" placeholder="••••••"></div>
+        <p class="err" id="r-err" role="alert"></p>
+        <button class="btn block" type="submit">Daftar</button>
+        <p class="center small muted">Sudah punya akun? <a href="#masuk">Masuk</a></p>
+      </form>
+    </div>`;
+  },
+  mount() { const i = $('#r-name'); if (i && window.innerWidth > 700) i.focus({ preventScroll: true }); },
+};
+FORM.register = async (f) => {
+  const g = (id) => $('#' + id).value;
+  const input = { name: g('r-name'), phone: g('r-phone'), password: g('r-pw'), pin: g('r-pin'), pin2: g('r-pin2') };
+  const btn = $('button[type=submit]', f); btn.disabled = true; setErr('#r-err', '');
+  const d = memOnly ? db : loadDB();
+  const r = await KC.register(d, input);
+  btn.disabled = false;
+  if (!r.ok) { const map = { name: 'r-name', phone: 'r-phone', password: 'r-pw', pin: 'r-pin', pin2: 'r-pin2' }; return setErr('#r-err', r.error, '#' + (map[r.field] || 'r-name')); }
+  const nu = r.user;
+  mutate((x) => { if (!x.users[nu.phone]) x.users[nu.phone] = nu; });
+  enter(nu.phone, 'Akun dibuat. Isi saldo untuk mulai memakai Kantong.');
+};
+
+/* ---------- baris transaksi (dipakai beranda dan riwayat) ---------- */
+const txIcon = (t, v) => (t.status === 'pending' ? 'warn' : t.status !== 'success' ? 'bad' : v.dir > 0 ? 'in' : v.icon === 'qr' ? 'qr' : '');
+const txRow = (t) => {
+  const v = KC.txView(t, me, db.users);
+  const when = t.status === 'success' ? (t.doneAt || t.ts) : t.ts;
+  const amtCls = t.status === 'success' ? (v.dir > 0 ? 'in' : '') : t.status === 'pending' ? 'wait' : 'dim';
+  return html`<button type="button" class="tx" data-act="tx-open" data-id="${t.id}">
+    <span class="ico ${txIcon(t, v)}">${ic(v.icon === 'in' ? 'down' : v.icon === 'out' ? 'send' : 'qr')}</span>
+    <span class="meta"><span class="t1 clip" style="display:block">${v.party}</span><span class="t2 clip" style="display:block">${v.typeLabel} · ${KC.fmtTime(when)}${t.status === 'success' ? '' : ' · ' + KC.statusLabel(t.status)}</span></span>
+    <span class="amt ${amtCls}">${KC.rpSigned(v.dir, t.amount)}</span></button>`;
+};
+
+/* ---------- beranda ---------- */
+VIEWS.beranda = {
+  render() {
+    const u = U(), bal = KC.balanceOf(db.txs, me), ms = KC.monthSummary(db.txs, me);
+    const hide = pref('hide', false), pend = KC.pendingDeposits(db, me), recent = KC.userTxs(db, me).slice(0, 6), now = new Date();
+    const mask = (s) => (hide ? 'Rp ••••' : s);
+    return html`
+    <div class="stack l">
+      <div><p class="eyebrow">${DAYS[now.getDay()]}, ${KC.fmtDate(now.getTime())}</p><h1 class="h1" style="margin-top:6px">${greeting(now)}, ${firstName(u.name)}</h1></div>
+      <div class="dash">
+        <div class="stack l">
+          <section class="pocket" aria-label="Saldo">
+            <div class="flex between"><span class="eyebrow">Saldo Kantong</span>
+              <button type="button" class="eye" data-act="toggle-bal" aria-label="${hide ? 'Tampilkan saldo' : 'Sembunyikan saldo'}">${ic(hide ? 'eyeoff' : 'eye')}</button></div>
+            <div class="bal" id="bal">${hide ? 'Rp ••••••' : KC.rp(bal)}</div>
+            <div class="mo"><span>Bulan ini</span><span>Masuk <b>${mask(KC.rp(ms.in))}</b></span><span>Keluar <b>${mask(KC.rp(ms.out))}</b></span></div>
+            <div class="mo" style="margin-top:6px">Saldo maksimal ${KC.rp(KC.LIMITS.maxBalance)}</div>
+          </section>
+          <nav class="qa" aria-label="Aksi cepat">
+            <a href="#isi-saldo"><span class="ic">${ic('plus')}</span>Isi saldo</a>
+            <a href="#transfer"><span class="ic">${ic('send')}</span>Transfer</a>
+            <a href="#topup"><span class="ic">${ic('bank')}</span>Top up</a>
+            <a href="#riwayat"><span class="ic">${ic('clock')}</span>Riwayat</a>
+          </nav>
+          ${pend.length ? html`
+          <section class="card stack s" aria-label="Menunggu pembayaran">
+            <div class="flex between"><h2 class="h3">Menunggu pembayaran</h2><span class="pill warn">${pend.length}</span></div>
+            ${pend.map((t) => html`<div class="flex" style="padding:6px 0">
+              <span class="ico warn">${ic(t.meta.method.startsWith('store') ? 'store' : 'bank')}</span>
+              <div class="grow"><div class="h3 num">${KC.rp(t.amount)}</div><div class="small faint clip">${t.meta.label} · sisa <span class="num" data-cd="${t.meta.expiresAt}">${countdown(t.meta.expiresAt - Date.now())}</span></div></div>
+              <button type="button" class="btn soft sm" data-act="dep-resume" data-id="${t.id}">Lanjutkan</button></div>`)}
+          </section>` : ''}
+        </div>
+        <section class="card" aria-label="Transaksi terakhir">
+          <div class="flex between" style="margin-bottom:6px"><h2 class="h2">Transaksi terakhir</h2>${recent.length ? html`<a href="#riwayat" class="small">Lihat semua</a>` : ''}</div>
+          ${recent.length ? html`<div>${recent.map(txRow)}</div>` : html`
+            <div class="empty"><p class="h3">Belum ada transaksi</p><p class="small">Isi saldo dulu, lalu transfer atau top up.</p><a class="btn sm" style="margin-top:14px" href="#isi-saldo">${ic('plus')}Isi saldo</a></div>`}
+        </section>
+      </div>
+    </div>`;
+  },
+};
+ACT['toggle-bal'] = () => { setPref('hide', !pref('hide', false)); redraw(); };
+
+/* ---------- detail transaksi ---------- */
+function receiptText(t) {
+  const v = KC.txView(t, me, db.users), m = t.meta || {}, other = t.from === me ? t.to : t.from;
+  const L = ['Bukti transaksi Kantong', 'Jenis: ' + v.typeLabel, 'Nominal: ' + KC.rp(t.amount)];
+  if (other && db.users[other]) L.push((v.dir > 0 ? 'Dari: ' : 'Ke: ') + db.users[other].name + ' (' + KC.fmtPhone(other) + ')');
+  else if (m.merchant) L.push('Merchant: ' + m.merchant + (m.city ? ', ' + m.city : ''));
+  if (m.label && t.type === 'deposit') L.push('Metode: ' + m.label);
+  if (t.type === 'wd') L.push('Tujuan: ' + m.label + ' ' + (m.bank || '') + ' ' + m.dest);
+  if (m.note) L.push('Catatan: ' + m.note);
+  L.push('Waktu: ' + KC.fmtDateTime(t.doneAt || t.ts), 'Status: ' + KC.statusLabel(t.status), 'ID: ' + t.id);
+  return L.join('\n');
+}
+function detailRows(t, v) {
+  const m = t.meta || {}, other = t.from === me ? t.to : t.from, R = [];
+  R.push(['Jenis', v.typeLabel], [t.status === 'success' ? 'Waktu' : 'Dibuat', KC.fmtDateTime(t.status === 'success' ? (t.doneAt || t.ts) : t.ts)]);
+  if (other && db.users[other]) R.push([v.dir > 0 ? 'Dari' : 'Ke', db.users[other].name], ['Nomor HP', KC.fmtPhone(other)]);
+  if (t.type === 'qris' && !other) { R.push(['Merchant', m.merchant], ['Kota', m.city], ['Kategori', KC.mccLabel(m.mcc)], ['NMID', m.nmid]); if (m.bill) R.push(['Nomor tagihan', m.bill]); }
+  if (t.type === 'deposit') {
+    R.push(['Metode', m.label]);
+    if (t.status === 'pending') R.push([m.payLabel, KC.spaced4(m.payCode)], ['Batas bayar', KC.fmtDateTime(m.expiresAt)]);
+  }
+  if (t.type === 'wd') R.push(['Tujuan', m.label + ' ' + (m.bank || '')], ['Nomor', m.dest]);
+  if (m.note) R.push(['Catatan', m.note]);
+  R.push(['Biaya', 'Gratis']);
+  return R;
+}
+ACT['tx-open'] = (el) => {
+  const t = db.txs.find((x) => x.id === el.dataset.id); if (!t) return;
+  const v = KC.txView(t, me, db.users);
+  const tone = t.status === 'success' ? 'pos' : t.status === 'pending' ? 'warn' : 'bad';
+  openSheet(html`
+    <div class="sh-head"><h2 class="h2">Detail transaksi</h2><button type="button" class="x" data-act="sheet-close" aria-label="Tutup">${ic('x')}</button></div>
+    <div class="stack">
+      <div class="center stack s"><span class="ico ${txIcon(t, v)}" style="margin:0 auto;width:52px;height:52px;border-radius:16px">${ic(v.icon === 'in' ? 'down' : v.icon === 'out' ? 'send' : 'qr')}</span>
+        <div class="big" style="font-size:30px">${KC.rpSigned(v.dir, t.amount)}</div><div><span class="pill ${tone}">${KC.statusLabel(t.status)}</span></div></div>
+      <dl class="receipt">${detailRows(t, v).map(([k, x]) => html`<div class="r"><dt>${k}</dt><dd>${x}</dd></div>`)}
+        <div class="r"><dt>ID transaksi</dt><dd class="mono" id="tx-id" style="font-size:13px">${t.id}</dd></div></dl>
+      ${t.type === 'deposit' && t.status === 'pending' ? html`<button type="button" class="btn block" data-act="dep-resume" data-id="${t.id}">Lanjutkan pembayaran</button>` : ''}
+      <button type="button" class="btn ghost block" data-act="copy" data-label="Bukti transaksi" data-text="${receiptText(t)}">${ic('copy')}Salin bukti</button>
+    </div>`, { label: 'Detail transaksi' });
+};
+
+/* ---------- riwayat ---------- */
+function histList() {
+  const h = ui.h;
+  const all = KC.userTxs(db, me).filter((t) => (h.type === 'all' || t.type === h.type) && KC.matchTx(t, me, db.users, h.q));
+  if (!all.length) {
+    const filtered = h.q || h.type !== 'all';
+    return html`<div class="empty"><p class="h3">${filtered ? 'Tidak ada yang cocok' : 'Belum ada transaksi'}</p><p class="small">${filtered ? 'Coba kata kunci atau jenis transaksi lain.' : 'Transaksi akan muncul di sini setelah kamu mengisi saldo.'}</p></div>`;
+  }
+  const out = []; let last = '';
+  for (const t of all.slice(0, h.limit)) {
+    const k = KC.dayKey(t.ts);
+    if (k !== last) { out.push(html`<div class="day">${KC.dayLabel(t.ts)}</div>`); last = k; }
+    out.push(txRow(t));
+  }
+  return html`<div>${out}</div>${all.length > h.limit ? html`<button type="button" class="btn ghost block" data-act="h-more" style="margin-top:14px">Tampilkan lebih banyak (${all.length - h.limit})</button>` : ''}`;
+}
+VIEWS.riwayat = {
+  render() {
+    ui.h = ui.h || { q: '', type: 'all', limit: 20 };
+    const ms = KC.monthSummary(db.txs, me);
+    return html`
+    <div class="stack l">
+      <h1 class="h1">Riwayat transaksi</h1>
+      <div class="sum"><div><span class="small muted">Masuk bulan ini</span><b style="color:var(--pos)">${KC.rp(ms.in)}</b></div><div><span class="small muted">Keluar bulan ini</span><b>${KC.rp(ms.out)}</b></div></div>
+      <section class="card stack">
+        <div class="field"><label for="h-q">Cari transaksi</label><input id="h-q" class="inp" type="search" data-in="h-q" autocomplete="off" placeholder="Nama, catatan, nominal, atau ID" value="${ui.h.q}"></div>
+        <div class="chips" role="group" aria-label="Jenis transaksi">${[['all', 'Semua'], ['deposit', 'Isi saldo'], ['transfer', 'Transfer'], ['wd', 'Top up']].map(([id, l]) => html`<button type="button" class="chip" data-act="h-type" data-type="${id}" aria-pressed="${ui.h.type === id ? 'true' : 'false'}">${l}</button>`)}</div>
+        <div id="h-list" aria-live="polite">${histList()}</div>
+      </section>
+    </div>`;
+  },
+};
+INP['h-q'] = (el) => { ui.h.q = el.value; put($('#h-list'), histList()); };
+ACT['h-type'] = (el) => { ui.h.type = el.dataset.type; ui.h.limit = 20; $$('[data-act="h-type"]').forEach((b) => b.setAttribute('aria-pressed', b === el ? 'true' : 'false')); put($('#h-list'), histList()); };
+ACT['h-more'] = () => { ui.h.limit += 20; put($('#h-list'), histList()); };
+
+/* ---------- profil ---------- */
+VIEWS.profil = {
+  render() {
+    const u = U(), L = KC.LIMITS;
+    return html`
+    <div class="stack l">
+      <h1 class="h1">Profil</h1>
+      <section class="card flex">${avatar(u, 'lg')}<div class="grow"><h2 class="h2 clip">${u.name}</h2><p class="muted num">${KC.fmtPhone(u.phone)}</p><p class="small faint">Anggota sejak ${KC.fmtDate(u.createdAt)}${u.demo ? ' · akun demo' : ''}</p></div></section>
+      <section class="card stack s"><h2 class="h3" style="margin-bottom:4px">Keamanan</h2>
+        <button type="button" class="rowbtn" data-act="chg-pin">${ic('lock')}Ubah PIN transaksi${ic('right')}</button>
+        <button type="button" class="rowbtn" data-act="chg-pw">${ic('shield')}Ubah kata sandi${ic('right')}</button>
+      </section>
+      <button type="button" class="btn ghost block" data-act="logout">${ic('logout')}Keluar</button>
+    </div>`;
+  },
+};
+ACT.logout = () => { leave(''); toast('Kamu sudah keluar'); };
+ACT['reset-ask'] = () => { ui.confirmReset = true; redraw(); };
+ACT['reset-no'] = () => { ui.confirmReset = false; redraw(); };
+ACT['reset-do'] = async () => {
+  try { localStorage.removeItem(KEY); localStorage.removeItem(PKEY); } catch (e) { /* abaikan */ }
+  memDB = null; db = KC.emptyDB(); setSess(null);
+  await seedDemoDB();
+  leave('Semua data sudah dihapus dan akun demo dibuat ulang.');
+};
+const sheetHead = (t) => html`<div class="sh-head"><h2 class="h2">${t}</h2><button type="button" class="x" data-act="sheet-close" aria-label="Tutup">${ic('x')}</button></div>`;
+ACT['chg-pin'] = () => openSheet(html`${sheetHead('Ubah PIN')}
+  <form class="stack" data-form="chg-pin" novalidate>
+    <div class="field"><label for="c-old">PIN lama</label><input id="c-old" class="inp mono" type="password" inputmode="numeric" maxlength="6" autocomplete="off" data-in="digits"></div>
+    <div class="field"><label for="c-new">PIN baru (6 angka)</label><input id="c-new" class="inp mono" type="password" inputmode="numeric" maxlength="6" autocomplete="off" data-in="digits"></div>
+    <div class="field"><label for="c-new2">Ulangi PIN baru</label><input id="c-new2" class="inp mono" type="password" inputmode="numeric" maxlength="6" autocomplete="off" data-in="digits"></div>
+    <p class="err" id="c-err" role="alert"></p><button class="btn block" type="submit">Simpan PIN baru</button>
+  </form>`, { label: 'Ubah PIN' });
+FORM['chg-pin'] = async (f) => {
+  const o = $('#c-old').value, n = $('#c-new').value, n2 = $('#c-new2').value;
+  if (n !== n2) return setErr('#c-err', 'Ulangi PIN baru tidak sama.', '#c-new2');
+  const btn = $('button[type=submit]', f); btn.disabled = true;
+  const d = memOnly ? db : loadDB(), r = await KC.changePin(d, me, o, n), uu = d.users[me];
+  btn.disabled = false;
+  if (uu) mutate((x) => { if (x.users[me]) x.users[me] = uu; });
+  if (!r.ok) return setErr('#c-err', r.error, r.field === 'old' ? '#c-old' : '#c-new');
+  closeSheet(); toast('PIN transaksi diubah');
+};
+ACT['chg-pw'] = () => openSheet(html`${sheetHead('Ubah kata sandi')}
+  <form class="stack" data-form="chg-pw" novalidate>
+    <div class="field"><label for="p-old">Kata sandi lama</label><input id="p-old" class="inp" type="password" autocomplete="current-password"></div>
+    <div class="field"><label for="p-new">Kata sandi baru</label><input id="p-new" class="inp" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"></div>
+    <p class="err" id="p-err" role="alert"></p><button class="btn block" type="submit">Simpan kata sandi</button>
+  </form>`, { label: 'Ubah kata sandi' });
+FORM['chg-pw'] = async (f) => {
+  const btn = $('button[type=submit]', f); btn.disabled = true;
+  const d = memOnly ? db : loadDB(), r = await KC.changePassword(d, me, $('#p-old').value, $('#p-new').value), uu = d.users[me];
+  btn.disabled = false;
+  if (uu && r.ok) mutate((x) => { if (x.users[me]) x.users[me] = uu; });
+  if (!r.ok) return setErr('#p-err', r.error, r.field === 'old' ? '#p-old' : '#p-new');
+  closeSheet(); toast('Kata sandi diubah');
+};
+
+/* ===== Kantong: isi saldo, transfer, QRIS, boot (bagian 3 dari 3) ===== */
+let lastAct = Date.now();
+const okMark = raw('<div class="okmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>');
+const row = (k, v) => html`<div class="r"><dt>${k}</dt><dd>${v}</dd></div>`;
+const pendRow = (t) => html`<div class="flex" style="padding:6px 0"><span class="ico warn">${ic(t.meta.method.startsWith('store') ? 'store' : 'bank')}</span>
+  <div class="grow"><div class="h3 num">${KC.rp(t.amount)}</div><div class="small faint clip">${t.meta.label} · sisa <span class="num" data-cd="${t.meta.expiresAt}">${countdown(t.meta.expiresAt - Date.now())}</span></div></div>
+  <button type="button" class="btn soft sm" data-act="dep-resume" data-id="${t.id}">Lanjutkan</button></div>`;
+
+/* ---------- isi saldo ---------- */
+const QUICK = [50000, 100000, 250000, 500000, 1000000];
+const shortRp = (n) => (n >= 1000000 ? n / 1000000 + ' jt' : n / 1000 + ' rb');
+function depForm(d) {
+  const groups = [...new Set(KC.METHODS.map((m) => m.group))], pend = KC.pendingDeposits(db, me), L = KC.LIMITS;
+  return html`
+  <div class="stack l">
+    <div><h1 class="h1">Isi saldo</h1><p class="sub">Saldo masuk begitu pembayaran terkonfirmasi.</p></div>
+    ${pend.length ? html`<section class="card stack s"><h2 class="h3">Belum dibayar</h2>${pend.map(pendRow)}</section>` : ''}
+    <form class="stack l" data-form="dep" novalidate>
+      <section class="card stack">
+        <div class="field"><label for="dep-amt">Nominal isi saldo</label>
+          <div class="money"><span class="cur">Rp</span><input id="dep-amt" class="inp" data-money inputmode="numeric" autocomplete="off" placeholder="0" value="${d.amount ? KC.group(d.amount) : ''}"></div>
+          <span class="hint">Minimal ${KC.rp(L.minDeposit)}, maksimal ${KC.rp(L.maxDeposit)} sekali isi.</span></div>
+        <div class="chips" role="group" aria-label="Nominal cepat">${QUICK.map((a) => html`<button type="button" class="chip" data-act="dep-quick" data-amt="${a}">${shortRp(a)}</button>`)}</div>
+      </section>
+      <section class="card stack"><h2 class="h3">Metode pembayaran</h2>
+        ${groups.map((g) => html`<div class="stack s"><p class="eyebrow">${g}</p><div class="opts two">${KC.METHODS.filter((m) => m.group === g).map((m) => html`
+          <label class="opt"><input type="radio" name="dep-m" value="${m.id}" ${d.method === m.id ? raw('checked') : ''}><span class="ico">${ic(m.kind === 'va' ? 'bank' : 'store')}</span>
+            <span class="grow"><b class="clip" style="display:block">${m.short}</b><span class="small faint">${m.kind === 'va' ? 'Konfirmasi manual' : ''}</span></span><span class="dot"></span></label>`)}</div></div>`)}
+      </section>
+      <p class="err" id="dep-err" role="alert"></p>
+      <button class="btn block" type="submit">Lanjutkan</button>
+    </form>
+  </div>`;
+}
+function depPay() {}
+function depDone(d) {
+  const t = db.txs.find((x) => x.id === d.id); if (!t) return depForm((ui.dep = { step: 'form', amount: 0, method: '' }));
+  return html`<div class="stack l"><section class="card stack center">${okMark}
+    <div><h1 class="h2">Saldo bertambah</h1><p class="sub">Isi saldo ${KC.rp(t.amount)} lewat ${t.meta.label} berhasil.</p></div>
+    <dl class="receipt" style="text-align:left">${row('Saldo sekarang', KC.rp(KC.balanceOf(db.txs, me)))}${row('Metode', t.meta.label)}${row('Waktu', KC.fmtDateTime(t.doneAt || t.ts))}${row('ID transaksi', raw('<span class="mono" style="font-size:13px">' + esc(t.id) + '</span>'))}</dl>
+    <div class="stack s"><a class="btn block" href="#beranda">Ke beranda</a><button type="button" class="btn ghost block" data-act="dep-new">Isi saldo lagi</button></div></section></div>`;
+}
+VIEWS['isi-saldo'] = {
+  render() {
+    const d = (ui.dep = ui.dep || { step: 'form', amount: 0, method: '' });
+    return d.step === 'pay' ? depPay(d) : d.step === 'done' ? depDone(d) : depForm(d);
+  },
+};
+ACT['dep-quick'] = (el) => { const i = $('#dep-amt'); i.value = KC.group(+el.dataset.amt); i.focus(); setErr('#dep-err', ''); };
+FORM.dep = () => {
+  const amount = KC.parseAmount($('#dep-amt').value), m = $('input[name="dep-m"]:checked'), method = m ? m.value : '';
+  Object.assign(ui.dep, { amount, method });
+  const r = mutate((d) => KC.createDeposit(d, me, amount, method));
+  if (!r.ok) return setErr('#dep-err', r.error, r.field === 'amount' ? '#dep-amt' : 'input[name="dep-m"]');
+  ui.dep = { step: 'pay', id: r.tx.id, amount, method };
+  window.scrollTo(0, 0); redraw();
+};
+ACT['dep-resume'] = (el) => {
+  const t = db.txs.find((x) => x.id === el.dataset.id); if (!t) return;
+  closeSheet(true);
+  const st = { dep: { step: 'pay', id: t.id, amount: t.amount, method: t.meta.method } };
+  if (cur === 'isi-saldo') { ui = st; window.scrollTo(0, 0); redraw(); } else { carry = st; go('isi-saldo'); }
+};
+ACT['dep-pay'] = () => {
+  const r = mutate((d) => KC.settleDeposit(d, ui.dep.id, me));
+  if (!r.ok) { toast(r.error); redraw(); return; }
+  ui.dep.step = 'done'; window.scrollTo(0, 0); redraw();
+};
+ACT['dep-cancel'] = () => {
+  const r = mutate((d) => KC.cancelDeposit(d, ui.dep.id, me));
+  toast(r.ok ? 'Isi saldo dibatalkan' : r.error);
+  ui.dep = { step: 'form', amount: 0, method: '' }; redraw();
+};
+ACT['dep-new'] = () => { ui.dep = { step: 'form', amount: 0, method: '' }; window.scrollTo(0, 0); redraw(); };
+
+/* ---------- transfer ---------- */
+function trForm(t) {
+  const rec = KC.recentRecipients(db, me, 6), bal = KC.balanceOf(db.txs, me);
+  return html`
+  <div class="stack l">
+    <div><h1 class="h1">Transfer</h1><p class="sub">Kirim saldo ke sesama pengguna Kantong. Tanpa biaya.</p></div>
+    <form class="stack l" data-form="tr" novalidate>
+      <section class="card stack">
+        <div class="field"><label for="tr-to">Nomor HP penerima</label><input id="tr-to" class="inp" data-in="tr-to" inputmode="tel" autocomplete="off" placeholder="0812 3456 7890" value="${t.to}"><div class="who" id="tr-who" aria-live="polite"></div></div>
+        ${rec.length ? html`<div><p class="lbl" style="margin-bottom:8px">Pilih dari daftar</p><div class="recent">${rec.map((u) => html`<button type="button" data-act="tr-pick" data-phone="${u.phone}">${avatar(u)}<span class="clip" style="max-width:68px">${firstName(u.name)}</span></button>`)}</div></div>` : ''}
+        <div class="field"><label for="tr-amt">Nominal</label><div class="money"><span class="cur">Rp</span><input id="tr-amt" class="inp" data-money inputmode="numeric" autocomplete="off" placeholder="0" value="${t.amount ? KC.group(t.amount) : ''}"></div><span class="hint">Saldo tersedia <b class="num">${KC.rp(bal)}</b></span></div>
+        <div class="field"><label for="tr-note">Catatan (opsional)</label><input id="tr-note" class="inp" data-in="tr-note" maxlength="60" autocomplete="off" placeholder="Contoh: patungan makan siang" value="${t.note}"><span class="hint right"><span id="tr-n">${t.note.length}</span>/60</span></div>
+      </section>
+      <p class="err" id="tr-err" role="alert"></p>
+      <button class="btn block" type="submit">Lanjutkan</button>
+    </form>
+  </div>`;
+}
+function trReview(t) {
+  const r = db.users[t.to], bal = KC.balanceOf(db.txs, me);
+  return html`
+  <div class="stack l">
+    <div class="vh" style="margin:0"><button type="button" class="x" data-act="tr-edit" aria-label="Kembali">${ic('left')}</button><h1 class="h2">Periksa dulu</h1></div>
+    <section class="card stack">
+      <div class="flex">${avatar(r, 'lg')}<div class="grow"><p class="eyebrow">Penerima</p><h2 class="h2 clip">${r.name}</h2><p class="muted num">${KC.fmtPhone(r.phone)}</p></div></div>
+      <dl class="receipt">${row('Nominal', KC.rp(t.amount))}${row('Biaya', 'Gratis')}${t.note ? row('Catatan', t.note) : ''}${row('Total', raw('<span style="font-size:17px">' + esc(KC.rp(t.amount)) + '</span>'))}</dl>
+      <p class="small muted">Saldo setelah transfer: <b class="num">${KC.rp(bal - t.amount)}</b></p>
+    </section>
+    <button type="button" class="btn block" data-act="tr-confirm">${ic('lock')}Konfirmasi dengan PIN</button>
+  </div>`;
+}
+function trDone(t) {
+  const x = db.txs.find((y) => y.id === t.tx), r = x && db.users[x.to];
+  if (!x || !r) return trForm((ui.tr = { step: 'form', to: '', amount: 0, note: '' }));
+  return html`<div class="stack l"><section class="card stack center">${okMark}
+    <div><h1 class="h2">Transfer berhasil</h1><p class="sub">${KC.rp(x.amount)} terkirim ke ${r.name}.</p></div>
+    <dl class="receipt" style="text-align:left">${row('Penerima', r.name)}${row('Nomor HP', KC.fmtPhone(r.phone))}${row('Nominal', KC.rp(x.amount))}${x.meta.note ? row('Catatan', x.meta.note) : ''}${row('Waktu', KC.fmtDateTime(x.doneAt))}${row('ID transaksi', raw('<span class="mono" style="font-size:13px">' + esc(x.id) + '</span>'))}${row('Saldo sekarang', KC.rp(KC.balanceOf(db.txs, me)))}</dl>
+    <div class="stack s"><a class="btn block" href="#beranda">Selesai</a><button type="button" class="btn ghost block" data-act="tr-again">Transfer lagi</button>
+      <button type="button" class="btn ghost block" data-act="copy" data-label="Bukti transfer" data-text="${receiptText(x)}">${ic('copy')}Salin bukti</button></div></section></div>`;
+}
+VIEWS.transfer = {
+  render() {
+    const t = (ui.tr = ui.tr || { step: 'form', to: '', amount: 0, note: '' });
+    return t.step === 'review' ? trReview(t) : t.step === 'done' ? trDone(t) : trForm(t);
+  },
+  mount() { if (ui.tr.step === 'form' && ui.tr.to) INP['tr-to']($('#tr-to')); },
+};
+INP['tr-to'] = (el) => {
+  const w = $('#tr-who'); if (!w) return;
+  const v = el.value.trim(), p = KC.normPhone(v);
+  w.className = 'who'; w.textContent = '';
+  if (!v) return;
+  if (!p) { if (KC.digits(v).length >= 10) { w.classList.add('no'); w.textContent = 'Nomor HP tidak valid.'; } return; }
+  if (p === me) { w.classList.add('warn'); w.textContent = 'Ini nomor kamu sendiri.'; }
+  else if (db.users[p]) { w.classList.add('ok'); w.textContent = 'Penerima: ' + db.users[p].name; }
+  else { w.classList.add('no'); w.textContent = 'Nomor ini belum terdaftar di Kantong.'; }
+};
+INP['tr-note'] = (el) => { $('#tr-n').textContent = el.value.length; };
+ACT['tr-pick'] = (el) => { const i = $('#tr-to'); i.value = KC.fmtPhone(el.dataset.phone); INP['tr-to'](i); $('#tr-amt').focus(); };
+FORM.tr = () => {
+  const to = $('#tr-to').value, amount = KC.parseAmount($('#tr-amt').value), note = $('#tr-note').value;
+  Object.assign(ui.tr, { to, amount, note });
+  const c = KC.checkTransfer(db, me, to, amount, note);
+  if (!c.ok) return setErr('#tr-err', c.error, '#tr-' + ({ to: 'to', amount: 'amt', note: 'note' }[c.field] || 'to'));
+  ui.tr = { step: 'review', to: c.to, amount: c.amount, note: c.note }; window.scrollTo(0, 0); redraw();
+};
+ACT['tr-edit'] = () => { const t = ui.tr; ui.tr = { step: 'form', to: KC.fmtPhone(t.to), amount: t.amount, note: t.note }; redraw(); };
+ACT['tr-again'] = () => { ui.tr = { step: 'form', to: '', amount: 0, note: '' }; window.scrollTo(0, 0); redraw(); };
+ACT['tr-confirm'] = async () => {
+  const t = ui.tr;
+  const ok = await pinSheet({ title: 'Masukkan PIN', sub: 'Transfer ' + KC.rp(t.amount) + ' ke ' + db.users[t.to].name, verify: pinCheck });
+  if (!ok) return;
+  const r = mutate((d) => KC.transfer(d, me, t.to, t.amount, t.note));
+  if (!r.ok) { toast(r.error); ui.tr = { step: 'form', to: KC.fmtPhone(t.to), amount: t.amount, note: t.note }; redraw(); return; }
+  ui.tr = { step: 'done', tx: r.tx.id }; window.scrollTo(0, 0); redraw();
+};
+
+/* ---------- QRIS ---------- */
+function qPick() {
+  return html`
+  <section class="card stack">
+    <div><h2 class="h2">Bayar dengan QRIS</h2><p class="sub small">Kamera tidak bisa dipakai di halaman ini. Tempel kode QRIS atau unggah gambar QR-nya.</p></div>
+    <div class="field"><label for="q-code">Kode QRIS</label><textarea id="q-code" class="inp" rows="3" spellcheck="false" autocomplete="off" placeholder="000201010211..."></textarea></div>
+    <p class="err" id="q-err" role="alert"></p>
+    <div class="flex wrap"><button type="button" class="btn grow" data-act="q-read">Baca kode</button><button type="button" class="btn ghost grow" data-act="q-upload">${ic('image')}Unggah gambar QR</button></div>
+    <input type="file" id="q-file" accept="image/*" hidden>
+  </section>
+  <section class="card stack s"><div><h2 class="h3">Merchant simulasi</h2><p class="small muted">Pilih salah satu untuk meniru memindai kodenya.</p></div>
+    <div>${KC.DEMO_MERCHANTS.map((m, i) => html`<div class="mcard"><div class="thumb" data-qr="${KC.merchantQris(m)}"></div>
+      <div class="grow"><div class="h3 clip">${m.name}</div><div class="small faint clip">${m.city} · ${m.kind === 'dynamic' ? 'Tagihan ' + KC.rp(m.amount) : 'Isi nominal sendiri'}</div></div>
+      <button type="button" class="btn soft sm" data-act="q-demo" data-i="${i}">${ic('scan')}Pindai</button></div>`)}</div></section>`;
+}
+function qConfirm(q) {
+  const p = q.qr, bal = KC.balanceOf(db.txs, me), isUser = /^08\d{8,11}$/.test(p.ref), tgt = isUser ? db.users[p.ref] : null, dyn = p.kind === 'dynamic' && p.amount;
+  return html`
+  <div class="vh" style="margin:0"><button type="button" class="x" data-act="q-reset" aria-label="Ganti kode">${ic('left')}</button><h2 class="h2">Periksa pembayaran</h2></div>
+  <section class="card stack">
+    <div class="flex">${tgt ? avatar(tgt, 'lg') : html`<span class="ico qr" style="width:60px;height:60px;border-radius:18px">${ic('store')}</span>`}
+      <div class="grow"><h2 class="h2 clip">${p.name}</h2><p class="small muted clip">${[p.city, tgt ? 'Pengguna Kantong' : KC.mccLabel(p.mcc)].filter(Boolean).join(' · ')}</p></div><span class="pill">${dyn ? 'Dinamis' : 'Statis'}</span></div>
+    <dl class="receipt">${p.nmid ? row('NMID', p.nmid) : ''}${p.bill ? row('Nomor tagihan', p.bill) : ''}${row('Sumber dana', 'Saldo Kantong · ' + KC.rp(bal))}</dl>
+    ${dyn ? html`<div class="center"><p class="small muted">Total pembayaran</p><p class="big">${KC.rp(p.amount)}</p></div>`
+      : html`<div class="field"><label for="q-amt">Nominal pembayaran</label><div class="money"><span class="cur">Rp</span><input id="q-amt" class="inp" data-money inputmode="numeric" autocomplete="off" placeholder="0" value="${q.amount ? KC.group(q.amount) : ''}"></div><span class="hint">Kode ini tidak memuat nominal. Isi sesuai tagihan.</span></div>`}
+    <p class="err" id="q-err" role="alert"></p>
+    <button type="button" class="btn block" data-act="q-pay">${ic('lock')}Bayar dengan PIN</button>
+  </section>`;
+}
+function qDone(q) {
+  const x = db.txs.find((y) => y.id === q.tx); if (!x) return qPick();
+  const m = x.meta, to = x.to && db.users[x.to];
+  return html`<section class="card stack center">${okMark}
+    <div><h1 class="h2">Pembayaran berhasil</h1><p class="sub">${KC.rp(x.amount)} dibayar ke ${to ? to.name : m.merchant}.</p></div>
+    <dl class="receipt" style="text-align:left">${row(to ? 'Penerima' : 'Merchant', to ? to.name : m.merchant)}${!to && m.city ? row('Kota', m.city) : ''}${m.bill ? row('Nomor tagihan', m.bill) : ''}${row('Nominal', KC.rp(x.amount))}${row('Waktu', KC.fmtDateTime(x.doneAt))}${row('ID transaksi', raw('<span class="mono" style="font-size:13px">' + esc(x.id) + '</span>'))}${row('Saldo sekarang', KC.rp(KC.balanceOf(db.txs, me)))}</dl>
+    <div class="stack s"><a class="btn block" href="#beranda">Selesai</a><button type="button" class="btn ghost block" data-act="q-reset">Bayar lagi</button>
+      <button type="button" class="btn ghost block" data-act="copy" data-label="Bukti pembayaran" data-text="${receiptText(x)}">${ic('copy')}Salin bukti</button></div></section>`;
+}
+function qReceive(q) {
+  const u = U(), code = KC.userQris(u, q.rx || 0);
+  return html`
+  <section class="card stack center">
+    <div><h2 class="h2">Terima pembayaran</h2><p class="sub small">Tunjukkan kode ini ke pembayar. Mereka bisa menempelkan kodenya atau mengunggah gambarnya.</p></div>
+    <div class="qrbox" id="q-box" data-qr="${code}"></div>
+    <div><p class="h3 clip">${u.name.toUpperCase()}</p><p class="small muted num" id="q-cap">${KC.fmtPhone(u.phone)} · ${q.rx ? 'QRIS dinamis ' + KC.rp(q.rx) : 'QRIS statis'}</p></div>
+    <div class="field" style="text-align:left"><label for="q-rx">Nominal (opsional)</label><div class="money"><span class="cur">Rp</span><input id="q-rx" class="inp" data-money data-in="q-rx" inputmode="numeric" autocomplete="off" placeholder="0" value="${q.rx ? KC.group(q.rx) : ''}"></div><span class="hint" id="q-rx-h">Kosongkan agar pembayar mengisi nominal sendiri.</span></div>
+    <div class="codebox" id="q-text">${code}</div>
+    <button type="button" class="btn soft" id="q-copy" data-act="copy" data-label="Kode QRIS" data-text="${code}" data-sel="#q-text">${ic('copy')}Salin kode QRIS</button>
+  </section>`;
+}
+VIEWS.qris = {
+  render() {
+    const q = (ui.q = ui.q || { tab: 'bayar', step: 'pick', qr: null, amount: 0, rx: 0 });
+    return html`
+    <div class="stack l">
+      <div class="flex between wrap"><h1 class="h1">QRIS</h1>
+        <div class="seg" role="tablist" aria-label="Mode QRIS">${[['bayar', 'Bayar'], ['terima', 'Terima']].map(([id, l]) => html`<button type="button" role="tab" data-act="q-tab" data-tab="${id}" aria-selected="${q.tab === id ? 'true' : 'false'}">${l}</button>`)}</div></div>
+      ${q.tab === 'terima' ? qReceive(q) : q.step === 'confirm' ? qConfirm(q) : q.step === 'done' ? qDone(q) : qPick()}
+    </div>`;
+  },
+};
+function loadQr(code) {
+  const p = KC.parseQris(code);
+  if (p.ok) { ui.q.qr = p; ui.q.step = 'confirm'; ui.q.amount = 0; window.scrollTo(0, 0); redraw(); }
+  return p;
+}
+ACT['q-tab'] = (el) => { ui.q.tab = el.dataset.tab; if (ui.q.step === 'done') ui.q.step = 'pick'; redraw(); };
+ACT['q-reset'] = () => { ui.q = { tab: 'bayar', step: 'pick', qr: null, amount: 0, rx: ui.q.rx || 0 }; window.scrollTo(0, 0); redraw(); };
+ACT['q-read'] = () => {
+  const v = $('#q-code').value;
+  if (!v.trim()) return setErr('#q-err', 'Tempel kode QRIS dulu, atau unggah gambar QR.', '#q-code');
+  const r = loadQr(v); if (!r.ok) setErr('#q-err', r.error, '#q-code');
+};
+ACT['q-demo'] = (el) => { loadQr(KC.merchantQris(KC.DEMO_MERCHANTS[+el.dataset.i])); };
+ACT['q-upload'] = () => $('#q-file').click();
+document.addEventListener('change', async (e) => {
+  const el = e.target;
+  if (el.id !== 'q-file' || !el.files || !el.files[0]) return;
+  const f = el.files[0]; el.value = ''; setErr('#q-err', '');
+  if (f.size > 12 * 1024 * 1024) return setErr('#q-err', 'Gambar terlalu besar. Maksimal 12 MB.');
+  try {
+    const data = await decodeQrFile(f);
+    if (!data) return setErr('#q-err', 'Kode QR tidak terbaca di gambar ini. Coba gambar yang lebih jelas, atau tempel kodenya.');
+    const box = $('#q-code'); if (box) box.value = data;
+    const r = loadQr(data); if (!r.ok) setErr('#q-err', r.error);
+  } catch (err) { setErr('#q-err', err && err.message === 'lib' ? 'Pembaca QR belum termuat. Coba lagi sebentar lagi, atau tempel kodenya.' : 'Gambar ini tidak bisa dibuka.'); }
+});
+ACT['q-pay'] = async () => {
+  const q = ui.q, p = q.qr, dyn = p.kind === 'dynamic' && p.amount;
+  const amount = dyn ? p.amount : KC.parseAmount($('#q-amt').value);
+  q.amount = amount;
+  const c = KC.checkQris(db, me, p, amount);
+  if (!c.ok) return setErr('#q-err', c.error, c.field === 'amount' && !dyn ? '#q-amt' : null);
+  const ok = await pinSheet({ title: 'Masukkan PIN', sub: 'Bayar ' + KC.rp(c.amount) + ' ke ' + p.name, verify: pinCheck });
+  if (!ok) return;
+  const r = mutate((d) => KC.payQris(d, me, p, amount));
+  if (!r.ok) { toast(r.error); redraw(); return; }
+  ui.q = { tab: 'bayar', step: 'done', tx: r.tx.id, rx: q.rx || 0 }; window.scrollTo(0, 0); redraw();
+};
+INP['q-rx'] = (el) => {
+  const n = KC.parseAmount(el.value), L = KC.LIMITS, valid = n === 0 || (n >= L.minQris && n <= L.maxQris);
+  ui.q.rx = valid ? n : 0;
+  $('#q-rx-h').textContent = valid ? 'Kosongkan agar pembayar mengisi nominal sendiri.' : 'Nominal harus antara ' + KC.rp(L.minQris) + ' dan ' + KC.rp(L.maxQris) + '.';
+  const code = KC.userQris(U(), ui.q.rx), box = $('#q-box');
+  box.dataset.qr = code; box.dataset.done = ''; hydrateQR(box);
+  $('#q-text').textContent = code; $('#q-copy').dataset.text = code;
+  $('#q-cap').textContent = KC.fmtPhone(me) + ' · ' + (ui.q.rx ? 'QRIS dinamis ' + KC.rp(ui.q.rx) : 'QRIS statis');
+};
+
+/* ---------- pemeliharaan dan boot ---------- */
+['pointerdown', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true }));
+function refreshPassive() {
+  if (!me || sheetEl) return;
+  if (cur === 'beranda') redraw();
+  else if (cur === 'riwayat' && ui.h && document.activeElement !== $('#h-q')) put($('#h-list'), histList());
+  else if (cur === 'isi-saldo' && ui.dep && ui.dep.step === 'pay') redraw();
+}
+function housekeeping() {
+  if (!db) return;
+  if (me && Date.now() - lastAct > 5 * 60 * 1000) { leave('Sesi berakhir karena tidak aktif. Masuk lagi untuk melanjutkan.'); return; }
+  const d = memOnly ? db : loadDB();
+  if (KC.expireDeposits(d)) { db = d; saveDB(); refreshPassive(); }
+}
+function tick() {
+  $$('[data-cd]').forEach((el) => {
+    const left = +el.dataset.cd - Date.now();
+    el.textContent = countdown(left);
+    if (left <= 0 && !el.dataset.exp) { el.dataset.exp = '1'; housekeeping(); }
+  });
+}
+async function boot() {
+  db = loadDB(); storageNote();
+  me = getSess(); if (me && !db.users[me]) { me = null; setSess(null); }
+  if (KC.expireDeposits(db)) saveDB();
+  if (me) buildChrome();
+  window.addEventListener('hashchange', route);
+  route();
+  if (!db.seeded) { await seedDemoDB(); if (cur === 'masuk') { const b = $('#demo-box'); if (b) put(b, demoBox()); } }
+  setInterval(tick, 1000); setInterval(housekeeping, 30000);
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY) return;
+    db = loadDB();
+    if (me && !db.users[me]) { leave('Data dihapus di tab lain. Masuk lagi untuk melanjutkan.'); return; }
+    refreshPassive();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (!memOnly) db = loadDB(); housekeeping(); refreshPassive(); } });
+}
+/* ===== Firebase ===== */
+firebase.initializeApp({apiKey:"AIzaSyDidg9G8GYie0Ng_7StRSfSJy9o9Q9wef8",authDomain:"wallet-4f0a3.firebaseapp.com",databaseURL:"https://wallet-4f0a3-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"wallet-4f0a3",appId:"1:424260015719:web:068f1bdf47e154e730e6c2"});
+const au = firebase.auth(), rt = firebase.database(), SV = firebase.database.ServerValue;
+au.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+const mail = (p) => p + '@kantong.app', ref = (p) => rt.ref(p);
+let offs = [], store = {}, isAdmin = false;
+db = KC.emptyDB(); db.seeded = true;
+loadDB = () => db; saveDB = () => {}; mutate = (fn) => fn(db);
+Object.assign(KC.LIMITS, { minDeposit: 5000, maxDeposit: 5e6, maxTransfer: 5e6, maxBalance: 5e6, depositTtl: 7 * 864e5 });
+const M = (id, label, no, min) => ({ id, label, short: label, no, min, group: 'Transfer manual', kind: 'va' });
+KC.METHODS.splice(0, 99, M('dana','DANA','089603266259',5000), M('shopeepay','ShopeePay','08993360673',5000), M('gopay','GoPay','08993360673',10000), M('seabank','SeaBank / bank lain','901658360604',50000), M('qris','QRIS Radiths Store','',5000));
+
+async function getUser(p) {
+  if (p && !db.users[p]) { const u = (await ref('users/' + p).get()).val(); if (u) db.users[p] = { phone: p, ...u }; }
+  return db.users[p];
+}
+async function start(p, msg) {
+  const uid = au.currentUser.uid;
+  if (!(await getUser(p))) return au.signOut();
+  db.users[p].pin = (await ref('priv/' + uid + '/pin').get()).val();
+  isAdmin = (await ref('admin/' + uid).get()).val() === true;
+  const parts = {};
+  for (const [node, key] of [['tx','fu'], ['tx','tu'], ['deposit','tu'], ['wd','fu']]) {
+    const q = ref(node).orderByChild(key).equalTo(uid), k = node + key;
+    let first = true;
+    const h = q.on('value', async (s) => {
+      const map = {}, old = parts[k] || {}, quiet = first; first = false;
+      for (const [id, t] of Object.entries(s.val() || {})) map[id] = { ...t, id, fee: 0, from: t.from || null, doneAt: t.doneAt || t.ts, meta: { note: t.note || '', method: t.method || '', label: t.label || '', dest: t.dest || '', bank: t.bank || '', expiresAt: t.ts + KC.LIMITS.depositTtl } };
+      parts[k] = map;
+      for (const t of Object.values(map)) { await getUser(t.from); await getUser(t.to); }
+      db.txs = Object.values(Object.assign({}, ...Object.values(parts))); refreshPassive();
+      if (!quiet) for (const t of Object.values(map)) notify(old[t.id], t);
+    });
+    offs.push(() => q.off('value', h));
+  }
+  $('#adm').hidden = !isAdmin;
+  enter(p, msg);
+}
+const leave0 = leave;
+leave = (msg) => { offs.forEach((f) => f()); offs = []; au.signOut(); db.users = {}; db.txs = []; $('#adm').hidden = true; isAdmin = false; leave0(msg); };
+
+FORM.login = async () => {
+  const p = KC.normPhone($('#l-phone').value);
+  if (!p) return setErr('#l-err', 'Nomor HP tidak valid.', '#l-phone');
+  try { await au.signInWithEmailAndPassword(mail(p), $('#l-pw').value); await start(p, 'Selamat datang kembali'); }
+  catch (e) { setErr('#l-err', 'Gagal masuk. Cek nomor, kata sandi, dan koneksi.', '#l-pw'); }
+};
+FORM.register = async () => {
+  const g = (i) => $('#r-' + i).value;
+  const r = await KC.register({ users: {}, txs: [] }, { name: g('name'), phone: g('phone'), password: g('pw'), pin: g('pin'), pin2: g('pin2') });
+  if (!r.ok) return setErr('#r-err', r.error);
+  const { phone, name, pin } = r.user;
+  try {
+    const c = await au.createUserWithEmailAndPassword(mail(phone), g('pw'));
+    await ref('priv/' + c.user.uid + '/pin').set(pin);
+    await ref('users/' + phone).set({ uid: c.user.uid, name, createdAt: SV.TIMESTAMP });
+    await start(phone); setTimeout(() => pop('ok', 'Akun dibuat', 'Isi saldo untuk mulai bertransaksi.'), 200);
+  } catch (e) { setErr('#r-err', e.code === 'auth/email-already-in-use' ? 'Nomor ini sudah terdaftar.' : 'Gagal daftar: ' + e.message); }
+};
+const pinForm = FORM['chg-pin'];
+FORM['chg-pin'] = async (f) => { await pinForm(f); if (sheetEl) return; await ref('priv/' + au.currentUser.uid + '/pin').set(db.users[me].pin); pop('ok', 'Berhasil', 'PIN diubah.'); };
+FORM['chg-pw'] = async () => {
+  if ($('#p-new').value.length < 8) return setErr('#p-err', 'Minimal 8 karakter.');
+  try { await au.currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(mail(me), $('#p-old').value)); await au.currentUser.updatePassword($('#p-new').value); closeSheet(true); pop('ok', 'Berhasil', 'Kata sandi diubah.'); }
+  catch (e) { setErr('#p-err', 'Gagal. Cek kata sandi lama.'); }
+};
+
+FORM.dep = async () => {
+  const amount = KC.parseAmount($('#dep-amt').value), el = $('input[name="dep-m"]:checked');
+  const m = el && KC.METHODS.find((x) => x.id === el.value);
+  if (!m) return setErr('#dep-err', 'Pilih metode pembayaran.');
+  if (!(amount >= m.min) || amount > KC.LIMITS.maxDeposit) return setErr('#dep-err', 'Minimal ' + m.label + ' ' + KC.rp(m.min) + ', maksimal ' + KC.rp(KC.LIMITS.maxDeposit) + '.');
+  if (KC.balanceOf(db.txs, me) + amount > KC.LIMITS.maxBalance) return pop('bad', 'Melebihi batas saldo', 'Saldo maksimal Rp 5.000.000. Kurangi nominalnya.');
+  const n = ref('deposit').push();
+  try { await n.set({ type: 'deposit', status: 'pending', ts: SV.TIMESTAMP, amount, to: me, tu: au.currentUser.uid, method: m.id, label: m.label }); }
+  catch (e) { return setErr('#dep-err', 'Gagal mengirim. Coba lagi.'); }
+  ui.dep = { step: 'pay', id: n.key }; redraw(); pop('ok', 'Permintaan terkirim', 'Transfer sesuai nominal, lalu tunggu konfirmasi admin.');
+};
+depPay = (d) => {
+  const t = db.txs.find((x) => x.id === d.id);
+  if (!t || (t.status !== 'pending' && t.status !== 'success')) return depForm((ui.dep = { step: 'form', amount: 0, method: '' }));
+  if (t.status === 'success') return depDone(d);
+  const m = KC.METHODS.find((x) => x.id === t.meta.method);
+  return html`<div class="stack l"><section class="card stack center"><span class="pill warn">Menunggu konfirmasi admin</span>
+    <div><p class="small muted">Transfer tepat sebesar</p><p class="big">${KC.rp(t.amount)}</p></div>
+    ${m.no ? html`<div class="paycode"><div class="grow"><p class="small muted">${m.label} a.n. Juntoro</p><code id="paycode">${m.no}</code></div><button type="button" class="btn soft sm" data-act="copy" data-label="Nomor" data-text="${m.no}" data-sel="#paycode">Salin</button></div>`
+    : html`<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAArIAAAKzCAAAAADHTrH5AAAgAElEQVR4AezBgXJkiZEcwcj//+jQLSp7SNRs3esBQMkoW/fIP/7x3yTyj3/8N4n84x//TSL/+Md/k8g//vHfJPKPf/w3iVT4OqnwdfIShlRY5CUMqTDkJfwxeQl/TH4TPshLeCIv4SAv4TP5TfggL2GRU/gg3xK+Tl4iI3yDVPgGGaGkwiYjlFQoGeHPSYUvkCWUVHgkFS4ywiZLKKmwyCkM+YbwDfISGeEbpMI3yAglFTYZoaRCyQhfICN8gSyhZIRnMsJJRthkCSUVNjmEkm8I3yEVGeEbpMI3yAglFTYZoaRCyQhfICN8gSyhZIRnMsJJRthkCSUVNjmEkm8I3yEVGeEbpMI3yAglFTYZoaRCyQhfICN8gSyhZIRnMsJJRthkCSUVNjmEkm8I3yEVGeEbpMI3yAglFTYZoaRCyQhfICN8gSyhZIRnMsJJRthkCSUVNjmEkm8I3yEVGeEbpMI3yAglFTYZoaRCyQhfICN8gSyhZIRnMsJJRthkCSUVNjmEkm8I3yEVGeEbpMI3SIUhFTYZ4UVGKBnhC2SEL5AllIzwTCpcZIRNllBSYZFTKPm68B1SkRG+QSp8g1Qo+RA2qfCL/CWUvIQ/J/8jEr5C/l34RUZ4JhVu8j/CJksoeQmLnMKLRL4mfIdUZIQXeVcoqVAywov8vfAiSyi5hE0O4TfyIbzICC/yWbjJCBcZ4TfyIbzIIfxGLmHI+0LJEoa8hEUqDKnwIu8KL1KREUreFkoqlIxQcgklSyi5hE0uYZMRSkYo2cJJRrjICJtUKLmERS6h5H2hZAklI2wyQkmFkreFF6nICCVvCyUVSkYouYSSJZRcwiaXsEiFkhFKtnCRChcZYZMKJZewyCWUvC+ULKFkhE1GKKlQ8r5QUpERSt4WSiqUjFByCSVLKLmETS5hkQolI5Rs4SIVLjLCJhVKLmGRSyh5XyhZQskIm4xQUqHkfaGkIiOUvC2UVCgZoeQSSpZQcgmbXMIiFUpGKNnCRSpcZIRNKpRcwiKXUPK+ULKEkhE2GaGkQsn7QklFRih5WyipUDJCySWULKHkEja5hEUqlIxQsoWLVLjICJtUKLmERS6h5H2hZAklI2wyQkmFkveFkoqMUPK2UFKhZISSSyhZQsklbHIJi1QoGaFkCxepcJERNqlQcgmbHELJ+0LJEkpG2GSEkgol7wslFRmh5G2hpEJJhSGX8CKfhZJT2OTvhU0qlIxQsoWLVDjJh7BJhZJL2OQQSt4XSpYwpMImI5RUKHlfKKnICCUv4W/JSyipUPIS/pa8hD8nv4S/Jb+Eg/wS/pb8Ep7IL+EPyb+ET2QLB9lCyRaG/C6A/J3wP+QlLFKhpELJS/h78hJKKjJCyQgXqVBSoWQJi1S4SIVNlrBJhYNsoWQJm4xQsoSTPApDtnCRJZRsoeTrwot8FkoqlFS4SIWSioxQMsJFKpRUKFnCJiNcpMImS9hkhItsoWQJm4xQsoSTPAolS7jIEkq2UPJ1oWQJJRVKKlykQklFRigZ4SIVSiqULGGTES5SYZMlbDLCRbZQsoRNRihZwkkehZIlXGQJJVso+bpQsoSSCiUVLlKhpCIjlIxwkQolFUqWsMkIF6mwyRI2GeEiWyhZwiYjlCzhJI9CyRIusoSSLZR8XShZQkmFkgoXqVBSkRFKRrhIhZIKJUvYZISLVNhkCZuMcJEtlCxhkxFKlnCSR6FkCRdZQskWSr4ulCyhpEJJhYtUKKnICCUjXKRCSYWSJWwywkUqbLKETUa4yBZKlrDJCCVLOMmjULKEiyyhZAslXxdKllBSoaTCRSqUVGSEkhEuUqGkQskSNhnhIhU2WcImI1xkCyVL2GSEkiWc5FEoWcJFllCyhZKvCyVLKKlQUuEiFUoqMkLJCBepUFKhZAufyUu4yAiLbGGTD+Emn4WSLfxGPoQX+Syc5FEo+SycZAklS3iRrwslSyipUFLhIhVKKjJCyQgXqVCyhJI/Fn4jp7DJh/Ab+SxssoUhI/xGRtjkEEpO4Q/IX8JJKlxkC0NewiKHUFKhpMJFKpRUZISSES5SoWQLQ/5c2OQUFqmwyBI2WUJJhU1G2OQQSk7hfTLCRSpcZAslI2xyCCUVSipcpEJJRUYoGeEiFUq2UPLHwiaXsEmFRZawyRJKKmwywiaHUHIKb5MKF6lwkiWUjLDJIZRUKKlwkQolFRmhZISLVCjZQskfC5tcwiYVFlnCJksoqbDJCJscQskpvE0qXKTCSZZQMsImh1BSoaTCRSqUVGSEkhEuUqFkCyV/LGxyCZtUWGQJmyyhpMImI2xyCCWn8DapcJEKJ1lCyQibHEJJhZIKF6lQUpERSka4SIWSLZT8sbDJJWxSYZElbLKEkgqbjLDJIZScwtukwkUqnGQJJSNscgglFUoqXKRCSUVGKBnhIhVKtlDyx8Iml7BJhUWWsMkSSipsMsImh1ByCm+TChepcJIllIywySGUVCipcJEKJRUZoWSEi1Qo2ULJHwubXMImFRZZwiZLKKmwyQibHELJKbxPRrhIhZMsoWSERS6hpEJJhYtUKKnICCUjXKRCyRZe5E+F38glLFLhN/LvwiZL+EU+hN9IhU3+Xii5hD8h/yP8L+RDuMln4UU+hE0uoaRCSYWLVCipyAglI1ykQskWFqlwkRFeZIRFtlBS4X2yhIuM8CKfhU0qlCzhP0NGKBnhRUbYZIQXOYSLVCipcJEKJRUZoWSEi1Qo2cIiFS4yQkmFTZZQUuFtsoSTVChZwiIVSpbwnyEjlFQoGWGTEUou4SIVSipcpEJJRUYoGeEiFUq2sEiFi4xQUmGTJZRUeJss4SQVSpawSIWSJfxHSIWSCiUjbDJCySVcpEJJhYtUKKnICCUjXKRCyRYWqXCREUoqbLKEkgpvkyWcpELJEhapULKE/wipUFKhZIRNRii5hItUKKlwkQolFRmhZISLVCjZwiIVLjJCSYVNllBS4W2yhJNUKFnCIhVKlvAfIRVKKpSMsMkIJZdwkQolFS5SoaQiI5SMcJEKJVtYpMJFRiipsMkSSiq8TZZwkgolS1ikQskS/jNkhJIKJSNsMkLJJVykQkmFi1QoqcgIJSNcpELJFhapcJERSipssoSSCm+TJZykQskSFqlQsoT/CKlQUqFkhE1GKLmEi1QoqXCRCiUVGaFkhItUKFnCJiOcZISSCpssoWSE98kSTlKh5LPwG/kQXmQJ/xkyQskILzLCJhWGXMJFKpRUuEiFkoqMUPIS/pa8hJKX8GXyS/iL/BI+ky383yG/hP/fyUv4RLZwkJdQ8hL+lvwSSioyQsnbQkmFkiWc5AeEkxzCSUYouYSfIEt4kUN4kRFKRiipcJIRSpZQsoSSSyh5XyipyAglbwslFUqWcJGfEE5yCCcZoeQSfoJsoeQQXmSEkhFKKpxkhJIllCyh5BJK3hdKKjJCydtCSYWSJVzkJ4STHMJJRii5hJ8gWyg5hJIKJSOUVDjJCCVLKFlCySWUvC+UVGSEkreFkgolS7jITwgnOYSTjFByCT9BtlByCCUVSkYoqXCSEUqWULKEkksoeV8oqcgIJW8LJRVKlnCRnxBOcggnGaHkEn6CbKHkEEoqlIxQUuEkI5QsoWQJJZdQ8r5QUpERSt4WSiqULOEiPyGc5BBOMkLJJfwE2ULJJQypUDJCSYWTjFCyhJIllFxCyftCSUVGKHlbKKlQsoSL/IRwkkM4yQgll/ATZAsllzCkQskIJRVOMkLJEkqWUHIJJe8LJRUZoeRtoaRCyRIu8hPCSQ7hJCOUXMJPkC2UXMKQCiUjlFQ4yQglSyhZQsklvMi7wotUZIRvkAolFUr+Ev5FPoQhL2FIhSEvYUiFF/lL+EUqfJAKL/IhvMgIJRWGVHiRv4R/kb+EX+Qv4RcZoaRCSYUP8hKGVCgZoaRCyQgvMkJJhZIPoaRCSYUhFb5DKjLCN0iFkhFKKpSMUDJCSYWSCiUjlFQoGaFkhJIKJSOUVCgZoaRCyQglI5RUKKlQMkJJhSEVSkYoqVAywouMUDJCSYWSEUoqDKnwHVKREb5BKpSMUFKhZISSEUoqlIzwIiOUVCgZoWSEkgolI5RUKBmhpELJCCUjlFQoqVAyQkmFIRVKRiipUFKhZISSEUoqlIxQMkJJhe+QiozwDVKhZISSCiUjlIxQUqFkhBcZoaRCyQglI5RUKBmhpELJCCUVSkYoGaGkQkmFkhFKKgypUDJCSYWSCiUjlIxQUqFkhJIRSip8h1RkhG+QCiUjlFQoGaFkhJIKJSO8yAglFUpGKBmhpELJCCUVSkYoqVAyQskIJRVKKpSMUFJhSIWSEUoqlFQoGaFkhJIKJSOUjFBS4TukIiN8g1QoGaGkQskIJSOUVCgZ4UVGKKlQMkLJCCUVSkYoqVAyQkmFkhFKRiipUFKhZISSCkMqlIxQUqGkQskIJSOUVCgZoWSEkgrfIRUZ4RukQskIJRVKRigZoaRCyQgvMkJJhZIRSkYoqVAyQkmFkhFKKpSMUDJCSYWSCiUjlFQYUqFkhJIKJRVKRigZoaRCyQglI5RU+A6pyAjfIBVKRiipUDJCyQglFUpGeJERSiqUjFAyQkmFkhFKKpSMUFKhZISSEUoqlFQoGaGkwpAKJSOUVCipUDJCyQglFUpGKBmhpMJ3SEVG+AapUFJhyAgvMkLJCCUVSkZ4kRFe5EN4kRGGVHiREUpGKKlQMkJJhZIP4UUqDKlQMsKLVBhSYUiFkhFeZISSEUoqlIzwIh9CSYWSEUoqfIO8RH5SKFnCJodQsoTfyAgnOYRNRniREU6yhIs8CptcwpAKJSNsUqHkSdhkCSUjlPysyE8KJUvY5BBKtrDJCCc5hE1GKKlwkiVc5FHY5BKGVCgZYZMKJU/CJksoGaHkZ0V+UihZwiaHULKFTUY4ySFsMkJJhZMs4SKPwiaXMKRCyQibVCh5EjZZQskIJT8r8pNCyRI2OYSSLWwywkkOYZMRSiqcZAkXeRQ2uYQhFUpG2KRCyZOwyRJKRij5WZGfFEqWsMkhlGxhkxFOcgibjFBS4SRLuMijsMklDKlQMsImFUqehE2WUDJCyc+K/KRQsoRNDqFkC5uMcJJD2GSEkgonWcJFHoVNLmFIhZIRNqlQ8iRssoSSEUp+VuQnhZIlbHIIJVvYZISTHMImI5RUOMkSLvIobHIJQyqUjLBJhZInYZMllIxQ8rMiPymULGGTQyjZwiYjnOQQNhmhpMJJlnCRR2GTQyipUDLCJhVKnoRNllAyQsnPivykUPJZ+I1cQsln4TcywkkOYZMRXmSEk3wWTvIk/EYOoaRCyQibjFDyKPxGPgm/yIfwIj8qcgkHqVBSoaTCIiNssoSTjPAj5EM4SYVNRthkhJIKQyp8gyzhNzJCyaNQ8iH8ARnhJFs4yEvkEE4yQkmFkhE2GWGTJZxkhJ8gFS5SYZMRNhmhZISSCt8gS9ikQsmjUDLC+2SEkyzhJBU5hItUKKlQMsImI2yyhJOM8BOkwkUqbDLCJiOUjFBS4RtkCZtUKHkUSkZ4n4xwkiWcpCKHcJEKJRVKRthkhE2WcJIRfoJUuEiFTUbYZISSEUoqfIMsYZMKJY9CyQjvkxFOsoSTVOQQLlKhpELJCJuMsMkSTjLCT5AKF6mwyQibjFAyQkmFb5AtLFKh5FEoGeF9MsJJlnCSihzCRSqUVCgZYZMRNlnCSUb4CVLhIhU2GWGTEUpGKKnwDbKFRSqUPAolI7xPRjjJEk5SkUO4SIWSCiUjbDLCJks4yQg/QSpcpMImI2wyQskIJRW+QbawSIWSR6FkhPfJCCdZwkkqcggXqVBSoWSETSossoSTjPATpMJFKmwywiYjlFQYUuEbZAuLVCh5FEpGeJ+McJIlnKQil3CREV7kQ3iRERZ5CYt8Fk5S4SdIhYtU2KTCZ1KhpELJh/AdsoVFKrzI/y78IhXeJiOcZAsXqcgIQ5bwIiOUVCgZ4UWehJIKi1zCixzCi3wIm1S4SIVNnoSSJTyTES7yvvAF8sdCSYUXGaFkCZtUZISSJZSMUFKhpELJk1AywiaXUHIJJSNsUuEiFTZ5EkqW8ExGuMj7whfIHwslFUoqlCxhk4qMULKEkhFKKpRUKHkSSkbY5BJKLqFkhE0qXKTCJk9CyRKeyQgXeV/4AvljoaRCSYWSJWxSkRFKllAyQkmFkgolT0LJCJtcQskllIywSYWLVNjkSShZwjMZ4SLvC18gfyyUVCipULKETSoyQskSSkYoqVBSoeRJKBlhk0souYSSETapcJEKmzwJJUt4JiNc5H3hC+SPhZIKJRVKlrBJRUYoWULJCCUVSiqUPAklI2xyCSWXUDLCJhUuUmGTJ6FkCc9khIu8L3yB/LFQUqGkQskSNqnICCVLKBmhpEJJhZInoWSETS7hRQ6hZIRNKlykwiZPQskSnskIJ3lb+AL5Y6GkQkmFkiVsUpERSpZQMkJJhZIKJU9CSYVFLuFFDqFkhE0qXKTCIo9CyRKeyQgneVv4Avlj4UVGKBnhRZawyEukwifyL+FN8hL+lPxL+ExewgepsMgv4V3yEv6e/BI+kd+Fv8i/hH8nv4T/BPkl/EV+CT9Hfhe+TF7CZ/JL5LNQsoSTbOFtcgklFUpG2KRCyQglI5T8qDBkCyWX8EhGOMkIJVsoWcLbZAslI5RUuEiFki3yWShZwkm28Da5hJIKJSNsUqFkhJIRSn5UKFlCySU8khFOMkLJFkqW8D5ZQskIJRVOMkLJFvkslCzhJFt4m1xCSYWSETapUDJCyQglPyqULKHkEh7JCCcZoWQLJUt4nyyhZISSCicZoWSLfBZKlnCSLbxNLqGkQskIm1QoGaFkhJIfFUqWUHIJj2SEk4xQsoWSJbxPllAyQkmFk4xQskU+CyVLOMkW3iaXUFKhZIRNKpSMUDJCyY8KJUsouYRHUuEiI5RsoWQJ75MllIxQUuEkI5Rskc9CyRJOsoW3ySWUVCgZYZMKJSOUjFDyo0LJEkou4ZFUuMgIJVsoWcL7ZAklI5RUOMkIJVvks1CyhJNs4W1yCSUVSkbYpMKQCiUjlPyoULKEkkt4JBUuMkLJFkqW8DbZQskIJRUuUqFki3wWSpZwkiX8ATmEkhFeZIRNKgyp8CIfQslPCiVLeJFLeCQVDlKhZAsln4X3yRZKRniRES5SoWSLfBZKXkLJk1DyrlDyEko+hBcZ4UXeFi6yhSEvYcgWNlnCIlso+RB+J38r/It8Ekq28Ez+Xfg38lko+RBeZISbfBZKtshnoaRCyaNQ8rZQMkJJhZIRXuRt4SJLKKlQsoVFlrDJEkoqbHIIJUso2cIjWULJEkpGKKlwkiWUbJHPQkmFkkeh5G2hZISSCiUjvMjbwkWWUFKhZAmbLGGTJZRUWOQSSpZQsoVHsoSSJZSMUFLhJEso2SKfhZIKJY9CydtCyQglFUoqlLwtXGQJJRVKlrDJEjZZQkmFRS6hZAklW3gkSyhZQskIJRVOsoSSLfJZKKlQ8iiUvC2UjFBSoWSEF3lbuMgSSiqULGGTJWyyhJIKi1xCyRJKtvBIllCyhJIRSiqcZAklW+SzUFKh5FEoeVsoGaGkQskIL/K2cJEllFQoWcImS9hkCSUVFrmEkiWUbOGRLKFkCSUjlFQ4yRJKtshnoaRCyaNQ8rZQMkJJhZIRXuRt4SJLKKlQsoRNlrDJEkoqLHIJJUso2cIjWULJEkpGKKlwkiWUbJHPwouMUPIolLwtlFQYUqFkhBd5W7jIEkoqlGxhkSVssoSSETa5hJIllGzhkSyhZAklFUpGOMkSSrbIJ+Ff5C/hRZ6EF3lbKKlQ8iG8yAgv8q5wk8/Ci3wIv8gSNvks/EaWUPIhbHIJL/JZKFnCM1lCyRY+yEsoGeEmS/ggv4mMcJERnskIF9lCyRJKRjjJFha5hE1GuMgllFS4yBY2WcImH8JvZAklT0JJhZK3hRcZ4SLPIiNcZIRnUuEiSyhZQkmFi2xhkUvYZISTXELJCBfZwiZL2GSETZZQ8iiUjFDytlBS4SSPIiNcZIRnUuEiSyhZQkmFi2xhkUvYZISTXELJCBfZwiZLWKTCJksoeRRKRih5WyipcJJHkREuMsIzqXCRJZQsoaTCRbawyCVsMsJJLqFkhItsYZMlLFJhkyWUPAolI5S8LZRUOMmjyAgXGeGZVLjIEkqWUFLhIltY5BI2GeEkl1AywkW2sMkSFqmwyBZKHoWSEUreFkoqnORRZISLjPBMKlxkCSVLKKlwkS0scgmbjHCSSygZ4SJb2GQJi1RYZAslj0LJCCVvCyUVTvIoMsJFRngmFS6yhJIllFS4yBYWuYRNRjjJJZSMcJEtbLKERSpssoSSR6FkhJK3hZIKJ3kUGeEiIzyTEU7yWfhFPgslFU6yhEUuYZMRTnIIL/IhnGQLmyxhkQqbLKHkUSj5EH6Rt4UhFU7yKFLh70mF/zvkl/BBXsID+SV8Jr+EJzLCSV7CV8nvwt+TX8In8hL+X5PfhD8l/4vIZ+FFPgsvcgknGeGJnMImI5RUKFnCIiO8yAgvMkJJhT8nT8Imj8IjqfBIRnifXMJJRig5RT4LL/JZKDmFi1R4JJewyQglFUo+C5tUKBmhpELJCF8gj8Iij8IjqfBIRnifXMJJRig5RT4LJUsoOYWLVHgkl7DJCCUVSj4Lm1QoGaGkQskIXyCPwiKPwiOp8EhGeJ9cwklGKDlFPgslSyg5hYtUeCSXsMkIJRVKPgubVCgZoaRCyQhfII/CIo/CI6nwSEZ4n1zCSUYoOUU+CyVLKDmFi1R4JJewyQglFUo+C5tUKBmhpELJCF8gj8Iij8IjqfBIRnifXMJJRig5RT4LJUsoOYWLVHgkl7DJCCUVSj4Lm1QoGaGkQskIXyCPwiKPwiOp8EhGeJ9cwklGKDlFPgslSyg5hYtUeCSXsMkIJRVKPgubVCgZoaRCSYU/J4/CIo/CI6nwSEZ4n1zCSUYoOUU+CS+yhJJLOEmFJ3IJv5EKQyqULGGRCiUjvMgIQ17CH5NnYZFH4ZFUeCIV3ieXcJIRSk6RCp/JSxiyhZP8JbxIhRd5Vyj5EH6RSyj5e+FFKjyTnxQ+kzeEi3wS/kU+C7+Rvxdu8pfwIhVO8iG8yAglp8gIi1QoWcJJRiipUPK2UDLCi1xCySGUVHgkPyls8ihcZAklW9jkEE4yQkmFk4xQMkLJKTLCIhVKlnCSEUoqlLwtlIzwIpdQcgglFR7JTwqbPAoXWULJFjY5hJOMUDLCSSqUjFByioywSIWSJZxkhJIKJW8LJSO8yCWUHEJJhUfyk8Imj8JFllCyhU0O4SQjlIxwkgolI5ScIiMsUqFkCScZoaRCydtCyQgvcgklh1BS4ZH8pLDJo3CRJZRsYZNDOMkIJSOcpELJCCWnyAiLVChZwklGKKlQ8rZQMsKLXELJIZRUeCQ/KWzyKFxkCSVb2OQQTjJCyQgnqVAyQskpMsIiFUqWcJIRSiqUvC2UjPAil1ByCCUVHslPCps8ChdZQskWNjmEk4xQMsJJKpSMUHKKjLD4f4iDA8S4DlxJgpn3P3TtmKimh5AxrynK+yMoqbDIKQypUFLhbVKhpMJBXsJBKpQ8Cn+SbOGRXMIiFTZZwkVOYUiFkksoqTCkwskwZAklFTY5hQ/yEj7ICN8gFUoq/DP5FP6ZvISSZ+EPkl+EJ3IIm1TYZAkXOYWSD+FFLqHkJfxFKtwMQ5ZQUuEgtzCkwiMZoaTCIs/CkEt4n1xCyfvCIpdQ8hIeSIVNKmwywpBT+AHZwiIjvBiGLKGkwkVOYUiFJ1KhpMIiz8KQS3ifXELJ28Iml1BS4YlU2KTCIhWGnMIPyBYWGeHFMGQJJRUucgpDKjyRCiUVFnkWhlzC++QSSt4WNrmEkgpPpMImFRapMOQUfkC2sEiFMgxZQkmFi5zCkApPpEJJhUWehSGX8D65hJK3hU0uoaTCE6mwSYVFKgw5hR+QLSxSoQxDllBS4SKnMKTCE6lQUmGRZ2HIJbxPLqHkbWGTSyip8EQqbFJhkQpDTuEHZAuLVCjDkCWUVLjIKQyp8EQqlFRY5FkYcgnvk0soeVvY5BJKKjyRCptUWKTCkFP4AdnCIhXKMGQJJRUucgpDKjyRCiUVFnkWhlzC++QSSt4WNrmEkgpPpMImFRapMOQUfkC2sEiFMgxZQkmFi5zCkApPpEJJhUWehSGX8D65hJK3hU1OYUiFJ1JhkwqLVBhyCj8gS1ikwovhRf5beJH/K6GkQsn7wou8KZzkn4W/yf+N8Em+CJ/kq/Ai3xc2+RBu8o/C3+SL8MnwRB6FRf6EUFKh5BQ+yEt4Iks4SYV3yafwlWxhyG8IJRUWqbDJCCUVPsgvwiIjnKTCRSpshifyKGzyB4SSCiWXMOQlPJEtXKTC26TCIlso+b5QMsImFRapUFJhyBYWqXCRChepsBmeyKOwyR8QSioMOYWSCk9kCxep8DapsMgWSr4vlIywSYVFKpRUGLKFRSpcpMJFKmyGJ/IobPIHhJIKQ06hpMIT2cJFKrxNKiyyhZLvC0MqbFJhkQolFYZsYZEKF6lwkQqb4Yk8Cpv8AaGkwpBTKKnwRLZwkQpvkwqLbKHk+8KQCptUWKRCSYUhW1ikwkUqXKTCZngij8Imf0AoqVByCSUVnsgWLlLhbVJhkS2UfF8Y8hIWqbBIhZIKQ7awSIWLVLhIhc3wRB6FTf6AUFKh5BJKKjyRLVykwtukwiJbKPm+UFJhkQqLVCipMGQLi1S4SIWLVNgMT+RR2OQPCCUVSi6hpMIT2cJFKrxNKiyyhZLvCyUVFqmwyEsYUmHIEjapcJEKF6mwGUo+hE22sMgIi3wK/0xO4ZG8hIMs4UUu4TfIh/AiSyjZwpAKX8mvwl/kJSyyhSHPwpCXcJERhtzCkBE2qbAZhlRYZAuLVFikwkUu4ZG8hINsYcgpfCd5U3wAACAASURBVJ9UGLKFkiWUVFhkC0MqLLKFkkdhSIWLVBhyCiUVFqmwGYZUWGQJm1RYpMJFLuGRVLjIFoacwvdJhSFbGLKFkgqLbGFIhUW2UPIoDKlwkQpDTqGkwiIVNsOQCossYZMKi1S4yCU8kgoX2cKQU/g+qTBkC0O2UFJhkS0MqbDIFkoehSEVLlJhyCmUVFikwmYYUmGRJWxSYZEKF7mER1LhIlsYcgrfJxWGbGHIFkoqLLKFIRUW2ULJozCkwkUqDDmFkgqLVNgMQyossoRNKixS4SKX8EgqXGQLQ07h+6TCkC0M2UJJhUW2MKTCIlsoeRSGVLhIhSGnUFJhkQqbYUiFRZawSYVFKlzkEh5JhYtsYcgpfJ9UGLKFIVsoqbDIFoZUWGQLJY/CkAoXqTDkFEoqLFJhMwypsMgSNqmwSIWLXMIjqXCRLQw5he+TCkO2MGQLJRUW2cKQCotsoeRRGFLhIhWGnEJJhUUqbIaSD2GTJSzyEjYZ4SKn8EQqXOQX4YOcwrfJp/BBtjBkCyUVNllCyQiLbKHkUfggn8I/k0/hg9zCkApfyUvYDO+SCiVbeJ+MMOQUSi6hZAsf5BfhK3kWNrmERbYwpELJCIu8hEVGKHkJi2xhkUN4kUtYZAtDTmEzvEsqlGzhbVKh5BJKLqFkC0OWsMmjsMgpLLKEkgolFRapsEiFIRU22cIilzDkFBbZQsklbIZ3SYWSLbxNKpRcQskllGxhyBI2eRQWOYVFllBSoaTCIhUWqTCkwiZbWOQShpzCIlsouYTN8C6pULKFt0mFkksouYSSLQxZwiaPwiKnsMgSSiqUVFikwiIVhlTYZAuLXMKQU1hkCyWXsBneJRVKtvA2qVByCSWXULKFIUvY5FFY5BQWWUJJhZIKi1RYpMKQCptsYZFLGHIKi2yh5BI2w7ukQskW3iYVSi6h5BJKtjBkCZs8CoucwiJLKKlQUmGRCotUGFJhky0scglDTmGRLZRcwmZ4l1Qo2cLbpELJJZRcQskWhixhk0dhkVNYZAklFUoqLFJhkQpDKmyyhUUuYcgpLLKFkkvYDO+SCiVbeJtUKLmEkksoWULJEjZ5FBY5hUWWUFKhpMIiFRapMKTCJltY5BKGnMIiWyi5hM3wJvkUPsgW3iZ/C/8htzDkFv4iW3iRJSzyLCxyCYts4UVGGFJhkU/hC6nwIhUW2cIil1ByCJv8InyQW1gMi7wtnOQHwiIVLrKFRSossoVFKpRUeCIVhlTYpMIiFYZs4SIVSi7hIhW+T07hK9nCi+EreV84yQ+ERSpcZAuLVFhkC4tUKKnwRCoMqbBJhUUqDNnCRSqUXMJFKnyfnMIiWyjDV/K+cJIfCItUuMgWFqmwyBYWqVBS4YlUGFJhkwqLVChZwkUqlFzCRSp8n5zCIlsow1fyvnCSHwiLVLjIFhapsMgWFqlQUuGJVBhSYZMKi1QoWcJFKpRcwkUqfJ+cwiJbKMNX8r5wkh8Ii1S4yBYWqbDIFhapUFLhiVQYUmGTCotUGLKFi1QouYSLVPg+OYVFtlCGr+R94SQ/EBapcJEtLFJhkS0sUqGkwhOpMKTCJhUWqTBkCxepUHIJF6nwfXIKi2yhDF/J+8JJfiAsUuEiW1ikwiJbWKRCSYUnUmFIhU0qLFJhyBYuUqHkEi5S4fvkFBbZQhm+kveFk/xAWKTCRbawSIVFtrBIhZIKT6TCkAqbVFikwpAtXKRCySVcpML3ySkssoQXw4v8WPgk/9fCi/y38Cv5Z+GT/G/hJk/CJ/kifJL/L8In+Ut4kSfhJpfwIv8ofDIMuYQhz8ITeQlD/h1hSIUnsoVNKgypcJEtDKmwSYVFKgx5FEoqDHkJi1QY8ig8ki0M2cJmGHIJQ56FR1JhyL8jDKnwSJawSYUhFS6yhSEVNqmwSIUhj0JJhZIKi1QY8ig8ki0M2cJmGHIJQ56FR1JhyL8jDKnwSJawSYUhFS6yhSEVNqmwSIUhj0JJhZIKi1QY8ig8ki0M2cJmGHIJQ56FR1JhyL8jDKnwSJawSYUhFS6yhSEVNqmwSIUhj0JJhZIKi1QY8ig8ki0M2cJmGHIJQ56FR1JhyL8jDKnwSJawSYUhFS6yhSEVNqmwSIUhj0JJhZIKi1QY8ig8ki0M2cJmGHIJQ56FR1JhyL8jDKnwSJawSYUhFS6yhSEVNqmwSIUhj0JJhZIKi1QY8ig8ki0M2cJmGHIJQ56FR1JhyL8jDKnwSJawSYUhFS6yhSEVNqmwSIUhj0JJhZIKi1QY8ig8ki0M2cJmGHIJQ56FR1JhyL8jDKnwSJawSYWSES6yhSEVNqmwSIUhj0JJhZIRNqkw5FF4JFsYsoXNUPJvCC/yRfib/J7IKbxIhUfyvvBJIPxN/hJe5G3hRb4Kf5MfC5/kL+FX8l3hRf6g8MlwkFO4yBJKKjyRCptUGLKFRSo8kgpDTuEiFYZUGFKhpELJEhbZwkUqfJ9UeJ/8hrDICC+Gg1zCSbYwpMITqbBJhSFbWKTCI6kw5BQuUmFIhSEVSiqULGGRLVykwvdJhbfJ7wiLVCjDQS7hJFsYUuGJVNikwpAtLFLhkVQYcgoXqTCkwpAKJRVKlrDIFi5S4fukwtvkd4RFKpThIJdwki0MqfBEKmxSYcgWFqnwSCoMOYWLVBhSYUiFkgolS1hkCxep8H1S4W3yO8IiFcpwkEs4yRaGVHgiFTapMGQLi1R4JBWGnMJFKgypMKRCSYWSJWyyhItU+D6p8Db5HWGRCmU4yCWcZAtDKjyRCptUGLKFRSo8kgpDTuEiFYZUGFKhpELJEjZZwkUqfJ9UeJv8jrBIhTIc5BQusoUhFZ5IhU0qDNnCIhUeSYUhp3CRCkMqDKlQUqFkC4ss4SIVvk8qvE1+Q1ikwovhIKdwkF+EIRWeyEtYZIQX2cJXUuGRVBhyCgd5CUMqDHkJQyqUbGGRJVykwvfJS3iX/IawSIUXQ8mHcJCfCR+kwi/kSTjIs/BIKnwln8JFljCkwpBTKDmEF1lCyQiLbOEXsoQPUuFFLuEr+RQ+yKewyAibYUiFg/xEKKmwyKNwkUfhkVRYpMJFtjCkwpBTKLmEkiWUjLDJFhbZwpAKQ05hkQolFRapsBmGVDjIT4SSCos8Chd5FB5JhUUqXGQLQyoMOYWSSyhZwpAKm2xhkS0MqTDkFBapUFJhkQqbYUiFg/xEKKmwyKNwkUfhkVRYpMJFtjCkwpBTKLmEkiUMqbDJFhbZwpAKQ05hkQolFRapsBmGVDjIT4SSCos8Chd5FB5JhUUqXGQLQyoMOYWSSyhZwpAKm2xhkS0MqTDkFBapUFJhkQqbYUiFg/xEKKmwyKNwkUfhkVRYpMJFtjCkwpBTKLmEkiUMqbDJFhbZwpAKQ05hkQolFRapsBmGVDjIT4SSCos8Chd5FB5JhUUqXGQLQyoMOYWSSyhZwpCXsMgWFtnCkApDTmGRCiUVFqmwGYZUOMhPhJIKizwKF3kUHkmFRSpcZAtDKpRcQskllCxhyEtYZAuLbGFIhSGnsEiFkgqLVNgMQyoc5CfCkJewyKNwkWfhiVRY5CUcZAsf5CWUXELJJZRs4YO8hEW2sMgSSl7CB7mETV7CB3kJm3wIvzB8JRVKTuGDfAoHqTCkQsmjsEmFJ3IJJRVKLmGRl/BBtrDISzjIS/hn8oswpELJJZS8hK9kCx/kUzjIo/DM8JVUKLmEkgoXqTCkQsmjsEiFR3IJJRWGnMIiFYZsYZEKF6lwkS0MqVByCkMqLLKFIRUu8iw8MnwlFUouoaTCRSoMqVDyKCxS4ZFcQkmFIaewSIUhW1ikwkUqXGQLQyqUnMKQCotsYUiFizwLjwxfSYWSSyipcJEKQyqUPAqLVHgkl1BSYcgpLFJhyBYWqXCRChfZwpAKJacwpMIiWxhS4SLPwiPDV1Kh5BJKKlykwpAKJY/CIhUeySWUVBhyCotUGLKFRSpcpMJFtjCkQskpDKmwyBaGVLjIs/DI8JVUKLmEkgoXqTCkQsmjsEiFR3IJJRWGnMIiFYZsYZEKF6lwkS0MqVByCkMqLLKFIRUu8iw8MiwyQskllFS4SIUhFUoehUVewhO5hJIKQ05hkQpDtrBIhYu8hINsYUiFklMYUmGRLQypcJFn4ZFhkQpDLqGkwkUqDKlQ8igs8hIeyCkMeQlDTmGRCkO2sEiFi7yEg2xhSIWSSyipsMgWhlS4yKPwzLBJhf+Q/yX8RT6Ffyafwl/kb+E/5B3hK/kU/if5X8J/yKcw5BS+kL+F/5B/Er6QCgf5W/hn8ovwH/IplFzCi1RYZAt/kZdwkGfhmeEgFYZ8QygZoaTCkApDXsIiI5T8O8KQlzCkQskIJU9CSYWS3xC+ki2UVHgkI1xkCyXvC+8zHKTCkG8IQyqUVBhSYUiFTSoM+XeEIRVKKgypUPIoDKlQ8n1hkS2UVHgkFQ6yhSHfEN5nOEiFId8QhlQoqTCkwpAKm1QY8u8IQyqUVBhSoeRRGFKh5PvCIlsoqfBIKhxkC0O+IbzPcJAKQ74hDKlQUmFIhSEVNqkw5N8RhlQoqTCkQsmjMKRCyfeFRbZQUuGRVDjIFoZ8Q3if4SAVhnxDGFKhpMKQCkMqbFJhyL8jDKlQUmFIhZJHYUiFku8Li2yhpMIjqXCQLQz5hvA+w0EqDPmGMKRCSYUhFYZU2KTCkH9HGFKhpMKQCiWPwpAKJd8XFtlCSYVHUuEgWxjyDeF9hoNUGPINYUiFkgpDKgypsEmFIf+OMKRCSYWSEUoehSEVSr4vLLKFkgqPpMJBtjDkG8L7DBcZYcg3hCEv4YO8hA/yEkpG2KTCkH9HGFKhpELJCCWPwpAKJd8XFtlCSYVHUuEgWxjyDeF9hpuEv8l/i/wi8hPhkwHDJzkFeRDZgnxL+CQQ/ov8R/gk3xD5j/A3I48ifwsv8kfFyN/CJ/mJyBdhkw/hF4Z3yUu4yA+Ei1QY8hKGVBjyEg7yvvA+eVu4yEs4SIWSLQypUPIoDKlQUmGRLVykwiIVNsO7pMJJfiBcpMKQlzCkQkmFg7wvvE/eFk5S4SAVSrYwpELJozCkQkmFRZZwkgqLVNgM75IKJ/mBcJEKQ17CkAolFQ7yvvA+eVs4SYWDVCjZwpAKJY/CkAolFRZZwkkqLFJhM7xLKpzkB8JFKgx5CUMqlFQ4yPvC++Rt4SQVLjJCyRaGVCh5FIZUKKmwyBJOUmGRCpvhXVLhJD8QLlJhyEsYUqGkwkHeF94nbwsnqXCREUqWUFKh5FEYUqGkwiJLOEmFRSpshndJhZP8QLhIhSEvYUiFkgoHeV94n7wtnKTCRUYo2cKQCiWPwpAKJRUWWcJJKixSYTO8Syqc5AfCRSoMqVBSYchLOMj7wvvkbeEkFS4yQskWhlQoeRSGVCipsMgSTlJhkQqb4V1S4SQ/EC7yEj5IhZKX8Bf5FA7yDeFd8r5wkZdwkRFKtjCkwpA3hL/ISyh5CV/IFk7yEr6SEX5huMiHUFKhpELJS3iTvISSEUq2sMgplHwIJc/CkAoll/CVfApPZAslH8KLjFDyEj5IhZJT+CCnUPK28CIjlJzCxXCQCkMqlFQoqfA2qTCkQskWFjmFIRWGPAtDKpRcwiIVHskWhlQoGaGkwpAKJacw5BJK3hZKKpRcwslwkApDKpRUKKnwNqkwpELJFhY5hSEVhjwKJRVKLmGRCo9kC0MqlIxQUmFIhZJTGHIJJW8LJRVKLuFkOEiFIRVKKpRUeJtUGFKhZAuLnMKQCkMehZIKJZewSIVHsoUhFUpGKKkwpELJKQy5hJK3hZIKJZdwMhykwpAKJRVKKrxNKgypULKFRU5hSIUhj0JJhZJLWKTCI9nCkAolI5RUGFKh5BSGXELJ20JJhZJLOBkOUmFIhZIKJRXeJhWGVCjZwiKnMKTCkEehpELJJSxS4ZFsYUiFkhFKKgypUHIKQy6h5G2hpELJJZwMB6kwpEJJhZIKb5MKQyqUbGGRUxhSYcijUFKh5BIWqfBItjCkQskIJRWGVCg5hSGXUPK2UFKh5BJOhoNUGFKhpEJJhbdJhZIRSrawyCkMGaHkUSipMOQUFqnwSLYwpELJCCUVhlQouYSSUxjytlBSoeQSTob/IuGTfAglFV7kQ3iR/xKp8D9IhZIP4ZP8KjKC/C+h5EMoeRRepCIPwiJfhf9BllDyIbzICC/yKRj5hlDyPwX5hvAiI5ScghD+gWHICBepcJJLuEiFt8ktfJCXcJCX8JVU2GQLH+QlLLKER/ISLjLCIi9hyCksUmGRCotUGFLhJBUWGeEXhiEVDlLhJJdwkQpvk1MY8hIOUmGRCptsYUiFRbbwSCpcZIRFXsKQU1ikwiIVFqkwpMJJKixSYTMMqXCQCie5hItUeJucQkmFg1RYpMImWxhSYZEtPJIKFxlhkZcw5BQWqbBIhUUqDKlwkgqLVNgMQyocpMJJLuEiFd4mp1BS4SAVFqmwyRaGVFhkC4+kwkVGWKRCySksUmGRCotUGFLhJBUWqbAZhlQ4SIWTXMJFKrxPLqGkwkEqLFJhky0MqbDIFh5JhYNUWKRCySksUmGRCotUGFLhJBUWqbAZhlQ4SIWTXMJFKrxNTqGkwkEqLFJhky0MqbDIFh5JhYO8hK+kQskpLFJhkQqLVBhS4SQVFqmwGYZUOMhLuMglXKTC2+QUSiocpMIiFTbZwpAKi2zhkVQ4yEv4SiqUnMIiFRapsEiFIRVOUmGRCpthSIWDvISD3MJBKrxNTqGkwkEqLPISFtnCkAqLbOGRVDjIS/hKKpScwiIVvpJP4SupMOQlHOQlLDLCLwxDKpR8CCV/QtikwiOp8EH+S/hC3hYW+R1hkwoY+RRKPoRfyLeFkgpfyd8CBnkJ/03eEb6SnwhfGP6BYUiFIRWG/BFhkQqPpMKQl7DI28IivyMsMsKQlzCkwibfF4ZU2KTCkAqbPAmb/EB4ZhhSYUiFIX9EWKTCI6kw5CUs8rawyG8Ii1QoqTCkwibfF4ZU2KTCkJewyKOwyE+ER4YhFYZUGPJHhEUqPJIKQyps8rawyG8Ii1QoqTCkwibfF4ZU2KRCSYVFHoVFfiI8MgypMKTCkD8iLFLhkVQYUmGTt4VFfkNYpEJJhSEVNvm+MKTCJhVKKizyKCzyE+GRYUiFIRWG/BFhkQqPpMKQCpu8LSzyG8IiFUoqDKmwyfeFIRU2qVBSYZFHYZGfCI8MQyoMqTDkjwiLVHgkFYZU2ORtYZHfEBapUFJhSIVNvi+UjLBJhZIKizwKi/xEeGQYUmFIhSF/RFikwiOpMKTCJm8Li/yGsEiFkgpDKmzyfWHIS1ikwpCXsMijsMhPhEeGkhGGjFDyZ4SvpMITeQlDXsJX8g3hK/kdYZERSl7CB3kJi/yG8EFewiIVhryERR6Fr+QnwjPDV/ISvpJfhK/kfaGkwkUqDPkd4Qu5hUW2sMgIJ3kUDvIpfCHPQsn7wlfyKXyQbwhfyUvY5EP4heErqbDIFjZ5XxhS4SIVhvyGsMgpLLKFRSpc5FG4SIVFHoWS94VFKgz5hrBIhUUqbIavpMIiW9jkfWFIhYtUGPIbwiKnsMgWFqlwkUfhIhUWeRRK3hcWqTDkfWGTCotU2AxfSYVFtrDJ+8KQChepMOQ3hEVOYZEtLFLhIo/CRSos8iiUvC8sUmHI+8ImFRapsBm+kgqLbGGT94UhFS5SYchvCIucwiJbWKTCRR6Fi1RY5FEoeV9YpMKQ94VNKixSYTN8JRUW2cIm7wtDKlykwpDfEBY5hUW2sEiFizwKF6mwyKNQ8r6wSIUh7wubVFikwmb4SiossoVN3heGVLhIhSG/ISxyCotsYZEKF3kULlJhkUeh5H1hkQpD3hc2qbBIhc3wlVRYZAubvC8MqXCRCkN+Q1jkFBbZwiIVLvIoXKTCIo9CyfvCIhWGvC9sUmGRCpvhC3kJi/wiLPIN4S/yEk5S4YN8X9jkEhb5RfhKPoV/Jo/CQf5L+EKehBd5X1jkU/gP+Y7whfwtfCEVfmEYsoSSCkO2UPIDoWSERV7CkJfwQX4RDvISDnIKJRWGjFBSYchLuMijMOQlPJFTGFJhkS0M2cIi7wsnw5AllFQYsoWSHwhDKmxSYchLGLKFg1S4yCkMqVBSYUiFIRVO8igMqfBITmFIhUW2MGQLi7wvnAxDllBSYcgWSn4gDKmwSYUhFUq2cJAKFzmFIRVKKgypMKTCSR6FIRUeySkMqbDIFoZsYZH3hZNhyBJKKgzZQskPhCEVNqkwpELJFg5S4SKnMKRCSYUhFYZUOMmjMKTCIzmFIRUW2cKQLSzyvnAyDFlCSYUhWyj5gTCkwiYVhlT+H29wgBjHgSNBMPP/j65bEzXyETK2h6S8EZRs4SAVLnIKQyqUVBhSYUiFkzwKQyo8klMYUmGRLQzZwiLvCyfDkCWUVBiyhZIfCEMqbFJhSIWSLRykwkVOYUiFkgpDKgypcJJHYUiFR3IKQyossoUhW1jkfeFkGLKEkgpDtlDyA2FIhU0qDKlQsoWDVLjIKQypUFJhSIUhFU7yKAyp8EhOYUiFRbYwZAuLvC+cDEO2MKTCkC2U/EAYUmGTCkMqlGzhIBUucgpDXsKQCkMqDKlwkkdhSIVHcgklFRZZQskWFnlfOBmGfF94ke8LJRV+I/+msMn/RviNfF34jfwl/CL/LPwifwl/k38U/iafhBf5qvA3+Uv4xTDk68ImWzjIS/hMKlzkJQz5E8IiWyi5hCEVSioMqbBJhUUuYZEKi7yERzLC10mFki1cZIQXw5CvC5ts4SAVFqlwkZcw5E8Ii2yh5BKGVCipMKTCJhUWuYRFKmxS4YlU+DqpULKFi1Qow5CvC5ts4SAVFqlwkZcw5E8Ii2yh5BKGVCipMKTCJhUWuYRFKmxS4YlU+DqpULKFi1Qow5CvC5ts4SAVFqlwkZcw5E8Ii2yh5BKGVCipMKTCJhUWuYRFKmxS4YlU+DqpULKFi1Qow5CvC5ts4SAVFqlwkZcw5E8Ii2yh5BKGVCipMKTCJhUWuYRFKmxS4YlU+DqpULKFi1Qow5CvC5ts4SAVFqlwkZcw5E8Ii2yh5BKGVCipMKTCJhUWuYRFKmxS4YlU+DqpULKFi1Qow5CvC5ts4SAVFqlwkZcw5E8Ii2yh5BKGVCipMKTCJhUWuYRFKmxS4YlU+DqpULKFi1Qow5CvC5ss4SIVFqlwkgpD/oSwyBZKLmFIhZIKQypsUmGRS1ikwiYVnkiFr5MKJVs4SIUXw5CX8P/J94QHUmGRCiep8Im8JfyH/C38RW7hH8kbwiIv4YP8LnyQrwslFUoqbHIKf5H3hZNsYZMKi2FIhUW+ITyRCotUOEmFRR6FIRVKLuEij8IiFUq2MOQbwpAKJRUWOYUh7wsX2cIiFTbDkAqLfEN4IhUWqXCSCos8CkMqlFzCRR6FRSqUbGHIN4QhFUoqLHIKQ94XLrKFRSpshiEVFvmG8EQqLFLhJBUWeRSGVCi5hIs8CotUKNnCkG8IQyqUVFjkFIa8L1xkC4tU2AxDKizyDeGJVFikwkVewiKPwpAKJZdwkUdhkQolWxjyDWFIhZIKi5zCkPeFi2xhkQqbYUiFRb4hPJEKi1S4yEtY5FEYUqHkEi7yKCxSoWQLQ74hDKlQUmGRUxjyvnCRLSxSYTMMqbDIN4QnUmGRChd5CYs8CkMqlFzCRR6FRSqUbGHIN4QhFUoqLHIKQ94XLrKFRSpshiEVFvmG8EQqLFLhIi9hkUdhSIWSS7jIo7BIhZItDPmGMKRCSYVFTmHI+8JFtrBIhc0wpMJn8h3hiVTYZISLVNjkURhSoeQSLvIobDJCyRZKviyUVCipsMgpDHlbOMkWFqmwGT6TW/iL/BIOsoVFKlykQkmFd8kXhCEvYcgXhC+TLXwmv4S/yN/CA6kw5BY+k5fwA3IJi1TYDJ/JKQypcJIlLFLhIhVKKrxN3heGVCh5X/g62cIiFYa8hCdSoeQSFqnwA3IKi1TYDJ/JKQypcJIlLFLhIhVKKrxN3heGVCh5X/g62cIiFUpGeCQVSi5hkQo/IKewSIXN8JmcwpAKJ1nCIhUuUqGkwtvkfWFIhZL3ha+TLSxSYchLeCIVSi5hkQo/IKewSIXN8JmcwpAKJ1nCIhUuUqGkwtvkfWFIhZL3ha+TLSxSoWSER1Kh5BIWqfADcgqLVNgMn8kpDKlwkiUsUuEiFUoqvE3eF4ZUKHlf+DrZwiIVSkZ4JBVKLmGRCj8gp7BIhc3wmZzCkAonWcIiFS5SoaTC2+R9YUiFkveFr5MtLFJhSIVHUqHkEhap8ANyCotU2AyLXMKQCidZwiIVLlKhpMLb5H1hyEsY8r7wdbKFRSoMqfBIKpRcwiIVfkBOYZEKm2GRSxjyEi6yhE1GuMhL+CAV3ifvC0NewpD3ha+TLSzyEj7IS3giFUouYZMK3yen8Jm8hM3wQF7CkC1sUmHICCcZoWQL75MKB3kJH+QUnshLuMgIm3xDGFJhkxE2qTCkwkX+18JmeCIVhmxhkwpDKlykwpAtvE8qHKRCySU8kgoXqbDIN4QhFRapsEmFIRUu8r8WNsMTqTBkC5tUGFLhIhWGbOF9UuEgFUou4ZFUuEiFRb4hDKmwSIVNKgypcJH/tbAZnkiFIVvYpMKQChepMGQL75MKB6lQcgmPpMJFKizyDWFIhUUqbFJhSIWL/K+FzfBEKgzZwiYVhlS4SIUhW3ifVDhIhZJLeCQVLlJhkW8IQyosUmGTCkMqXOR/LWyGJ1JhyBY2qTCkwkUqDNnC+6TCQSqUXMIjqXCRCot8QxhSYZEKm1QYUuEi/2thMzyRCkO2sEmFIRUuUmHIFt4nI1ykQsklPJIKF6mwyDeEIRUWqbBJhSEVLvK/FjbDE6kwZAuLvIQhFS5SYcgW3icjXKRCySU8kgoXqbDIN4QhFRapsEmFIRUu8r8WgiFgnQAAIABJREFUNsMDqVCyhE1ewpCXcJCX8EGW8AXyIdzkQ3iRS3ggfwsHeQmfyXeED/ISFvkQfiMjvEiFi/yvhcVwkAqLVNhkC0OWsMkSnskIj2SER7KFTd4WSpZQUmHIS/hMfhOGjPATUuFPkpcwpMKQl/BBKrwYDlJhkQqbbGHIFhZZwiOp8EgqPJEtbPK2ULKEkgolFRZZQkmFH5AKf5JUKKkwpEJJhTIcpMIiFTbZwpAtLLKER1LhkVR4IlvY5G2hZAklFUoqLLKEkgo/IBX+JKlQUmFIhZIKZThIhUUqbLKFIVtYZAmPpMIjqfBEtrDJ20LJEkoqlFRYZAklFX5AKvxJUqGkwpAKJRXKcJAKi1TYZAtDtrDIEh5JhUdS4YlsYZO3hZIllFQoqbDIEkoq/IBU+JOkQkmFIRVKKpThIBUWqbDJFoZsYZElPJIKj6TCE9nCJm8LJUsoqVBSYZEllFT4AanwJ0mFkgpDKpRUKMNBKixSYZMtDNnCIkt4JBUeSYUnsoVN3hZKllBSoaTCIksoqfADUuFPkgolFYZUKBnhxXCQCou8hEW2MGQLiyzhkbyEJzLCI/lNWORtoWQJJRVKKiyyhJIKPyAV/iSpUFJhSIUhFV4MJ/kklHxBGLKFF/ln4UW+KvwD+Y/wX8i/ILzIZ+FFKrzIm8Lf5B+FX+RDeJEP4Rf5Z+F38lXhRd4VfjE8kRFKTmHISxiyhSEVhlQoOYUhW/g6eV8Y8hKeSIVFKiyyhSeyhZIKJSNssoRN3hY22cKQCpvhiVQYcgolFYZsYUiFIRVKTmHIFr5O3heGVHgkFRapsMgWnsgWSiqUVFhkCYu8L2yyhSEVNsMTqTDkFEoqDNnCkApDKpScwpAtfJ28Lwyp8EgqLFJhkS08kS2UVCipsMgSFnlf2GQLQypshidSYcgplFQYsoUhFYZUKDmFIVv4OnlfGFLhkVRYpMIiW3giWyipUFJhkSUs8r6wyRaGVNgMT6TCkFMoqTBkC0MqDKlQcgpDtvB18r4wpMIjqbBIhUW28ES2UFKhpMIiS1jkfWGTLQypsBmeSIUhp1BSYcgWhlQYUqHkFIZs4evkfWFIhUdSYZEKi2zhiWyhpEJJhUWWsMj7wiZbGFJhMzyRCkNOoWSEki0MqTCkQskpDNnC18n7QskIj6TCIhUW2cIjWUJJhZIRNlnCIu8LmyyhpMJmeCAvoeQUPkiFF/kslLyED/ISPsgplCzh6+R94UVGeCQVPpNfwmeyhUeyhSEjvMgIi2xhkfeFTZbwIh/CbwwlT8JBfhPeJlsY8ptwkJdwkc/Ci4zwmfwS3icfwibfED7IS/g6qfBMKlxkhAfyEl6kwtcZhjwKF9nC22QLQ7ZwkQoXWUJJhUUqvE8qLPINYUiFr5MKj6TCRSo8kQolFb7BMORRuMgW3iZbGLKFi1S4yBJKKixS4X1SYZFvCEMqfJ1UeCQVLlLhiVQoqfANhiGPwkW28DbZwpAtXKTCRZZQUmGRCu+TCot8QxhS4eukwiOpcJEKT6RCSYVvMAx5FC6yhbfJFoZs4SIVLrKEkgqLVHifVFjkG8KQCl8nFR5JhYtUeCIVSip8g2HIo3CRLbxNtjBkCxepcJEllFRYpML7pMIi3xCGVPg6qfBIKlykwhOpUFLhGwxDHoWLbOFtsoUhW7hIhYssoaTCIhXeJxUW+YYwpMLXSYVHUuEiFZ5IhZIK32AY8ihcZAtvkyWUbOEiFS6yhJIKi1R4n1RY5OtCSYWvkwqPpMJFKjyRCiUVvsEw5Fn4Z7KFt8kWXmQL/0h+CQf5XfiLVNikwvvkl/CJfF14kQpfJRXeIB/CRf4W/it5CS9S4esMQ07hg1QoqfBIRniRCu+SZ2GTERapcJEKJRUusoSSU/ggL+Eil7DJCJss4SRLGLKFkgoXuYSTYcglDKlQUuGRVBhS4X3yKCxSYZEKF6lQUuEiSyi5hJIKF7mERSpssoSTLGHIFkpGOMklnAxDLmFIhZIKj6TCkArvk0dhkQqLVLhIhZIKF1lCySWUVLjIJSxSYZMtHGQLQ7YwpMJJLuFkGHIJQyqUVHgkFYZUeJ88CotUWKTCRSqUVLjIEkouoaTCRS5hkQqbbOEgWxiyhSEVTnIJJ8OQSxhSoaTCI6kwpML75FFYpMIiFS5SoaTCRZZQcgklFS5yCYtU2GQLB9nCkC0MqXCSSzgZhlzCkAolFR5JhSEV3iePwiIVFqlwkQolFS6yhJJLKKlwkUtYpMImWzjIFoZsYUiFk1zCyTDkEoZUKKnwSCoMqfA+eRQWqbBIhYtUKKlwkSWUXEJJhYtcwiIVNtnCQbYwZAtDKpzkEk6GIZcw5CUMqfBIKpSM8DZ5FjYZYZEKF6lQUuEiSyi5hJIKF7mETUZY5DfhIFsYsoUhL+Eil3AylBzCkEv4nXwIJRVe5D/C3+ST8Iu8LfxG/iP8E/mP8It8VfgH8kn4Rf5ZeJEP4b+QfxZ+J/8RfpF3hZK3hZIt/Eb+Ufib/CX8YjhIhSFbOMkIJRUusoSSLQzZwg/IEkou4SIVLlLhB6TCI9nCkC0MeQkf5CUcZAvfICO8GA5SYcgWTlJhSIWLLKFkC0O28AOyhJJTOEiFi1T4AanwSLYwZAtDKpRUOMgWvkFGeDEcpMKQLZykwpAKF1lCyRaGbOEHZAklp3CQChep8ANS4ZFsYcgWhlQoqXCQLXyDVCjDQSoM2cJJKgypcJEllGxhyBZ+QJZQcgoHqXCRCj8gFR7JFoZsYUiFkgoH2cI3SIUyHKTCkC2cpMKQChdZQskWhmzhB2QJJadwkAoXqfADUuGRbGHIFoZUKKlwkC18nbyEMhykwpAtnKTCkAoXWULJFoZs4QdkCSWncJAKF6nwA1LhkWxhyBaGVCipcJAtfINUKMNBKgzZwkkqDKlwkSWUbGHIFn5AllByCgepcJEKPyAVHskWhmxhSIUhL+EgW/gGGeHFcJAKQ7Zwkgof5JdwkC0MWULJFn5AllByChepcJAK3ycv4Yn8JpQsYchL+CC/hH8mW/g6qfBiKFnCB/ld+CAjnORR+Ex+Ey7yEj5IhRf5EF5kCYtUeCRL2OQUFvmBUHIJQ17CQV7CkEtY5CVc5FHYDEOWULKFIRUu8igssoWLvIQhFYZUKFnCIhUeyRYWuYRNfiCUXMKQl3CRCkMuYZGXcJFHYTMMWULJEkoqXORRWGQLF6lQUmFIhSFbWKTCI9nCIpewyQ+EkksoqXCRCkMuYZGXcJFHYTMMWULJEkoqXORRWGQLF6lQUmFIhSFbWKTCI9nCIpewyQ+EIadQUuEiFYZcwiIVTvIobIYhSyhZQkmFizwKi2zhIhVKKgypMGQLi1R4JFtY5BI2+YEw5BRKKlykwpBLWKTCSR6FzTBkCSVLKKlwkUdhkS1cpEJJhSEVhmxhkQqPZAuLXMImPxCGnEJJhYtUGHIJi1Q4yaOwGYYsoWQJJRUu8igssoWLVCipMKTCkC0sUuGRbGGRS9jkB8KQUyipcJEKQy5hkQoneRQ2w5AtDFlCSYWLPAqLbOEiL2FIhSEVhmxhkZfwRLawyCVs8gOh5BJKKlykwpBLWKTCSR6FzTDkN+E/5Hfhg/wSDvKG8Jls4Z/J38J/yN/CX6TCL/JJ2OSX8N/J78L/J/9F+Ex+IPwil/AX+Vv4R/K38Be5hc+kwkXeEBbDkEdhSIWSCov8JnyQLSzyR4Qvky2UbGGRR2HIKQx5Cd8n3xCGvISDbGGRLQx5CZ9JhRfDkEdhSIWSCotsYcgWFvkjwpfJFkq2sMijMOQUhryE75NvCEMqXGQLi2xhyEtYZIQXw5BHYUiFkgqLbGHIFhb5I8KXyRZKtrDIozDkFIZU+AH5hjCkwkW2sMgWSiosUqEMQx6FIRVKKiyyhSFbWOSPCF8mWyjZwiKPwpBTGFLhB+QbwpAKF9nCIlsoqbBIhTIMeRSGVCipsMgWhmxhkT8ifJlsoWQLizwKQ05hSIUfkG8IQypcZAuLbKGkwiIVyjDkURhSoaTCIlsYsoVF/ojwZbKFki0s8igMOYUhFX5AviEMqXCRLSyyhZIKi1Qow5BHYUiFkgqLbGHIFhb5I8KXyRZKtrDIozDkFIZU+AH5hjCkwkW2sMgWSiosUqEMQx6FIRVKKiyyhSFbWOSPCF8mWyjZwmfyLAw5hZIRfkC+IQx5CQfZwiJbKBlhkxFeDL9I5J+FTT6Jkb+Fkv8q8iAgPxM2+SRssoQX+bnI7wLyS/j/5P8Jv5HPwov8G8I/kAdB/hbkb0HCPzL8f4bPZAsXqVBSYcgpDLmEkgpDviAssoRFXsIi3xA+ky08kgqLbGHIs7DIo/BEtrBJhfcZPpMtXKRCSYUhpzDkEkoqDPmC8JlsYZEKm3xdWGQLj6TCIlsY8iws8ig8kS1sUuF9hs9kCxepUFJhyCkMuYSSCiXvC5/JFhapsMnXhUW28EgqLLKFIc/CIo/CE9nCJhXeZ/hMtnCRCiUVhpzCkEsoqTDkC8JnsoVFKmzydWGRLTySCotsYcizsMij8ES2sEmF9xk+ky1cpEJJhSGnMOQSSioM+YLwmWxhkQqbfF1YZAuPpMIiWxjyLCzyKDyRLWxS4X2Gz2QLF6lQUmHIKQy5hJIKQ74gfCZbWKTCJl8XFtnCI6mwyBaGPAuLPApPZAubVHif4TPZwkUqlFQYcgpDLqGkwpAvCJ/JFhapsMnXhUW28EgqLLKFIc/CIo/CE9nCJhXeZ1hkCRepUFJhyCkMOYUhFUreFz6TLWwywiZfFzZZwiOpsMgWhjwLizwKj2QJm1R4n+GBVHiREYa8hCEv4YP8Jnwmp3CRl/CJ/BJKDuEit/AX+SX8RX4TDvISSkZ4kQoHeQnvkq8I3yYVNqlQMsLJ8EQqDKlQUqGkwpAtLHIJF3kJn8lLGHIJFzmFIS9hyBIuUqGkQskIF6nwPnlf+D6psEmFIRVOhidSYUiFkgolFYZsYZFLuEiFTSoMuYSLnMKQCiVLuEiFkgpDKlykwvvkfeH7pMImFYZUOBmeSIUhFUoqlFQYsoVFLuEiFTapMOQSLnIKQyqULOEiFUoqDKlwkQrvk/eF75MKm1QYUuFkeCIVhlQoqVBSYcgWFrmEi1TYpMKQS7jIKQypULKEi1QoqTCkwkUqvE/eF75PKmxSYUiFk+GJVBhSoaRCSYUhW1jkEi5SYZMKQy7hIqcwpELJEi5SoaTCkAoXqfA+eV/4PqmwSYUhFU6GJ1JhSIWSCiUVhmxhkUu4SIVNKgy5hIucwpAKJUu4SIWSCkMqXKTC++R94fukwiYVhlQ4GZ5IhSEVSiqUVBiyhUUu4SIVNqkw5BIucgpDKpQs4SIVSioMqXCRCu+T94XvkwqbVBhS4WR4IiOUvIQhFUoqDNnCIpdwkgqfyUsYcgoHOYWSEUqWcJGXMKRCyQgnGeF98r7wffISFqkwpMLJMGQJF9nCRSoM2cJFLmGTLQypsMgllGzhB2SEki08khFOsoSSCk/kfaHkUVjkJTwyDFnCRbZwkQolS7jIKSyyhSEVFjmFIVv4AakwZAuPpMJFllBS4ZG8LZQ8CptUeGQYsoSLbOEiFUqWcJFTWGQLQyoscgpDtvADUmHIFh5JhYNsoaTCI3lbKHkUNqnwyDBkCRfZwkUqlCzhIqewyBaGVFjkFIZs4QekwpAtPJIKB9lCSYVH8rZQ8ihsUuGRYcgSLrKFi1QoWcJFTmGRLQypsMgpDNnCD0iFIVt4JBUOsoWSCo/kbaHkUdikwiPDkCVcZAsXqVCyhIucwiJbGFJhkVMYsoUfkApDtvBIKhxkCyUVHsnbQsmjsEmFR4YhS7jIFi5SoWQJFzmFRbYwpMIipzBkCz8gFYZs4ZFUOMgWSio8kreFkkdhkwqPDEOWcJEtXKRCyRIucgqLbGFIhUVOYcgWfkAqDNnCI6lwkC2UVHgkbwslj8ImFR4ZhizhIlu4SIWSJRzkFhbZwgf5JXwmpzBkCz8gFYZs4ZGMcJEtlFR4JO8LH+RZ2KTCI8OQChfZwiKXUFJhSIWSSxhSoeQlfJA/IixSoeQQLvKb8EQqLLKFR3IJJRU+yBeEIS9hSIWSCkMqbIYhFQ6yhU0uoaTCkApDTmHISxhSoeQPCJtUGHIKB9nCI6mwyBYeySWUVBjyvjCkQkmFkgpDKmyGIRUOsoVNLqGkwpAKQ05hyEsYUqHkDwibVBhyCgfZwiOpsMgWHskllFQY8r4wpEJJhZIKQypshiEVDrKFTS6hpMKQCkNOYchLGFKh5A8Im1QYcgoH2cIjqbDIFh7JJZRUGPK+MKRCSYWSCkMqbIYhFQ6yhU0uoaTCkApDTqGkwpAKJX9A2KTCkFM4yBYeSYVFtvBILqGkwpD3hSEVSiqUVBhSYTMMqXCQLWxyCSUVhlQYcgolFYZUKPkDwiYVhpzCQbbwSCossoVHcgklFYa8LwypUFKhpMKQCpthSIWDbGGTSyipMKTCkFMoqTCkQskfEDapMOQUDrKFR1JhkS08kksoqTDkfWFIhZIKJRWGVNgMQyocZAubXEJJhSEVhpxCSYUhFUr+gLBJhSGncJAtPJIKi2zhkVxCSYUh7wtDKpRUKKkwpMJmGPIS/pn8Jnwmp1AyQkmFkksoqTCkQsmfEBapMOQWDrKEJ/JL+ES28EwuoaTCB/mK8EFewgf5JXyQl1DyIfzGMOTfFS5S4SIVSioMqVDytnCRLZRUGPIoXORPCItU2KTCE3kWPsiPhEeGIf+ucJEKF6lQUmFIhZK3hYtsoaTCkEfhIn9CWKTCJhWeyKNQ8hPhkWHIvytcpMJFKpRUGFKh5G3hIlsoqTDkUbjInxAWqbBJhSfyKJT8RHhkGPLvChepcJEKJRWGVCh5W7jIFkoqDHkULvInhEUqbFLhiTwKJT8RHhmG/LvCRSpcpEJJhSEVSt4WLrKFkgpDHoWL/AlhkQqbVHgij0LJT4RHhiH/rnCRChepMOQlDKlQ8rZwkS2UVBjyKFzkTwiLVNikwhN5FEp+IjwyDPl3hYtUuEiFIS9hSIWSt4WLbKGkwpBH4SJ/QlikwiYVnsijUPIT4ZFhyL8rXKTCRSoMeQlDKpS8LVxkCyUVhjwKF/kTwiIVFnkJj+RJKPmJ8Mgw5H8i/AP5/8Iv8lXhF3lb2OQQfpG/hBd5FF7k3xRKKrzIPwu/yF/C3+S/C7/ID4RN/hJ+MQzZwmfyEi5SYZEKF6kwpEJJhSEVNqlwkAqLbOGRVFikwpAvCAc5hSEVSi6hpML3yUv+jzo4QI4sSZIlKXL/Q+ufhmlkdRjKxx8CuUO0zJzIFhYZ4cUwZAmLVDiSCotUOJEKQyqUVBhSYZMKB1JhkS1cSYVFKgz5gXAgR2FIhZKjMKTCL8gIR7KFRSqUYcgSFqlwJBUWqXAiFYZUKKkwpMImFQ6kwiJbuJIKi1QY8gPhRE7CkAolR2FIhc9JhSPZwiIVyjBkCYtUOJIKi1Q4kQpDKpRUGFJhkwoHUmGRLVxJhUUqDPmBcCInYUiFkqMwpMLnpMKRbGGRCmUYsoRFKhxJhUUqnEiFIRVKKgypsEmFA6mwyBaupMIiFYb8QDiRkzCkQslRGFLhc1LhSLawSIUyDNnCO6lwJBUWqXAiFYZUKKkwpMImFQ6kwiJbuJIKi1QY8gPhRE7CkAolR2FIhc9JhSPZwiIVyjBkC++kwpFUWKTCiVQYUqGkwpAKm1Q4kAqLbOFKKixSoeS5cCInYUiFkqMwpMLnpMKRbOGdVHgxDNnCO6lwJBUWqXAiFYZUKKlQMsImFQ7kJbyTLVxJhUUqlDwXTuQkDKlQchJKKnxOKhzJFt5JhRfDkMfCi3wJL1KhZAk38hIWqXAlFUq+hJIllGzhMfkm/Ji8hJIv4UVewhvZQslL+Dm5CCUVXmSEkquwGYY8FkoqlFQYsoUbqbBJhSupMKTCkC0M2cJzsoQPSIUhFUoqvJMtlFT4ObkKQyqUVCi5CpthyGOhpEJJhSFbuJEKm1S4kgpDKgzZwpAtPCdL+IBUGFKhZIRFtlBS4efkKgypUFKh5CpshiGPhZIKJRWGbOFGKmxS4UoqDKkwZAtDtvCcLOEDUmFIhZIRFtlCSYWfk6swpEJJhZKrsBmGPBZKKpRUGLKFG6mwSYUrqTCkwpAtDNnCc7KED0iFIRVKRlhkCyUVfk6uwpAKJRVKrsJmGPJYKKlQUmHIFm6kwiYVrqTCkApDtjBkC8/JEj4gFYZUKBlhkS2UVPg5uQpDKpRUKLkKm2HIY6GkQkmFIVu4kQqbVLiSCkMqDNnCkC08J0v4gFQYUqFkhEW2UFLh5+QqDKlQUqHkKmyGIY+FkgolFYZs4UpGWOQl3MhLGDJCyRaGbOE52cKPyUsYUqFkhEW2UFLh5+QqDKlQUqHkKmyGIY+FkgolL+GLLOFOKryTl3Ahf4SSL6FkC0O28Jxs4cfkJZSMUDLCIlsY8hJ+Tm5CSYUXGaHkKmyGIUfhi1Q4ki2cyLuwyVHY5CQcyEv4It+EKxnhnWzhSI7CiYxQUmGRCiVXoaTCU1LhSCq8k5ewGYachCEVjmQLB7KFRY7CIkfhQCqULOFKKiyyhRM5CicyQkmFRSqUXIUhFR6TCkdSYZEKm2HISRhS4Ui2cCBbWOQoLHIUDqRCyRKupMIiWziRo3AiI5RUWKRCyVUYUuExqXAkFRapsBmGnIQhFY5kCweyhUWOwiJH4UAqlCzhSiossoUTOQonMkJJhUUqlFyFIRUekwpHUmGRCpthyEkYUuFItnAgW1jkKCxyFA6kQskSrqTCIls4kaNwIBVKKixSoeQqDKnwmFQ4kgqLVNgMQ07CkApHsoUD2cIiR2GRo3AgFUqWcCUVFtnCiRyFA6lQUmGRCiVXYUiFx6TCkVRYpMJmGHIShlQ4ki0cyBYWOQqLHIUDqVCyhDsZYZEtnMhROJAKJRUWqVByFYZUeEwqHEmFRSpshiEnYchLOJBvwoFsYZGTsMlROJAKQ7ZwJxXeyRZO5CgcSIWSCotUGHIXSkZ4TF7CiVR4Jy9hMww5CUP+S+Rzkf9FeJGTsMlZ5FPhTv6IjMi/CN/J74WSu8hT4UX+d+Ef8heFzTDkJAz5gTDkKAxZQskWTuQlfJG/ITwnR+FAKpT8XCg5CSVbWKTCIieh5K8Km2HISRjyA2HIURiyhSFbOJEKJX9BeE5OwolUKPm5UHISSrawSIVFTkLJXxU2w5CTMOQHwpCjMGQLQ7ZwIhVK/oLwnJyEE6lQ8nOh5CSUbGGRCouchJK/KmyGISdhyA+EIUdhyBaGbOFEKpT8BeE5OQknUqHk50LJSSjZwiIVFjkJJX9V2AxDTsKQHwhDjsKQLQzZwolUKPkLwnNyEk6kQsnPhZKTULKFRSoschJK/qqwGYachCE/EIYchSFbGLKFE6lQ8heE5+QknEiFkg+EISehZAuLVFjkJJT8VWEzDDkJQ34gDDkKQ7YwZAsnUmHI3xCek6NwIBVKPhCGnISSLSxSYZGTUPJXhc0w5CQMeS68yEkoeRdKlnAkL+GL/A3hOTkKB/IShnwgDDkJQ74Ji1R4J2fhi/xdYTMM+Sb8h3wXfkb+RbiRP8KBfCT8F/lHuJF3oeSPAHIWSr4JX+RfhH/Ivwn/Ss7ClXwi/Df5R/gf8i/Cf5MKfxiGbGHIFn5OtnAjFY7k58IiFa5kC0MqDDkJJVsY8k14J1s4kaNwJT8XFqlQsoV3UuHFMGQLQ5bwAdnCjVQ4kQ+ERSpcyRaGVBhyFIZsoWQJi2zhRI7CjXwgLFKhZAuLVCjDkCWULOEDsoUbqXAiHwiLVLiSLQypMOQoDNlCyRIW2cKJHIUb+UBYpELJFhapUIYhSyhZwgdkCzdS4UQ+EBapcCVbGFJhyFEYsoWSJSyyhRM5CjfygbBIhZItLFKhDEOWULKED8gWbqTCiXwgLFLhSrYwpMKQozBkCyVL2GQJJ3IUbuQDYZEKJVtYpEIZhiyhZAkfkC3cSIUT+UBYpMKVbGFIhSFHYcgWSpawyRJO5CjcyAfCIhVKtrBIhTIM2cKQJXxAtnAjFU7kA2GRCleyhSEVhhyFIVsoWcImSziRo3AjHwiLVChZwiYjvBhKtvAfsoUPyBaupMKBfCAsUuFKtvBF/gj/IWdhyBZKtrDIN+FfyVm4kZ8Lm1QoWcIiFV4Mb+SbMKRCyQ+Ed1LhSpZQ8k34d/ISFqlQsoSSl/BFXsIXOQtf5CWcSIUhFUo+EL7IFl5kCV/kLJxIhedkhM3wTrYwpELJc2GRCleyhSFbOJEKi1QYsoWSCkMqlJyEIRWOpMKQCiU/F0qWULKFISfhRCo8JxU2wzvZwpAKJc+FRSpcyRaGbOFEKixSYcgWSioMqVByEoZUOJIKQyoM+UAo2cKQLQw5CSdS4TmpsBneyRaGVCh5LixS4Uq2MGQLJ1JhkQpDtlBSYUiFkpMwpMKRVBhSYcgHQskWhmxhyEk4kQrPSYXN8E62MKRCyXNhkQpXsoUhWziRCotUGLKFkgpDKpSchCEVjqTCkAolPxdKtjBkC0NOwolUeE4qbIZ3soUhFUqeC4tUuJItDNnCiVRYpMKQLZRUGFKh5CQMqXAkFYZUKPm5ULKFIVsYchJOpMJzUmEzvJMtDKlQ8lxYpMKVbGHIFk6kwiIVhmyhpMKQCiUnYUiFI6kwpELJz4WSLQzZwpCTcCIVnpMKm+GdbKFkhJLnwiIVrmQLJUs4kQqLVBjyTRhSoaTCFzkKQyqcyEsYUmHIB8KQb8KQLQw5CgdS4TmpsBneyRZe5HNhkQp/yFOh5N+Ff8i/Cn/Il1ByF17k18IfsoQh/z8QvpERXuRLOJP/CN8Z3skWFqkw5CUM2cIiFUqeC4tsoWSEIRVO5C4schS+yEsYUqFkC0PuwoE8FxZ5Ce9kC1dS4QOGd7KFRSqUVBiyhUUqlDwXFtlFHFyIAAAgAElEQVTCkApDKpzIXVjkKAypMKRCyRaGXIUTeS4sUmGRLVxJhQ8Y3skWFqlQUqFkCYtUKHkuLLKFIRWGVDiRu7DISSipMKRCyRaGXIUTeS4sUmGRLVxJhQ8Y3skWFqlQUqFkCYtUKHkuLLKFIRWGVDiRu7DISSipMKRCyRaGXIUTeS4sUmGRLVxJhQ8Y3skWFqlQUqFkCYtUKHkuLLKFIRWGVDiRu7DISSipMKRCyRaGXIUTeS4sUmGRLVxJhQ8Y3skWFqlQUqFkCYtUKHkuLLKFIRWGVDiRu7DISSipMKRCyRaGXIUTeS4sUmGRLVxJhQ8Y3skWFqlQUqFkCYtUKHkuLLKFIRWGVDiRu7DISSipMKRCyRaGXIUTeS4sUmGRLVxJhQ8Y3sk34Z28hCEVSrbwTiqUPBcWWUJJhSEv4USuwiJH4Yu8hCEVSpZQchVO5LmwyEt4J1u4kgofMJRchJJvwiKPhRs5CiUv4Z1UGLKEK/kjfJEKB/Jd+CIv4Yv8EQ7kJfyHfBM2qfBF/ghf5CV8kW/CF/kmnMgId3ITXgxDrsKQLWzyWLiSozCkwiIVhmzhSiqUVDiQLQypUFLhRCoM2cIiFUoqDHkJQ7YwZAsnMsKd3IQXw5CrMGQLmzwWruQoDKmwSIUhW7iSCiUVDmQLQyqUVDiRCkO2sEiFkgpDXsKQLQzZwomMcCdXoQxDrsKQLWzyWLiSozCkwiIVhmzhSiqUVDiQLQypUFLhRCqULGGRCiUVSioM2cKQLRxIhTu5CmUYchWGbGGTx8KVHIUhFRapMGQLV1KhpMKBbGFIhZIKJ1JhyBYWqVBSoaTCkC0M2cKBVLiTq1CGIVdhyBY2eSxcyVEYUmGRCkO2cCUVSiocyBaGVCipcCIVSpawSIWSCiUVhmxhyBYOpMKdXIUyDLkKQ7awyWPhSo7CkAqLVBiyhSupUFLhQLYwpEJJhROpMGQLi1QoqVBSYcgWhmzhQCrcyVUow5CrMGQLmzwWruQoDKmwSIUhW7iSCiUVDmQLQyqUVDiRCiVLWKRCSYUhL2HIFoZs4UAq3MlVKMOQqzBkC5s8F27kJLzICIu8hC/yTbiRCiUVDmQLQyqUVDiSEYZsYZGXMKTCkJcwZAklSziRl3Ajd6EMQ67CkJfwF8hV+IBUGPIL4USOwjvZwiZL2KTCjWxhyDdhyEt4Jy9hkSUMqbBJhQN5CWUYchWGVPgb5Cp8QCoM+YVwIkdhkSVssoVFKtzIFkq2MKTCIhUW2cKQCptUOJCXUIYhV2FIhb9BrsIHpMKQXwgnchQWWcImW1ikwo1soWQLQyosUmGRLQypsEmFA3kJZRhyFYZU+BvkKnxAKgz5hXAiR2GRJWyyhUUq3MgWSrYwpMIiFRbZwpAKm1Q4kQplGHIVhlT4G+QqfEAqDPmFcCJHYZElbLKFRSrcyBZKtjCkwiIVFtnCkAqbVDiRCmUYchWGVPgb5Cp8QCoM+YVwIkdhkSVssoVFKtzIFkq2MKTCIhUW2cKQCptUOJEKZRhyFYZU+BvkKnxAKgz5hXAiR2GRJWyyhUUq3MgWSrYwpMIiFRbZwpAKm1Q4kQplGHIVhlT4G+QqfEAqDPmFcCJHYZElbLKFRSrcyBZKtjCkwiIVFtnCkAqbVDiRCmUouQlf5I/we/JA+Cn5I5T8QjiQk7DIN+GdfBMWeQn/O/kmlCzhRSq8k5fwTrYwpMIif4R/JxVeDAfyEr7Ib4RNRhjyG6FkC+/kJbyTlzBkC4u8hAOpMOQHwiK/EJ6TEUqWUFJhyEtY5LmwGQ6kwpDfCItUKPmFULKFd1JhkwpDtrBIhROpMOQHwiK/EJ6TCkO2MKTCkAqbPBc2w4FUGPIbYZEKJb8QSrbwTipsUmHIFhapcCIVhvxAWOQXwnNSYcgWhlQYUmGT58JmOJAKQ34jLFKh5BdCyRbeSYVNKgzZwiIVTqTCkB8Ii/xCeE4qDNnCkApDKmzyXNgMB1JhyG+ERSqU/EIo2cI7qbBJhSFbWKTCiVQY8gNhkV8Iz0mFIVsYUmFIhU2eC5vhQCoM+Y2wSIWSXwglW3gnFTapMGQLi1Q4kQpDfiAs8gvhOakwZAtDKgypsMlzYTMcSIUhvxEWqVDyC6FkC++kwiYVhmxhkQonUmHID4RFfiE8JxWGbGFIhSEVNnkubIYDqVDyC2GRCiW/EEq28E5ewiIjlGxhkQonUmHID4RFfiE8JxWGbGFIhSEVNnkubIYDqVDySzF8kW8ivxH+kCW8k3+ENzLCi7wL/5AgL+EfRsI/5CX8D/mB8I18LoYHZAnyXXiRL6Hkj7DIU+Ebw5AKQyr8DbKFIc+Fx+QlvJMtfEAqLDLCJhWGHIUbeQmPyXNhyEt4SrawSYXnDEMqDKnwN8gWhjwXnpMK72QLH5AKi1RYpMKQo3AlIzwnz4UhFR6TLWxS4TnDkApDKvwNsoUhz4XnpMI72cIHpMIiFRapMOQo3EiF5+S5MKTCY7KFTSo8ZxhSYUiFv0G2MOS58JxUeCdb+IBUWKTCIhWGHIUbqfCcPBeGVHhMtrBJhecMQyoMqfA3yBaGPBeekwrvZAsfkAqLVFikwpCjcCMVnpPnwpAKj8kWNqnwnGFIhSEV/gbZwpDnwnNS4Z1s4QNSYZEKi1QYchSuZITn5LkwpMJjsoVNKjxnGFJhSIW/QbYw5LnwnFR4J1v4gFRYpMIiFYYchRup8Jw8F4ZUeEy2sEmF5wxDKgyp8DfIFoY8F56TERbZwgekwjt5Ce/kJQw5CjfyEh6T58KQl/CUbGGTCs8ZSj4W/hfyF4UX+RK+kTfhO3kT/pAv4Rv5El6kQskSXuTHwov8WvhD/p7wD7kIL/JT4Q/DO6lQchVOpELJSRhyFEoqLFLh56TCIhVKKgzZwpCrUFKh5CQMuQqbVFjksVCyhSEVSiqU3IQXwzupUHIVTqRCyUkYchSGvIRFKvycVFikQkmFIVsYchVKKgw5CkOuwiYVFnkuDNnCkAolFUquQhneSYWSq3AiFUpOwpCjMOQlLFLh56TCIhVKKgzZwpCrUFJhyFEYchU2qbDIc2HIFoZUKKlQchXK8E4qlFyFE6lQchKGHIUhL2GRCj8nFRapUFJhyBaGXIWSCkOOwpCrsEmFRZ4LQ7YwpEJJhZKrUIZ3UqHkKpxIhZKTMOQolFRYpMLPSYVFKpRUGLKFIVehpMKQozDkKmxSYZHnwpAtDKlQUqHkKpThnbyEIVfhRCqUnIQhR2HIS1ikws9JhUUqlFQYsoUhV6GkwpCjMOQqbFJhkefCkC0MqVBSoeQqlOGdVCi5CidSoeQkDDkKJRUWqfBzUmGRCiUVhmxhyFUoqTDkKAy5CptUWOS5MGQLQyqUVCi5CmVYpMIXuQtHMsKQozDkKJSMsEmFn5MKi1QoqTBkCSVXoaTCkKMw5Cos8hIWeSyUbGFIhZIKQ+5CGf6dPBC+SIUjOQv/IWfhF+QmLHIUSir8lPxE+CJ/hC/yXbiQk1DyEv5DvgsX8hKGvIQv8l34b/JHKMOBXIWSCidyEkpOwi/IVVjkKJRU+DH5gTCkwpAtXMlRGFJhyBZupEJJhZItvJOXUIYDuQolFU7kJJSchF+Qq7DIUSip8GPyA2FIhZIlXMlRGFJhyBZupEJJhZItLFKhDAdyFUoqnMhJKDkJvyBXYZGjUFLhx+QHwpAKJUu4kqMwpMKQLdxIhZIKJVtYpEIZDuQqlFQ4kZNQchJ+Qa7CIkehpMKPyQ+EIRVKlnAlR2FIhSFbuJEKJRVKtrBIhTIcyFUoqXAiJ6HkJPyCXIVFjkJJhR+THwhDKpQs4UqOwpAKQ7ZwIxVKKpRsYZEKZTiQq1BS4UROQslJ+AW5CoschZIKPyY/EIZUGLKFKzkKQyoM2cKNVCipULKFRSqU4UCuQkmFEzkJJSfhF+QqLHIUSir8mPxAGFKhZAlXchSGVBiyhSsZoaRCyRbeSYUXw4HchS/yRziQk1ByEj4nd2GTk1BS4cfkufAiI5Rs4UZOwouMMOSbcCMVhlQo2cI7qfBiGDJCyUv4Ih8IJSehpMIXeQlHsoSSqzBkhE22sMhVWOQl/II8FkoqXEmFL3IXFtlCyRaGVNgMQyoMqTDkE2HISSipMKTCiWyh5CaUVFhkC4tchUUq/IY8FkoqXEmFIVdhkS2UbGFIhc0wpMKQCkM+EYachJIKQyqcyBZKbkJJhUW2sMhVWKTCb8hjoaTClVQYchUW2ULJFoZU2AxDKgypMOQTYchJKKkwpMKJbKHkJpRUWGQLi1yFRSr8hjwWSipcSYUhV2GRLZRsYUiFzTCkwpAKQz4RhpyEkgpDKpzIFkpuQkmFRbawyFVYpMIvyHOhpMKVVBhyFRbZQskWhlTYDEMqDKkw5BNhyEkoqTCkwolsoeQmlFRYZAuLXIVFKvyCPBdKKlxJhSFXYZEtlGxhSIXNMKTCkApDPhGGnISSCkMqnMgWSm5CSYVFtrDIVVikwi/Ic6GkwpVUGHIVFtlCyRaGVNgMQyoMqTDkE2HISSipMKTCiWxhyFUoqbDIFha5CotU+AV5LpRUuJGXMOQqLLKFkiWUVNgMJS/hf8hLGPKRAPK/CC/yEkD+Swz/Qv5FAHkk/IdU+EbehUXuwjt5CR+Tnwn/Q/4RDGfyj1ByF97JEkqW8CJfwjeGd7KFIVu4kquwSIWSCiUfCO+kwgekwpCTUFJhkQolI2xS4TH5jfCYjHAnFZ4zvJMtDNnClVyFRSqUVCj5ubBIhQ9IhSEnoaTCIhVKKixS4TH5jfCYVLiSCs8Z3skWhmzhSq7CIhVKKpT8XFikwgekwpCTUFJhkQolFRap8Jj8RnhMKlxJhecM72QLQ7ZwJVdhkQolFUp+LixS4QNSYchJKKmwSIWSCotUeEx+IzwmFa6kwnOGd7KFIVu4kquwSIWSCkM+EBap8AGpMOQklFRYpEJJhUUqPCa/ER6TCldS4TnDO9nCkC1cyVVYpEJJhZKfC4tU+IBUGHISSiosUqGkwiIVHpPfCI9JhSup8JzhnWxhyBau5CosUqGkQsnPhUUqfEAqDDkJJRUWqVBSYZEKj8lvhMekwpVUeM7wTr4JX2QLV3IVFqlQUqHk58ImI3xAKgw5CSUVFqlQUmGRCo/Jb4THpMKVVHjO8E5+LnwnT4VFKpRUeJEfCv9G/kd4kRFeZIQX+aHwX+RNeJHfC9/I/5fCH3ITNrkI3xneyV0YUmGTLXyRLSxSoaTCIlsY8hIekxFKKpRUGFJhyEs4kAqbVBiyhSFbWKTCIi9hkcdCSYUhW9jkKmyGd3IVSipssoSSJSxSoaTCIlsoqfCYVBhSoaTCkAolFQ6kwiYVhmyhZAmLVNikwiLPhSEVhmxhk6uwGd7JVSipsMkSSpawSIWSCotsoaTCY1JhSIWSCkMqlFQ4kAqbVBiyhSFbWKTCJhUWeS4MqTBkC5tchc3wTq5CSYVNllCyhEUqlFRYZAslFR6TCkMqlFQYUqGkwoFU2KTCkC2ULGGRCptUWOS5MKTCkC1schU2wzu5CiUVNllCyRIWqVBSYZEtlFR4TCoMqVBSYUiFkgoHUmGTCkO2MGQLi1TYpMIiz4UhFYZsYZOrsBneyVUoqbDJEkqWsEiFkgqLbKGkwmNSYUiFkgpDKpRUOJAKm1QYsoUhW1ikwiYVFnkuDKkwZAubXIXN8E7uwpAKmyyhZAmLVCipsMgWSio8JhWGVCipUDJCSYUDeQmLVBiyhSFbWKTCJhUWeS4MqTBkC5tchc3wTh4IX6TCIlso+Sa8kQolFRZZwou8hKdkhBcZoWSEFxnhRb6EE3kJ7+QlDNnCkCV8IyNsUmGR58KQl/BFvgmLXIXNUDLCOzkKJVv4Ii+h5CocSIWSl7DITfi/Il9CyV0Y8hK+yEv4BamwyEv4d/IShmxhkQol34Q3UuHFMKTCIiehZAtDKpRchROpMOQlLHIT/o9IhSF3YchLGFLhF6TCIhUO5CUM2cIiFUq28E4qvBiGVFjkJJRsYUiFkqtwIhWGVNjkJvwfkQpD7sKQCiUVfkEqLFLhRCoM2cIiFUq2sEiFMgypsMhJKNnCkAolV+FEKgypsMlN+D8iFYbchSEVSir8glRYpMKJVBiyhUUqlGxhkQplGFJhkZNQsoUhFUquwolUGFJhk//XHhwgx3UgS5CMvP+hY79Y2ZxBUbWvQWC0KzO6P5F/SCgZ4ZmMUFKh5AtCyRJKLqFkhE2WUFJhkyWUVGSEkiVcpMImI5RUeCSXUDJCyRaeyD8klIzwTEYoqVDyBaFkCSWXUDLCJksoqbDJEkoqMkLJEi5SYZMRSio8kksoGaFkC0/kHxJKRngmI5RUKPmCULKEkksoGWGTJZRU2GQJJRUZoWQJF6mwyQglFR7JJZRUGLKER/IPCSUjPJMRSiqUfEEoWULJJZSMsMkSSips8lEoeYmM8JG8hN8gFX6Ql/AN5CX8IP8R3iQ/hb/Ir8Lfkr8R/o/8KvwgFd5g+G/yU/hb8l/Cm+Sn8Hfkb4QH8oswpMImL+G/yU+RERap8BvkEko+Cs/kUSj5IZykwpBfhIts4Qd5FF5khBcZoeQQNqnwSLYwpMKQS/iFvC1sMkLJFhlhkQq/QS6h5KPwTB6FkhEuUqFkCSdZQsmT8CIjlFQoOYRNKjySJZRUKDmETd4XNhmhZIuMsEiF3yCXULKER/IolIxwkQolSzjJEkqehJIKJRVKDmGTEZ7JEkoqlBzCJu8Lm4xQskVGWKTCb5BLKFnCI3kUSka4SIWSJZxkCSVPQkmFkgolh7DJCM9kCSUVSg5hk/eFTUYo2SIjLFLhN8gllCzhkTwKJSNcpELJEk6yhJInoaRCSYWSQ9hkhGeyhJIKJYewyfvCJiOUbJERFqnwG+QSSpbwSB6FkhEuUqFkCSdZQsmTUFKhpELJIWwywjNZQkmFkkPY5H1hkxFKtsgIi1T4DXIJJUt4JI9CyQgXqVCyhJMsoeRJKKlQUqHkEDYZ4ZksoaRCySFs8r6wyQglW2SERSr8BrmEIUt4Jo9CyQgXqVCyhJMsoeRJKKlQUqHkEDYZ4Zks4UVGKDmETd4XNhmhZIuM8JP8nfBf5L+F/5C/hEVu4ST/J/wkFYa8hJK/hGeyhJIlnORZ2OSjUFJhkZdQRv5LeIP8EN5gjIT/F/IkDHkJLwLhP+RRZISSQ3iRJZRUWOQSTjJCSYUhFUpGeCRbGLKFizwKmyyhpMIiFUqW8EgqPJIRTvIklFQoGeFFHkVGKDmEF1lCSYVFLuEiFUoqlIxQUuGJbKFkCSd5EjZZQkmFRSqULOGRVHgkI5zkSSipUFKh5FFkhJJDKNlCSYVFLuEiFUoqlIxQUuGJbKFkCSd5EjZZQkmFRSqULOGRVHgkI5zkSSipUFKh5FFkhJJDKNlCSYVFLuEiFUpGeJERSio8kS2ULOEkT8ImSyipsEiFkiU8kgqPZISTPAklFUoqlDyKjFByCCVbKKmwyCVcpELJCC8yQkmFJ7KFkiWc5EnYZAklFRapULKER1LhkYxwkiehpEJJhZJHkRFKDqFkCyUVFrmEi1QoGeFFRiip8ES2ULKEkzwJmyyhpMIiFUqW8EgqPJIRTvIklFQoqVDyKDJCySGUbKGkwiKXcJEKJSO8yAglFZ7IFkqWcJInYZMllFTYZISSJTySCo9khJM8CSUVSiqUPIqMUHIIL7KEkgqb/L1wkxFKRiipUFLhiWyhZAkneRQ+ki2UjPAL+SG8yEfhmVR4Ii/hJA9CyUsYUqHkUeSjULKEk2zhIC/hbTLCiyyh5KPwk/wQSrZQcgi/kAo/yCeEIRXeJxUu8o3CSbawyCk8kZfIR6FkCSfZwkUqvE0qlCyhZAklI5RsoeQSNhmh5G2hpML7ZISTfKdwkS0scgpP5CXyUShZwkm2cJER3icVSpZQsoSSEUq2UHIJm4xQ8rZQUuF9MsJJvlO4yBI2OYVHUpGPQskSTrKFi4zwPqlQsoSSJZSMULKFkkvYZISSt4WSCu+TES7yrcJFlrDJKTySinwUSpZwki1cZIT3SYWSJZQsoWSEki2UXMImI5S8LZRUeJ+McJFvFS6yhE1O4ZFU5KNQsoSTbOEiI7xPKpQsoWQJJSOUbKHkEjYZoeRtoaTC+2SEk3yncJElbHIKj6QiH4WSJZxkCxcZ4X1SoWQJJUsoGaFkCyWXsMkIJW8LJRXeJyNc5FuFi2xhkVN4JBVZwpAlnGQLFxnhfVKhZAklSygZ4UWWUHIJm4xQ8rZQUuF9MsJJvlO4yBI2OYUn8hLZwl9kCzdZwkFewtukwot8EH6SD8KLjPCTfBRKLmGTCiVvC0MqvE8qXOQ7hZN8FH4hl/BEXiLvCi+yhJIKm/y98CIjbFLhC2SETZawSYVNljDkN4RNPgov8iSUVNhkCSVL2GSETZawSYWSH8KLbJF3hRdZQkmFRS6hZIRNKnyBjLDJEjapsMkSSj4vbLKEkiehpMImSyhZwiYjbLKETSqUjFCyRd4VSrZQUmGRSygZYZMKXyAjbLKETSpssoSSzwubLKHkSSipsMkSSpawyQibLGGTCiUjlGyRd4WSLZRUWOQSSkbYpMIXyAibLGGTCpssoeTzwiZLKHkSSipssoSSJWwywiZL2KRCyQglW+RdoWQLJRUWuYSSETap8AUywiZL2KTCJkso+bywyRJKnoSSCpssoWQJm4ywyRI2qVAyQskWeVco2UJJhUUuoWSETSp8gYywyRI2qbDJEko+L2yyhJInoaTCJksoWcImI2yyhE0qlIxQskXeFUq2UFJhkUsoGWGTCl8gI2yyhE0qbLKEks8Lmyyh5EkoqbDJEkqWsMkImyxhkwolI5RskXeFki2UVFjkEkpG2KTCF8gImyxhkwqbLKHk88ImSyh5EkoqbLKEkiVsMsImS9ikwpAKJVtkCw/kJXwkP4UP5FfhI3kJH8hL+P+I/BR+m/wU/iK/Cv8LUmGRl/D35CVs8hK+TH4Kf5FfRZbwRCqU/IawyKNQMsKLfBS+Qt4WNhlhkwpDTuE7SYWSJZxkhE0O4RPkfZGPwiOpUPJ5YZNHoWSEki18gbwtbDLCJiOUnMJ3kgolSzjJCJscwifI+yIfhUdSoeTzwiaPQskIJVv4Anlb2GSETUYoOYXvJBVKlnCSETY5hE+Q90U+Co+kQsnnhU0ehZIRSrbwBfK2sMkIm4xQcgrfSSqULOEkI2xyCJ8g74t8FB5JhZLPC5s8CiUjlGzhC+RtYZMRNhmh5BS+k1QoWcJJRtjkED5B3hf5KDySCiWfFzZ5FEpGKNnCF8jbwiYjbDJCySl8J6lQsoSTjLDJIXyCvC/yUXgkFUo+L2zyKJSMULKFL5C3hU1G2GSEklP4TlKhZAknGWGTQ/gEeV9kCU+kQsnnhU0ehZIRSpbwFfK+sMgIm4zwIpfwnaRCyRJOMsImh/AJ8r7IdwoXqVDyUbjIKZS8hE3+VvgP+Ut4kQoHeRQ2GeEz5G+F/5D/E/6L/LfwIiP8Qg7hRT4Ki1R4kUPY5CX8IL+IfKdwkQolS7jIJZRU2OQQSiqUjHCSJ2GTET5BDuFFRihZQkmFTQ6hZAmbjFByCotUKNki3ylcpELJEi5yCSUVNjmEkgolI5zkSdhkhE+QQyipULKEkgqbHELJEjYZoeQUNhmhZIt8p3CRCiVLuMgllFTY5BBKKpSMcJInYZMRPkEuYUiFkiWUVNjkEEqWsMkIJaewyQglW+Q7hYtUKFnCRS6hpMImh1BSoWSEkzwJm4zwCXIJQyqULKGkwiaHULKETUYoOYVNRijZIt8pXKRCyRIucgklFTY5hJIKJSOc5EnYZIRPkEsYUqFkCSUVNjmEkiVsMkLJKWwyQskW+U7hIhVKlnCRSyipsMkhlFQoGeEkT8ImI3yCXMKQCiVLKKmwySGULGGTEUpOYZMRSrbIdwoXqVCyhItcQkmFTQ6hpELJCCd5EjYZ4RPkEkpGKFlCSYVNDqFkCZuMUHIKm4xQskW+U7hIhSFbuMgllFTY5BBKKpSMcJInYZMRPkEuoWSEkiWUVFjkEl7ko7DJCCWnsEiFki0ywhfIo1CyhSEjvMglLLKEF6nwg1QoqVAywov8ED5BllDyUbhJhSEVFhlhky2UPAmLVHiRH8ImL2FIhZIllGyREb5AHoWSJZSMUHIKi2yhZISSEUoqlIxQUuF9soSSJZxkhJIKi4ywyRZKnoRNRiipsEiFkgolSyjZIiN8gTwKJUsoGaHkEjbZQskIJSOUVCgZoaTC+2QJJUs4yQglFRYZYZMtlDwJm4xQUmGRCiUVSpZQskVG+AJ5FEqWUDJCySVssoWSEUpGKKlQMkJJhffJEkqWcJIRSiosMsImWyh5EjYZoaTCIhVKKpQsoWSLjPAF8iiULKFkhJJTWGQLJSOUjFBSoWSEkgrvkyWULOEkI5RUWGSETbZQ8iRsMkJJhUUqlFQoWULJFhnhC+RRKFlCyQgll7DJFkpGKBmhpELJCCUV3idLKFnCSUYoqbDICJtsoeRJ2GSEkgqLVCipULKEki0ywhfIo1CyhJIRSi5hky2UjFAyQkmFkhFKKrxPllCyhJOMUFJhkRE22ULJk7DJCCUVFqlQUqFkCSVbZIQvkEehZAklI5RcwiZbKBmhZISSCiUjlFR4nyyhZAknGaGkwiIVFtlCyZOwyQglFRapUFKhZAklW2SEL5BHoeSj8CIVhlzCJlsoGWFIhRf5IbzICC8ywvvko/AiSzjJCCUVFqmwyBZKHoVFKgwZYZMKJRVKllCyRUYoeVso2cKQLVxkCe+TLZQcwklGOMkIL/JReJ8s4UUuoeQQNqlQsoSSj8KLLOEip3CRCkNeIiOUvC2UbKFkCRdZwvtkCyWHcJIRTjJCyRLeJ1souYSSQ9ikQskSSpZQsoSLnMJFKpRUZISSt4WSLZQs4SJLePLfVJAAAAoASURBVJ9soeQQTjLCSUYoWcL7ZAsllzDkEjapULKEkiWULOEip3CRCiUVGaHkbaFkCyVLuMgS3idbKDmEk4xwkhFKlvA+2ULJIbzIIWxSoWQJJUsoWcJFTuEiFUoqMkLJ20LJFkqWcJElvE+2UHIIJxnhJCOULOF9soWSQyi5hE0qlCyhZAklS7jIKVykQklFRih5WyjZQskSLrKE98kWhlzCSUY4yQglS3ifbKHkEoZcwiYVSpZQsoSSJVzkFC4ywotUZISSt4WSLZQs4SJLeJ9soeQQTjLCSUYoWcL7ZAslh/Aih7BJhZIllCyhZAkXOYWLVBjyEhmh5G2hZAkvsoSLLOF9soWSQzjJCCcZoWQJ75MtlBzCixzCJhVKllCyhJIlnOQSLlJhyEtkhJK3hZIlvMgH4SZLeJ9s4UX+VrjJCCf5IbzIR+Ez5KPwIn8v/If8rfALGeFFtjBkCS/yQbjJIdzkh1DyEhmhZISLVCipsMkIj2QJJb8hvE2WUHIKi1S4yAj/NKlwkS0MqfA/JiOUbJERSka4SIWSCpuM8EiWUPIbwttkCSWnsEiFi4zwT5MKJ1lCyQj/YzJCyRYZoWSEi1QoqbDJCI9kCSW/IbxNllByCotUuMgI/zSpcJIllIzwPyYjlGyREUpGuEiFkgqbjPBIllDyG8LbZAklp7BIhYuM8E+TCidZQskI/2MyQskWGaFkhItUKKmwyQiPZAklvyG8TZZQcgqLVLjICP80qXCSJZSM8D8mI5RskRFKRrhIhZIKm4zwSJZQ8hvC22QJJaewSIWLjPBPkwonWULJCP9jMkLJFhmhZISLVCipsMkIj2QJJb8hvE2WUHIKi1S4yAj/NKlwkiWUjPC/JRVKtsgIJSNcpEJJhUUqPJIllPyG8DZZwotcwiIVLlLhHyYVLrKFkhH+t6RCyRYZoWSEi1QoqfCRvIR3yU/hB/kp/CC/CH+R/whvki18nvwU/p78FP7/Rn4V/lHyU/iL/CoyQskIF6lQUqFkCSVL2OQSSpZQcgi/kEN4Jk/Ci/y+sMkIL/IklHxeKHlb+IUsoeR9kRFKRrhIhZIKJUsoWcIml1CyhJJLWOQSnsmTUPIFYZMRSh6Fks8LJW8Lm2yh5H2REUpGuEiFkgolSyhZwiaXULKEkktY5BKeyZNQ8gVhkxFKHoWSzwslbwubbKHkfZERSka4SIWSCiVLKFnCJpdQsoSSS1jkEp7Jk1DyBWGTEUoehZLPCyVvC5tsoeR9kRFKRrhIhZIKJUsoWcIml1CyhJJLWOQSnsmTUPIFYZMRSh6Fks8LJW8Lm2yh5H2REUpGuEiFkgolSyhZwiaXULKEkktY5BKeyZNQ8gVhkwpDHoWSzwslbwubbKHkfZERSka4SIWSCiVLKFnCJpdQsoSSS9jkEJ7Jk1DyBWGTEV7kSSj5vFDyvrDJEkreFxmhZISLVCipULKEki0scgklSyg5hF/IITyTR6Hk94VfyA/hRZ6Eks8LL/K2sMkSSt4XGaFkhItUKKlQsoSSvxd+IVs4ySWU/CVs8hJKfgg/yQ/hRSr8IJdwkl+EH6TCt5Afwia/CJv8JZS8hB/kEn4hFZ7ILyIjlIxwkQolFUqWUHIJi2zhIpdQMsImFUpGKKlQUmHIJVxkCyUjfAepsMkSNhmhZISSS9ikwiPZIiOUjHCRCiUVSpZQcgmLbOEil1AywiYVSkYoqVAyQsklXGQLJSN8B6mwyRI2GaFkhJJL2KTCI9kiI5SMcJEKJRVKllByCYts4SKXUDLCJhVKRiipUDJCySVcZAslI3wHqbDJEjYZoWSEkkvYpMIj2SIjlIxwkQolFUqWUHIJi2zhIpdQMsImFUpGKKlQMkLJJVxkCyUjfAepsMkSNhmhZISSS9ikwiPZIiOUjHCRCiUVSpZQcgmLbOEil1AywiYVSkYoqVAyQsklXGQLJSN8B6mwyRI2GaFkhJJL2KTCI9kiI5SMcJEKJRVKllByCYts4SKXUDLCJhVKRiipUDJCySVcZAslI3wHqbDJEjYZoWSEkkvYpMIj2SIjlIxwkQolFUqWUHIJi2zhIpfwIj+ETSqUjFBSoWSEFzmEkyyhZITvIBU2WcImI5RUGHIJm1R4JFtkhJIKB6lQUqHko/Ail7DIFi5yCT/JX8ImFUpGeJERhlR4kUu4yBKGVPgOUuEXsoSPpEJJhZJLWKTCI9kiI5S8LZQs4SQVhnxBKKkwpMImP4QXqbDJCCVLuMgSTnIJnyDvCps8CiVLWORZ2OSjUPISGaHkbaFkCxcZoeQLQkmFkhE2GaGkwiIVSpZwkiVc5BLeJ+8LmzwJJUvY5FHYZAlDXiIjlLwtlGzhIiOUfEEoqVAywiYjlFRYpELJEk6yhItcwvvkfWGTJ6FkCZs8CpssoaQiI5S8LZRs4SIjlHxBKKlQMsImI5RUWKRCyRJOsoSLXML75H1hkyehZAmbPAqbLKGkIiOUvC2UbOEiI5R8QSipUDLCJiOUVFikQskSTrKEi1zC++R9YZMnoWQJmzwKmyyhpCIjlLwtlGzhIiOUfEEoqVAywiYjlFRYpELJEk6yhItcwvvkfWGTJ6FkCZs8CpssoaQiI5S8LZRs4SIjlHxBKKlQMsImI5RUWKRCyRJOsoSLXML75H1hkyehZAmbPAqbLKGkIiOUvC2UbOEiFYZ8QSipUDLCJiO8yA9hkwolSzjJEi5yCZ8gbwuLPAov8lHY5FHYZAlDXiIjfIH8Ivwt+Y/w3+RTwkdS4TtJhY/kJTyRl3CRX4TvIz+Fvye/Cn+Rl/D75Bfh78l/hL/IT5ERvkAu4UUOoeR9YZEKm/wQnsklbDLCI6lwkS1s8kN4kREeSYWSR2FIhS+QLZSMUHKKjPAFcgkll1DyvrBIhU1GeCSXsMkIj6TCRbawSIWSER5JhZJHoWSEL5AtlIxQcoqM8AVyCSWXUPK2sEmFTUZ4JJewyQiPpMJFtrBIhZIRHkmFkkehZIQvkC2UjFByiozwBXIJJZdQ8rawSYVNRngkl7DJCI+kwkW2sEiFkhEeSYWSR6FkhC+QLZSMUHKKjPAFcgkll1DytrBJhU1GeCSXsMkIj6TCRbawSIWSER5JhZJHoWSEL5AtlIxQcoqM8AVyCSWXUPK2sEmFTUZ4JJewyQiPpMJFtrBIhZIRHkmFkkehZIQvkC2UjFByiozwBXIJJZdQ8r6wSIVFKjySS9hkhEdS4SJbWKRCyQiPpELJo1AywhfIFkpGKDlFRvgCOYUhp/CDfEJYpMIiFZ7ILSxS4YlUuMgWFqkw5CU8kQpDnoUhL+H3yRaGvIQhp8gff/ybRP74498k8scf/yaRP/74N4n88ce/SeSPP/5NIn/88W8S+eOPf5PIH3/8m0T++OPfJPLHH/8mkT/++DeJ/PHHv8n/A0SUgA1mhMToAAAAAElFTkSuQmCC" alt="QRIS Radiths Store" style="width:100%;max-width:320px;margin:auto;background:#fff;padding:16px">`}
+    <p class="small muted">Simpan bukti bayar. Saldo masuk setelah admin mengecek pembayaranmu.</p>
+    <button type="button" class="btn ghost block" data-act="dep-cancel">Batalkan (hanya jika belum bayar)</button></section></div>`;
+};
+ACT['dep-cancel'] = () => pop('info', 'Batalkan isi saldo?', 'Batalkan hanya kalau kamu belum transfer.', async () => { await ref('deposit/' + ui.dep.id + '/status').set('cancelled'); ui.dep = null; redraw(); }, 'Ya, batalkan');
+
+const who = INP['tr-to'];
+INP['tr-to'] = async (el) => { await getUser(KC.normPhone(el.value)); who(el); };
+const trNext = FORM.tr;
+FORM.tr = async (f) => { await getUser(KC.normPhone($('#tr-to').value)); trNext(f); };
+let sending = false;
+ACT['tr-confirm'] = async () => {
+  const t = ui.tr;
+  if (sending || !(await pinSheet({ title: 'Masukkan PIN', sub: KC.rp(t.amount) + ' ke ' + db.users[t.to].name, verify: pinCheck }))) return;
+  sending = true;
+  const uid = au.currentUser.uid, to = db.users[t.to].uid, id = ref('tx').push().key;
+  try {
+    await ref().update({ ['tx/' + id]: { type: 'transfer', status: 'success', ts: SV.TIMESTAMP, amount: t.amount, from: me, to: t.to, fu: uid, tu: to, note: t.note || '' },
+      ['saldo/' + uid + '/v']: SV.increment(-t.amount), ['saldo/' + uid + '/tx']: id,
+      ['saldo/' + to + '/v']: SV.increment(t.amount), ['saldo/' + to + '/tx']: id });
+    ui.tr = { step: 'done', tx: id }; redraw();
+  } catch (e) { pop('bad', 'Transfer gagal', 'Saldo tidak berubah. Cek koneksi, atau saldo penerima sudah mendekati batas Rp 5.000.000.'); }
+  sending = false;
+};
+
+/* panel admin */
+document.body.insertAdjacentHTML('beforeend', '<button id="adm" class="btn sm" data-act="adm" hidden style="position:fixed;right:12px;top:70px;z-index:30">Admin</button>');
+/* pop up */
+let popFn = null;
+function pop(kind, title, msg, onOk, okText) {
+  popFn = onOk || null;
+  openSheet(html`<div class="pop ${kind}"><span class="pop-ic">${ic(kind === 'ok' ? 'check' : kind === 'bad' ? 'alert' : 'info')}</span><h2 class="h2">${title}</h2><p class="muted">${msg}</p><div class="stack s">${onOk
+    ? html`<button type="button" class="btn block" data-act="pop-ok">${okText}</button><button type="button" class="btn ghost block" data-act="sheet-close">Kembali</button>`
+    : html`<button type="button" class="btn block" data-act="sheet-close">Oke</button>`}</div></div>`, { label: title });
+}
+ACT['pop-ok'] = () => { const f = popFn; popFn = null; closeSheet(true); if (f) f(); };
+function notify(old, t) {
+  const say = (k, title, msg) => (sheetEl ? toast(title) : pop(k, title, msg));
+  if (!old && t.type === 'transfer' && t.to === me) say('ok', 'Uang masuk', KC.rp(t.amount) + ' dari ' + (db.users[t.from] ? db.users[t.from].name : t.from));
+  if (!old || old.status !== 'pending' || (t.status !== 'success' && t.status !== 'rejected')) return;
+  const dep = t.type === 'deposit';
+  if (t.status === 'success') say('ok', dep ? 'Saldo masuk' : 'Top up terkirim', KC.rp(t.amount) + ' sudah diproses admin.');
+  else say('bad', dep ? 'Isi saldo ditolak' : 'Top up ditolak', dep ? 'Pembayaran belum ditemukan. Hubungi admin.' : KC.rp(t.amount) + ' dikembalikan ke saldo kamu.');
+}
+ACT.logout = () => pop('info', 'Keluar akun?', 'Kamu perlu masuk lagi nanti.', () => { leave(''); toast('Kamu sudah keluar'); }, 'Ya, keluar');
+
+/* top up ke e-wallet, bank, pulsa */
+const DEST = { dana: ['DANA', 5000], gopay: ['GoPay', 10000], shopeepay: ['ShopeePay', 5000], bank: ['Bank', 50000], pulsa: ['Pulsa', 5000] };
+VIEWS.topup = { render: () => html`<div class="stack l"><div><h1 class="h1">Top up</h1><p class="sub">Kirim saldo ke e-wallet, rekening bank, atau beli pulsa. Dikonfirmasi manual oleh admin.</p></div>
+  <form class="card stack" data-form="wd" novalidate>
+  <div class="dest" role="radiogroup" aria-label="Tujuan">${Object.entries(DEST).map(([id, [label, min]], i) => html`<label><input type="radio" name="wd-m" value="${id}" data-in="wd-m" ${i ? '' : raw('checked')}><span>${label}<small>min ${shortRp(min)}</small></span></label>`)}</div>
+  <div class="field" id="wd-bankf" hidden><label for="wd-bank">Nama bank</label><input id="wd-bank" class="inp" maxlength="30" placeholder="BCA, BRI, Mandiri, SeaBank, dll."></div>
+  <div class="field"><label for="wd-no">Nomor HP atau rekening tujuan</label><input id="wd-no" class="inp" inputmode="numeric" autocomplete="off" maxlength="24"></div>
+  <div class="field" id="wd-namef"><label for="wd-name">Nama pemilik tujuan</label><input id="wd-name" class="inp" maxlength="40"></div>
+  <div class="field"><label for="wd-amt">Nominal</label><div class="money"><span class="cur">Rp</span><input id="wd-amt" class="inp" data-money inputmode="numeric" autocomplete="off" placeholder="0"></div><span class="hint">Saldo kamu ${KC.rp(KC.balanceOf(db.txs, me))}</span></div>
+  <p class="err" id="wd-err" role="alert"></p><button class="btn block" type="submit">Lanjutkan</button></form></div>` };
+INP['wd-m'] = (el) => { $('#wd-bankf').hidden = el.value !== 'bank'; $('#wd-namef').hidden = el.value === 'pulsa'; };
+FORM.wd = () => {
+  const method = $('input[name="wd-m"]:checked').value, [label, min] = DEST[method];
+  const dest = KC.digits($('#wd-no').value), bank = method === 'bank' ? $('#wd-bank').value.trim() : '', destName = method === 'pulsa' ? '' : $('#wd-name').value.trim();
+  const amount = KC.parseAmount($('#wd-amt').value);
+  const err = dest.length < 8 ? 'Nomor tujuan belum lengkap.' : method === 'bank' && !bank ? 'Isi nama bank.' : method !== 'pulsa' && !destName ? 'Isi nama pemilik tujuan.'
+    : !(amount >= min) ? 'Minimal ' + label + ' ' + KC.rp(min) + '.' : amount > KC.balanceOf(db.txs, me) ? 'Saldo tidak cukup.' : '';
+  if (err) return setErr('#wd-err', err);
+  pop('info', 'Periksa dulu', KC.rp(amount) + ' ke ' + label + (bank ? ' ' + bank : '') + ' ' + dest + (destName ? ' a.n. ' + destName : ''), () => sendWd({ method, label, dest, bank, destName, amount }), 'Konfirmasi dengan PIN');
+};
+let wdBusy = false;
+async function sendWd(d) {
+  if (wdBusy || !(await pinSheet({ title: 'Masukkan PIN', sub: 'Top up ' + KC.rp(d.amount) + ' ke ' + d.label, verify: pinCheck }))) return;
+  wdBusy = true;
+  const uid = au.currentUser.uid, id = ref('wd').push().key;
+  try {
+    await ref().update({ ['wd/' + id]: { type: 'wd', status: 'pending', ts: SV.TIMESTAMP, from: me, fu: uid, ...d }, ['saldo/' + uid + '/v']: SV.increment(-d.amount), ['saldo/' + uid + '/tx']: id });
+    redraw(); pop('ok', 'Top up diproses', 'Saldo sudah dipotong dan admin akan mengirimnya. Kalau ditolak, saldo kembali.');
+  } catch (e) { pop('bad', 'Top up gagal', 'Saldo tidak dipotong. Coba lagi.'); }
+  wdBusy = false;
+}
+
+/* antrean admin */
+ACT.adm = async () => {
+  const get = async (n) => Object.entries((await ref(n).orderByChild('status').equalTo('pending').get()).val() || {}).map(([id, d]) => ({ ...d, id, n }));
+  const list = [...(await get('deposit')), ...(await get('wd'))].sort((a, b) => a.ts - b.ts);
+  for (const d of list) await getUser(d.to || d.from);
+  openSheet(html`${sheetHead('Antrean admin')}${list.length ? '' : html`<p class="muted">Tidak ada antrean.</p>`}<div class="stack">${list.map((d) => {
+    const u = db.users[d.to || d.from] || {}, w = d.n === 'wd';
+    return html`<div class="card stack s"><div class="flex between wrap"><b>${w ? 'Top up ' + d.label : 'Isi saldo via ' + d.label}</b><b class="num">${KC.rp(d.amount)}</b></div>
+      <span class="small muted">${u.name}, ${d.to || d.from}, ${KC.fmtDateTime(d.ts)}</span>
+      ${w ? html`<div class="paycode"><div class="grow"><p class="small muted">${d.bank || d.label} ${d.destName ? 'a.n. ' + d.destName : ''}</p><code>${d.dest}</code></div><button type="button" class="btn soft sm" data-act="copy" data-label="Nomor" data-text="${d.dest}">Salin</button></div>` : ''}
+      <div class="flex"><button type="button" class="btn grow" data-act="adm-ask" data-n="${d.n}" data-id="${d.id}" data-ok="1">${w ? 'Sudah dikirim' : 'Terima'}</button><button type="button" class="btn ghost grow" data-act="adm-ask" data-n="${d.n}" data-id="${d.id}">Tolak</button></div></div>`; })}</div>`, { label: 'Antrean admin' });
+};
+ACT['adm-ask'] = (el) => {
+  const { n, id, ok } = el.dataset, w = n === 'wd';
+  pop('info', ok ? 'Sudah dicek?' : 'Tolak permintaan?', ok ? (w ? 'Pastikan uangnya sudah kamu kirim.' : 'Pastikan uangnya sudah masuk di mutasi.') : (w ? 'Saldo pengguna akan dikembalikan.' : 'Saldo pengguna tidak ditambah.'), () => admDo(n, id, !!ok), 'Ya, lanjutkan');
+};
+async function admDo(n, id, ok) {
+  try {
+    const d = (await ref(n + '/' + id).get()).val();
+    const up = { [n + '/' + id + '/status']: ok ? 'success' : 'rejected', [n + '/' + id + '/doneAt']: SV.TIMESTAMP };
+    const to = n === 'deposit' ? ok && d.tu : !ok && d.fu;
+    if (to) { up['saldo/' + to + '/v'] = SV.increment(d.amount); up['saldo/' + to + '/tx'] = id; }
+    await ref().update(up); toast('Tersimpan'); ACT.adm();
+  } catch (e) { pop('bad', 'Gagal disimpan', 'Mungkin sudah diproses, atau saldo pengguna akan melebihi Rp 5.000.000.'); }
+}
+VIEWS.qris = VIEWS.transfer;
+boot();
+const once = au.onAuthStateChanged((u) => { once(); if (u) start(u.email.split('@')[0]); });
+
+})();
+</script>
+<script defer id="lib-qr" src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+</body></html>
