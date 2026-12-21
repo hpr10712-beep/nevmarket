@@ -287,14 +287,17 @@ h3{font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.4px;text-tra
 .fchips{margin:12px 0 14px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
 .fchips::-webkit-scrollbar{display:none}
 .fchips .chip{flex:none;padding:6px 12px;font-size:13px}
-.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
-.hcard{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:10px;border-radius:16px;background:linear-gradient(180deg,var(--soft2),var(--soft));border:1px solid var(--line);animation:rise .3s ease both;box-shadow:inset 0 1px 0 var(--panel-hi),0 4px 12px -8px rgba(74,47,16,.2)}
-.hcard.latest{border-color:rgba(242,195,91,.65);box-shadow:0 0 0 2px rgba(242,195,91,.1)}
-.hmeta{display:grid;gap:2px;min-width:0}
-.hmeta b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hmeta small{font-size:11.5px;color:var(--mute);white-space:nowrap}
-.hcard .tags{grid-column:1/-1;margin-top:0;gap:4px}
-.hcard .tg{font-size:10.5px;padding:2px 7px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.hcard{position:relative;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;padding:14px 12px 12px;border-radius:18px;background:linear-gradient(160deg,var(--soft2) 0%,var(--soft) 100%);border:1px solid var(--line);animation:rise .3s ease both;box-shadow:inset 0 1px 0 var(--panel-hi),0 6px 16px -10px rgba(74,47,16,.25);transition:transform .18s ease,box-shadow .22s ease,border-color .18s ease}
+.hcard:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--panel-hi),0 10px 22px -10px rgba(74,47,16,.35);border-color:var(--gold)}
+.hcard.latest{border-color:var(--gold);background:linear-gradient(160deg,#fff8dc 0%,var(--soft) 100%);box-shadow:0 0 0 2px rgba(242,195,91,.25),inset 0 1px 0 var(--panel-hi),0 8px 18px -10px rgba(212,160,23,.45)}
+.hcard .ball-flip .dg{width:20px;height:30px}
+.hcard .ball-flip .dg i{font-size:16px}
+.hmeta{display:grid;gap:3px;min-width:0}
+.hmeta b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800;letter-spacing:-.2px}
+.hmeta small{font-size:11px;color:var(--mute);white-space:nowrap;font-weight:600}
+.hcard .tags{grid-column:1/-1;margin-top:2px;gap:5px}
+.hcard .tg{font-size:10.5px;padding:3px 8px}
 .latest-badge{font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--gold-d);text-transform:uppercase}
 
 /* ===== Statistik undian ===== */
@@ -738,6 +741,22 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .ball-flip.mini{border-width:1px;padding:2px;border-radius:4px;gap:1px}
 .ball-flip.mini .dg{width:12px;height:18px;border-radius:2px}
 .ball-flip.mini .dg i{font-size:10px}
+
+/* ===== Permintaan saya di Dompet ===== */
+#wList{display:grid;gap:10px}
+#wList .bitem{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--soft2),var(--soft));box-shadow:inset 0 1px 0 var(--panel-hi),0 4px 12px -8px rgba(74,47,16,.15);animation:rise .3s ease both;transition:transform .18s ease,box-shadow .22s ease}
+#wList .bitem:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--panel-hi),0 8px 16px -8px rgba(74,47,16,.25)}
+#wList .bitem.win{border-color:rgba(30,138,90,.35)}
+#wList .bitem.lose{border-color:rgba(194,80,42,.35)}
+#wList .bitem.wait{border-color:rgba(212,160,23,.45)}
+#wList .bmeta{display:grid;gap:3px;min-width:0}
+#wList .bmeta small{font-size:11.5px;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wList .bstake{font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.3px;line-height:1.15}
+#wList .bres{justify-self:end}
+#wList .st{padding:5px 12px;font-size:12.5px;font-weight:800}
+.w-ico{flex:none;width:40px;height:48px;border-radius:6px;display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:24px;line-height:1;border:1.5px solid #c9a44a;box-shadow:inset 0 0 0 2px #edd48a,inset 0 2px 4px rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.w-ico.dep{background:linear-gradient(160deg,#fffef8 0%,#f4ead0 75%,#e3d3a8 100%);color:#b91c1c}
+.w-ico.wd{background:linear-gradient(160deg,#fffef8 0%,#f4ead0 75%,#e3d3a8 100%);color:#15803d}
 </style>
 </head>
 <body>
@@ -1954,7 +1973,9 @@ function renderWd() {
     const [cls, txt] = stOf(w.t, w.status);
     const dest = w.t === "Withdraw" && w.dest ? `<small>Ke: ${esc(w.dest)}</small>` : "";
     const txid = w.t === "Deposit" && w.txid ? `<small>TX: ${esc(w.txid)}</small>` : "";
-    return `<li class="bitem"><div class="bmeta"><small>${w.t} · ${new Date(w.at).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small><span class="bstake">${fmt(w.amount)} Rupiah</span>${dest}${txid}${w.note ? `<small>${esc(w.note)}</small>` : ""}</div><div class="bres"><span class="st ${cls}">${txt}</span></div></li>`;
+    const mjChar = w.t === "Deposit" ? "中" : "發";
+    const mjCls = w.t === "Deposit" ? "dep" : "wd";
+    return `<li class="bitem ${cls}"><div class="w-ico ${mjCls}" aria-hidden="true">${mjChar}</div><div class="bmeta"><small>${w.t} · ${new Date(w.at).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small><span class="bstake">${fmt(w.amount)} Rupiah</span>${dest}${txid}${w.note ? `<small>${esc(w.note)}</small>` : ""}</div><div class="bres"><span class="st ${cls}">${txt}</span></div></li>`;
   }).join("") || `<li class="emptybox">Belum ada permintaan. Ajukan deposit atau withdraw di atas.</li>`;
   renderWallet();
 }
