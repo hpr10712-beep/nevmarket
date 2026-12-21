@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06211a">
+<title>LotreVa · Emerald & Gold Mahjong</title>
+<link rel="icon" type="image/png" sizes="128x128" href="https://i.ibb.co/1GQWYtsG/file-0000000015a482119e61e415896ff5da.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/1GQWYtsG/file-0000000015a482119e61e415896ff5da.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-outer:#041710;
+  --emerald-top:#17604a;
+  --emerald-mid:#0d3d2c;
+  --emerald-deep:#06211a;
+  --hero-a:#17583f;
+  --hero-b:#0b3526;
+  --ink:#fbf5e4;
+  --muted:#b8cbb9;
+  --nav-mute:#9fb5a3;
+  --gold:#e0b256;
+  --gold-l:#f4dc96;
+  --gold-mid:#d9a84a;
+  --gold-d:#b98a2c;
+  --gold-dark-text:#2a1d05;
+  --gold-border:rgba(224,178,86,0.3);
+  --gold-border-strong:rgba(224,178,86,0.5);
+  --card-grad:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  --r-card:20px;
+  --shadow-card:0 8px 20px rgba(0,0,0,0.22);
+  --shadow-hero:0 14px 30px rgba(0,0,0,0.28);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{min-height:100%;background:var(--bg-outer);}
+body{
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-weight:500;
+  color:var(--ink);
+  line-height:1.45;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+button,input,select,textarea{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease, filter .2s ease}
+button:active{transform:scale(.97)}
+button:disabled{cursor:not-allowed;opacity:.48}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px;border-radius:6px}
+a{color:var(--gold-l);text-decoration:none}
+
+/* Layar utama 390–412px, sudut 36px + inset frame emas */
+.app-screen{
+  position:relative;
+  width:100%;
+  max-width:412px;
+  min-height:100dvh;
+  margin:0 auto;
+  overflow:hidden;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 12px),
+    radial-gradient(ellipse 120% 85% at 50% 0%, var(--emerald-top) 0%, var(--emerald-mid) 42%, var(--emerald-deep) 100%);
+  background-attachment:local;
+  border-radius:36px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+.screen-frame{
+  position:fixed;
+  top:8px;bottom:8px;
+  left:50%;transform:translateX(-50%);
+  width:min(396px, calc(100vw - 16px));
+  border:1px solid rgba(224,178,86,0.3);
+  border-radius:28px;
+  pointer-events:none;
+  z-index:40;
+}
+@media (min-width:430px){
+  body{padding:14px 0;}
+  .app-screen{min-height:844px;border-radius:36px;border:1px solid rgba(224,178,86,0.18);}
+  .screen-frame{top:22px;bottom:22px;width:380px;height:800px;}
+}
+
+/* Tipografi */
+h1,h2,.serif,.rid,.big-num,.t-main{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-0.01em;
+}
+.eyebrow,.lbl{
+  font-family:"Manrope",sans-serif;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.18em;
+  color:var(--gold);
+}
+.mute{color:var(--muted);font-size:12.5px;font-weight:500}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.note.bad{color:#ff9c85}
+
+/* Header */
+.top{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 20px 10px;
+  background:linear-gradient(180deg, rgba(6,33,26,0.92) 0%, rgba(6,33,26,0.65) 70%, transparent 100%);
+  backdrop-filter:blur(10px);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{
+  position:relative;width:34px;height:44px;border-radius:6px;flex:none;
+  background:linear-gradient(165deg, #fffdf6, #f2e8cf);
+  box-shadow:0 4px 0 #cdb27a, 0 6px 10px rgba(0,0,0,.38);
+  display:grid;place-items:center;
+  font-family:"Playfair Display",serif;font-weight:900;font-size:18px;color:#1c6160;
+  border:1px solid rgba(205,178,122,.7);
+  overflow:hidden;
+}
+.logo::after{content:"";position:absolute;inset:3px;border:1px solid rgba(28,97,96,.28);border-radius:3px;pointer-events:none}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.brand-t{display:grid;line-height:1.12;min-width:0}
+.brand-t b{font-family:"Playfair Display",serif;font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap}
+.brand-t small{font-size:9.5px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+
+.user{display:flex;align-items:center;gap:6px;min-width:0}
+.csBtn{
+  width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(224,178,86,0.28);
+  color:var(--gold-l);
+}
+.csBtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pBtn{
+  display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:99px;min-width:0;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(224,178,86,0.28);
+}
+.av-wrap{position:relative;display:grid;place-items:center;flex:none}
+.av{
+  position:relative;overflow:hidden;display:grid;place-items:center;flex:none;
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(145deg,hsl(var(--h,42) 65% 52%),hsl(calc(var(--h,42) + 35) 55% 34%));
+  color:#fff;font-weight:800;font-size:12px;
+  box-shadow:0 0 0 1.5px rgba(244,220,150,.65);
+}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.sm{width:30px;height:30px;font-size:12px}
+.av.lg{width:48px;height:48px;font-size:19px}
+.av.xl{width:66px;height:66px;font-size:26px}
+.pBtn .dot{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#d87a5a;box-shadow:0 0 0 2px #0d3d2c}
+.pBtn .dot.on{background:#5ce0a0}
+#uName{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink)}
+.saldo-pill{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  padding:3px 9px;border-radius:10px;white-space:nowrap;flex:none;
+  background:rgba(224,178,86,0.12);border:1px solid rgba(224,178,86,0.35);
+}
+.saldo-pill .saldo-lbl{font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);line-height:1}
+.saldo-pill b{font-family:"Playfair Display",serif;font-size:14px;font-weight:800;color:var(--gold-l);line-height:1.15;font-variant-numeric:tabular-nums}
+.out-btn{
+  width:32px;height:32px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(224,178,86,0.25);color:var(--muted);
+  font-size:0;
+}
+.out-btn::before{
+  content:"";width:16px;height:16px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* Wrap */
+.wrap{
+  position:relative;z-index:2;
+  padding:22px 20px calc(112px + env(safe-area-inset-bottom,0px));
+}
+body.logged-in .wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.panel{
+  position:relative;
+  background:var(--card-grad);
+  border:1px solid var(--gold-border);
+  border-radius:var(--r-card);
+  padding:14px 16px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow-card), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.panel + .panel{margin-top:10px}
+h1{font-size:26px;line-height:1.12;margin-bottom:10px;color:var(--ink)}
+h2{font-size:17px;line-height:1.2;margin-bottom:8px;color:var(--ink)}
+h3{font-family:"Manrope",sans-serif;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row h2{margin:0}
+.dash{border:0;border-top:1px dashed rgba(224,178,86,0.4);margin:12px 0}
+
+/* Gold pill & tombol */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:99px;
+  background:linear-gradient(90deg,#f4dc96,#d9a84a);
+  color:var(--gold-dark-text);font-size:11px;font-weight:800;letter-spacing:.04em;
+  white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;border-radius:14px;font-weight:800;font-size:14px;
+  background:linear-gradient(90deg,#f4dc96 0%,#d9a84a 100%);
+  color:var(--gold-dark-text);
+  box-shadow:0 6px 16px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .15s ease, filter .2s ease;
+}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.wide{width:100%}
+.btn.ghost{
+  background:rgba(255,255,255,0.05);color:var(--gold-l);
+  border:1px solid rgba(224,178,86,0.35);box-shadow:none;
+}
+.btn.ghost:hover{background:rgba(224,178,86,0.12)}
+.chipbtn{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(224,178,86,0.28);
+  font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;
+}
+.chipbtn:hover{background:rgba(224,178,86,0.12);border-color:rgba(224,178,86,0.5)}
+.chipbtn.sub{background:transparent;border-style:dashed;color:var(--muted)}
+.chipbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.link{color:var(--gold-l);font-weight:700;font-size:12px;white-space:nowrap;background:none;padding:0}
+.link:hover{text-decoration:underline}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ===== Ubin Mahjong (42×58px) ===== */
+.mj-tile{
+  --tw:42px; --th:58px;
+  position:relative;width:var(--tw);height:var(--th);border-radius:8px;flex:none;
+  background:linear-gradient(165deg,#fffdf6 0%,#f2e8cf 100%);
+  border:1px solid rgba(205,178,122,0.8);
+  box-shadow:0 5px 0 #cdb27a, 0 7px 12px rgba(0,0,0,0.38);
+  display:grid;place-items:center;
+  user-select:none;
+}
+.mj-tile.down{
+  background:
+    repeating-linear-gradient(45deg, rgba(224,178,86,0.24) 0 1px, transparent 1px 6px),
+    linear-gradient(160deg,#1f7f5c 0%,#0b4a35 100%);
+  border:1px solid rgba(224,178,86,0.6);
+  box-shadow:0 5px 0 #062c20, 0 7px 12px rgba(0,0,0,0.4);
+}
+.mj-tile.down::after{
+  content:"";position:absolute;inset:4px;border:1px solid rgba(224,178,86,0.55);border-radius:4px;pointer-events:none;
+}
+.mj-pair{display:inline-flex;align-items:center;gap:6px}
+.mj-pair.mini .mj-tile{
+  --tw:23px;--th:32px;border-radius:5px;
+  box-shadow:0 3px 0 #cdb27a, 0 4px 7px rgba(0,0,0,0.35);
+  border-width:.75px;
+}
+.mj-pair.mini .mj-tile.down{box-shadow:0 3px 0 #062c20, 0 4px 7px rgba(0,0,0,0.38)}
+.mj-pair.mini .mj-tile.down::after{inset:2.5px;border-radius:3px;border-width:.75px}
+.mj-pair.hero .mj-tile{--tw:46px;--th:64px;border-radius:9px}
+.mj-face{position:relative;width:100%;height:100%;display:block}
+.mj-dots{position:absolute;inset:5px;display:block}
+.mj-dots i{
+  position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #2e8f8e 0%, #1c6160 58%, #0f4241 100%);
+  box-shadow:inset 0 0 0 1.4px rgba(255,253,246,.8), 0 1px 1px rgba(0,0,0,.22);
+}
+.mj-dots i.red{
+  background:radial-gradient(circle at 35% 30%, #e25b4f 0%, #c4372c 58%, #7a1b14 100%);
+}
+/* Tata letak titik 1–9 + 0 (白板) */
+.mj-dots.d1 i:nth-child(1){left:50%;top:50%;width:44%}
+.mj-dots.d2 i:nth-child(1){left:50%;top:20%;width:29%}
+.mj-dots.d2 i:nth-child(2){left:50%;top:80%;width:29%}
+.mj-dots.d3 i:nth-child(1){left:20%;top:17%;width:27%}
+.mj-dots.d3 i:nth-child(2){left:50%;top:50%;width:27%}
+.mj-dots.d3 i:nth-child(3){left:80%;top:83%;width:27%}
+.mj-dots.d4 i:nth-child(1){left:22%;top:22%;width:27%}
+.mj-dots.d4 i:nth-child(2){left:78%;top:22%;width:27%}
+.mj-dots.d4 i:nth-child(3){left:22%;top:78%;width:27%}
+.mj-dots.d4 i:nth-child(4){left:78%;top:78%;width:27%}
+.mj-dots.d5 i:nth-child(1){left:21%;top:21%;width:26%}
+.mj-dots.d5 i:nth-child(2){left:79%;top:21%;width:26%}
+.mj-dots.d5 i:nth-child(3){left:50%;top:50%;width:28%}
+.mj-dots.d5 i:nth-child(4){left:21%;top:79%;width:26%}
+.mj-dots.d5 i:nth-child(5){left:79%;top:79%;width:26%}
+.mj-dots.d6 i:nth-child(1){left:20%;top:19%;width:21%}
+.mj-dots.d6 i:nth-child(2){left:50%;top:19%;width:21%}
+.mj-dots.d6 i:nth-child(3){left:80%;top:19%;width:21%}
+.mj-dots.d6 i:nth-child(4){left:20%;top:81%;width:21%}
+.mj-dots.d6 i:nth-child(5){left:50%;top:81%;width:21%}
+.mj-dots.d6 i:nth-child(6){left:80%;top:81%;width:21%}
+.mj-dots.d7 i:nth-child(1){left:22%;top:15%;width:21%}
+.mj-dots.d7 i:nth-child(2){left:50%;top:28%;width:21%}
+.mj-dots.d7 i:nth-child(3){left:78%;top:41%;width:21%}
+.mj-dots.d7 i:nth-child(4){left:21%;top:70%;width:21%}
+.mj-dots.d7 i:nth-child(5){left:79%;top:70%;width:21%}
+.mj-dots.d7 i:nth-child(6){left:21%;top:88%;width:21%}
+.mj-dots.d7 i:nth-child(7){left:79%;top:88%;width:21%}
+.mj-dots.d8 i:nth-child(1){left:28%;top:14%;width:19%}
+.mj-dots.d8 i:nth-child(2){left:72%;top:14%;width:19%}
+.mj-dots.d8 i:nth-child(3){left:28%;top:38%;width:19%}
+.mj-dots.d8 i:nth-child(4){left:72%;top:38%;width:19%}
+.mj-dots.d8 i:nth-child(5){left:28%;top:62%;width:19%}
+.mj-dots.d8 i:nth-child(6){left:72%;top:62%;width:19%}
+.mj-dots.d8 i:nth-child(7){left:28%;top:86%;width:19%}
+.mj-dots.d8 i:nth-child(8){left:72%;top:86%;width:19%}
+.mj-dots.d9 i:nth-child(1){left:19%;top:19%;width:19%}
+.mj-dots.d9 i:nth-child(2){left:50%;top:19%;width:19%}
+.mj-dots.d9 i:nth-child(3){left:81%;top:19%;width:19%}
+.mj-dots.d9 i:nth-child(4){left:19%;top:50%;width:19%}
+.mj-dots.d9 i:nth-child(5){left:50%;top:50%;width:19%}
+.mj-dots.d9 i:nth-child(6){left:81%;top:50%;width:19%}
+.mj-dots.d9 i:nth-child(7){left:19%;top:81%;width:19%}
+.mj-dots.d9 i:nth-child(8){left:50%;top:81%;width:19%}
+.mj-dots.d9 i:nth-child(9){left:81%;top:81%;width:19%}
+.mj-dots.d0::before{
+  content:"";position:absolute;inset:13%;
+  border:2.5px solid #1c6160;border-radius:3px;
+  box-shadow:inset 0 0 0 1.5px rgba(224,178,86,.5);
+}
+.mj-dots.d0::after{
+  content:"";position:absolute;inset:26%;
+  border:1px solid rgba(28,97,96,.5);
+}
+
+/* ===== Hero Undian (Kartu Putaran) ===== */
+.draw{
+  position:relative;overflow:hidden;
+  border-radius:22px;padding:18px 16px 16px;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(224,178,86,0.32), transparent 48%),
+    linear-gradient(160deg, var(--hero-a) 0%, var(--hero-b) 100%);
+  border:1px solid var(--gold-border-strong);
+  box-shadow:var(--shadow-hero);
+  margin-bottom:10px;
+}
+.draw::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 10px);
+}
+.draw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.draw-side{display:grid;gap:4px;min-width:0}
+.draw-side.r{justify-items:end;text-align:right}
+.rid{font-family:"Playfair Display",serif;font-size:20px;font-weight:800;color:var(--gold-l);line-height:1.1;font-variant-numeric:tabular-nums}
+.dsub{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-weight:600}
+.dsub i{width:6px;height:6px;border-radius:50%;background:#63d69b;box-shadow:0 0 0 2px rgba(99,214,155,.18)}
+.draw-mid{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:14px 0 6px;
+}
+#lastBall{
+  display:flex;align-items:center;justify-content:center;
+  min-height:66px;
+}
+#lastBall .mj-pair{filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.last-lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
+.timer-row{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  position:relative;z-index:1;margin-top:6px;
+  padding-top:12px;border-top:1px dashed rgba(224,178,86,0.4);
+}
+.ring{position:relative;width:36px;height:36px;display:grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .trk{stroke:rgba(255,255,255,0.14)}
+.ring .prg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:226.19;stroke-dashoffset:0;transition:stroke-dashoffset .5s linear,stroke .3s}
+.ring .prg.shut{stroke:#ff8f73}
+.cd{font-family:"Playfair Display",serif;font-size:16px;font-weight:800;color:var(--gold-l);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.cd.closing{color:#ffb39e}
+
+/* ===== Tab Mode Game ===== */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tabs button{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:16px;text-align:left;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(224,178,86,0.24);
+  transition:all .2s ease;position:relative;overflow:hidden;
+}
+.tabs button:hover{border-color:rgba(224,178,86,0.5);background:rgba(224,178,86,0.08)}
+.tabs button.on{
+  border-color:var(--gold);background:linear-gradient(135deg, rgba(224,178,86,0.22), rgba(224,178,86,0.07));
+  box-shadow:inset 0 0 0 1px rgba(244,220,150,0.25), 0 6px 14px rgba(0,0,0,.22);
+}
+.tabs button img{width:38px;height:38px;border-radius:10px;object-fit:cover;flex-shrink:0;background:rgba(6,33,26,0.55);border:1px solid rgba(224,178,86,0.3)}
+.tabs button .tinfo{display:flex;flex-direction:column;min-width:0}
+.tabs button .ttitle{font-size:13px;font-weight:800;color:var(--ink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button.on .ttitle{color:var(--gold-l)}
+.tabs button .tdesc{font-size:10px;color:var(--muted);font-weight:600;line-height:1.25;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.mh{align-items:flex-start;margin-bottom:12px}
+.mh h2{margin-bottom:2px;font-size:19px}
+.mh p{margin-top:0}
+
+/* ===== Papan Angka ===== */
+.nums{
+  display:grid;grid-template-columns:repeat(10,1fr);gap:6px;
+  padding:10px 8px;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(224,178,86,0.12), transparent 65%),
+    rgba(4,24,18,0.65);
+  border:1px solid rgba(224,178,86,0.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 10px 22px rgba(0,0,0,.25);
+}
+.nums button{
+  position:relative;
+  height:40px;border-radius:6px;
+  background:linear-gradient(165deg, #fffdf6 0%, #f2e8cf 100%);
+  color:#123c31;
+  font-family:"Manrope",sans-serif;font-weight:800;font-size:11px;
+  box-shadow:0 3px 0 #cdb27a, 0 4px 7px rgba(0,0,0,.3);
+  border:1px solid rgba(205,178,122,.65);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .14s ease, box-shadow .18s ease;
+  font-variant-numeric:tabular-nums;
+}
+.nums button:hover{transform:translateY(-1px)}
+.nums button.on{
+  background:linear-gradient(180deg,#fff3c8 0%,#d9a84a 100%);
+  color:var(--gold-dark-text);
+  transform:translateY(-2px) scale(1.05);
+  box-shadow:0 0 0 2px var(--gold-l), 0 4px 0 #8f6a1d, 0 6px 12px rgba(0,0,0,.45);
+  z-index:2;
+}
+.nums button.on::after{
+  content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#1c6160;box-shadow:0 0 0 1.5px #fffdf6;
+}
+
+/* Colok 0–9: ubin titik mahjong */
+.nums.few{grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 10px}
+.nums.few button{
+  height:70px;border-radius:9px;flex-direction:column;gap:2px;padding:6px 4px 4px;
+  background:linear-gradient(165deg, #fffdf6 0%, #f2e8cf 100%);
+  box-shadow:0 5px 0 #cdb27a, 0 7px 11px rgba(0,0,0,.35);
+  border:1px solid rgba(205,178,122,.75);
+}
+.nums.few button .mj-face{width:38px;height:46px;flex:none}
+.nums.few button .mj-dots{inset:4px}
+.nums.few button .num-lbl{font-size:10px;font-weight:800;color:#1c6160;line-height:1;margin-top:1px}
+.nums.few button.on{
+  background:linear-gradient(180deg,#fff6d4 0%,#ecc36c 100%);
+  box-shadow:0 0 0 2.5px var(--gold-l), 0 5px 0 #8f6a1d, 0 8px 14px rgba(0,0,0,.45);
+}
+.nums.few button.on .num-lbl{color:var(--gold-dark-text)}
+.nums.few button.on::before{
+  content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;
+  background:#e0b256;box-shadow:0 0 0 2px #fffdf6;z-index:3;
+}
+
+/* Besar/Kecil & Ganjil/Genap */
+.nums.two{grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.nums.two button{
+  height:108px;border-radius:16px;flex-direction:column;gap:4px;
+  background:linear-gradient(160deg, rgba(23,88,63,0.9), rgba(11,53,38,0.95));
+  border:1px solid rgba(224,178,86,0.38);
+  box-shadow:0 6px 14px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+  color:var(--ink);
+}
+.nums.two button .t-main{
+  font-family:"Playfair Display",serif;font-size:28px;font-weight:800;color:var(--ink);line-height:1.1;
+}
+.nums.two button .t-sub{
+  font-family:"Manrope",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  color:var(--gold);text-transform:uppercase;
+}
+.nums.two button.on{
+  background:linear-gradient(160deg,#f4dc96 0%,#d9a84a 100%);
+  border-color:#fff3c8;
+  box-shadow:0 0 0 2px var(--gold-l), 0 8px 18px rgba(0,0,0,.35);
+}
+.nums.two button.on .t-main,
+.nums.two button.on .t-sub{color:var(--gold-dark-text)}
+
+/* Pilihan terpilih */
+.picks{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;margin-top:10px;align-items:center}
+.pick{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 11px;border-radius:9px;
+  background:linear-gradient(90deg,#f4dc96,#d9a84a);color:var(--gold-dark-text);
+  font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);
+}
+.pick button{
+  width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1;
+  background:rgba(42,29,5,.14);color:var(--gold-dark-text);
+}
+.pick button:hover{background:#9e2618;color:#fff}
+
+/* Slip taruhan */
+.slip{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(224,178,86,0.4)}
+.slip > .row{align-items:flex-end;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{
+  padding:7px 12px;border-radius:99px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(224,178,86,0.28);
+  font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.chip:hover{border-color:var(--gold)}
+.chip.on{
+  background:linear-gradient(90deg,#f4dc96,#d9a84a);
+  border-color:#fff3c8;color:var(--gold-dark-text);font-weight:800;
+}
+.stakeIn{
+  width:88px;padding:7px 11px;border:1px dashed rgba(224,178,86,0.45);border-radius:99px;
+  background:rgba(4,24,18,0.5);font-weight:700;font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.stakeIn::placeholder{color:var(--muted)}
+.totbox{text-align:right;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.totbox b{
+  display:block;font-family:"Playfair Display",serif;font-size:26px;font-weight:800;line-height:1.1;
+  background:linear-gradient(180deg,#fff3c8 0%,#f0cf78 55%,#b98a2c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;
+}
+.kv{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:12.5px;color:var(--muted);padding:7px 0;
+  border-top:1px dashed rgba(224,178,86,0.24);
+}
+.kv:first-of-type{border-top:0}
+.kv b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.kv b.neg{color:#ff9c85}
+.kv b.pos{color:var(--gold-l)}
+.slip .btn{margin-top:10px}
+
+/* ===== Sisi & kartu kecil ===== */
+.side{display:grid;align-content:start}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(224,178,86,0.1);border:1px solid rgba(224,178,86,0.28);
+  border-radius:8px;padding:4px 8px;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.tag i{
+  font-style:normal;font-weight:800;color:var(--gold-dark-text);
+  background:linear-gradient(90deg,#f4dc96,#d9a84a);border-radius:5px;padding:0 5px;font-size:11px;
+}
+.tg{
+  display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;
+  padding:3px 7px;border-radius:99px;
+  background:rgba(255,255,255,0.06);color:var(--muted);white-space:nowrap;
+}
+.tg.alt{background:rgba(224,178,86,0.14);color:var(--gold-l)}
+
+.last5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.mres{
+  display:grid;justify-items:center;gap:4px;padding:7px 2px;border-radius:12px;
+  background:rgba(4,24,18,0.45);border:1px solid rgba(224,178,86,0.25);
+  font-size:10px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums;
+}
+.emptybox{
+  grid-column:1/-1;display:grid;justify-items:center;gap:6px;padding:20px 12px;
+  border:1px dashed rgba(224,178,86,0.3);border-radius:14px;color:var(--muted);font-size:12.5px;text-align:center;
+}
+
+/* Detail info */
+.info{font-size:13px}
+.info summary{position:relative;padding-right:26px;cursor:pointer;list-style:none}
+.info summary::-webkit-details-marker{display:none}
+.info summary::after{
+  content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+  font-size:19px;line-height:1;color:var(--gold);font-weight:700;
+}
+.info[open] summary::after{content:"−"}
+.info[open] summary{margin-bottom:10px}
+.info summary h2{margin:0;font-size:16px}
+.info p{margin-bottom:9px;color:var(--muted);line-height:1.55}
+.pay{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:12.5px}
+.pay th,.pay td{text-align:left;vertical-align:top;padding:7px 4px;border-top:1px solid rgba(224,178,86,0.2)}
+.pay th{border-top:0;font-weight:600;color:var(--muted)}
+.pay td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.pay th:last-child,.pay td:last-child{text-align:right;white-space:nowrap}
+.pay td:last-child{font-weight:800;color:var(--gold-l)}
+.rtp{display:grid;gap:7px;margin:10px 0 4px}
+.rtp div{display:grid;grid-template-columns:86px 1fr 40px;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.rtp b{text-align:right;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.rtp .bar{height:6px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden}
+.rtp .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d9a84a,#f4dc96)}
+
+/* ===== Riwayat & Statistik ===== */
+.fchips{margin:10px 0 12px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchips .chip{flex:none;padding:6px 11px;font-size:12px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:8px}
+.hcard{
+  display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;
+  padding:10px;border-radius:16px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border:1px solid rgba(224,178,86,0.28);
+}
+.hcard.latest{border-color:rgba(224,178,86,0.65);box-shadow:inset 0 0 0 1px rgba(244,220,150,0.15)}
+.hmeta{display:grid;gap:2px;min-width:0}
+.hmeta b{font-family:"Playfair Display",serif;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold-l)}
+.hmeta small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.hcard .tags{grid-column:1/-1;margin-top:0;gap:4px}
+.hcard .tg{font-size:9.5px;padding:2px 6px}
+
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.tile{
+  padding:11px 12px;border-radius:16px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border:1px solid rgba(224,178,86,0.28);min-width:0;
+}
+.tile small{display:block;font-size:10px;color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile b{display:block;margin-top:4px;font-family:"Playfair Display",serif;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.hl{
+  background:
+    radial-gradient(circle at 85% 10%, rgba(224,178,86,0.28), transparent 50%),
+    linear-gradient(160deg,var(--hero-a),var(--hero-b));
+  border-color:rgba(224,178,86,0.5);
+}
+.tile.hl b{color:var(--gold-l)}
+
+.meterrow{margin-bottom:10px}
+.meter{display:flex;height:9px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,0.08)}
+.meter i{display:block;height:100%}
+.meter .a{background:linear-gradient(90deg,#2fae72,#7fe9b1)}
+.meter .b{background:linear-gradient(90deg,#d9a84a,#f4dc96)}
+.mlab{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.mlab b{color:var(--ink)}
+
+.heat{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.hc{
+  aspect-ratio:1.15;border-radius:6px;display:grid;place-items:center;
+  font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);
+  background:rgba(224,178,86,calc(.10 + var(--a,0) * .80));
+}
+.hc.hi{color:#1f1403}
+.hc:hover{outline:2px solid var(--gold-l);outline-offset:1px;z-index:1}
+.legendbar{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-top:8px}
+.legendbar i{flex:1;height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(224,178,86,.1),rgba(224,178,86,.95))}
+.split2{display:grid;gap:4px 12px;grid-template-columns:1fr}
+.hl-row{display:flex;flex-wrap:wrap;gap:6px}
+.hlb{
+  display:grid;justify-items:center;gap:2px;padding:6px 9px;border-radius:11px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(224,178,86,0.28);
+  min-width:50px;font-family:"Playfair Display",serif;font-weight:800;font-size:15px;color:var(--gold-l);font-variant-numeric:tabular-nums;
+}
+.hlb small{font-family:"Manrope",sans-serif;font-size:9.5px;font-weight:700;color:var(--muted)}
+.digits{display:grid;gap:6px}
+.drow{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.drow b{font-weight:800;text-align:center;color:var(--gold-l)}
+.drow span{text-align:right;color:var(--muted);white-space:nowrap;min-width:82px}
+.dbar{height:8px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden}
+.dbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d9a84a,#f4dc96)}
+
+/* ===== Dompet & Akun ===== */
+.balcard{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px;border-radius:20px;margin-bottom:10px;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(224,178,86,0.32), transparent 50%),
+    linear-gradient(150deg, var(--hero-a), var(--hero-b));
+  border:1px solid rgba(224,178,86,0.5);
+  box-shadow:var(--shadow-hero);
+}
+.w-bal-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.w-bal-txt b{
+  font-family:"Playfair Display",serif;font-size:34px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff3c8 0%,#f0cf78 55%,#b98a2c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.phero{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pinfo{min-width:0;flex:1;display:grid;gap:2px}
+.pinfo b{font-family:"Playfair Display",serif;font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.bcta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.bnote{width:100%;font-size:12px;color:var(--muted);line-height:1.45}
+
+.tabs.wallet-tabs{grid-template-columns:1fr 1fr;margin:10px 0 14px}
+.wChips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.wChips .chip{justify-content:center;text-align:center;padding:9px 4px;font-size:12px}
+.wChips .stakeIn{grid-column:1/-1;width:100%;padding:10px 14px;border-radius:12px}
+
+.qrbox{display:grid;justify-items:center;gap:10px;padding:14px;margin:8px 0 12px;border-radius:16px;background:rgba(4,24,18,0.55);border:1px dashed rgba(224,178,86,0.4)}
+.qrbox img{width:100%;max-width:220px;height:auto;display:block;border-radius:12px;background:#fff;padding:8px}
+.qrbox p{margin:0;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+.qrload{display:grid;justify-items:center;gap:10px;padding:26px 12px}
+.spin{width:30px;height:30px;border:3px solid rgba(224,178,86,0.25);border-top-color:var(--gold);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#wBankSaved{margin:8px 0 12px;padding:13px;border-radius:16px;background:linear-gradient(135deg, rgba(224,178,86,0.15), rgba(255,255,255,0.03));border:1px solid rgba(224,178,86,0.45)}
+#wBankNum{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0;font-variant-numeric:tabular-nums}
+#wBankNum .dgt{
+  display:inline-grid;place-items:center;min-width:23px;height:31px;padding:0 4px;border-radius:4px;
+  background:linear-gradient(165deg,#fffdf6,#f2e8cf);color:#123c31;
+  font-family:"Playfair Display",serif;font-weight:800;font-size:16px;line-height:1;
+  border:1px solid rgba(205,178,122,.8);
+  box-shadow:0 3px 0 #cdb27a, 0 4px 6px rgba(0,0,0,.25);
+}
+#wBankSaved .tg{
+  background:linear-gradient(90deg,#f4dc96,#d9a84a);color:var(--gold-dark-text);
+  font-weight:800;padding:3px 9px;border-radius:7px;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;
+}
+
+/* ===== Taruhan Saya ===== */
+.ts-panel{position:relative;margin-top:18px;border-color:rgba(224,178,86,0.45)}
+.ts-badge{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,#f4dc96,#d9a84a);color:var(--gold-dark-text);
+  font-weight:800;padding:3px 14px;border-radius:99px;font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(0,0,0,.35);
+}
+.ts-header{display:flex;gap:8px;margin-bottom:10px;margin-top:4px}
+.ts-h-item{
+  flex:1;background:rgba(4,24,18,0.5);border:1px solid rgba(224,178,86,0.25);border-radius:10px;
+  display:flex;align-items:center;justify-content:space-between;padding:7px 9px;
+  color:var(--muted);font-size:11px;font-weight:600;
+}
+.ts-h-item b{
+  background:linear-gradient(90deg,#f4dc96,#d9a84a);color:var(--gold-dark-text);
+  border-radius:5px;padding:1px 7px;font-size:12px;font-weight:800;min-width:22px;text-align:center;
+}
+.ts-total{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(4,24,18,0.55);border:1px solid rgba(224,178,86,0.35);
+  border-radius:12px;padding:9px 12px;margin-bottom:12px;
+}
+.ts-t-icon{width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#f4dc96,#b98a2c);flex-shrink:0}
+.ts-t-info{flex:1;font-size:11px;font-weight:700;color:var(--muted);line-height:1.25}
+.ts-t-val{font-family:"Playfair Display",serif;font-size:19px;font-weight:800;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.ts-list{display:flex;flex-direction:column;gap:8px}
+.bet-card{
+  background:rgba(4,24,18,0.5);border:1px solid rgba(224,178,86,0.25);
+  border-radius:14px;padding:11px 12px;position:relative;
+}
+.bet-card.win{border-color:rgba(99,214,155,0.5)}
+.bet-card.lose{border-color:rgba(224,90,90,0.45)}
+.bet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bet-top-left{display:flex;flex-direction:column;gap:2px}
+.bet-time-wrap{display:flex;align-items:baseline;gap:6px}
+.bet-time{font-family:"Playfair Display",serif;font-size:18px;font-weight:800;color:var(--ink);line-height:1}
+.bet-date{font-size:10px;color:var(--muted)}
+.bet-sub{font-size:11px;color:var(--muted);font-weight:600}
+.bet-status{padding:3px 9px;border-radius:99px;font-weight:800;font-size:10.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.bet-status.wait{background:rgba(224,178,86,0.14);color:var(--gold-l);border:1px solid rgba(224,178,86,0.3)}
+.bet-status.win{background:rgba(47,174,114,0.18);color:#7fe9b1;border:1px solid rgba(47,174,114,0.35)}
+.bet-status.lose{background:rgba(224,90,90,0.16);color:#ff9c85;border:1px solid rgba(224,90,90,0.32)}
+.bet-divider{border:0;border-top:1px dashed rgba(224,178,86,0.3);margin:9px 0}
+.bet-choices{display:flex;flex-wrap:wrap;gap:5px}
+.bet-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(224,178,86,0.24);
+  border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;color:var(--ink);
+}
+.bet-chip i{
+  font-style:normal;background:linear-gradient(90deg,#f4dc96,#d9a84a);color:var(--gold-dark-text);
+  padding:0 4px;border-radius:3px;font-size:9.5px;font-weight:800;
+}
+.btn-more{
+  border:1px dashed rgba(224,178,86,0.4);color:var(--gold-l);padding:3px 7px;
+  border-radius:6px;font-size:11px;font-weight:600;background:transparent;
+}
+.bet-choices .hide-choice{display:none}
+.bet-choices.show-all .hide-choice{display:inline-flex}
+.bet-win-banner{
+  margin-top:8px;background:linear-gradient(90deg,#f4dc96,#d9a84a);color:var(--gold-dark-text);
+  font-weight:800;text-align:center;padding:4px;border-radius:6px;letter-spacing:.16em;font-size:10.5px;text-transform:uppercase;
+}
+
+.bitem{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;
+  padding:10px;border-radius:13px;margin-bottom:7px;
+  background:rgba(4,24,18,0.45);border:1px solid rgba(224,178,86,0.22);
+}
+.bmeta{display:grid;gap:2px;min-width:0}
+.bmeta small{font-size:11px;color:var(--muted)}
+.bmeta .bstake{font-family:"Playfair Display",serif;font-size:15px;font-weight:800;color:var(--gold-l)}
+.st{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.st.win{background:rgba(47,174,114,0.18);color:#7fe9b1}
+.st.lose{background:rgba(224,90,90,0.16);color:#ff9c85}
+.st.wait{background:rgba(224,178,86,0.14);color:var(--gold-l)}
+
+/* ===== Navigasi Bawah Mengambang ===== */
+.bnav{
+  position:fixed;
+  left:50%;transform:translateX(-50%);
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  z-index:30;
+  width:min(378px, calc(100vw - 32px));
+  height:66px;
+  padding:7px;
+  display:flex;gap:6px;
+  border-radius:24px;
+  background:rgba(5,30,23,0.9);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(224,178,86,0.28);
+  box-shadow:0 16px 32px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.bnav button{
+  position:relative;flex:1;height:100%;border-radius:17px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--nav-mute);font-size:10px;font-weight:700;
+  transition:all .2s ease;
+}
+.bnav button.on{
+  background:rgba(224,178,86,0.16);
+  color:var(--gold-l);
+}
+.bnav .ic{display:grid;place-items:center}
+.bnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bdg{
+  position:absolute;top:6px;left:calc(50% + 8px);
+  min-width:16px;height:16px;padding:0 4px;border-radius:8px;
+  background:linear-gradient(90deg,#f4dc96,#d9a84a);color:var(--gold-dark-text);
+  font:800 10px/16px "Manrope",sans-serif;text-align:center;
+}
+
+/* ===== Halaman Login ===== */
+.login{
+  position:relative;overflow:hidden;
+  margin-top:14px;
+  padding:26px 20px 22px;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(224,178,86,0.28), transparent 48%),
+    linear-gradient(160deg, var(--hero-a), var(--hero-b));
+  border:1px solid var(--gold-border-strong);
+  border-radius:24px;
+  box-shadow:var(--shadow-hero);
+}
+.login .kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold-l);background:rgba(224,178,86,0.14);border:1px solid rgba(224,178,86,0.35);
+  padding:5px 11px;border-radius:99px;margin-bottom:14px;
+}
+.login h1{font-size:29px;line-height:1.12;margin-bottom:10px;color:var(--ink)}
+.login .lead{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:16px}
+.perks{list-style:none;display:grid;gap:9px;margin:14px 0 18px}
+.perks li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.perks i{
+  display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;
+  background:rgba(224,178,86,0.15);border:1px solid rgba(224,178,86,0.4);
+  color:var(--gold-l);font-style:normal;font-weight:800;font-size:12px;
+  font-family:"Playfair Display",serif;
+}
+.gico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;padding:2px;flex:none}
+.gico svg{width:100%;height:100%}
+
+/* Footer disclaimer */
+.foot{max-width:390px;margin:14px auto 0;padding:10px 2px 8px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.foot p{margin:0 0 8px}
+.foot .footTitle{font-family:"Playfair Display",serif;font-size:13.5px;font-weight:800;color:var(--gold-l);text-align:center;margin-bottom:10px}
+.foot .footWarn{color:var(--ink);font-weight:700}
+.foot .footSub{font-weight:800;color:var(--gold-l);font-size:12px;margin:10px 0 4px}
+.foot ul{margin:0 0 8px;padding-left:16px}
+.foot li{margin-bottom:3px}
+.foot .footNote{padding:9px 11px;border-left:2px solid var(--gold);background:rgba(224,178,86,0.08);border-radius:0 10px 10px 0}
+
+/* Toast & Dialog */
+.toast{
+  position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:60;
+  padding:10px 16px;border-radius:12px;
+  background:rgba(5,30,23,0.96);border:1px solid rgba(224,178,86,0.45);
+  color:var(--gold-l);font-weight:700;font-size:12.5px;
+  box-shadow:0 14px 28px rgba(0,0,0,.55);
+  transition:transform .3s ease, opacity .25s ease;
+  max-width:calc(100vw - 40px);text-align:center;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.bad{background:#7a2318;border-color:#e0724b;color:#fff}
+
+dialog{
+  padding:0;border:1px solid rgba(224,178,86,0.4);border-radius:22px;
+  background:linear-gradient(160deg, #103e2e, #07271d);
+  color:var(--ink);width:min(376px,calc(100vw - 32px));
+  box-shadow:0 24px 50px rgba(0,0,0,.7);
+  overflow:hidden;
+}
+dialog::backdrop{background:rgba(2,14,10,0.78);backdrop-filter:blur(4px)}
+.dlg-head{padding:14px 18px;border-bottom:1px solid rgba(224,178,86,0.25);display:flex;align-items:center;justify-content:space-between}
+.dlg-head h2{font-size:16px;margin:0}
+.pBody{padding:18px}
+.pHead{display:flex;align-items:center;gap:12px;margin:14px 0}
+.field{display:flex;gap:8px;align-items:center;margin:8px 0 4px}
+.field .pre{color:var(--gold);font-weight:800}
+.field input{
+  flex:1;min-width:0;padding:10px 12px;border-radius:12px;
+  background:rgba(4,24,18,0.65);border:1px solid rgba(224,178,86,0.35);
+  color:var(--ink);font-weight:700;
+}
+.field input:focus{border-color:var(--gold-l);outline:none}
+.dlg-close{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(255,255,255,0.06);color:var(--muted);font-size:18px;line-height:1;
+}
+.outAct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+#outDlg{text-align:center}
+.outIc{
+  width:48px;height:48px;margin:18px auto 8px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(224,90,90,0.16);color:#ff9c85;
+}
+.outIc svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Efek confetti */
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:55}
+.cf{position:absolute;top:-16px;width:7px;height:11px;border-radius:2px;animation:fall var(--d,2.2s) cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes fall{to{transform:translate(var(--x,0),108vh) rotate(var(--r1,540deg));opacity:.15}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page:not([hidden]){animation:rise .3s ease both}
+
+/* Responsif kecil */
+@media (max-width:380px){
+  .wrap{padding-left:16px;padding-right:16px}
+  #uName{display:none}
+  .nums button{height:36px;font-size:10px}
+  .nums.few button{height:62px}
+  .nums.two button{height:96px}
+  .nums.two button .t-main{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="screen-frame" aria-hidden="true"></div>
+<div class="app-screen">
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo">中<img src="https://i.ibb.co/1GQWYtsG/file-0000000015a482119e61e415896ff5da.png" width="34" height="44" alt="LotreVa" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+      <span class="brand-t"><b>LotreVa</b><small>Emerald &amp; Gold</small></span>
+    </div>
+    <div class="user" id="userBox" hidden>
+      <a class="csBtn" id="csBtn" href="mailto:hpr10712@gmail.com" title="Customer Service" aria-label="Customer Service">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.7"/><rect x="17" y="13" width="4" height="6" rx="1.7"/><path d="M20 19a4 4 0 0 1-4 3h-2"/></svg>
+      </a>
+      <button class="pBtn" id="profBtn" aria-label="Profil">
+        <span class="av-wrap">
+          <span class="av" id="av"></span>
+          <span class="dot" id="dot" title="Status koneksi"></span>
+        </span>
+        <span id="uName"></span>
+      </button>
+      <span class="saldo-pill" title="Saldo Rupiah">
+        <span class="saldo-lbl">Saldo</span>
+        <b id="uCoins">0</b>
+      </span>
+      <button class="out-btn" id="logout" aria-label="Keluar">Keluar</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LOGIN -->
+    <section class="panel login" id="login">
+      <span class="kicker">● Undian tiap 5 menit</span>
+      <h1>Tebak dua angka, menangkan 70× Rupiah</h1>
+      <p class="lead">Pilih angka 00–99 dalam ubin mahjong, pasang Rupiah, lalu tunggu hasil undian berikutnya. Hasil acak dan sama untuk semua pemain.</p>
+      <ul class="perks">
+        <li><i>1</i><span>Bonus harian 50 Rupiah setiap hari</span></li>
+        <li><i>2</i><span>Mode: 2D, Colok, Besar/Kecil, Ganjil/Genap</span></li>
+      </ul>
+      <button class="btn wide" id="go">
+        <span class="gico" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+        Masuk dengan Google
+      </button>
+      <p class="note">Jika Kamu Ingin Bertahan, Belajarlah Cara Bermain Di Sisi Gelap.</p>
+    </section>
+
+    <!-- GAME -->
+    <div id="game" hidden>
+      <!-- PAGE MAIN -->
+      <section class="page" id="pageMain">
+        <section class="draw" id="drawPanel" aria-label="Undian">
+          <div class="draw-top">
+            <div class="draw-side">
+              <span class="eyebrow">Putaran</span>
+              <b class="rid" id="rId">--.--</b>
+              <div class="dsub"><i></i><span id="online">0 pemain online</span></div>
+            </div>
+            <div class="draw-side r">
+              <span class="eyebrow">Undian dalam</span>
+              <div class="ring">
+                <svg viewBox="0 0 86 86" aria-hidden="true"><circle class="trk" cx="43" cy="43" r="36"/><circle class="prg" id="ringPrg" cx="43" cy="43" r="36"/></svg>
+              </div>
+              <b class="cd" id="cd">--</b>
+            </div>
+          </div>
+          <div class="draw-mid">
+            <div id="lastBall" class="last-tiles" aria-live="polite"></div>
+            <span class="last-lbl" id="lastLbl">Belum ada hasil</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="tabs" id="tabs" aria-label="Jenis taruhan"></div>
+          <div class="row mh">
+            <div>
+              <h2 id="modeTitle">Pilih angka 00–99</h2>
+              <p class="mute" id="modeDesc"></p>
+            </div>
+            <div class="qbtns">
+              <button class="chipbtn" id="rand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/></svg>Acak</button>
+              <button class="chipbtn" id="repeat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>Ulangi</button>
+              <button class="chipbtn sub" id="clear">Kosongkan</button>
+            </div>
+          </div>
+          <div class="nums" id="nums"></div>
+          <div class="picks" id="picks" aria-live="polite"></div>
+
+          <div class="slip">
+            <div class="row">
+              <div class="chips" id="chips" aria-label="Nominal per pilihan">
+                <input class="stakeIn" id="stakeIn" type="number" min="1" inputmode="numeric" placeholder="Lainnya" aria-label="Jumlah Rupiah lain">
+              </div>
+              <div class="totbox">Total taruhan<b id="total">0</b></div>
+            </div>
+            <div class="kv"><span>Jumlah pilihan</span><b id="pickCount">0</b></div>
+            <div class="kv"><span>Bayaran jika kena (per pilihan)</span><b id="perPick">–</b></div>
+            <div class="kv"><span>Sisa saldo setelah pasang</span><b id="after">–</b></div>
+            <button class="btn wide" id="place">Pasang taruhan</button>
+            <p class="note" id="payNote"></p>
+          </div>
+        </section>
+
+        <aside class="side">
+          <section class="panel">
+            <div class="row">
+              <h2>Taruhanmu di putaran ini</h2>
+              <span class="pill" id="rdRound">--.--</span>
+            </div>
+            <div class="tags" id="rdList"></div>
+            <div class="kv"><span>Jumlah pilihan</span><b id="rdCount">Belum ada</b></div>
+            <div class="kv"><span>Total dipasang</span><b id="rdSum">0</b></div>
+          </section>
+
+          <section class="panel">
+            <div class="row">
+              <h2>5 hasil terakhir</h2>
+              <button class="link" data-go="pageHist">Lihat riwayat →</button>
+            </div>
+            <div class="last5" id="last5"></div>
+          </section>
+
+          <details class="panel info" id="info">
+            <summary><h2>Cara main dan bayaran</h2></summary>
+            <p>Setiap putaran berlangsung 5 menit. Saat putaran berakhir, browser pemain yang sedang online mengundi satu angka acak 00–99. Hasil itu berlaku untuk semua pemain dan tidak bisa diubah lagi.</p>
+            <table class="pay">
+              <thead><tr><th>Jenis</th><th>Menang jika</th><th>Bayaran</th></tr></thead>
+              <tbody>
+                <tr><td>2D</td><td>Angkamu sama persis dengan hasil</td><td>70×</td></tr>
+                <tr><td>Colok</td><td>Digitmu muncul di hasil (digit 3 menang untuk 37, 83, atau 33)</td><td>4×</td></tr>
+                <tr><td>Besar/Kecil</td><td>Besar 50–99, kecil 00–49</td><td>1,9×</td></tr>
+                <tr><td>Ganjil/Genap</td><td>Sesuai sifat angka hasil (00 dihitung genap)</td><td>1,9×</td></tr>
+              </tbody>
+            </table>
+            <p>Rupiah langsung dipotong saat kamu memasang taruhan. Bayaran dihitung dari Rupiah yang dipasang di tiap pilihan, lalu dijumlahkan. Contoh: kamu pasang 10 Rupiah di angka 07 dan 10 Rupiah di 42, total 20 Rupiah. Jika yang keluar 42, kamu menerima 700 Rupiah, untung bersih 680. Kemenangan otomatis masuk ke saldo setelah hasil keluar. Jika saat itu kamu offline, kemenangan dihitung begitu halaman dibuka lagi.</p>
+            <p>Dalam jangka panjang, Rupiah yang kembali ke pemain:</p>
+            <div class="rtp">
+              <div><span>2D</span><span class="bar"><i style="width:70%"></i></span><b>70%</b></div>
+              <div><span>Colok</span><span class="bar"><i style="width:76%"></i></span><b>76%</b></div>
+              <div><span>Besar/Kecil</span><span class="bar"><i style="width:95%"></i></span><b>95%</b></div>
+              <div><span>Ganjil/Genap</span><span class="bar"><i style="width:95%"></i></span><b>95%</b></div>
+            </div>
+            <p class="note">Artinya Rupiah pemain cenderung berkurang seiring waktu, sama seperti lotre sungguhan. Setiap undian berdiri sendiri dan tidak dipengaruhi hasil sebelumnya.</p>
+          </details>
+        </aside>
+      </section>
+
+      <!-- PAGE HIST -->
+      <section class="page" id="pageHist" hidden>
+        <section class="panel">
+          <div class="row">
+            <div>
+              <h2>Riwayat hasil</h2>
+              <p class="mute" id="hCount">Belum ada hasil.</p>
+            </div>
+            <button class="btn ghost" id="histMore" hidden style="padding:6px 11px;font-size:11.5px"></button>
+          </div>
+          <div class="chips fchips" id="hf" role="group" aria-label="Filter hasil"></div>
+          <div class="hgrid" id="hist"><div class="emptybox">Belum ada hasil.</div></div>
+        </section>
+
+        <section class="panel">
+          <div class="row">
+            <div>
+              <h2 id="stTitle">Statistik undian</h2>
+              <p class="mute">Dihitung dari hasil yang tersimpan, untuk melihat pola sebaran angka.</p>
+            </div>
+          </div>
+          <div class="tiles">
+            <div class="tile"><small>Undian dihitung</small><b id="stDraws">0</b></div>
+            <div class="tile"><small>Angka unik keluar</small><b id="stUniq">0 / 100</b></div>
+            <div class="tile"><small>Rata-rata per angka</small><b id="stAvg">0</b></div>
+            <div class="tile hl"><small>Paling sering keluar</small><b id="stMost">--</b></div>
+          </div>
+
+          <h3>Besar vs kecil · ganjil vs genap</h3>
+          <div class="meterrow">
+            <div class="meter" id="mBS"></div>
+            <div class="mlab" id="tBS"></div>
+          </div>
+          <div class="meterrow">
+            <div class="meter" id="mOE"></div>
+            <div class="mlab" id="tOE"></div>
+          </div>
+
+          <h3>Peta frekuensi 00–99</h3>
+          <div class="heat" id="heat"></div>
+          <div class="legendbar"><span>Jarang</span><i></i><span>Sering</span></div>
+
+          <div class="split2">
+            <div>
+              <h3>Paling sering keluar</h3>
+              <div class="hl-row" id="hot"></div>
+            </div>
+            <div>
+              <h3>Paling jarang keluar</h3>
+              <div class="hl-row" id="cold"></div>
+            </div>
+          </div>
+
+          <h3>Digit untuk Colok (muncul di berapa undian)</h3>
+          <div class="digits" id="digits"></div>
+          <p class="note" id="ratio">Belum ada data undian.</p>
+        </section>
+      </section>
+
+      <!-- PAGE WALLET -->
+      <section class="page" id="pageWallet" hidden>
+        <section class="panel">
+          <div class="balcard">
+            <div class="w-bal-txt">
+              <span class="eyebrow">Saldo Rupiah</span>
+              <b id="wBal">0</b>
+            </div>
+            <div class="mj-tile" aria-hidden="true">
+              <span class="mj-face"><span class="mj-dots d5"><i></i><i></i><i class="red"></i><i></i><i></i></span></span>
+            </div>
+          </div>
+
+          <div class="tabs wallet-tabs" id="wTabs" role="tablist" aria-label="Jenis transaksi">
+            <button class="on" data-m="dep" role="tab" aria-selected="true">Deposit</button>
+            <button data-m="wd" role="tab" aria-selected="false">Withdraw</button>
+          </div>
+
+          <div id="wBankSection" hidden>
+            <div id="wBankSaved" hidden>
+              <div class="row">
+                <span class="eyebrow">Rekening tujuan</span>
+                <span class="tg">Terkunci</span>
+              </div>
+              <b id="wBankType" style="font-size:16px;display:block"></b>
+              <p id="wBankNum"></p>
+              <p id="wBankOwner" style="font-size:12.5px;color:var(--muted)"></p>
+            </div>
+            <button class="btn ghost wide" id="wAddBank">+ Tambahkan Rekening</button>
+          </div>
+
+          <h2 id="wTitle" style="margin-top:8px">Jumlah deposit</h2>
+          <div class="chips wChips" id="wChips">
+            <input class="stakeIn" id="wIn" type="number" min="1" inputmode="numeric" placeholder="Lainnya" aria-label="Jumlah Rupiah lain">
+          </div>
+
+          <div id="wQRPanel" hidden>
+            <div class="qrbox">
+              <div id="wQRLoading" class="qrload">
+                <span class="spin"></span>
+                <p>Memuat QR pembayaran…</p>
+              </div>
+              <img id="wQRImg" hidden alt="QR pembayaran" referrerpolicy="no-referrer">
+              <p id="wQRText"></p>
+            </div>
+            <div id="wQRInfo" hidden>
+              <div class="kv"><span>Nominal transfer</span><b id="wQRAmount">0</b></div>
+              <div class="kv"><span>Sisa waktu</span><b id="wQRTimer">03:00</b></div>
+              <label class="mute" for="wQRtx" style="display:block;margin-top:10px;font-weight:700;font-size:12px">ID Transaksi (opsional)</label>
+              <div class="field"><input id="wQRtx" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Contoh: 20261209ABC123"></div>
+              <p class="note">Isi ID transaksi agar admin cepat memverifikasi. Transfer tepat sesuai nominal sebelum waktu habis.</p>
+              <button class="btn wide" id="wQRConfirm">Saya sudah transfer</button>
+            </div>
+            <button class="btn ghost wide" id="wQRCancel" style="margin-top:8px">Batalkan</button>
+          </div>
+
+          <p class="note" id="wNote"></p>
+          <button class="btn wide" id="wGo">Buat QR</button>
+        </section>
+
+        <section class="panel">
+          <div class="row">
+            <div>
+              <h2>Permintaan saya</h2>
+              <p class="mute" id="wSum">Belum ada permintaan.</p>
+            </div>
+          </div>
+          <ul class="blist" id="wList" style="list-style:none;margin-top:10px"></ul>
+        </section>
+      </section>
+
+      <!-- PAGE ACCOUNT -->
+      <section class="page" id="pageAccount" hidden>
+        <section class="panel">
+          <div class="phero">
+            <span class="av xl" id="aAv"></span>
+            <div class="pinfo">
+              <b id="aName">Pemain</b>
+              <small id="aMail"></small>
+              <small id="aJoin"></small>
+            </div>
+            <button class="btn ghost" id="profBtn2" style="padding:7px 12px;font-size:12px">Profil</button>
+          </div>
+
+          <div class="balcard">
+            <div class="w-bal-txt">
+              <span class="eyebrow">Saldo Rupiah</span>
+              <b id="aBal">0</b>
+            </div>
+            <div class="mj-tile" aria-hidden="true">
+              <span class="mj-face"><span class="mj-dots d8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+            </div>
+          </div>
+
+          <div class="bcta">
+            <button class="btn" id="daily">Klaim bonus harian</button>
+            <p class="bnote" id="dailyNote"></p>
+          </div>
+
+          <div class="tiles">
+            <div class="tile"><small>Total dipasang</small><b id="stBet">0</b></div>
+            <div class="tile"><small>Total menang</small><b id="stWin">0</b></div>
+            <div class="tile"><small>Kali menang</small><b id="stCnt">0</b></div>
+            <div class="tile"><small>Untung / rugi</small><b id="stNet">0</b></div>
+          </div>
+          <p class="note">Rupiah yang kembali ke kamu: <b id="stRtp">–</b> dari total yang dipasang. Rata-rata jangka panjang: 2D 70%, Colok 76%, Besar/Kecil dan Ganjil/Genap 95%.</p>
+        </section>
+
+        <section class="panel ts-panel">
+          <div class="ts-badge">TARUHAN SAYA</div>
+          <div class="ts-header">
+            <div class="ts-h-item"><span>Putaran</span><b id="tsRounds">0</b></div>
+            <div class="ts-h-item"><span>Menunggu</span><b id="tsWaiting">0</b></div>
+          </div>
+          <div class="ts-total">
+            <div class="ts-t-icon"></div>
+            <div class="ts-t-info">Total dipasang<br><small>dalam Rupiah</small></div>
+            <div class="ts-t-val" id="tsTotalBet">0</div>
+          </div>
+          <div class="ts-list" id="myBets"></div>
+          <button class="btn ghost wide" id="betsMore" hidden style="margin-top:12px">Lihat semua</button>
+        </section>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p class="footTitle">Peringatan Risiko Pembelian Lotre</p>
+      <p>Pembelian lotre memiliki risiko yang perlu diperhatikan sebelum Anda memutuskan untuk berpartisipasi. Setiap pembelian dilakukan atas keputusan dan tanggung jawab masing-masing pengguna. Hasil yang diperoleh tidak dapat dipastikan, sehingga terdapat kemungkinan mengalami kerugian atau kehilangan seluruh Rupiah virtual yang telah digunakan.</p>
+      <p>Pastikan Anda memahami mekanisme permainan, mempertimbangkan risiko yang ada, serta menggunakan Rupiah secara bijak. Jangan melakukan pembelian secara berlebihan atau menggunakan sumber daya yang tidak seharusnya dipertaruhkan.</p>
+      <p class="footWarn">Harap bermain dengan bijak dan pahami seluruh risiko sebelum melakukan pembelian.</p>
+      <p class="footSub">1. Potensi Keuntungan</p>
+      <ul>
+        <li>Berkesempatan memperoleh hadiah apabila berhasil mendapatkan hasil yang sesuai dengan ketentuan.</li>
+        <li>Berpeluang mendapatkan keuntungan berupa penambahan Rupiah atau saldo.</li>
+        <li>Memberikan pengalaman permainan yang menghibur.</li>
+      </ul>
+      <p class="footSub">2. Potensi Kerugian</p>
+      <ul>
+        <li>Berisiko kehilangan seluruh Rupiah virtual yang digunakan untuk pembelian.</li>
+        <li>Tidak ada jaminan bahwa setiap pembelian akan menghasilkan keuntungan.</li>
+        <li>Hasil permainan tidak dapat dipastikan atau diprediksi.</li>
+      </ul>
+      <p class="footNote">Setiap transaksi pembelian memiliki risiko. Keuntungan tidak dijamin dan kerugian sepenuhnya menjadi konsekuensi dari keputusan masing-masing pengguna.</p>
+    </footer>
+  </main>
+
+  <!-- NAV BAWAH -->
+  <nav class="bnav" id="bnav" aria-label="Navigasi utama" hidden>
+    <button data-page="pageMain" class="on" aria-label="Main">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+      <span>Main</span>
+    </button>
+    <button data-page="pageHist" aria-label="Riwayat">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <span>Riwayat</span>
+    </button>
+    <button data-page="pageWallet" aria-label="Dompet">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M21 12.5h-4.5a1.75 1.75 0 0 0 0 3.5H21"/></svg></span>
+      <span>Dompet</span>
+    </button>
+    <button data-page="pageAccount" aria-label="Akun">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-4 4.2-6 7-6s6 2 7 6"/></svg></span>
+      <span>Akun</span>
+      <i class="bdg" id="bdg" hidden></i>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- DIALOG PROFIL -->
+<dialog class="prof" id="prof" aria-labelledby="pTitle">
+  <div class="dlg-head"><h2 id="pTitle">Profil</h2><button class="dlg-close" id="pClose" aria-label="Tutup">×</button></div>
+  <div class="pBody" style="text-align:center">
+    <span class="av xl" id="pAv" style="margin:6px auto 8px"></span>
+    <b id="pName" style="display:block;font-family:'Playfair Display',serif;font-size:19px"></b>
+    <small class="mute" id="pMail" style="display:block;word-break:break-all"></small>
+    <span class="pill" id="pJoin" hidden style="margin-top:8px"></span>
+
+    <div class="balcard" style="text-align:left;margin-top:14px">
+      <div class="w-bal-txt">
+        <span class="eyebrow">Saldo Rupiah</span>
+        <b id="pCoins">0</b>
+      </div>
+      <div class="mj-tile" aria-hidden="true">
+        <span class="mj-face"><span class="mj-dots d5"><i></i><i></i><i class="red"></i><i></i><i></i></span></span>
+      </div>
+    </div>
+
+    <div class="tiles" style="text-align:left">
+      <div class="tile"><small>Kali menang</small><b id="pWins">0</b></div>
+      <div class="tile"><small>Total taruhan</small><b id="pBet">0</b></div>
+    </div>
+
+    <div style="text-align:left;padding:12px;border-radius:14px;background:rgba(4,24,18,0.5);border:1px solid rgba(224,178,86,0.28);margin-top:10px">
+      <label for="pIn" style="display:block;font-weight:800;font-size:13px;color:var(--gold-l);margin-bottom:4px">Ganti username</label>
+      <div class="field"><span class="pre">@</span><input id="pIn" maxlength="16" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn" id="pSave" style="padding:10px 14px">Simpan</button></div>
+      <p class="note" id="pNote" style="margin-top:6px"></p>
+    </div>
+    <p class="mute" style="margin-top:12px;font-size:12px">Main dengan santai dan secukupnya.</p>
+  </div>
+</dialog>
+
+<!-- DIALOG KELUAR -->
+<dialog class="prof" id="outDlg" aria-labelledby="outTitle">
+  <div class="outIc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M16 8l4 4-4 4"/><path d="M20 12H9"/></svg></div>
+  <h2 id="outTitle" style="padding:0 18px">Keluar dari akun?</h2>
+  <p class="mute" style="padding:6px 20px 0">Saldo dan riwayatmu tetap tersimpan. Taruhan yang sudah dipasang tetap dihitung saat kamu masuk lagi.</p>
+  <div class="outAct" style="padding:0 18px 18px"><button class="btn ghost" id="outNo" autofocus>Batal</button><button class="btn" id="outYes">Keluar</button></div>
+</dialog>
+
+<!-- DIALOG REKENING -->
+<dialog class="prof" id="bankDialog" aria-labelledby="bankTitle">
+  <div class="dlg-head"><h2 id="bankTitle">Tambah Rekening</h2><button class="dlg-close" id="bankClose">×</button></div>
+  <div class="pBody">
+    <div id="bankStep1" class="bankForm">
+      <div class="field" style="flex-direction:column;align-items:stretch">
+        <label for="bankType" class="eyebrow">Jenis Bank / E-Wallet</label>
+        <input id="bankType" maxlength="30" placeholder="BCA, DANA, OVO, dll">
+      </div>
+      <div class="field" style="flex-direction:column;align-items:stretch">
+        <label for="bankNum" class="eyebrow">Nomor Rekening</label>
+        <input id="bankNum" maxlength="30" inputmode="numeric" placeholder="Contoh: 1234567890">
+      </div>
+      <div class="field" style="flex-direction:column;align-items:stretch">
+        <label for="bankName" class="eyebrow">Nama Pemilik Rekening</label>
+        <input id="bankName" maxlength="60" autocomplete="off" placeholder="Sesuai buku tabungan">
+      </div>
+      <p class="note bad" id="bankErr" style="margin:6px 0"></p>
+      <button class="btn wide" id="bankNext">Lanjutkan</button>
+    </div>
+    <div id="bankStep2" hidden>
+      <p class="note" style="margin-top:0">Periksa kembali data rekening. <b style="color:var(--gold-l)">Setelah disimpan, rekening tidak bisa diubah.</b></p>
+      <div class="kv"><span>Jenis</span><b id="bankReviewType">-</b></div>
+      <div class="kv"><span>Nomor</span><b id="bankReviewNum">-</b></div>
+      <div class="kv"><span>Nama</span><b id="bankReviewName">-</b></div>
+      <p class="note" style="font-weight:700;color:var(--ink);margin-top:12px">Apakah rekening sudah benar?</p>
+      <button class="btn wide" id="bankSave">Ya, Simpan</button>
+      <button class="btn ghost wide" id="bankBack" style="margin-top:8px">Kembali</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getDatabase, ref, get, set, push, update, onValue, onDisconnect, runTransaction, query, orderByKey, orderByChild, limitToLast, equalTo, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBEPzUM9EresZ-yvphzDusVs7AUqdLuCNQ",
+  authDomain: "mygame-68b24.firebaseapp.com",
+  databaseURL: "https://mygame-68b24-default-rtdb.firebaseio.com",
+  projectId: "mygame-68b24",
+  storageBucket: "mygame-68b24.firebasestorage.app",
+  messagingSenderId: "1003182873390",
+  appId: "1:1003182873390:web:aabf3248f759cbc9d678bf",
+  measurementId: "G-4C0MYZ19YW"
+};
+const app = initializeApp(firebaseConfig);
+isSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => {});
+const db = getDatabase(app);
+const auth = getAuth(app);
+auth.languageCode = "id";
+const gp = new GoogleAuthProvider();
+
+const ROUND = 300000, CLOSE = 5000, DAILY = 50, STAKES = [10, 50, 100, 500], WEEK = 6048e5;
+const RING = 2 * Math.PI * 36;
+const MULT = { n: 70, c: 4, s: 1.9 };
+const OK_NAME = /^[a-z0-9_]{3,16}$/;
+const QR_URL = "https://i.ibb.co/4gXzQ0xc/IMG-20261012-160202.jpg";
+const QR_LIFETIME = 180000;
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const fmt = n => Number(n || 0).toLocaleString("id-ID");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const rnd = () => pad(crypto.getRandomValues(new Uint32Array(1))[0] % 100);
+const label = r => new Date((r + 1) * ROUND).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+const dateLabel = r => new Date((r + 1) * ROUND).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const today = () => new Date(now()).toLocaleDateString("sv-SE");
+const hue = s => { let h = 0; for (const c of String(s ?? "")) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const initial = s => (String(s ?? "?").trim()[0] || "?").toUpperCase();
+const tagsOf = n => [+n >= 50 ? "Besar" : "Kecil", +n % 2 ? "Ganjil" : "Genap"];
+const dsum = n => +n[0] + +n[1];
+const winOf = (id, a) => id === "s" ? Math.floor(a * MULT.s) : a * MULT[id];
+const ago = t => {
+  const s = Math.max(0, Math.floor((now() - t) / 1000));
+  if (s < 45) return "baru saja";
+  if (s < 3600) return Math.floor(s / 60) + " menit lalu";
+  if (s < 86400) return Math.floor(s / 3600) + " jam lalu";
+  return Math.floor(s / 86400) + " hari lalu";
+};
+
+// ===== UBIN MAHJONG: helper digit -> titik =====
+function tileDotsHTML(digit) {
+  const d = Math.max(0, Math.min(9, +digit || 0));
+  if (d === 0) return `<span class="mj-face"><span class="mj-dots d0"></span></span>`;
+  const count = d;
+  let dots = "";
+  for (let i = 1; i <= count; i++) {
+    const red = (d === 5 && i === 3) ? ' class="red"' : "";
+    dots += `<i${red}></i>`;
+  }
+  return `<span class="mj-face"><span class="mj-dots d${d}">${dots}</span></span>`;
+}
+function mahjongTile(digit, down = false) {
+  return `<span class="mj-tile${down ? " down" : ""}">${down ? "" : tileDotsHTML(digit)}</span>`;
+}
+function mahjongPairHTML(n, cls = "") {
+  if (n === null || n === undefined || n === "") {
+    return `<span class="mj-pair ${cls}">${mahjongTile(0, true)}${mahjongTile(0, true)}</span>`;
+  }
+  const s = String(n).padStart(2, "0");
+  return `<span class="mj-pair ${cls}">${mahjongTile(s[0])}${mahjongTile(s[1])}</span>`;
+}
+
+// Ikon SVG data-URI untuk tab game (tanpa emoji/eksternal)
+function svgTileIcon(kind) {
+  const make = inner => "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#0b3526"/><rect x="10" y="5" width="28" height="36" rx="4" fill="#f2e8cf" stroke="#cdb27a" stroke-width="1.5"/>${inner}</svg>`
+  );
+  const dot = (x, y, r = 3, col = "#1c6160") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+  if (kind === "n") return make(dot(18, 15) + dot(30, 15) + dot(24, 24, 3.6) + dot(18, 33) + dot(30, 33));
+  if (kind === "c") return make(dot(24, 14) + dot(24, 24, 3.6, "#c4372c") + dot(24, 34));
+  if (kind === "bk") return make(`<path d="M16 28h16M24 28v-8M18 20l6-5 6 5" stroke="#1c6160" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  return make(dot(18, 16) + dot(30, 16) + dot(24, 24) + dot(18, 32) + dot(30, 32));
+}
+
+const MODES = [
+  { id: "n", name: "2D", img: svgTileIcon("n"), short: "1:100 · 70x", title: "Pilih angka 00–99", desc: "Peluang 1 dari 100 · bayaran 70×", opts: [...Array(100).keys()].map(pad), note: "Tebak angka persis, menang 70× Rupiah." },
+  { id: "c", name: "Colok", img: svgTileIcon("c"), short: "1 digit · 4x", title: "Pilih digit 0–9", desc: "Digit muncul di sekitar 19 dari 100 angka · bayaran 4×", opts: [..."0123456789"], cls: "few", note: "Menang 4× jika digit itu muncul di hasil, misal 3 pada hasil 37 atau 83." },
+  { id: "s", name: "Besar/Kecil", img: svgTileIcon("bk"), short: "50–99 / 00–49", title: "Besar 50–99, kecil 00–49", desc: "Peluang 50 dari 100 · bayaran 1,9×", opts: ["besar", "kecil"], cls: "two", note: "Menang 1,9× jika tebakan besar atau kecil tepat." },
+  { id: "s", name: "Ganjil/Genap", img: svgTileIcon("ge"), short: "Ganjil / Genap", title: "Tebak ganjil atau genap", desc: "Peluang 50 dari 100 · bayaran 1,9×", opts: ["ganjil", "genap"], cls: "two", note: "Menang 1,9× jika tebakan ganjil atau genap tepat." }
+];
+
+function payout(k, a, n) {
+  const p = k[0], o = k.slice(1), v = +n;
+  if (p === "n") return o === n ? a * 70 : 0;
+  if (p === "c") return String(n).includes(o) ? a * 4 : 0;
+  if (p === "s") return { besar: v >= 50, kecil: v < 50, ganjil: v % 2 === 1, genap: v % 2 === 0 }[o] ? Math.floor(a * 1.9) : 0;
+  return 0;
+}
+
+let offset = 0, me = null, bets = {}, board = [], stake = STAKES[0], lastR = 0, lastKey = null, busy = false, subs = [], mode = MODES[0], lastBet = null;
+let coins = 0, onlineN = 0, hist = [], have = new Set(), histAll = false, histFilter = "all", betsAll = false, feedArr = [], created = 0, dailyAt = "", meName = "", nameAt = 0, gUser = null;
+let stats = {};
+const picked = new Set();
+const now = () => Date.now() + offset;
+const roundOf = t => Math.floor(t / ROUND);
+
+function toast(msg, bad) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (bad ? " bad" : "");
+  clearTimeout(toast.h);
+  toast.h = setTimeout(() => { t.className = "toast"; }, 2800);
+}
+const fail = () => toast("Database menolak akses. Periksa Rules di Firebase Console.", true);
+
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fx = $("fx"), cols = ["#f4dc96", "#e0b256", "#d9a84a", "#fffdf6", "#7fe9b1", "#b98a2c"];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement("i");
+    el.className = "cf";
+    el.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;background:${cols[i % cols.length]};--d:${(1.8 + Math.random() * 1.6).toFixed(2)}s;--x:${(Math.random() * 120 - 60).toFixed(0)}px;--r1:${(360 + Math.random() * 720).toFixed(0)}deg;animation-delay:${(Math.random() * 0.4).toFixed(2)}s`;
+    fx.append(el);
+    setTimeout(() => el.remove(), 3400);
+  }
+}
+
+onValue(ref(db, ".info/serverTimeOffset"), s => { offset = s.val() || 0; });
+onValue(ref(db, ".info/connected"), s => { $("dot").classList.toggle("on", !!s.val()); if (s.val()) goOnline(); });
+function goOnline() {
+  if (!me) return;
+  const p = ref(db, "online/" + me);
+  onDisconnect(p).remove().then(() => set(p, true)).catch(() => {});
+}
+onValue(ref(db, "online"), s => {
+  onlineN = Object.keys(s.val() || {}).length;
+  $("online").textContent = onlineN + " pemain online";
+});
+
+const optLabel = o => o.length > 2 ? o[0].toUpperCase() + o.slice(1) : o;
+const tagName = k => {
+  const o = k.slice(1);
+  if (k[0] === "n") return "2D " + o;
+  if (k[0] === "c") return "Colok " + o;
+  return optLabel(o);
+};
+
+// Menggambar 2 ubin mahjong untuk hasil undian
+const flipHTML = (n, mini = false) => {
+  if (n === null || n === undefined) return `<span class="mj-pair${mini ? " mini" : ""}">${mahjongTile(0, true)}${mahjongTile(0, true)}</span>`;
+  const s = String(n).padStart(2, "0");
+  return `<span class="mj-pair${mini ? " mini" : ""}">${mahjongTile(s[0])}${mahjongTile(s[1])}</span>`;
+};
+
+function buildBoard() {
+  $("nums").className = "nums " + (mode.cls || "");
+  const isTwo = mode.cls === "two";
+  const isFew = mode.cls === "few";
+  $("nums").innerHTML = mode.opts.map(o => {
+    const label = optLabel(o);
+    if (isTwo) {
+      let sub = "";
+      if (o === "besar") sub = "50 - 99";
+      else if (o === "kecil") sub = "00 - 49";
+      else if (o === "ganjil") sub = "1 3 5 7 9";
+      else if (o === "genap") sub = "0 2 4 6 8";
+      return `<button data-n="${mode.id + o}" aria-pressed="false"><span class="t-main">${label}</span><span class="t-sub">${sub}</span></button>`;
+    }
+    if (isFew) {
+      return `<button data-n="${mode.id + o}" aria-pressed="false">${tileDotsHTML(o)}<span class="num-lbl">${o}</span></button>`;
+    }
+    return `<button data-n="${mode.id + o}" aria-pressed="false">${label}</button>`;
+  }).join("");
+  $("modeTitle").textContent = mode.title;
+  $("modeDesc").textContent = mode.desc;
+  $("payNote").textContent = mode.note + " Taruhan ditutup 5 detik sebelum undian.";
+  for (const t of $("tabs").children) t.classList.toggle("on", t.dataset.name === mode.name);
+  picked.clear();
+  paint();
+}
+
+MODES.forEach(m => {
+  const t = document.createElement("button");
+  t.dataset.name = m.name;
+  const titleStr = m.name === "2D" ? "Lotre 2D" : m.name;
+  t.innerHTML = `<img src="${m.img}" alt="${m.name}" referrerpolicy="no-referrer"><div class="tinfo"><span class="ttitle">${titleStr}</span><span class="tdesc">${m.short}</span></div>`;
+  t.onclick = () => { mode = m; buildBoard(); };
+  $("tabs").append(t);
+});
+
+$("nums").onclick = e => {
+  const n = e.target.dataset && e.target.dataset.n;
+  if (!n) return;
+  if (picked.has(n)) picked.delete(n); else picked.add(n);
+  paint();
+};
+$("picks").onclick = e => {
+  const k = e.target.dataset && e.target.dataset.k;
+  if (k) { picked.delete(k); paint(); }
+};
+STAKES.forEach(v => {
+  const c = document.createElement("button");
+  c.className = "chip"; c.textContent = fmt(v); c.dataset.v = v;
+  c.onclick = () => { stake = v; $("stakeIn").value = ""; paint(); };
+  $("chips").insertBefore(c, $("stakeIn"));
+});
+$("stakeIn").oninput = e => { const v = Math.floor(+e.target.value); if (v > 0) { stake = v; paint(); } };
+
+function paint() {
+  for (const b of $("nums").children) {
+    const on = picked.has(b.dataset.n);
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  }
+  for (const c of $("chips").children) if (c.dataset.v) c.classList.toggle("on", +c.dataset.v === stake);
+  const cnt = picked.size, total = cnt * stake, left = coins - total;
+  $("total").textContent = fmt(total);
+  $("pickCount").textContent = cnt;
+  $("perPick").textContent = fmt(winOf(mode.id, stake)) + " Rupiah";
+  $("after").textContent = fmt(left) + " Rupiah";
+  $("after").className = left < 0 ? "neg" : "";
+  $("picks").innerHTML = [...picked].sort().map(k => {
+    const t = esc(tagName(k));
+    return `<span class="pick">${t}<button data-k="${esc(k)}" aria-label="Hapus ${t}">×</button></span>`;
+  }).join("") || `<span class="mute">Belum ada pilihan. Ketuk angka di atas untuk memilih.</span>`;
+}
+$("rand").onclick = () => { picked.add(mode.id + mode.opts[Math.floor(Math.random() * mode.opts.length)]); paint(); };
+$("clear").onclick = () => { picked.clear(); paint(); };
+$("repeat").onclick = () => {
+  if (!lastBet) return toast("Belum ada taruhan untuk diulang", true);
+  mode = lastBet.mode; buildBoard();
+  lastBet.keys.forEach(k => picked.add(k));
+  stake = lastBet.stake; $("stakeIn").value = STAKES.includes(stake) ? "" : stake;
+  paint();
+};
+
+function tick() {
+  const t = now(), r = roundOf(t), left = ROUND - (t % ROUND), sec = Math.ceil(left / 1000), shut = left < CLOSE;
+  $("rId").textContent = label(r);
+  $("cd").textContent = pad(Math.floor(sec / 60)) + ":" + pad(sec % 60);
+  $("cd").classList.toggle("closing", shut);
+  $("ringPrg").style.strokeDashoffset = (RING * (1 - left / ROUND)).toFixed(2);
+  $("ringPrg").classList.toggle("shut", shut);
+  $("place").disabled = shut;
+  $("place").textContent = shut ? "Taruhan ditutup" : "Pasang taruhan";
+  if (r !== lastR) {
+    lastR = r;
+    renderRound();
+    draw(r - 1).then(() => { renderBets(); settle(); });
+  }
+}
+
+const drawing = {};
+function draw(r) {
+  if (r >= roundOf(now()) || have.has(r)) return Promise.resolve();
+  return drawing[r] || (drawing[r] = runTransaction(ref(db, "results5/" + r), cur => cur === null ? { n: rnd(), t: now() } : undefined)
+    .catch(async () => { const s = await get(ref(db, "results5/" + r)).catch(() => null); if (!s || !s.exists()) fail(); })
+    .finally(() => { delete drawing[r]; }));
+}
+function backfill() {
+  const cur = roundOf(now());
+  for (let r = cur - 60; r < cur; r++) draw(r);
+}
+
+const FILTERS = { all: "Semua", big: "Besar", small: "Kecil", odd: "Ganjil", even: "Genap" };
+const passes = ([, n]) => {
+  const v = +n;
+  return histFilter === "all" || (histFilter === "big" && v >= 50) || (histFilter === "small" && v < 50) || (histFilter === "odd" && v % 2 === 1) || (histFilter === "even" && v % 2 === 0);
+};
+const stakeOf = b => Object.keys(b).filter(k => k !== "res").reduce((s, k) => s + (+b[k] || 0), 0);
+const pctOf = (x, t) => (x / t * 100).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "%";
+
+function renderHist() {
+  const latestR = hist.length ? hist[0][0] : null;
+  const all = hist.filter(passes);
+  const list = histAll ? all : all.slice(0, 12);
+  $("hf").innerHTML = Object.entries(FILTERS).map(([k, v]) => `<button class="chip${histFilter === k ? " on" : ""}" data-f="${k}">${v}</button>`).join("");
+  $("hist").innerHTML = list.length
+    ? list.map(([r, n]) => `
+      <div class="hcard${r === latestR ? " latest" : ""}">
+        ${flipHTML(n)}
+        <div class="hmeta"><b>${label(r)}</b><small>${r === latestR ? "Hasil terbaru" : dateLabel(r)}</small></div>
+        <div class="tags">${tagsOf(n).map(t => `<span class="tg">${t}</span>`).join("")}<span class="tg alt">Jumlah ${dsum(n)}</span></div>
+      </div>`).join("")
+    : `<div class="emptybox">${hist.length ? "Tidak ada hasil untuk filter ini." : "Belum ada hasil."}</div>`;
+  $("hCount").textContent = hist.length ? `${all.length} dari ${hist.length} hasil tersimpan` : "Belum ada hasil.";
+  $("histMore").hidden = all.length <= 12;
+  $("histMore").textContent = histAll ? "Lebih sedikit" : `Lihat ${all.length} hasil`;
+  $("last5").innerHTML = hist.slice(0, 5).map(([r, n]) => `<div class="mres">${flipHTML(n, true)}<span>${label(r)}</span></div>`).join("")
+    || `<div class="emptybox">Belum ada hasil.</div>`;
+}
+$("hf").onclick = e => {
+  const f = e.target.dataset && e.target.dataset.f;
+  if (!f) return;
+  histFilter = f; histAll = false; renderHist();
+};
+$("histMore").onclick = () => { histAll = !histAll; renderHist(); };
+
+function renderStats(arr) {
+  const t = arr.length;
+  if (!t) {
+    $("heat").innerHTML = "";
+    $("hot").innerHTML = "";
+    $("cold").innerHTML = "";
+    $("digits").innerHTML = "";
+    $("ratio").textContent = "Belum ada data undian.";
+    return;
+  }
+  const f = {};
+  arr.forEach(([, n]) => { f[n] = (f[n] || 0) + 1; });
+  const counts = [...Array(100).keys()].map(pad).map(n => [n, f[n] || 0]);
+  const sorted = [...counts].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  const max = Math.max(1, ...counts.map(c => c[1]));
+  const big = arr.filter(([, n]) => +n >= 50).length;
+  const odd = arr.filter(([, n]) => +n % 2 === 1).length;
+
+  $("stTitle").textContent = `Statistik ${t} undian`;
+  $("stDraws").textContent = t;
+  $("stUniq").textContent = `${Object.keys(f).length} / 100`;
+  $("stAvg").textContent = (t / 100).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+  $("stMost").textContent = `${sorted[0][0]} · ${sorted[0][1]}×`;
+
+  $("mBS").innerHTML = `<i class="a" style="width:${big / t * 100}%"></i><i class="b" style="width:${(t - big) / t * 100}%"></i>`;
+  $("tBS").innerHTML = `<span>Besar <b>${pctOf(big, t)}</b></span><span>Kecil <b>${pctOf(t - big, t)}</b></span>`;
+  $("mOE").innerHTML = `<i class="a" style="width:${odd / t * 100}%"></i><i class="b" style="width:${(t - odd) / t * 100}%"></i>`;
+  $("tOE").innerHTML = `<span>Ganjil <b>${pctOf(odd, t)}</b></span><span>Genap <b>${pctOf(t - odd, t)}</b></span>`;
+
+  $("heat").innerHTML = counts.map(([n, c]) => {
+    const a = c / max;
+    return `<span class="hc${a > 0.6 ? " hi" : ""}" style="--a:${a.toFixed(2)}" title="${n}: keluar ${c} kali">${n}</span>`;
+  }).join("");
+
+  const hl = ([n, c]) => `<span class="hlb" title="${n} keluar ${c} kali">${n}<small>${c}×</small></span>`;
+  $("hot").innerHTML = sorted.slice(0, 5).map(hl).join("");
+  $("cold").innerHTML = sorted.slice(-5).reverse().map(hl).join("");
+
+  const dc = Array(10).fill(0);
+  arr.forEach(([, n]) => { const a = +n[0], b = +n[1]; dc[a]++; if (b !== a) dc[b]++; });
+  const dm = Math.max(1, ...dc);
+  $("digits").innerHTML = dc.map((c, d) => `<div class="drow"><b>${d}</b><div class="dbar"><i style="width:${(c / dm * 100).toFixed(1)}%"></i></div><span>${c}× · ${pctOf(c, t)}</span></div>`).join("");
+
+  $("ratio").textContent = "Setiap undian berdiri sendiri. Statistik ini hanya merangkum hasil yang sudah lewat dan tidak memprediksi hasil berikutnya. Secara teoritis, tiap digit muncul di sekitar 19% undian.";
+}
+
+function renderFeed() {
+  if (!$("feed")) return;
+  const sum = feedArr.reduce((s, w) => s + (+w.win || 0), 0);
+  $("feedSum").textContent = feedArr.length ? `${feedArr.length} pemenang terakhir · total ${fmt(sum)} Rupiah` : "Belum ada kemenangan tercatat.";
+  $("feed").innerHTML = feedArr.map(w => `
+    <li class="fitem">
+      <span class="av sm" style="--h:${hue(w.u)}">${esc(initial(w.u))}</span>
+      <div class="fmeta"><b>${esc(w.u || "pemain")}</b><small>hasil ${flipHTML(w.n, true)} · ${ago(+w.t || now())}</small></div>
+      <span class="win">+${fmt(w.win)}</span>
+    </li>`).join("") || `<li class="emptybox">Belum ada kemenangan tercatat.</li>`;
+}
+
+function renderLb() {
+  if (!$("lb")) return;
+  const inTop = !!me && board.some(([k]) => k === me);
+  $("lb").innerHTML = board.map(([k, c, n], i) => `
+    <li class="lbrow${k === me ? " me" : ""}">
+      <span class="rk${i < 3 ? " " + ["g", "s", "b"][i] : ""}">${i + 1}</span>
+      <span class="av sm" style="--h:${hue(n)}">${esc(initial(n))}</span>
+      <span class="lname">${esc(n)}${k === me ? "<em>kamu</em>" : ""}</span>
+      <span class="lcoin">${fmt(c)}</span>
+    </li>`).join("") || `<li class="emptybox">Belum ada pemain.</li>`;
+  $("lbNote").textContent = !me ? "" : inTop ? "Kamu termasuk 10 besar saat ini." : `Kamu belum masuk 10 besar. Saldo kamu: ${fmt(coins)} Rupiah.`;
+}
+
+function renderRound() {
+  const cur = roundOf(now()), b = bets[cur] || {};
+  const keys = Object.keys(b).filter(k => k !== "res").sort();
+  $("rdRound").textContent = label(cur);
+  $("rdList").innerHTML = keys.map(k => `<span class="tag">${esc(tagName(k))}<i>${fmt(b[k])}</i></span>`).join("") || `<span class="mute">Belum ada taruhan di putaran ini.</span>`;
+  $("rdCount").textContent = keys.length ? keys.length + " pilihan" : "Belum ada";
+  $("rdSum").textContent = fmt(stakeOf(b)) + " Rupiah";
+}
+
+function renderBets() {
+  const cur = roundOf(now());
+  const entries = Object.entries(bets).sort((a, b) => b[0] - a[0]);
+  const pend = entries.filter(([, b]) => !b.res).length;
+  const sumStake = entries.reduce((s, [, b]) => s + stakeOf(b), 0);
+  
+  $("bdg").hidden = !pend;
+  $("bdg").textContent = pend;
+  
+  $("tsRounds").textContent = entries.length;
+  $("tsWaiting").textContent = pend;
+  $("tsTotalBet").textContent = fmt(sumStake);
+
+  $("betsMore").hidden = entries.length <= 6;
+  $("betsMore").textContent = betsAll ? "Lebih sedikit" : `Lihat semua (${Math.min(entries.length, 20)})`;
+
+  $("myBets").innerHTML = entries.slice(0, betsAll ? 20 : 6).map(([r, b]) => {
+    const keys = Object.keys(b).filter(k => k !== "res").sort();
+    const isWait = !b.res && (+r >= cur);
+    const isWin = b.res && b.res.win > 0;
+    const isLose = b.res && b.res.win === 0;
+    const statusClass = isWait ? "wait" : isWin ? "win" : "lose";
+    
+    let statusHTML = "";
+    if (isWait) statusHTML = `<div class="bet-status wait">Menunggu</div>`;
+    else if (isWin) statusHTML = `<div class="bet-status win"><span>+${fmt(b.res.win)}</span> Rupiah</div>`;
+    else if (isLose) statusHTML = `<div class="bet-status lose"><span>Kalah</span> ${flipHTML(b.res.n, true)}</div>`;
+
+    const d = new Date((+r + 1) * ROUND);
+    const tm = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(":", ".");
+    const dt = d.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+
+    let choicesHTML = "";
+    keys.forEach((k, idx) => {
+      const isHidden = idx >= 3;
+      const cClass = isHidden ? "bet-chip hide-choice" : "bet-chip";
+      choicesHTML += `<span class="${cClass}">${esc(tagName(k))}<i>${fmt(b[k])}</i></span>`;
+    });
+    if (keys.length > 3) {
+      const more = keys.length - 3;
+      choicesHTML += `<button class="btn-more" data-count="${more}">+${more} lagi</button>`;
+    }
+
+    const winBanner = isWin ? `<div class="bet-win-banner">MENANG · ${flipHTML(b.res.n, true)}</div>` : "";
+
+    return `
+      <div class="bet-card ${statusClass}">
+        <div class="bet-top">
+          <div class="bet-top-left">
+            <div class="bet-time-wrap"><span class="bet-time">${tm}</span><span class="bet-date">${dt}</span></div>
+            <div class="bet-sub">${fmt(stakeOf(b))} Rupiah · ${keys.length} pilihan</div>
+          </div>
+          ${statusHTML}
+        </div>
+        <div class="bet-divider"></div>
+        <div class="bet-choices">
+          ${choicesHTML}
+        </div>
+        ${winBanner}
+      </div>
+    `;
+  }).join("") || `<div class="emptybox">Belum ada taruhan. Pilih angka lalu pasang.</div>`;
+  
+  renderRound();
+}
+
+$("myBets").addEventListener("click", e => {
+  const btn = e.target.closest(".btn-more");
+  if (btn) {
+    const container = btn.closest(".bet-choices");
+    const isShowing = container.classList.toggle("show-all");
+    if (isShowing) btn.textContent = "Tutup";
+    else btn.textContent = `+${btn.dataset.count} lagi`;
+  }
+});
+
+$("betsMore").onclick = () => { betsAll = !betsAll; renderBets(); };
+
+function renderAccount() {
+  const bet = +stats.bet || 0, win = +stats.win || 0, cnt = +stats.wins || 0, net = win - bet;
+  $("aBal").textContent = fmt(coins);
+  renderWallet();
+  $("aName").textContent = meName || "Pemain";
+  $("aMail").textContent = (gUser && gUser.email) || "";
+  setAv($("aAv"), meName, gUser && gUser.photoURL);
+  $("stBet").textContent = fmt(bet);
+  $("stWin").textContent = fmt(win);
+  $("stCnt").textContent = fmt(cnt);
+  $("stNet").textContent = (net > 0 ? "+" : "") + fmt(net);
+  $("stNet").style.color = net < 0 ? "#ff9c85" : net > 0 ? "#7fe9b1" : "";
+  $("stRtp").textContent = bet ? pctOf(win, bet) : "–";
+  $("aJoin").textContent = created ? "Bergabung sejak " + new Date(created).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const claimed = dailyAt === today();
+  $("daily").disabled = claimed;
+  $("daily").textContent = claimed ? "Bonus hari ini sudah diklaim" : `Klaim bonus harian ${fmt(DAILY)} Rupiah`;
+  $("dailyNote").textContent = claimed
+    ? "Bonus berikutnya tersedia besok, setelah pukul 00.00 waktu setempat."
+    : "Bonus bisa diklaim sekali per hari, reset pukul 00.00 waktu setempat.";
+}
+
+async function settle() {
+  if (busy || !me) return;
+  busy = true;
+  const who = me;
+  try {
+    const cur = roundOf(now());
+    for (const [r, b] of Object.entries(bets)) {
+      if (b.res || +r >= cur) continue;
+      await draw(+r);
+      const s = await get(ref(db, "results5/" + r));
+      if (!s.exists() || who !== me) continue;
+      const n = s.val().n, win = Object.keys(b).reduce((w, k) => w + payout(k, +b[k] || 0, n), 0);
+      const tr = await runTransaction(ref(db, `bets5/${who}/${r}/res`), v => v ? undefined : { n, win });
+      if (!tr.committed) continue;
+      if (win) {
+        await update(ref(db), { [`users/${who}/coins`]: increment(win), [`users/${who}/stats/win`]: increment(win), [`users/${who}/stats/wins`]: increment(1) });
+        push(ref(db, "feed"), { u: meName || who, n, win, t: now() }).catch(() => {});
+        navigator.vibrate && navigator.vibrate([40, 60, 40]);
+        confetti();
+        toast(`Angka ${n} keluar. Kamu menang ${fmt(win)} Rupiah!`);
+      }
+    }
+  } catch (e) {}
+  finally { busy = false; }
+}
+
+onValue(query(ref(db, "results5"), orderByKey(), limitToLast(60)), s => {
+  const arr = [];
+  s.forEach(c => { arr.unshift([+c.key, (c.val() || {}).n]); });
+  hist = arr;
+  have = new Set(arr.map(([r]) => r));
+  renderHist();
+  if (!backfill.done) { backfill.done = true; backfill(); }
+  if (arr[0]) showBall(arr[0]);
+  renderStats(arr);
+  renderBets();
+  settle();
+}, fail);
+
+onValue(query(ref(db, "users"), orderByChild("coins"), limitToLast(10)), s => {
+  board = [];
+  s.forEach(c => { board.unshift([c.key, (c.val() || {}).coins || 0, (c.val() || {}).name || c.key]); });
+  renderLb();
+}, fail);
+
+onValue(query(ref(db, "feed"), orderByKey(), limitToLast(12)), s => {
+  feedArr = [];
+  s.forEach(c => { feedArr.unshift(c.val() || {}); });
+  renderFeed();
+}, fail);
+setInterval(() => { if (me) renderFeed(); }, 30000);
+
+function showBall([r, n]) {
+  if (r === lastKey) return;
+  const el = $("lastBall"), first = lastKey === null, to = String(n).padStart(2, "0");
+  lastKey = r;
+  $("lastLbl").textContent = "Hasil " + label(r);
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", "Angka " + to);
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (first || reduce) {
+    el.innerHTML = mahjongPairHTML(to, "hero");
+    return;
+  }
+  // Animasi: tampilkan punggung ubin lalu membuka
+  el.innerHTML = `<span class="mj-pair hero">${mahjongTile(0, true)}${mahjongTile(0, true)}</span>`;
+  setTimeout(() => {
+    el.innerHTML = mahjongPairHTML(to, "hero");
+    el.animate([{ transform: "scale(.92)", opacity: .4 }, { transform: "scale(1.04)", opacity: 1, offset: .6 }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" });
+  }, 420);
+}
+
+const PAGES = ["pageMain", "pageHist", "pageWallet", "pageAccount"];
+const SLUG = { pageMain: "main", pageHist: "riwayat", pageWallet: "dompet", pageAccount: "akun" };
+const fromHash = () => PAGES.find(p => SLUG[p] === location.hash.slice(1)) || "pageMain";
+function showPage(id) {
+  PAGES.forEach(p => { $(p).hidden = p !== id; });
+  for (const b of $("bnav").children) {
+    const on = b.dataset.page === id;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-current", on ? "page" : "false");
+  }
+  scrollTo(0, 0);
+}
+for (const b of $("bnav").children) b.onclick = () => {
+  navigator.vibrate && navigator.vibrate(8);
+  const h = SLUG[b.dataset.page];
+  location.hash === "#" + h ? showPage(b.dataset.page) : (location.hash = h);
+};
+addEventListener("hashchange", () => { if (me) showPage(fromHash()); });
+document.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => { location.hash = SLUG[b.dataset.go]; }; });
+
+const WAMT = { dep: [2000, 5000, 10000, 50000], wd: [15000, 50000, 100000, 500000] }, WMAX = 1000000, DMIN = 2000, WDMIN = 15000;
+let wMode = "dep", wAmt = WAMT.dep[0], wBusy = false, wds = {}, dps = {};
+let bankAcc = null, qrAmount = 0, qrDeadline = 0, qrTimer = null;
+
+function buildChips() {
+  $("wChips").querySelectorAll(".chip").forEach(c => c.remove());
+  WAMT[wMode].forEach(v => {
+    const c = document.createElement("button");
+    c.className = "chip"; c.textContent = fmt(v); c.dataset.v = v;
+    c.onclick = () => { wAmt = v; $("wIn").value = ""; renderWallet(); };
+    $("wChips").insertBefore(c, $("wIn"));
+  });
+}
+buildChips();
+$("wIn").oninput = e => { wAmt = Math.max(0, Math.floor(+e.target.value) || 0); renderWallet(); };
+$("wTabs").onclick = e => {
+  const b = e.target.closest("button");
+  if (b && b.dataset.m !== wMode) {
+    if (qrAmount) resetQRUI();
+    wMode = b.dataset.m;
+    wAmt = WAMT[wMode][0];
+    $("wIn").value = "";
+    buildChips();
+    renderWallet();
+  }
+};
+
+function renderWallet() {
+  const dep = wMode === "dep";
+  const after = coins + (dep ? wAmt : -wAmt);
+  for (const b of $("wTabs").children) {
+    const on = b.dataset.m === wMode;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on);
+  }
+  for (const c of $("wChips").children) if (c.dataset.v) c.classList.toggle("on", +c.dataset.v === wAmt);
+  $("wBankSection").hidden = dep;
+  const hasBank = !!bankAcc;
+  $("wBankSaved").hidden = !hasBank;
+  $("wAddBank").hidden = hasBank;
+  if (hasBank) {
+    $("wBankType").textContent = bankAcc.type || "-";
+    const rawNum = String(bankAcc.num || "-").replace(/\s+/g, "");
+    $("wBankNum").innerHTML = [...rawNum].map(c => `<span class="dgt">${esc(c)}</span>`).join("");
+    $("wBankOwner").textContent = "a.n. " + (bankAcc.name || "-");
+  }
+  const pend = Object.values(dep ? dps : wds).filter(w => w.status === "pending").length;
+  let err = "";
+  if (!wAmt) err = "Pilih atau isi jumlah Rupiah.";
+  else if (dep && wAmt < DMIN) err = `Minimal deposit ${fmt(DMIN)} Rupiah.`;
+  else if (!dep && wAmt < WDMIN) err = `Minimal withdraw ${fmt(WDMIN)} Rupiah.`;
+  else if (wAmt > WMAX) err = `Maksimal ${fmt(WMAX)} Rupiah per transaksi.`;
+  else if (!dep && after < 0) err = "Rupiah tidak cukup untuk withdraw ini.";
+  else if (!dep && !hasBank) err = "Tambahkan rekening tujuan terlebih dahulu.";
+  else if (pend >= 3) err = "Maksimal 3 permintaan menunggu. Tunggu admin memprosesnya.";
+  $("wBal").textContent = fmt(coins);
+  $("wTitle").textContent = dep ? "Jumlah deposit" : "Jumlah withdraw";
+  $("wGo").textContent = dep ? "Buat QR" : "Ajukan withdraw";
+  $("wGo").disabled = !!err;
+  $("wNote").textContent = err || (dep
+    ? `Nominal ${fmt(wAmt)} Rupiah akan ditampilkan pada QR. QR berlaku 3 menit.`
+    : `Saldo setelah ditahan: ${fmt(after)} Rupiah. Dikembalikan jika ditolak admin.`);
+  $("wNote").classList.toggle("bad", !!err && wAmt > 0);
+}
+
+function openBankDialog() {
+  if (bankAcc) return toast("Rekening sudah tersimpan dan terkunci.", true);
+  $("bankType").value = "";
+  $("bankNum").value = "";
+  $("bankName").value = "";
+  $("bankErr").textContent = "";
+  $("bankStep1").hidden = false;
+  $("bankStep2").hidden = true;
+  $("bankDialog").showModal();
+}
+$("wAddBank").onclick = openBankDialog;
+$("bankClose").onclick = () => $("bankDialog").close();
+
+$("bankNext").onclick = () => {
+  const type = $("bankType").value.trim();
+  const num = $("bankNum").value.trim();
+  const name = $("bankName").value.trim();
+  const digits = num.replace(/\D/g, "");
+  let err = "";
+  if (type.length < 2) err = "Isi jenis bank / e-wallet (min. 2 karakter).";
+  else if (digits.length < 4 || digits.length > 30) err = "Nomor rekening 4–30 digit (boleh pakai spasi/strip).";
+  else if (name.length < 2) err = "Isi nama pemilik rekening (min. 2 karakter).";
+  $("bankErr").textContent = err;
+  if (err) return;
+  $("bankReviewType").textContent = type;
+  $("bankReviewNum").textContent = num;
+  $("bankReviewName").textContent = name;
+  $("bankStep1").hidden = true;
+  $("bankStep2").hidden = false;
+};
+$("bankBack").onclick = () => { $("bankStep1").hidden = false; $("bankStep2").hidden = true; };
+$("bankSave").onclick = async () => {
+  if (!me || bankAcc) return;
+  const data = { type: $("bankReviewType").textContent, num: $("bankReviewNum").textContent, name: $("bankReviewName").textContent, at: now() };
+  try {
+    const res = await runTransaction(ref(db, `users/${me}/bankAccount`), v => v === null ? data : undefined);
+    if (!res.committed) { toast("Rekening sudah tersimpan sebelumnya.", true); $("bankDialog").close(); return; }
+    toast("Rekening disimpan dan terkunci.");
+    $("bankDialog").close();
+  } catch (e) { fail(); }
+};
+
+function resetQRUI() {
+  stopQRTimer();
+  $("wQRPanel").hidden = true;
+  $("wQRLoading").hidden = false;
+  $("wQRImg").hidden = true;
+  $("wQRImg").removeAttribute("src");
+  $("wQRInfo").hidden = true;
+  $("wQRText").textContent = "";
+  $("wQRtx").value = "";
+  $("wTitle").hidden = false;
+  $("wChips").hidden = false;
+  $("wNote").hidden = false;
+  $("wGo").hidden = false;
+  qrAmount = 0;
+  qrDeadline = 0;
+}
+function stopQRTimer() { if (qrTimer) { clearInterval(qrTimer); qrTimer = null; } }
+function startDepositQR() {
+  if (!me || !wAmt || $("wGo").disabled) return;
+  qrAmount = wAmt;
+  $("wTitle").hidden = true;
+  $("wChips").hidden = true;
+  $("wNote").hidden = true;
+  $("wGo").hidden = true;
+  $("wQRPanel").hidden = false;
+  $("wQRLoading").hidden = false;
+  $("wQRImg").hidden = true;
+  $("wQRInfo").hidden = true;
+  $("wQRText").textContent = "";
+  $("wQRtx").value = "";
+  const img = $("wQRImg");
+  img.onload = () => {
+    if (!qrAmount) return;
+    $("wQRLoading").hidden = true;
+    img.hidden = false;
+    $("wQRText").textContent = "Scan QR untuk transfer. Transfer tepat sesuai nominal di bawah.";
+    $("wQRInfo").hidden = false;
+    $("wQRAmount").textContent = fmt(qrAmount) + " Rupiah";
+    $("wQRTimer").classList.remove("warn");
+    qrDeadline = Date.now() + QR_LIFETIME;
+    updateQRTimer();
+    qrTimer = setInterval(updateQRTimer, 1000);
+  };
+  img.onerror = () => {
+    if (!qrAmount) return;
+    $("wQRLoading").hidden = true;
+    img.hidden = true;
+    $("wQRText").textContent = "Gagal memuat QR. Coba lagi atau hubungi admin.";
+    $("wQRInfo").hidden = true;
+  };
+  img.src = QR_URL;
+}
+function updateQRTimer() {
+  const left = Math.max(0, qrDeadline - Date.now());
+  const s = Math.ceil(left / 1000);
+  $("wQRTimer").textContent = pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+  $("wQRTimer").classList.toggle("warn", s <= 30);
+  if (left <= 0) cancelDepositQR();
+}
+function cancelDepositQR() { resetQRUI(); renderWallet(); toast("Waktu transfer habis. Deposit dibatalkan.", true); }
+$("wQRCancel").onclick = () => { resetQRUI(); renderWallet(); };
+
+$("wGo").onclick = async () => {
+  if (!me || wBusy) return;
+  if (wMode === "dep") return startDepositQR();
+  return submitWithdraw();
+};
+
+$("wQRConfirm").onclick = async () => {
+  if (!me || !qrAmount) return;
+  if (Date.now() >= qrDeadline) return cancelDepositQR();
+  const amt = qrAmount;
+  const txid = $("wQRtx").value.trim();
+  const req = { uid: me, name: meName, amount: amt, status: "pending", at: now() };
+  if (txid) req.txid = txid;
+  try {
+    await set(push(ref(db, "deposits")), req);
+    toast(`Permintaan deposit ${fmt(amt)} Rupiah terkirim, menunggu admin.`);
+    resetQRUI();
+    renderWallet();
+  } catch (e) { fail(); }
+};
+
+async function submitWithdraw() {
+  if (!me || wBusy || !bankAcc) return;
+  if ($("wGo").disabled) return;
+  const amt = wAmt;
+  const dest = `${bankAcc.type} ${bankAcc.num} a.n. ${bankAcc.name}`;
+  const req = { uid: me, name: meName, amount: amt, status: "pending", at: now(), dest, bank: { type: bankAcc.type, num: bankAcc.num, name: bankAcc.name } };
+  wBusy = true;
+  try {
+    const res = await runTransaction(ref(db, `users/${me}/coins`), c => c !== null && c >= amt ? c - amt : undefined);
+    if (!res.committed) return toast("Rupiah tidak cukup untuk withdraw ini", true);
+    try {
+      await set(push(ref(db, "withdraws")), req);
+      toast(`Permintaan withdraw ${fmt(amt)} Rupiah terkirim, menunggu admin`);
+    } catch (e) { await runTransaction(ref(db, `users/${me}/coins`), c => (c || 0) + amt); throw e; }
+  } catch (e) { fail(); }
+  wBusy = false;
+}
+
+const stOf = (t, s) => s === "approved" ? ["win", t === "Deposit" ? "Rupiah masuk" : "Disetujui"] : s === "rejected" ? ["lose", t === "Deposit" ? "Ditolak" : "Ditolak, Rupiah kembali"] : ["wait", "Menunggu admin"];
+function renderWd() {
+  const rows = [...Object.values(dps).map(w => ({ ...w, t: "Deposit" })), ...Object.values(wds).map(w => ({ ...w, t: "Withdraw" }))].sort((a, b) => b.at - a.at);
+  const pend = rows.filter(w => w.status === "pending").length;
+  $("wSum").textContent = rows.length ? `${rows.length} permintaan · ${pend} menunggu admin` : "Belum ada permintaan.";
+  $("wList").innerHTML = rows.slice(0, 10).map(w => {
+    const [cls, txt] = stOf(w.t, w.status);
+    const dest = w.t === "Withdraw" && w.dest ? `<small>Ke: ${esc(w.dest)}</small>` : "";
+    const txid = w.t === "Deposit" && w.txid ? `<small>TX: ${esc(w.txid)}</small>` : "";
+    return `<li class="bitem"><div class="bmeta"><small>${w.t} · ${new Date(w.at).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</small><span class="bstake">${fmt(w.amount)} Rupiah</span>${dest}${txid}${w.note ? `<small>${esc(w.note)}</small>` : ""}</div><div class="bres"><span class="st ${cls}">${txt}</span></div></li>`;
+  }).join("") || `<li class="emptybox">Belum ada permintaan. Ajukan deposit atau withdraw di atas.</li>`;
+  renderWallet();
+}
+async function claim(node, id, w, ok, flag, msg) {
+  const rf = ref(db, `${node}/${id}`);
+  try {
+    const r = await runTransaction(rf, x => x === null ? x : x.status === ok && !x[flag] ? { ...x, [flag]: true } : undefined);
+    if (!r.committed) return;
+    try { await update(ref(db, `users/${me}`), { coins: increment(w.amount) }); }
+    catch (e) { await update(rf, { [flag]: false }); throw e; }
+    toast(msg);
+  } catch (e) {}
+}
+
+function setAv(el, name, photo) {
+  el.textContent = initial(name);
+  el.style.setProperty("--h", hue(name));
+  if (photo) el.insertAdjacentHTML("beforeend", `<img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`);
+}
+
+$("place").onclick = async () => {
+  if (!me) return;
+  if (!picked.size) return toast("Pilih minimal satu angka dulu", true);
+  const t = now(), r = roundOf(t), total = picked.size * stake;
+  if (ROUND - (t % ROUND) < CLOSE) return toast("Taruhan ditutup. Tunggu putaran berikutnya.", true);
+  try {
+    const res = await runTransaction(ref(db, `users/${me}/coins`), c => c !== null && c >= total ? c - total : undefined);
+    if (!res.committed) return toast("Rupiah tidak cukup untuk taruhan ini", true);
+    const upd = {};
+    picked.forEach(k => { upd[`bets5/${me}/${r}/${k}`] = increment(stake); });
+    upd[`users/${me}/stats/bet`] = increment(total);
+    lastBet = { mode, keys: [...picked], stake };
+    await update(ref(db), upd);
+    toast(`Taruhan ${fmt(total)} Rupiah dipasang untuk putaran ${label(r)}`);
+    picked.clear();
+    paint();
+  } catch (e) { fail(); }
+};
+
+$("daily").onclick = async () => {
+  try {
+    const res = await runTransaction(ref(db, `users/${me}/daily`), d => d === today() ? undefined : today());
+    if (!res.committed) return toast("Bonus hari ini sudah diklaim", true);
+    await update(ref(db), { [`users/${me}/coins`]: increment(DAILY) });
+    toast(`Bonus harian +${DAILY} Rupiah`);
+  } catch (e) { fail(); }
+};
+
+async function claimName(name, uid) {
+  if ((await get(ref(db, "users/" + name))).exists()) return false;
+  const tr = await runTransaction(ref(db, "usernames/" + name), v => v === null || v === uid ? uid : undefined);
+  return tr.committed;
+}
+function baseName(u) {
+  const s = (u.displayName || (u.email || "").split("@")[0] || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 12);
+  return s.length >= 3 ? s : "pemain";
+}
+async function login(u) {
+  if (me || login.busy) return;
+  login.busy = true;
+  const uid = u.uid;
+  let fresh = false, name = null;
+  try {
+    const res = await runTransaction(ref(db, `users/${uid}/coins`), c => c === null ? 0 : undefined);
+    fresh = res.committed;
+    name = (await get(ref(db, `users/${uid}/name`))).val();
+    if (!name) {
+      const b = baseName(u);
+      for (let i = 0; i < 12 && !name; i++) {
+        const n = i ? b.slice(0, 11) + "_" + (crypto.getRandomValues(new Uint32Array(1))[0] % 10000) : b;
+        if (await claimName(n, uid)) name = n;
+      }
+      if (!name) throw new Error("username");
+      await update(ref(db, "users/" + uid), { name, created: now() });
+    }
+  } catch (e) { login.busy = false; return fail(); }
+  login.busy = false;
+  me = uid; meName = name; gUser = u;
+  $("login").hidden = true;
+  $("game").hidden = false;
+  $("userBox").hidden = false;
+  $("bnav").hidden = false;
+  document.body.classList.add("logged-in");
+  showPage(fromHash());
+  $("uName").textContent = meName;
+  setAv($("av"), meName, gUser.photoURL);
+  subs.push(onValue(ref(db, `users/${me}/name`), s => { meName = s.val() || meName; $("uName").textContent = meName; setAv($("av"), meName, gUser && gUser.photoURL); }, fail));
+  subs.push(onValue(ref(db, `users/${me}/nameAt`), s => { nameAt = s.val() || 0; }, fail));
+  subs.push(onValue(ref(db, `users/${me}/created`), s => { created = s.val() || 0; renderAccount(); }, fail));
+  subs.push(onValue(ref(db, `users/${me}/coins`), s => {
+    coins = s.val() || 0;
+    $("uCoins").textContent = fmt(coins);
+    renderAccount();
+    paint();
+    renderLb();
+  }, fail));
+  subs.push(onValue(ref(db, `users/${me}/bankAccount`), s => {
+    bankAcc = s.val() || null;
+    renderWallet();
+  }, fail));
+  subs.push(onValue(query(ref(db, "bets5/" + me), orderByKey(), limitToLast(20)), s => {
+    bets = s.val() || {};
+    renderBets();
+    settle();
+  }, fail));
+  subs.push(onValue(query(ref(db, "withdraws"), orderByChild("uid"), equalTo(me)), s => {
+    wds = s.val() || {};
+    renderWd();
+    for (const [id, w] of Object.entries(wds)) if (w.status === "rejected" && !w.refunded) claim("withdraws", id, w, "rejected", "refunded", `Withdraw ditolak: ${fmt(w.amount)} Rupiah dikembalikan`);
+  }, fail));
+  subs.push(onValue(query(ref(db, "deposits"), orderByChild("uid"), equalTo(me)), s => {
+    dps = s.val() || {};
+    renderWd();
+    for (const [id, w] of Object.entries(dps)) if (w.status === "approved" && !w.credited) claim("deposits", id, w, "approved", "credited", `Deposit disetujui: +${fmt(w.amount)} Rupiah`);
+  }, fail));
+  subs.push(onValue(ref(db, `users/${me}/stats`), s => { stats = s.val() || {}; renderAccount(); }, fail));
+  subs.push(onValue(ref(db, `users/${me}/daily`), s => { dailyAt = s.val() || ""; renderAccount(); }, fail));
+  goOnline();
+  renderLb();
+  toast(fresh ? "Selamat datang, " + meName + "!" : "Halo lagi, " + meName);
+}
+
+const doLogout = () => {
+  subs.forEach(u => u());
+  if (me) set(ref(db, "online/" + me), null).catch(() => {});
+  resetQRUI();
+  subs = []; me = null; bets = {}; wds = {}; dps = {}; meName = ""; nameAt = 0; coins = 0; stats = {}; created = 0; dailyAt = ""; bankAcc = null;
+  if ($("prof").open) $("prof").close();
+  if ($("bankDialog").open) $("bankDialog").close();
+  signOut(auth).catch(() => {});
+  $("game").hidden = true;
+  $("userBox").hidden = true;
+  $("login").hidden = false;
+  $("bnav").hidden = true;
+  $("bdg").hidden = true;
+  document.body.classList.remove("logged-in");
+  picked.clear();
+  renderLb();
+  $("uCoins").textContent = "0";
+};
+$("logout").onclick = () => $("outDlg").showModal();
+$("outNo").onclick = () => $("outDlg").close();
+$("outYes").onclick = () => { $("outDlg").close(); doLogout(); };
+
+const pMsg = (m, bad) => { $("pNote").textContent = m; $("pNote").classList.toggle("bad", !!bad); };
+function openProf() {
+  const next = nameAt + WEEK, wait = next > now();
+  $("pName").textContent = meName;
+  $("pMail").textContent = (gUser && gUser.email) || "";
+  setAv($("pAv"), meName, gUser && gUser.photoURL);
+  const dt = t => new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+  $("pCoins").textContent = fmt(coins);
+  $("pWins").textContent = fmt(stats && stats.wins);
+  $("pBet").textContent = fmt(stats && stats.bet);
+  $("pJoin").hidden = !created;
+  $("pJoin").textContent = created ? "Bergabung sejak " + dt(created) : "";
+  $("pIn").value = meName;
+  $("pIn").disabled = wait;
+  $("pSave").disabled = wait;
+  pMsg(wait ? "Username hanya bisa diganti sekali seminggu. Bisa diganti lagi " + dt(next) + "." : "Gunakan huruf kecil, angka, atau garis bawah.");
+  $("prof").showModal();
+}
+$("profBtn").onclick = $("profBtn2").onclick = openProf;
+$("pClose").onclick = () => $("prof").close();
+$("pSave").onclick = saveName;
+$("pIn").addEventListener("keydown", e => { if (e.key === "Enter") saveName(); });
+
+async function saveName() {
+  const uid = me, old = meName, name = $("pIn").value.trim().toLowerCase();
+  if (!uid || saveName.busy) return;
+  if (name === old) return pMsg("Itu sudah username kamu.", true);
+  if (!OK_NAME.test(name)) return pMsg("Gunakan 3–16 karakter: huruf kecil, angka, atau _", true);
+  if (nameAt + WEEK > now()) return pMsg("Username hanya bisa diganti sekali seminggu.", true);
+  saveName.busy = true;
+  try {
+    if (!(await claimName(name, uid))) return pMsg("Username sudah dipakai orang lain.", true);
+    const res = await runTransaction(ref(db, `users/${uid}/name`), v => v === old ? name : undefined);
+    if (!res.committed) { set(ref(db, "usernames/" + name), null); return pMsg("Gagal mengganti username, coba lagi.", true); }
+    const upd = { [`users/${uid}/name`]: name, [`users/${uid}/nameAt`]: now() };
+    if (old) upd["usernames/" + old] = null;
+    await update(ref(db), upd);
+    $("prof").close();
+    toast("Username diganti menjadi " + name);
+  } catch (e) { pMsg("Database menolak akses. Periksa aturan.", true); }
+  finally { saveName.busy = false; }
+}
+
+$("go").onclick = async () => {
+  if (auth.currentUser) return login(auth.currentUser);
+  try { await signInWithPopup(auth, gp); }
+  catch (e) {
+    const c = e.code || "";
+    if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") try { await signInWithRedirect(auth, gp); } catch (e2) { toast("Gagal masuk. Coba lagi.", true); }
+    else if (c === "auth/unauthorized-domain") return toast("Domain belum diizinkan di Firebase Auth.", true);
+    else if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") toast("Gagal masuk: " + c, true);
+  }
+};
+onAuthStateChanged(auth, u => { gUser = u; if (u) login(u); });
+
+if (matchMedia("(min-width: 880px)").matches) $("info").open = true;
+buildBoard();
+tick();
+setInterval(tick, 500);
+</script>
+</body>
+</html>
