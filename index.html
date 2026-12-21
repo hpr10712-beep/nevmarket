@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2a1808">
 <title>LotreVa · Tempat Pembelian Lotre Indonesia 2612 2D</title>
-<link rel="icon" type="image/png" sizes="128x128" href="https://i.ibb.co/1GQWYtsG/file-0000000015a482119e61e415896ff5da.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/1GQWYtsG/file-0000000015a482119e61e415896ff5da.png">
+<link rel="icon" type="image/png" sizes="128x128" id="favIcon">
+<link rel="apple-touch-icon" sizes="180x180" id="appleIcon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -744,11 +744,11 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 <div class="fx" id="fx" aria-hidden="true"></div>
 <header class="top">
   <div class="brand">
-    <span class="logo">LV<img src="https://i.ibb.co/1GQWYtsG/file-0000000015a482119e61e415896ff5da.png" width="40" height="40" alt="LotreVa" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+    <span class="logo">LV<img id="logoImg" width="40" height="40" alt="LotreVa" referrerpolicy="no-referrer" onerror="this.style.display='none'"></span>
     <span class="brand-t"><b>LotreVa</b><small>Indonesia Lotre</small></span>
   </div>
   <div class="user" id="userBox" hidden>
-    <a class="csBtn" id="csBtn" href="mailto:hpr10712@gmail.com" title="Hubungi Customer Service" aria-label="Customer Service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.7"/><rect x="17" y="13" width="4" height="6" rx="1.7"/><path d="M20 19a4 4 0 0 1-4 3h-2"/></svg></a>
+    <button class="csBtn" id="csBtn" type="button" title="Hubungi Customer Service" aria-label="Customer Service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.7"/><rect x="17" y="13" width="4" height="6" rx="1.7"/><path d="M20 19a4 4 0 0 1-4 3h-2"/></svg></button>
     <button class="pBtn" id="profBtn" aria-label="Profil">
       <span class="av-wrap">
         <span class="av" id="av"></span>
@@ -789,6 +789,7 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
           <span class="lbl">Putaran</span>
           <b class="rid" id="rId">--.--</b>
           <div class="dsub"><i></i><span id="online">0 pemain online</span></div>
+          <div class="dsub"><i></i><span id="betting">0 pemain bertaruh</span></div>
         </div>
         <div class="dmid">
           <div class="ball big" id="lastBall">--</div>
@@ -1141,6 +1142,19 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   </div>
 </dialog>
 
+<dialog class="prof" id="helpDlg" aria-labelledby="helpTitle" style="width:min(360px,calc(100% - 32px))">
+  <div class="row"><h2 id="helpTitle">Hubungi Customer Service</h2><button class="ghost" id="helpClose" aria-label="Tutup">Tutup</button></div>
+  <p class="note" style="margin-top:0;margin-bottom:14px">Pilih salah satu cara untuk menghubungi kami.</p>
+  <a class="btn wide" id="helpMail" href="mailto:hpr10712@gmail.com" style="text-decoration:none;margin-bottom:10px">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+    <span>Email: hpr10712@gmail.com</span>
+  </a>
+  <a class="btn wide" id="helpWA" href="https://wa.me/Faceles1" target="_blank" rel="noopener" style="text-decoration:none">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="fill:currentColor;flex:none"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.9-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.4-.5-.6-.9-1.3-1.2-2-.1-.2 0-.4.1-.5.1-.1.3-.4.5-.6.1-.2.1-.3 0-.5-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.2s1 2.6 1.2 2.8c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3 0-.1-.2-.2-.4-.3z"/></svg>
+    <span>WhatsApp: Faceles1</span>
+  </a>
+</dialog>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
@@ -1168,7 +1182,6 @@ const ROUND = 300000, CLOSE = 5000, DAILY = 50, STAKES = [10, 50, 100, 500], WEE
 const RING = 2 * Math.PI * 36;
 const MULT = { n: 70, c: 4, s: 1.9 };
 const OK_NAME = /^[a-z0-9_]{3,16}$/;
-const QR_URL = "https://i.ibb.co/4gXzQ0xc/IMG-20261012-160202.jpg";
 const QR_LIFETIME = 180000;
 
 const $ = id => document.getElementById(id);
@@ -1194,10 +1207,10 @@ const ago = t => {
 };
 
 const MODES = [
-  { id: "n", name: "2D", img: "https://i.ibb.co/TxXm4b4s/Lotre-2D.png", short: "1:100 · 70x", title: "Pilih angka 00–99", desc: "Peluang 1 dari 100 · bayaran 70×", opts: [...Array(100).keys()].map(pad), note: "Tebak angka persis, menang 70× Rupiah." },
-  { id: "c", name: "Colok", img: "https://i.ibb.co/TDvG4Ntb/Colok.png", short: "1 digit · 4x", title: "Pilih digit 0–9", desc: "Digit muncul di sekitar 19 dari 100 angka · bayaran 4×", opts: [..."0123456789"], cls: "few", note: "Menang 4× jika digit itu muncul di hasil, misal 3 pada hasil 37 atau 83." },
-  { id: "s", name: "Besar/Kecil", img: "https://i.ibb.co/dJfhp5f3/Besar-Kecil.png", short: "50–99 / 00–49", title: "Besar 50–99, kecil 00–49", desc: "Peluang 50 dari 100 · bayaran 1,9×", opts: ["besar", "kecil"], cls: "two", note: "Menang 1,9× jika tebakan besar atau kecil tepat." },
-  { id: "s", name: "Ganjil/Genap", img: "https://i.ibb.co/Kc8ZMhBK/Ganjil-Genap.png", short: "Ganjil / Genap", title: "Tebak ganjil atau genap", desc: "Peluang 50 dari 100 · bayaran 1,9×", opts: ["ganjil", "genap"], cls: "two", note: "Menang 1,9× jika tebakan ganjil atau genap tepat." }
+  { id: "n", name: "2D", img: "", short: "1:100 · 70x", title: "Pilih angka 00–99", desc: "Peluang 1 dari 100 · bayaran 70×", opts: [...Array(100).keys()].map(pad), note: "Tebak angka persis, menang 70× Rupiah." },
+  { id: "c", name: "Colok", img: "", short: "1 digit · 4x", title: "Pilih digit 0–9", desc: "Digit muncul di sekitar 19 dari 100 angka · bayaran 4×", opts: [..."0123456789"], cls: "few", note: "Menang 4× jika digit itu muncul di hasil, misal 3 pada hasil 37 atau 83." },
+  { id: "s", name: "Besar/Kecil", img: "", short: "50–99 / 00–49", title: "Besar 50–99, kecil 00–49", desc: "Peluang 50 dari 100 · bayaran 1,9×", opts: ["besar", "kecil"], cls: "two", note: "Menang 1,9× jika tebakan besar atau kecil tepat." },
+  { id: "s", name: "Ganjil/Genap", img: "", short: "Ganjil / Genap", title: "Tebak ganjil atau genap", desc: "Peluang 50 dari 100 · bayaran 1,9×", opts: ["ganjil", "genap"], cls: "two", note: "Menang 1,9× jika tebakan ganjil atau genap tepat." }
 ];
 
 function payout(k, a, n) {
@@ -1208,7 +1221,7 @@ function payout(k, a, n) {
   return 0;
 }
 
-let offset = 0, me = null, bets = {}, board = [], stake = STAKES[0], lastR = 0, lastKey = null, busy = false, subs = [], mode = MODES[0], lastBet = null;
+let offset = 0, me = null, bets = {}, board = [], stake = STAKES[0], lastR = 0, lastKey = null, busy = false, subs = [], mode = MODES[0], lastBet = null, activeUnsub = null;
 let coins = 0, onlineN = 0, hist = [], have = new Set(), histAll = false, histFilter = "all", betsAll = false, feedArr = [], created = 0, dailyAt = "", meName = "", nameAt = 0, gUser = null;
 let stats = {};
 const picked = new Set();
@@ -1290,7 +1303,8 @@ MODES.forEach(m => {
   const t = document.createElement("button");
   t.dataset.name = m.name;
   const titleStr = m.name === "2D" ? "Lotre 2D" : m.name;
-  t.innerHTML = `<img src="${m.img}" alt="${m.name}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackImg}'"><div class="tinfo"><span class="ttitle">${titleStr}</span><span class="tdesc">${m.short}</span></div>`;
+  const imgSrc = m.img || fallbackImg;
+  t.innerHTML = `<img src="${imgSrc}" alt="${m.name}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackImg}'"><div class="tinfo"><span class="ttitle">${titleStr}</span><span class="tdesc">${m.short}</span></div>`;
   t.onclick = () => { mode = m; buildBoard(); };
   $("tabs").append(t);
 });
@@ -1352,6 +1366,7 @@ function tick() {
   $("place").textContent = shut ? "Taruhan ditutup" : "Pasang taruhan";
   if (r !== lastR) {
     lastR = r;
+    subActive(r);
     renderRound();
     draw(r - 1).then(() => { renderBets(); settle(); });
   }
@@ -1843,6 +1858,7 @@ function stopQRTimer() {
 }
 function startDepositQR() {
   if (!me || !wAmt || $("wGo").disabled) return;
+  if (!IMG.qr) return toast("QR pembayaran belum tersedia. Hubungi admin.", true);
   qrAmount = wAmt;
   $("wTitle").hidden = true;
   $("wChips").hidden = true;
@@ -1874,7 +1890,7 @@ function startDepositQR() {
     $("wQRText").textContent = "Gagal memuat QR. Coba lagi atau hubungi admin.";
     $("wQRInfo").hidden = true;
   };
-  img.src = QR_URL;
+  img.src = IMG.qr;
 }
 function updateQRTimer() {
   const left = Math.max(0, qrDeadline - Date.now());
@@ -1970,6 +1986,7 @@ $("place").onclick = async () => {
     const upd = {};
     picked.forEach(k => { upd[`bets5/${me}/${r}/${k}`] = increment(stake); });
     upd[`users/${me}/stats/bet`] = increment(total);
+    upd[`activeBets/${r}/${me}`] = true;
     lastBet = { mode, keys: [...picked], stake };
     await update(ref(db), upd);
     toast(`Taruhan ${fmt(total)} Rupiah dipasang untuk putaran ${label(r)}`);
@@ -2064,11 +2081,13 @@ async function login(u) {
 
 const doLogout = () => {
   subs.forEach(u => u());
+  if (activeUnsub) { activeUnsub(); activeUnsub = null; }
   if (me) set(ref(db, "online/" + me), null).catch(() => {});
   resetQRUI();
   subs = []; me = null; bets = {}; wds = {}; dps = {}; meName = ""; nameAt = 0; coins = 0; stats = {}; created = 0; dailyAt = ""; bankAcc = null;
   if ($("prof").open) $("prof").close();
   if ($("bankDialog").open) $("bankDialog").close();
+  if ($("helpDlg").open) $("helpDlg").close();
   signOut(auth).catch(() => {});
   $("game").hidden = true;
   $("userBox").hidden = true;
@@ -2143,6 +2162,62 @@ if (matchMedia("(min-width: 880px)").matches) $("info").open = true;
 buildBoard();
 tick();
 setInterval(tick, 500);
+
+// ===== Tombol bantuan (popup Email / WhatsApp) =====
+$("csBtn").onclick = () => $("helpDlg").showModal();
+$("helpClose").onclick = () => $("helpDlg").close();
+
+// ===== Gambar situs dari panel admin (config/images) =====
+const IMG = { icon: "", img2d: "", imgColok: "", imgBK: "", imgGG: "", qr: "" };
+
+function applySiteImages() {
+  // favicon + apple-touch + logo
+  if (IMG.icon) {
+    const fi = $("favIcon"), ai = $("appleIcon"), li = $("logoImg");
+    if (fi) fi.href = IMG.icon;
+    if (ai) ai.href = IMG.icon;
+    if (li) { li.src = IMG.icon; li.style.display = ""; }
+  }
+  // gambar tab game
+  const map = [
+    ["2D", "img2d"],
+    ["Colok", "imgColok"],
+    ["Besar/Kecil", "imgBK"],
+    ["Ganjil/Genap", "imgGG"]
+  ];
+  map.forEach(([name, key]) => {
+    if (!IMG[key]) return;
+    const m = MODES.find(x => x.name === name);
+    if (!m) return;
+    m.img = IMG[key];
+    const tabs = $("tabs");
+    if (tabs) {
+      [...tabs.children].forEach(btn => {
+        if (btn.dataset.name !== name) return;
+        const im = btn.querySelector("img");
+        if (im) { im.src = IMG[key]; im.style.display = ""; }
+      });
+    }
+  });
+}
+
+// Hitung pemain yang bertaruh di putaran tertentu
+function subActive(r) {
+  if (activeUnsub) { activeUnsub(); activeUnsub = null; }
+  activeUnsub = onValue(ref(db, "activeBets/" + r), s => {
+    const n = Object.keys(s.val() || {}).length;
+    $("betting").textContent = n + " pemain bertaruh";
+  }, () => {});
+}
+
+// Dengarkan gambar dari panel admin
+onValue(ref(db, "config/images"), s => {
+  const v = s.val() || {};
+  Object.keys(IMG).forEach(k => {
+    if (typeof v[k] === "string" && v[k]) IMG[k] = v[k];
+  });
+  applySiteImages();
+}, () => { /* silent: gagal baca config tidak boleh ganggu app */ });
 </script>
 </body>
-  </html>
+</html>
