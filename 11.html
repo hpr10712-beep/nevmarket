@@ -104,6 +104,39 @@ svg{display:block;flex-shrink:0}
 .stat.gold b{color:var(--gold-l)}
 .stat.ok b{color:var(--jade-l)}
 
+/* AUTO MODE UI */
+.auto-status{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border-radius:99px;
+  background:rgba(4,24,18,0.55);border:1px solid var(--line);
+  font-size:12.5px;font-weight:700;margin-bottom:12px;
+  color:var(--mute);transition:all .25s var(--ease);
+}
+.auto-status .dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--mute);transition:background .2s, box-shadow .2s;
+  flex-shrink:0;
+}
+.auto-status.on{
+  color:var(--jade-l);border-color:rgba(47,174,114,0.45);
+  background:rgba(47,174,114,0.1);
+}
+.auto-status.on .dot{
+  background:var(--jade);
+  box-shadow:0 0 0 3px rgba(47,174,114,0.22);
+  animation:pulseDot 1.6s ease-in-out infinite;
+}
+@keyframes pulseDot{
+  0%,100%{box-shadow:0 0 0 3px rgba(47,174,114,0.22)}
+  50%{box-shadow:0 0 0 6px rgba(47,174,114,0.06)}
+}
+
+.settings-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px;margin-bottom:12px;
+}
+.settings-grid .count-field input{width:100%}
+
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   padding:10px 16px;border-radius:var(--r-sm);font-weight:700;font-size:13.5px;
@@ -127,14 +160,13 @@ svg{display:block;flex-shrink:0}
   font-size:14px;transition:border-color .18s var(--ease);
 }
 .input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,195,91,.15)}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.field label{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
 
 .actions{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;margin-bottom:12px;align-items:end}
 .count-field{display:flex;flex-direction:column;gap:6px}
 .count-field label{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
 .count-field input{width:96px;text-align:center;font-weight:800;font-size:15px}
 .hint{font-size:12px;color:var(--mute);line-height:1.5;margin-bottom:14px}
+.hint b{font-weight:700}
 
 .table-wrap{margin:0 -20px;padding:0 20px;overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:500px}
@@ -152,6 +184,7 @@ tbody tr:last-child td{border-bottom:0}
   white-space:nowrap;
 }
 .badge.gold{background:rgba(242,195,91,.14);color:var(--gold-l);border-color:rgba(242,195,91,.32)}
+.badge.offline{background:rgba(255,255,255,.06);color:var(--mute);border-color:var(--line)}
 
 .empty{padding:30px 20px;text-align:center;color:var(--mute);font-size:13px;border:1px dashed var(--line-2);border-radius:var(--r-md)}
 .skeleton{background:linear-gradient(90deg, rgba(255,255,255,.02) 0%, rgba(242,195,91,.06) 50%, rgba(255,255,255,.02) 100%);background-size:200% 100%;animation:shim 1.5s infinite linear;border-radius:6px;height:16px}
@@ -183,6 +216,7 @@ tbody tr:last-child td{border-bottom:0}
   .count-field input{width:100%}
   .table-wrap{margin:0 -16px;padding:0 16px}
   .stat b{font-size:22px}
+  .settings-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -199,7 +233,7 @@ tbody tr:last-child td{border-bottom:0}
       Pemain Virtual
     </span>
     <h1>Masuk sebagai Admin</h1>
-    <p>Halaman ini terpisah dari admin panel. Untuk mengakses, login dengan akun admin yang UID-nya ada di node <code style="background:rgba(0,0,0,.35);padding:1px 6px;border-radius:4px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11.5px">admins/{uid}: true</code>.</p>
+    <p>Halaman ini terpisah dari admin panel. Login dengan akun admin yang UID-nya ada di node <code style="background:rgba(0,0,0,.35);padding:1px 6px;border-radius:4px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11.5px">admins/{uid}: true</code>.</p>
 
     <button class="btn wide" id="loginGoogle" style="padding:12px 18px;font-size:14px">
       <svg viewBox="0 0 48 48" style="width:18px;height:18px"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
@@ -223,35 +257,72 @@ tbody tr:last-child td{border-bottom:0}
       </div>
     </div>
 
+    <!-- STATS -->
     <div class="panel">
       <h2>
         <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         Statistik Virtual
       </h2>
       <div class="stats">
-        <div class="stat gold">
-          <small>Virtual Online</small>
-          <b id="statOnline">0</b>
-        </div>
-        <div class="stat ok">
-          <small>Virtual Bertaruh</small>
-          <b id="statBet">0</b>
-        </div>
-        <div class="stat">
-          <small>Pemain Online (total)</small>
-          <b id="statAllOnline">0</b>
-        </div>
-        <div class="stat">
-          <small>Putaran Aktif</small>
-          <b id="statRound">--.--</b>
-        </div>
+        <div class="stat gold"><small>Virtual Online</small><b id="statOnline">0</b></div>
+        <div class="stat ok"><small>Virtual Bertaruh</small><b id="statBet">0</b></div>
+        <div class="stat"><small>Total Online (semua)</small><b id="statAllOnline">0</b></div>
+        <div class="stat"><small>Putaran Aktif</small><b id="statRound">--.--</b></div>
       </div>
     </div>
 
+    <!-- AUTO MODE -->
+    <div class="panel">
+      <h2>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        Auto Fluctuation
+      </h2>
+      <div class="auto-status" id="autoStatus">
+        <span class="dot" id="autoDot"></span>
+        <span id="autoStatusText">Nonaktif — klik aktifkan</span>
+      </div>
+      <button class="btn wide" id="autoToggle" style="margin-bottom:14px">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        <span>Aktifkan Auto</span>
+      </button>
+
+      <h3 style="margin-top:6px">Pengaturan</h3>
+      <div class="settings-grid">
+        <div class="count-field">
+          <label for="setMinOnline">Min Online</label>
+          <input class="input" id="setMinOnline" type="number" min="0" max="500" value="30">
+        </div>
+        <div class="count-field">
+          <label for="setMaxOnline">Max Online</label>
+          <input class="input" id="setMaxOnline" type="number" min="1" max="500" value="80">
+        </div>
+        <div class="count-field">
+          <label for="setMinBet">Min Bertaruh</label>
+          <input class="input" id="setMinBet" type="number" min="0" max="500" value="10">
+        </div>
+        <div class="count-field">
+          <label for="setMaxBet">Max Bertaruh</label>
+          <input class="input" id="setMaxBet" type="number" min="1" max="500" value="40">
+        </div>
+        <div class="count-field">
+          <label for="setTick">Interval (detik)</label>
+          <input class="input" id="setTick" type="number" min="3" max="60" value="8">
+        </div>
+      </div>
+      <p class="hint">
+        Pemain online akan <b style="color:var(--gold-l)">naik-turun otomatis</b> dalam rentang Min–Max, dan pemain bertaruh bergantian masuk/keluar setiap tick. Interval menentukan kecepatan perubahan (disarankan 5–12 detik).
+      </p>
+      <button class="btn ghost sm" id="resetSettings" style="margin-top:0">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+        Reset ke default
+      </button>
+    </div>
+
+    <!-- MANUAL -->
     <div class="panel">
       <h2>
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-        Tambah Pemain Virtual
+        Tambah Manual
       </h2>
       <div class="actions">
         <div class="count-field">
@@ -264,12 +335,12 @@ tbody tr:last-child td{border-bottom:0}
         </button>
         <button class="btn green" id="btnBet">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-          Online + Bertaruh
+          + Bertaruh
         </button>
       </div>
       <p class="hint">
-        <b style="color:var(--gold-l)">Online saja</b> → menaikkan counter pemain online di sisi pemain.<br>
-        <b style="color:var(--jade-l)">Online + Bertaruh</b> → pemain virtual juga punya taruhan acak di putaran berjalan (1–3 pilihan, Rp 1.000–25.000).
+        <b style="color:var(--gold-l)">Online saja</b> → menaikkan counter pemain online.<br>
+        <b style="color:var(--jade-l)">+ Bertaruh</b> → pemain virtual juga punya taruhan acak di putaran berjalan.
       </p>
       <button class="btn ghost wide" id="btnRefresh">
         <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
@@ -277,6 +348,7 @@ tbody tr:last-child td{border-bottom:0}
       </button>
     </div>
 
+    <!-- LIST -->
     <div class="panel">
       <h2>
         <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
@@ -291,7 +363,7 @@ tbody tr:last-child td{border-bottom:0}
           Hapus Semua Pemain Virtual
         </button>
         <p class="hint" style="margin-top:10px;margin-bottom:0">
-          Menghapus semua data: <code style="background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11px">users/virt_*</code>, <code style="background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11px">online/virt_*</code>, <code style="background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11px">bets5/virt_*</code>, dan <code style="background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11px">activity/*/virt_*</code>.
+          Menghapus semua data: <code style="background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11px">users/virt_*</code>, <code style="background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11px">online/virt_*</code>, <code style="background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11px">bets5/virt_*</code>, <code style="background:rgba(0,0,0,.35);padding:1px 5px;border-radius:3px;color:var(--gold-l);font-family:ui-monospace,monospace;font-size:11px">activity/*/virt_*</code>.
         </p>
       </div>
     </div>
@@ -323,6 +395,7 @@ const firebaseConfig = {
 
 const ROUND = 300000;
 const VIRT_PREFIX = "virt_";
+const AUTO_KEY = "virtAutoSettings_v2";
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
@@ -335,6 +408,8 @@ const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const fmt = n => Number(n || 0).toLocaleString("id-ID");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const now = () => Date.now() + (window._serverOffset || 0);
 const roundOf = t => Math.floor(t / ROUND);
 const roundLabel = r => new Date((+r + 1) * ROUND).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
 
@@ -345,7 +420,6 @@ function toast(msg, bad) {
   clearTimeout(toast.h);
   toast.h = setTimeout(() => t.className = "toast", 4000);
 }
-
 function authErr(msg) {
   const el = $("authErr");
   el.innerHTML = msg;
@@ -356,6 +430,11 @@ function clearAuthErr() {
   el.classList.remove("show");
   el.innerHTML = "";
 }
+
+// ===== SERVER OFFSET =====
+onValue(ref(db, ".info/serverTimeOffset"), s => {
+  window._serverOffset = s.val() || 0;
+});
 
 // ===== AUTH =====
 let adminUser = null;
@@ -404,6 +483,7 @@ onAuthStateChanged(auth, async u => {
     adminUser = null;
     liveSubs.forEach(fn => fn());
     liveSubs = [];
+    stopAuto();
     $("authView").hidden = false;
     $("appView").hidden = true;
     return;
@@ -419,6 +499,7 @@ onAuthStateChanged(auth, async u => {
   $("authView").hidden = true;
   $("appView").hidden = false;
   $("whoEmail").textContent = u.email || u.uid.slice(0, 10);
+  loadAutoSettings();
   initLive();
 });
 
@@ -429,7 +510,6 @@ function initLive() {
   liveSubs.forEach(fn => fn());
   liveSubs = [];
 
-  // Online semua
   liveSubs.push(onValue(ref(db, "online"), s => {
     const obj = s.val() || {};
     const keys = Object.keys(obj);
@@ -438,7 +518,6 @@ function initLive() {
     $("statAllOnline").textContent = fmt(keys.length);
   }));
 
-  // Round + activity round ini
   let actSub = null;
   liveSubs.push(onValue(ref(db, ".info/serverTimeOffset"), s => {
     const off = s.val() || 0;
@@ -457,15 +536,283 @@ function initLive() {
   renderList();
 }
 
-// ===== LIST VIRTUAL PLAYERS =====
-async function renderList() {
-  const el = $("vList");
-  if (!el) return;
+// ===== AUTO MODE STATE =====
+const auto = {
+  enabled: false,
+  timer: null,
+  busy: false,
+  minOnline: 30,
+  maxOnline: 80,
+  minBet: 10,
+  maxBet: 40,
+  tickMs: 8000,
+  lastRound: 0,
+  lastTickAt: 0,
+  tickCount: 0
+};
+
+function loadAutoSettings() {
   try {
+    const saved = JSON.parse(localStorage.getItem(AUTO_KEY) || "{}");
+    if (saved.minOnline !== undefined) auto.minOnline = saved.minOnline;
+    if (saved.maxOnline !== undefined) auto.maxOnline = saved.maxOnline;
+    if (saved.minBet !== undefined) auto.minBet = saved.minBet;
+    if (saved.maxBet !== undefined) auto.maxBet = saved.maxBet;
+    if (saved.tickMs !== undefined) auto.tickMs = saved.tickMs;
+  } catch (e) {}
+  $("setMinOnline").value = auto.minOnline;
+  $("setMaxOnline").value = auto.maxOnline;
+  $("setMinBet").value = auto.minBet;
+  $("setMaxBet").value = auto.maxBet;
+  $("setTick").value = Math.round(auto.tickMs / 1000);
+}
+
+function saveAutoSettings() {
+  localStorage.setItem(AUTO_KEY, JSON.stringify({
+    minOnline: auto.minOnline,
+    maxOnline: auto.maxOnline,
+    minBet: auto.minBet,
+    maxBet: auto.maxBet,
+    tickMs: auto.tickMs
+  }));
+}
+
+function readSettings() {
+  const minOnline = Math.max(0, Math.min(500, parseInt($("setMinOnline").value, 10) || 30));
+  let maxOnline = Math.max(1, Math.min(500, parseInt($("setMaxOnline").value, 10) || 80));
+  if (maxOnline < minOnline) maxOnline = Math.min(500, minOnline + 10);
+
+  const minBet = Math.max(0, Math.min(500, parseInt($("setMinBet").value, 10) || 10));
+  let maxBet = Math.max(1, Math.min(500, parseInt($("setMaxBet").value, 10) || 40));
+  if (maxBet < minBet) maxBet = Math.min(500, minBet + 5);
+
+  const tickMs = Math.max(3, Math.min(60, parseInt($("setTick").value, 10) || 8)) * 1000;
+
+  auto.minOnline = minOnline;
+  auto.maxOnline = maxOnline;
+  auto.minBet = minBet;
+  auto.maxBet = maxBet;
+  auto.tickMs = tickMs;
+
+  // Clamp display
+  $("setMinOnline").value = minOnline;
+  $("setMaxOnline").value = maxOnline;
+  $("setMinBet").value = minBet;
+  $("setMaxBet").value = maxBet;
+  $("setTick").value = Math.round(tickMs / 1000);
+
+  saveAutoSettings();
+
+  // Restart timer if running with new interval
+  if (auto.enabled) {
+    clearInterval(auto.timer);
+    auto.timer = setInterval(autoTick, auto.tickMs);
+  }
+}
+
+["setMinOnline","setMaxOnline","setMinBet","setMaxBet","setTick"].forEach(id => {
+  $(id).addEventListener("change", readSettings);
+});
+
+$("resetSettings").onclick = () => {
+  auto.minOnline = 30;
+  auto.maxOnline = 80;
+  auto.minBet = 10;
+  auto.maxBet = 40;
+  auto.tickMs = 8000;
+  $("setMinOnline").value = 30;
+  $("setMaxOnline").value = 80;
+  $("setMinBet").value = 10;
+  $("setMaxBet").value = 40;
+  $("setTick").value = 8;
+  saveAutoSettings();
+  if (auto.enabled) {
+    clearInterval(auto.timer);
+    auto.timer = setInterval(autoTick, auto.tickMs);
+  }
+  toast("Pengaturan direset ke default.");
+};
+
+function updateAutoUI() {
+  const status = $("autoStatus");
+  const text = $("autoStatusText");
+  const btn = $("autoToggle");
+  if (auto.enabled) {
+    status.classList.add("on");
+    text.textContent = "Aktif · naik-turun otomatis";
+    btn.classList.remove("btn");
+    btn.classList.add("btn","red");
+    btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Hentikan Auto</span>`;
+  } else {
+    status.classList.remove("on");
+    text.textContent = "Nonaktif — klik aktifkan";
+    btn.classList.remove("red");
+    btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg><span>Aktifkan Auto</span>`;
+  }
+}
+
+function startAuto() {
+  if (auto.enabled) return;
+  auto.enabled = true;
+  auto.lastRound = roundOf(now());
+  updateAutoUI();
+  auto.timer = setInterval(autoTick, auto.tickMs);
+  autoTick();
+  toast("Auto mode aktif. Pemain online & bertaruh akan naik-turun.");
+}
+
+function stopAuto() {
+  if (!auto.enabled) return;
+  auto.enabled = false;
+  if (auto.timer) clearInterval(auto.timer);
+  auto.timer = null;
+  updateAutoUI();
+}
+
+$("autoToggle").onclick = () => {
+  if (auto.enabled) {
+    stopAuto();
+    toast("Auto mode dihentikan.");
+  } else {
+    startAuto();
+  }
+};
+
+// ===== REFLECTED RANDOM WALK =====
+function decideDelta(current, min, max, maxStep) {
+  if (current < min) return Math.min(randInt(1, maxStep), min - current);
+  if (current > max) return -Math.min(randInt(1, maxStep), current - max);
+
+  const range = Math.max(1, max - min);
+  const pos = (current - min) / range;
+  const addProb = 1 - pos;
+
+  const dir = Math.random() < addProb ? 1 : -1;
+  const step = randInt(1, maxStep);
+
+  if (dir > 0) return Math.min(step, max - current);
+  return -Math.min(step, current - min);
+}
+
+// ===== AUTO TICK =====
+async function autoTick() {
+  if (auto.busy || !auto.enabled) return;
+  auto.busy = true;
+  try {
+    const cur = roundOf(now());
+    auto.lastRound = cur;
+    auto.tickCount++;
+    auto.lastTickAt = Date.now();
+
     const [onlineSnap, usersSnap, actSnap] = await Promise.all([
       get(ref(db, "online")),
       get(ref(db, "users")),
-      get(ref(db, "activity/" + roundOf(Date.now())))
+      get(ref(db, "activity/" + cur))
+    ]);
+
+    const online = onlineSnap.val() || {};
+    const users = usersSnap.val() || {};
+    const act = actSnap.val() || {};
+
+    const virtOnline = Object.keys(online).filter(k => k.startsWith(VIRT_PREFIX));
+    const virtBettors = Object.keys(act).filter(k => k.startsWith(VIRT_PREFIX));
+    const virtOffline = Object.entries(users)
+      .filter(([uid, u]) => uid.startsWith(VIRT_PREFIX) && u && u.virtual && !online[uid])
+      .map(([uid]) => uid);
+
+    const localOnline = new Set(virtOnline);
+    const localBettors = new Set(virtBettors);
+    const localOffline = [...virtOffline];
+
+    const updates = {};
+
+    // ----- ONLINE ADJUSTMENT -----
+    const deltaOnline = decideDelta(localOnline.size, auto.minOnline, auto.maxOnline, 3);
+    if (deltaOnline > 0) {
+      for (let i = 0; i < deltaOnline; i++) {
+        let uid;
+        if (localOffline.length > 0) {
+          uid = localOffline.splice(Math.floor(Math.random() * localOffline.length), 1)[0];
+        } else {
+          uid = makeVirtUid();
+          updates[`users/${uid}`] = {
+            name: makeVirtName(),
+            coins: randInt(10000, 500000),
+            virtual: true,
+            created: Date.now() - randInt(0, 30 * 86400 * 1000),
+            stats: { bet: 0, win: 0, wins: 0 }
+          };
+        }
+        updates[`online/${uid}`] = true;
+        localOnline.add(uid);
+      }
+    } else if (deltaOnline < 0) {
+      const arr = [...localOnline];
+      const toRemove = Math.min(-deltaOnline, arr.length);
+      for (let i = 0; i < toRemove; i++) {
+        const idx = Math.floor(Math.random() * arr.length);
+        const uid = arr.splice(idx, 1)[0];
+        updates[`online/${uid}`] = null;
+        localOnline.delete(uid);
+        // Kalau dia bettor, cabut juga status bettor-nya
+        if (localBettors.has(uid)) {
+          updates[`activity/${cur}/${uid}`] = null;
+          updates[`bets5/${uid}/${cur}`] = null;
+          localBettors.delete(uid);
+        }
+      }
+    }
+
+    // ----- BETTING ADJUSTMENT -----
+    const deltaBet = decideDelta(localBettors.size, auto.minBet, auto.maxBet, 2);
+    if (deltaBet > 0) {
+      const candidates = [...localOnline].filter(uid => !localBettors.has(uid));
+      const toAdd = Math.min(deltaBet, candidates.length);
+      for (let i = 0; i < toAdd; i++) {
+        const idx = Math.floor(Math.random() * candidates.length);
+        const uid = candidates.splice(idx, 1)[0];
+        const numBets = randInt(1, 3);
+        for (let j = 0; j < numBets; j++) {
+          updates[`bets5/${uid}/${cur}/${pickBetKey()}`] = [1000, 2000, 5000, 10000, 25000][randInt(0, 4)];
+        }
+        updates[`activity/${cur}/${uid}`] = true;
+        localBettors.add(uid);
+      }
+    } else if (deltaBet < 0) {
+      const arr = [...localBettors];
+      const toRemove = Math.min(-deltaBet, arr.length);
+      for (let i = 0; i < toRemove; i++) {
+        const idx = Math.floor(Math.random() * arr.length);
+        const uid = arr.splice(idx, 1)[0];
+        updates[`activity/${cur}/${uid}`] = null;
+        updates[`bets5/${uid}/${cur}`] = null;
+        localBettors.delete(uid);
+      }
+    }
+
+    if (Object.keys(updates).length) {
+      await update(ref(db), updates);
+    }
+  } catch (e) {
+    console.error("[AUTO TICK]", e);
+  } finally {
+    auto.busy = false;
+  }
+}
+
+// ===== LIST VIRTUAL PLAYERS =====
+let renderBusy = false;
+async function renderList() {
+  if (renderBusy) return;
+  renderBusy = true;
+  const el = $("vList");
+  if (!el) { renderBusy = false; return; }
+  try {
+    const cur = roundOf(now());
+    const [onlineSnap, usersSnap, actSnap] = await Promise.all([
+      get(ref(db, "online")),
+      get(ref(db, "users")),
+      get(ref(db, "activity/" + cur))
     ]);
     const online = onlineSnap.val() || {};
     const users = usersSnap.val() || {};
@@ -478,25 +825,24 @@ async function renderList() {
     $("statBet").textContent = fmt(virtBet.size);
 
     if (!virtUids.length) {
-      el.innerHTML = `<div class="empty">Belum ada pemain virtual. Tambahkan menggunakan tombol di atas.</div>`;
+      el.innerHTML = `<div class="empty">Belum ada pemain virtual. Tambahkan manual atau aktifkan Auto mode.</div>`;
+      renderBusy = false;
       return;
     }
 
-    // Sort by created desc
-    virtUids.sort((a, b) => (users[b]?.created || 0) - (users[a]?.created || 0));
+    // Sort: online first, then by created desc
+    virtUids.sort((a, b) => {
+      const oa = virtOnline.has(a) ? 1 : 0;
+      const ob = virtOnline.has(b) ? 1 : 0;
+      if (oa !== ob) return ob - oa;
+      return (users[b]?.created || 0) - (users[a]?.created || 0);
+    });
     const shown = virtUids.slice(0, 100);
 
     el.innerHTML = `
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Nama</th>
-              <th>UID</th>
-              <th class="td-num">Saldo</th>
-              <th>Status</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Nama</th><th>UID</th><th class="td-num">Saldo</th><th>Status</th></tr></thead>
           <tbody>
             ${shown.map(uid => {
               const u = users[uid] || {};
@@ -507,7 +853,7 @@ async function renderList() {
                 <td class="td-mono">${esc(uid.slice(0, 18))}…</td>
                 <td class="td-num">${fmt(u.coins || 0)}</td>
                 <td>
-                  ${isOnline ? `<span class="badge">Online</span>` : `<span class="badge" style="background:rgba(255,255,255,.06);color:var(--mute);border-color:var(--line)">Offline</span>`}
+                  ${isOnline ? `<span class="badge">Online</span>` : `<span class="badge offline">Offline</span>`}
                   ${isBet ? `<span class="badge gold" style="margin-left:4px">Bertaruh</span>` : ""}
                 </td>
               </tr>`;
@@ -519,10 +865,12 @@ async function renderList() {
     `;
   } catch (e) {
     el.innerHTML = `<div class="empty">Gagal memuat: ${esc(e.message)}</div>`;
+  } finally {
+    renderBusy = false;
   }
 }
 
-// ===== ADD VIRTUAL =====
+// ===== HELPERS =====
 function makeVirtUid() {
   const t = Date.now().toString(36);
   const r = Math.random().toString(36).slice(2, 8);
@@ -530,13 +878,22 @@ function makeVirtUid() {
 }
 
 function makeVirtName() {
-  const prefixes = ["Pemain", "Betor", "Member", "Pengunjung", "User", "Player", "Penonton", "Juragan"];
-  return prefixes[Math.floor(Math.random() * prefixes.length)] + Math.floor(100 + Math.random() * 900);
+  const prefixes = ["Pemain", "Betor", "Member", "Pengunjung", "User", "Player", "Penonton", "Juragan", "Sultan"];
+  return prefixes[Math.floor(Math.random() * prefixes.length)] + randInt(100, 999);
 }
 
+function pickBetKey() {
+  const rnd = Math.random();
+  if (rnd < 0.7) return "n" + pad(Math.floor(Math.random() * 100));
+  if (rnd < 0.9) return "c" + Math.floor(Math.random() * 10);
+  const opts = ["besar", "kecil", "ganjil", "genap"];
+  return "s" + opts[Math.floor(Math.random() * opts.length)];
+}
+
+// ===== MANUAL ADD =====
 async function addVirtual(mode, btn) {
   const count = Math.max(1, Math.min(100, parseInt($("vCount").value, 10) || 5));
-  const cur = roundOf(Date.now());
+  const cur = roundOf(now());
   const orig = btn.innerHTML;
   btn.disabled = true;
   btn.innerHTML = `<span class="spinner"></span> Menambahkan...`;
@@ -546,32 +903,23 @@ async function addVirtual(mode, btn) {
     for (let i = 0; i < count; i++) {
       const uid = makeVirtUid();
       const name = makeVirtName();
-      const coins = Math.floor(10000 + Math.random() * 500000);
-      const created = Date.now() - Math.floor(Math.random() * 86400000 * 30);
+      const coins = randInt(10000, 500000);
+      const created = Date.now() - randInt(0, 30 * 86400 * 1000);
 
       updates[`users/${uid}`] = {
         name, coins, virtual: true, created,
         stats: {
-          bet: Math.floor(Math.random() * 10000),
-          win: Math.floor(Math.random() * 5000),
-          wins: Math.floor(Math.random() * 15)
+          bet: randInt(0, 10000),
+          win: randInt(0, 5000),
+          wins: randInt(0, 15)
         }
       };
       updates[`online/${uid}`] = true;
 
       if (mode === "bet") {
-        const numBets = 1 + Math.floor(Math.random() * 3);
+        const numBets = randInt(1, 3);
         for (let j = 0; j < numBets; j++) {
-          let key;
-          const rnd = Math.random();
-          if (rnd < 0.7) key = "n" + pad(Math.floor(Math.random() * 100));
-          else if (rnd < 0.9) key = "c" + Math.floor(Math.random() * 10);
-          else {
-            const opts = ["besar", "kecil", "ganjil", "genap"];
-            key = "s" + opts[Math.floor(Math.random() * opts.length)];
-          }
-          const amount = [1000, 2000, 5000, 10000, 25000][Math.floor(Math.random() * 5)];
-          updates[`bets5/${uid}/${cur}/${key}`] = amount;
+          updates[`bets5/${uid}/${cur}/${pickBetKey()}`] = [1000, 2000, 5000, 10000, 25000][randInt(0, 4)];
         }
         updates[`activity/${cur}/${uid}`] = true;
       }
@@ -593,7 +941,14 @@ $("btnRefresh").onclick = () => renderList();
 
 // ===== CLEAR ALL =====
 $("btnClear").onclick = async () => {
-  if (!confirm("Hapus SEMUA pemain virtual?\n\nSemua data users/virt_*, online/virt_*, bets5/virt_*, dan activity/*/virt_* akan dihapus permanen.")) return;
+  const wasAuto = auto.enabled;
+  if (wasAuto) {
+    if (!confirm("Auto mode sedang aktif.\n\nLanjut hapus SEMUA pemain virtual? Auto mode akan dihentikan sementara (bisa diaktifkan lagi setelahnya).")) return;
+    stopAuto();
+  } else {
+    if (!confirm("Hapus SEMUA pemain virtual?\n\nSemua data users/virt_*, online/virt_*, bets5/virt_*, dan activity/*/virt_* akan dihapus permanen.")) return;
+  }
+
   const btn = $("btnClear");
   const orig = btn.innerHTML;
   btn.disabled = true;
@@ -626,7 +981,7 @@ $("btnClear").onclick = async () => {
     });
 
     await update(ref(db), updates);
-    toast("✓ Semua pemain virtual dihapus.");
+    toast("✓ Semua pemain virtual dihapus." + (wasAuto ? " Auto mode dihentikan." : ""));
     await renderList();
   } catch (e) {
     toast("Gagal menghapus: " + e.message, true);
@@ -635,6 +990,10 @@ $("btnClear").onclick = async () => {
     btn.innerHTML = orig;
   }
 };
+
+// ===== INIT UI =====
+loadAutoSettings();
+updateAutoUI();
 </script>
 </body>
 </html>
