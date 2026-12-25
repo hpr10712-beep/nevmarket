@@ -157,9 +157,22 @@ h3{font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.4px;text-tra
 .dside.r{justify-items:end;text-align:right}
 .lbl{color:#d4b46a;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
 .rid{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800;color:#f5d76e}
-.dsub{display:flex;align-items:center;gap:6px;color:#e6c88a;font-size:12.5px;font-weight:600;white-space:nowrap}
-.dsub i{width:7px;height:7px;border-radius:50%;background:#6fe3a3;box-shadow:0 0 0 2px rgba(111,227,163,.15);flex:none}
-.dmid{display:grid;justify-items:center;gap:10px;text-align:center}
+/* ===== Statistik pemain di panel undian ===== */
+.dstats{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:2px}
+.dstat{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border-radius:99px;background:linear-gradient(180deg,rgba(245,215,110,.12),rgba(245,215,110,.04));border:1px solid rgba(245,215,110,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);white-space:nowrap}
+.dstat i{width:8px;height:8px;border-radius:50%;flex:none}
+.dstat.online i{background:#6fe3a3;box-shadow:0 0 0 3px rgba(111,227,163,.15);animation:statPulse 2s ease-in-out infinite}
+.dstat.betting i{background:#f5d76e;box-shadow:0 0 0 3px rgba(245,215,110,.15);animation:statPulse 2s ease-in-out infinite .4s}
+.dstat b{display:inline-block;font-size:14px;font-weight:800;color:#f5d76e;font-variant-numeric:tabular-nums;line-height:1;min-width:14px;text-align:center}
+.dstat span{font-size:11px;font-weight:600;color:#d4b46a;line-height:1}
+.dstat b.bump{animation:statBump .4s ease}
+@keyframes statPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.75);opacity:.55}}
+@keyframes statBump{0%{transform:scale(1)}35%{transform:scale(1.25);color:#fff}100%{transform:scale(1)}}
+@media (max-width:420px){
+  .dstat{padding:4px 8px 4px 7px;gap:5px}
+  .dstat b{font-size:13px}
+  .dstat span{font-size:10px}
+}
 .ring{position:relative;width:84px;height:84px;display:grid;place-items:center}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:6}
@@ -511,14 +524,17 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .ts-panel{position:relative;background:linear-gradient(180deg,rgba(42,24,8,.98),rgba(26,14,4,.98));border:1.5px solid rgba(245,215,110,.55);padding:16px 10px 10px;margin-top:20px;border-radius:18px;box-shadow:0 14px 34px -12px rgba(0,0,0,.75),0 0 0 1px rgba(245,215,110,.15),inset 0 1px 0 rgba(255,255,255,.06)}
 .ts-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold-l),var(--gold) 50%,var(--gold-d));color:var(--felt);font-weight:800;padding:4px 18px;border-radius:99px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.15);white-space:nowrap;letter-spacing:.5px}
 .ts-header{display:flex;gap:8px;margin-bottom:10px}
-.ts-h-item{flex:1;background:linear-gradient(180deg,rgba(58,37,16,.9),rgba(42,24,8,.95));border:1px solid rgba(90,66,16,.8);border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:8px 10px;color:#d4b46a;font-size:11px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-.ts-h-item .ic{font-size:14px;color:#f5d76e}
-.ts-h-item b{background:linear-gradient(180deg,var(--gold-l),var(--gold) 55%,var(--gold-d));color:var(--felt);border-radius:4px;padding:2px 8px;font-size:13px;font-weight:800;min-width:24px;text-align:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 0 rgba(255,255,255,.3)}
+.ts-h-item{flex:1;background:linear-gradient(180deg,rgba(58,37,16,.9),rgba(42,24,8,.95));border:1px solid rgba(90,66,16,.8);border-radius:12px;display:flex;align-items:center;gap:8px;padding:8px 10px;color:#d4b46a;font-size:11px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 6px -3px rgba(0,0,0,.5);transition:border-color .2s ease,background .2s ease}
+.ts-h-item.wait{border-color:rgba(245,215,110,.3)}
+.ts-h-item .ic{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(245,215,110,.12);color:#f5d76e;flex:none;border:1px solid rgba(245,215,110,.15)}
+.ts-h-item .ic svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ts-h-item .ts-h-lbl{flex:1;min-width:0;font-size:11px;font-weight:700;color:#d4b46a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px}
+.ts-h-item b{background:linear-gradient(180deg,var(--gold-l),var(--gold) 55%,var(--gold-d));color:var(--felt);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:800;min-width:26px;text-align:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 0 rgba(255,255,255,.3);font-variant-numeric:tabular-nums}
 .ts-total{display:flex;align-items:center;background:linear-gradient(90deg,rgba(58,37,16,.95),rgba(42,24,8,.98));border:1px solid rgba(245,215,110,.55);border-radius:10px;padding:10px 12px;margin-bottom:12px;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.ts-t-icon{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8df,var(--gold) 55%,var(--gold-d));box-shadow:inset 0 0 0 2px rgba(0,0,0,.15);flex-shrink:0}
+.ts-t-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8df,var(--gold) 55%,var(--gold-d));color:#b01c1c;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:17px;line-height:1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15),0 2px 5px -2px rgba(0,0,0,.5);flex-shrink:0}
 .ts-t-info{flex:1;color:#fff;font-size:11px;font-weight:700;line-height:1.2}
 .ts-t-info small{color:#d4b46a;font-size:9.5px;font-weight:600}
-.ts-t-val{font-size:20px;font-weight:800;color:var(--gold-l);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.ts-t-val{font-size:22px;font-weight:900;color:var(--gold-l);font-variant-numeric:tabular-nums;letter-spacing:-.5px;text-shadow:0 1px 0 rgba(0,0,0,.3)}
 
 .ts-list{display:flex;flex-direction:column;gap:12px}
 .bet-card{background:linear-gradient(180deg,rgba(42,24,8,.96),rgba(26,14,4,.98));border:1px solid rgba(245,215,110,.45);border-radius:14px;position:relative;color:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);transition:all .2s ease}
@@ -534,7 +550,9 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .bet-time-wrap{display:flex;align-items:baseline;gap:6px}
 .bet-time{font-size:20px;font-weight:800;line-height:1;letter-spacing:-.5px;color:#fff}
 .bet-date{font-size:10px;color:#d4b46a;font-weight:600}
-.bet-sub{font-size:11px;color:#d4b46a;font-weight:600}
+.bet-sub{font-size:11px;color:#d4b46a;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bet-sub b{color:#f5d76e;font-weight:800;font-variant-numeric:tabular-nums}
+.bet-sub .sep{opacity:.55}
 
 .bet-status{padding:4px 10px;border-radius:99px;font-weight:800;font-size:11px;display:flex;align-items:center;gap:4px}
 .bet-status.wait{background:rgba(242,195,91,.15);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(242,195,91,.35)}
@@ -542,6 +560,7 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .bet-status.lose{background:rgba(194,80,42,.18);color:#ff8a6b;box-shadow:inset 0 0 0 1px rgba(194,80,42,.4)}
 .bet-status .res-box{display:inline-flex;gap:2px}
 .bet-status .res-box i{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:var(--felt);width:15px;height:19px;border-radius:3px;display:grid;place-items:center;font-style:normal;font-size:11px;border:1px solid rgba(0,0,0,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.bet-status svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .bet-divider{position:relative;height:2px;margin:10px 12px;border-bottom:1px dashed rgba(160,120,40,.5)}
 .bet-divider::before,.bet-divider::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:14px;height:14px;background:rgba(26,14,4,1);border:1px solid rgba(245,215,110,.7);border-radius:50%;box-shadow:inset 0 0 0 2px rgba(26,14,4,1)}
@@ -560,6 +579,14 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 
 .bet-win-banner{margin:0 12px 12px;background:linear-gradient(90deg,var(--gold-d),var(--gold) 50%,var(--gold-d));color:var(--felt);font-weight:800;text-align:center;padding:6px;border-radius:6px;letter-spacing:2px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.15);text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .bet-win-banner::before,.bet-win-banner::after{content:"◆";font-size:10px}
+
+/* Tombol lihat semua + empty state khusus panel TARUHAN SAYA */
+.ts-more{width:100%;margin-top:14px;padding:11px;border-radius:12px;border:1px dashed rgba(245,215,110,.45);background:rgba(245,215,110,.06);color:#f5d76e;font-weight:800;font-size:13px;letter-spacing:.2px;transition:all .2s ease}
+.ts-more:hover{background:rgba(245,215,110,.14);border-color:rgba(245,215,110,.75);transform:translateY(-1px)}
+.ts-empty{display:grid;justify-items:center;gap:6px;padding:26px 14px;border:1px dashed rgba(245,215,110,.35);border-radius:14px;color:#a8926a;text-align:center;background:rgba(26,14,4,.35)}
+.ts-empty-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(160deg,#fffef8 0%,#f4ead0 75%,#e3d3a8 100%);color:#b91c1c;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:24px;line-height:1;border:1px solid #c9a44a;box-shadow:inset 0 0 0 2px #edd48a,0 5px 12px -5px rgba(0,0,0,.55);transform:rotate(-4deg);margin-bottom:2px}
+.ts-empty b{font-size:14px;color:#f5d76e;font-weight:800}
+.ts-empty small{font-size:12px;color:#a8926a;font-weight:600}
 
 /* ===== QR deposit & rekening penarikan ===== */
 .qrbox{display:grid;justify-items:center;gap:10px;padding:14px;margin:4px 0 14px;border-radius:16px;background:var(--soft2);border:1px dashed var(--line)}
@@ -788,8 +815,10 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
         <div class="dside">
           <span class="lbl">Putaran</span>
           <b class="rid" id="rId">--.--</b>
-          <div class="dsub"><i></i><span id="online">0 pemain online</span></div>
-          <div class="dsub"><i></i><span id="betting">0 pemain bertaruh</span></div>
+          <div class="dstats">
+            <div class="dstat online"><i></i><b id="online">0</b><span>pemain online</span></div>
+            <div class="dstat betting"><i></i><b id="betting">0</b><span>pemain bertaruh</span></div>
+          </div>
         </div>
         <div class="dmid">
           <div class="ball big" id="lastBall">--</div>
@@ -1040,16 +1069,24 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
       <section class="panel ts-panel">
         <div class="ts-badge">TARUHAN SAYA</div>
         <div class="ts-header">
-          <div class="ts-h-item"><span class="ic">↺</span> Putaran <b id="tsRounds">0</b></div>
-          <div class="ts-h-item"><span class="ic">⏱</span> Menunggu <b id="tsWaiting">0</b></div>
+          <div class="ts-h-item">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span>
+            <span class="ts-h-lbl">Putaran</span>
+            <b id="tsRounds">0</b>
+          </div>
+          <div class="ts-h-item wait">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+            <span class="ts-h-lbl">Menunggu</span>
+            <b id="tsWaiting">0</b>
+          </div>
         </div>
         <div class="ts-total">
-          <div class="ts-t-icon"></div>
+          <div class="ts-t-icon" aria-hidden="true">中</div>
           <div class="ts-t-info">Total dipasang<br><small>dalam Rupiah</small></div>
           <div class="ts-t-val" id="tsTotalBet">0</div>
         </div>
         <div class="ts-list" id="myBets"></div>
-        <button class="ghost wide" id="betsMore" hidden style="margin-top:14px;border-color:var(--line);color:var(--ink);font-weight:700;">Lihat semua</button>
+        <button class="ts-more" id="betsMore" hidden>Lihat semua</button>
       </section>
     </section>
   </div>
@@ -1256,9 +1293,15 @@ function goOnline() {
   const p = ref(db, "online/" + me);
   onDisconnect(p).remove().then(() => set(p, true)).catch(() => {});
 }
+function bumpStat(el) {
+  el.classList.remove("bump");
+  void el.offsetWidth;
+  el.classList.add("bump");
+}
 onValue(ref(db, "online"), s => {
   onlineN = Object.keys(s.val() || {}).length;
-  $("online").textContent = onlineN + " pemain online";
+  $("online").textContent = onlineN;
+  bumpStat($("online"));
 });
 
 const optLabel = o => o.length > 2 ? o[0].toUpperCase() + o.slice(1) : o;
@@ -1514,6 +1557,12 @@ function renderBets() {
   $("betsMore").hidden = entries.length <= 6;
   $("betsMore").textContent = betsAll ? "Lebih sedikit" : `Lihat semua (${Math.min(entries.length, 20)})`;
 
+  const ico = {
+    wait: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+    win: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
+    lose: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+
   $("myBets").innerHTML = entries.slice(0, betsAll ? 20 : 6).map(([r, b]) => {
     const keys = Object.keys(b).filter(k => k !== "res").sort();
     const isWait = !b.res && (+r >= cur);
@@ -1522,11 +1571,11 @@ function renderBets() {
     const statusClass = isWait ? "wait" : isWin ? "win" : "lose";
     
     let statusHTML = "";
-    if (isWait) statusHTML = `<div class="bet-status wait">Menunggu</div>`;
-    else if (isWin) statusHTML = `<div class="bet-status win"><span>+${fmt(b.res.win)}</span> Rupiah</div>`;
+    if (isWait) statusHTML = `<div class="bet-status wait">${ico.wait}<span>Menunggu</span></div>`;
+    else if (isWin) statusHTML = `<div class="bet-status win">${ico.win}<span>+${fmt(b.res.win)}</span> Rupiah</div>`;
     else if (isLose) {
       const resDigits = String(b.res.n).padStart(2, "0").split("").map(d => `<i>${d}</i>`).join("");
-      statusHTML = `<div class="bet-status lose"><span>Kalah</span><span class="res-box">${resDigits}</span></div>`;
+      statusHTML = `<div class="bet-status lose">${ico.lose}<span>Kalah</span><span class="res-box">${resDigits}</span></div>`;
     }
 
     const d = new Date((+r + 1) * ROUND);
@@ -1551,7 +1600,7 @@ function renderBets() {
         <div class="bet-top">
           <div class="bet-top-left">
             <div class="bet-time-wrap"><span class="bet-time">${tm}</span><span class="bet-date">${dt}</span></div>
-            <div class="bet-sub">${fmt(stakeOf(b))} Rupiah · ${keys.length} pilihan</div>
+            <div class="bet-sub"><b>${fmt(stakeOf(b))} Rupiah</b><span class="sep">·</span><span>${keys.length} pilihan</span></div>
           </div>
           ${statusHTML}
         </div>
@@ -1562,7 +1611,7 @@ function renderBets() {
         ${winBanner}
       </div>
     `;
-  }).join("") || `<div class="emptybox">Belum ada taruhan. Pilih angka lalu pasang.</div>`;
+  }).join("") || `<div class="ts-empty"><span class="ts-empty-ic" aria-hidden="true">中</span><b>Belum ada taruhan</b><small>Pilih angka lalu pasang taruhan pertamamu.</small></div>`;
   
   renderRound();
 }
@@ -2206,7 +2255,8 @@ function subActive(r) {
   if (activeUnsub) { activeUnsub(); activeUnsub = null; }
   activeUnsub = onValue(ref(db, "activeBets/" + r), s => {
     const n = Object.keys(s.val() || {}).length;
-    $("betting").textContent = n + " pemain bertaruh";
+    $("betting").textContent = n;
+    bumpStat($("betting"));
   }, () => {});
 }
 
