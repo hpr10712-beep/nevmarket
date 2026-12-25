@@ -765,6 +765,45 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .ball-flip.mini{border-width:1px;padding:2px;border-radius:4px;gap:1px}
 .ball-flip.mini .dg{width:12px;height:18px;border-radius:2px}
 .ball-flip.mini .dg i{font-size:10px}
+
+/* ===== Overlay hasil undian (fullscreen) ===== */
+.rover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;isolation:isolate}
+.rover[hidden]{display:none!important}
+.rover.on{pointer-events:auto;cursor:pointer}
+.rover-bd{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(42,24,8,.88),rgba(18,10,2,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:roFade .35s ease both}
+.rover.win .rover-bd{background:radial-gradient(circle at 50% 45%,rgba(30,138,90,.35),rgba(18,10,2,.96))}
+.rover.lose .rover-bd{background:radial-gradient(circle at 50% 45%,rgba(185,28,28,.35),rgba(18,10,2,.96))}
+.rover-inner{position:relative;z-index:1;display:grid;justify-items:center;gap:18px;padding:24px;text-align:center;max-width:100%}
+.rover-label{font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#d4b46a;padding:5px 14px;border-radius:99px;background:rgba(245,215,110,.1);border:1px solid rgba(245,215,110,.25);animation:roFade .5s ease both .2s}
+.rover-dice{display:flex;gap:18px;perspective:1200px}
+.rover-die{position:relative;display:grid;place-items:center;width:min(130px,32vw);height:min(130px,32vw);border-radius:22px;
+  background:linear-gradient(160deg,#fffef8 0%,#f7efe0 70%,#e8dcc4 100%);
+  color:#b01c1c;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(52px,14vw,72px);line-height:1;
+  border:3px solid #d4b76a;
+  box-shadow:inset 0 0 0 4px #e6c875,inset 0 3px 8px rgba(255,255,255,.95),inset 0 -6px 12px rgba(160,115,30,.25),0 8px 0 #b9821a,0 14px 26px rgba(0,0,0,.55);
+  opacity:0;will-change:transform,opacity}
+.rover-die::after{content:"";position:absolute;inset:8px;border-radius:16px;border:2px solid rgba(180,140,50,.35);pointer-events:none}
+.rover.win .rover-die{color:#15803d}
+.rover-die.go{opacity:1;animation:roDie 1.7s cubic-bezier(.2,.8,.3,1) both}
+.rover-die.go:last-child{animation-delay:.15s}
+@keyframes roDie{
+  0%{transform:translateY(-60vh) rotate(-720deg) scale(.35);opacity:0}
+  25%{opacity:1}
+  60%{transform:translateY(0) rotate(0deg) scale(1.15);opacity:1}
+  78%{transform:translateY(-14px) rotate(0deg) scale(.94)}
+  100%{transform:translateY(0) rotate(0deg) scale(1);opacity:1}
+}
+.rover-status{font-size:clamp(20px,6vw,30px);font-weight:900;letter-spacing:.6px;padding:12px 28px;border-radius:99px;opacity:0;text-transform:uppercase;line-height:1.1;animation:roStatus .5s cubic-bezier(.2,1.4,.4,1) both 2s}
+.rover-status small{display:block;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:4px;opacity:.9}
+.rover.win .rover-status{color:#0d2a1a;background:linear-gradient(180deg,#6fe3a3,#1e8a5a);box-shadow:0 6px 0 -1px #146843,0 12px 26px -8px rgba(30,138,90,.75),inset 0 1px 0 rgba(255,255,255,.55)}
+.rover.lose .rover-status{color:#fff;background:linear-gradient(180deg,#e5734a,#b91c1c);box-shadow:0 6px 0 -1px #8a1212,0 12px 26px -8px rgba(185,28,28,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.rover.neutral .rover-status{color:#d4b46a;background:rgba(245,215,110,.12);border:1.5px solid rgba(245,215,110,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+@keyframes roFade{from{opacity:0}to{opacity:1}}
+@keyframes roStatus{from{opacity:0;transform:scale(.55) translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .rover-die.go,.rover-status,.rover-label,.rover-bd{animation-duration:.01ms!important}
+  .rover-die{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -1191,6 +1230,18 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
     <span>WhatsApp: Faceles1</span>
   </a>
 </dialog>
+
+<div class="rover" id="rover" hidden role="alertdialog" aria-live="assertive" aria-label="Hasil undian">
+  <div class="rover-bd"></div>
+  <div class="rover-inner">
+    <div class="rover-label" id="roverLabel">Hasil undian</div>
+    <div class="rover-dice">
+      <div class="rover-die" id="roverD1">?</div>
+      <div class="rover-die" id="roverD2">?</div>
+    </div>
+    <div class="rover-status" id="roverStatus"></div>
+  </div>
+</div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1711,6 +1762,7 @@ function showBall([r, n]) {
   const el = $("lastBall"), first = lastKey === null, to = String(n).padStart(2, "0"), tok = showBall.tok = (showBall.tok || 0) + 1;
   lastKey = r;
   $("lastLbl").textContent = "Hasil " + label(r);
+  if (!first && me) scheduleResultOverlay(r, n);
   el.setAttribute("role", "img");
   el.setAttribute("aria-label", "Angka " + to);
   (el.getAnimations ? el.getAnimations({ subtree: true }) : []).forEach(a => a.cancel());
@@ -2133,6 +2185,8 @@ const doLogout = () => {
   if (activeUnsub) { activeUnsub(); activeUnsub = null; }
   if (me) set(ref(db, "online/" + me), null).catch(() => {});
   resetQRUI();
+  hideResultOverlay();
+  overlayShownFor = null;
   subs = []; me = null; bets = {}; wds = {}; dps = {}; meName = ""; nameAt = 0; coins = 0; stats = {}; created = 0; dailyAt = ""; bankAcc = null;
   if ($("prof").open) $("prof").close();
   if ($("bankDialog").open) $("bankDialog").close();
@@ -2258,6 +2312,76 @@ function subActive(r) {
     $("betting").textContent = n;
     bumpStat($("betting"));
   }, () => {});
+}
+
+// ===== Overlay hasil undian (fullscreen) =====
+let overlayShownFor = null;
+const overlayTimers = {};
+
+function showResultOverlay(r, n, state, win) {
+  const el = $("rover");
+  if (!el) return;
+  const s = String(n).padStart(2, "0");
+  el.className = "rover on " + state;
+  $("roverD1").textContent = s[0];
+  $("roverD2").textContent = s[1];
+  $("roverLabel").textContent = "Hasil undian " + label(r);
+  const stEl = $("roverStatus");
+  if (state === "win") {
+    stEl.innerHTML = `<small>Kamu menang</small>+${fmt(win || 0)} Rupiah`;
+  } else if (state === "lose") {
+    stEl.innerHTML = `<small>Belum beruntung</small>Kalah`;
+  } else {
+    stEl.innerHTML = `<small>Tidak ikut taruhan</small>—`;
+  }
+  const d1 = $("roverD1"), d2 = $("roverD2");
+  [d1, d2].forEach(d => { d.classList.remove("go"); void d.offsetWidth; });
+  el.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    [d1, d2].forEach(d => d.classList.add("go"));
+  }));
+  clearTimeout(showResultOverlay.t);
+  showResultOverlay.t = setTimeout(hideResultOverlay, 4600);
+}
+
+function hideResultOverlay() {
+  const el = $("rover");
+  if (!el) return;
+  clearTimeout(showResultOverlay.t);
+  el.hidden = true;
+  el.className = "rover";
+}
+
+if ($("rover")) $("rover").onclick = hideResultOverlay;
+
+function scheduleResultOverlay(r, n) {
+  if (overlayShownFor === r || !me) return;
+  const age = now() - (r + 1) * ROUND;
+  if (age > 30000) return;
+  const tryShow = (attempts) => {
+    if (overlayShownFor === r) return;
+    if (!me) return;
+    const b = bets[r];
+    if (!b) {
+      overlayShownFor = r;
+      showResultOverlay(r, n, "neutral");
+      return;
+    }
+    if (b.res) {
+      overlayShownFor = r;
+      const win = b.res.win || 0;
+      if (win > 0) showResultOverlay(r, n, "win", win);
+      else showResultOverlay(r, n, "lose");
+      return;
+    }
+    if (attempts < 12) {
+      overlayTimers[r] = setTimeout(() => tryShow(attempts + 1), 500);
+    } else {
+      overlayShownFor = r;
+      showResultOverlay(r, n, "neutral");
+    }
+  };
+  overlayTimers[r] = setTimeout(() => tryShow(0), 1400);
 }
 
 // Dengarkan gambar dari panel admin
