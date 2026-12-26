@@ -770,39 +770,73 @@ body.logged-in .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .rover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;isolation:isolate}
 .rover[hidden]{display:none!important}
 .rover.on{pointer-events:auto;cursor:pointer}
-.rover-bd{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(42,24,8,.88),rgba(18,10,2,.96));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:roFade .35s ease both}
-.rover.win .rover-bd{background:radial-gradient(circle at 50% 45%,rgba(30,138,90,.35),rgba(18,10,2,.96))}
-.rover.lose .rover-bd{background:radial-gradient(circle at 50% 45%,rgba(185,28,28,.35),rgba(18,10,2,.96))}
-.rover-inner{position:relative;z-index:1;display:grid;justify-items:center;gap:18px;padding:24px;text-align:center;max-width:100%}
-.rover-label{font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#d4b46a;padding:5px 14px;border-radius:99px;background:rgba(245,215,110,.1);border:1px solid rgba(245,215,110,.25);animation:roFade .5s ease both .2s}
-.rover-dice{display:flex;gap:18px;perspective:1200px}
-.rover-die{position:relative;display:grid;place-items:center;width:min(130px,32vw);height:min(130px,32vw);border-radius:22px;
-  background:linear-gradient(160deg,#fffef8 0%,#f7efe0 70%,#e8dcc4 100%);
-  color:#b01c1c;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(52px,14vw,72px);line-height:1;
-  border:3px solid #d4b76a;
-  box-shadow:inset 0 0 0 4px #e6c875,inset 0 3px 8px rgba(255,255,255,.95),inset 0 -6px 12px rgba(160,115,30,.25),0 8px 0 #b9821a,0 14px 26px rgba(0,0,0,.55);
-  opacity:0;will-change:transform,opacity}
-.rover-die::after{content:"";position:absolute;inset:8px;border-radius:16px;border:2px solid rgba(180,140,50,.35);pointer-events:none}
-.rover.win .rover-die{color:#15803d}
-.rover-die.go{opacity:1;animation:roDie 1.7s cubic-bezier(.2,.8,.3,1) both}
-.rover-die.go:last-child{animation-delay:.15s}
-@keyframes roDie{
-  0%{transform:translateY(-60vh) rotate(-720deg) scale(.35);opacity:0}
-  25%{opacity:1}
-  60%{transform:translateY(0) rotate(0deg) scale(1.15);opacity:1}
-  78%{transform:translateY(-14px) rotate(0deg) scale(.94)}
-  100%{transform:translateY(0) rotate(0deg) scale(1);opacity:1}
+.rover-bd{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(42,24,8,.9),rgba(18,10,2,.97));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:roFade .45s ease both}
+.rover.win .rover-bd{background:radial-gradient(circle at 50% 45%,rgba(30,138,90,.5),rgba(18,10,2,.97))}
+.rover.lose .rover-bd{background:radial-gradient(circle at 50% 45%,rgba(185,28,28,.5),rgba(18,10,2,.97))}
+.rover.neutral .rover-bd{background:radial-gradient(circle at 50% 45%,rgba(212,160,23,.4),rgba(18,10,2,.97))}
+
+.rover-inner{position:relative;z-index:1;display:grid;justify-items:center;gap:24px;padding:24px;text-align:center;max-width:100%;width:100%}
+.rover.shake .rover-inner{animation:roShake .55s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes roShake{
+  10%,90%{transform:translateX(-3px)}
+  20%,80%{transform:translateX(5px)}
+  30%,50%,70%{transform:translateX(-8px)}
+  40%,60%{transform:translateX(8px)}
+  100%{transform:translateX(0)}
 }
-.rover-status{font-size:clamp(20px,6vw,30px);font-weight:900;letter-spacing:.6px;padding:12px 28px;border-radius:99px;opacity:0;text-transform:uppercase;line-height:1.1;animation:roStatus .5s cubic-bezier(.2,1.4,.4,1) both 2s}
-.rover-status small{display:block;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:4px;opacity:.9}
-.rover.win .rover-status{color:#0d2a1a;background:linear-gradient(180deg,#6fe3a3,#1e8a5a);box-shadow:0 6px 0 -1px #146843,0 12px 26px -8px rgba(30,138,90,.75),inset 0 1px 0 rgba(255,255,255,.55)}
-.rover.lose .rover-status{color:#fff;background:linear-gradient(180deg,#e5734a,#b91c1c);box-shadow:0 6px 0 -1px #8a1212,0 12px 26px -8px rgba(185,28,28,.75),inset 0 1px 0 rgba(255,255,255,.35)}
-.rover.neutral .rover-status{color:#d4b46a;background:rgba(245,215,110,.12);border:1.5px solid rgba(245,215,110,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+
+.rover-label{font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#d4b46a;padding:6px 16px;border-radius:99px;background:rgba(245,215,110,.1);border:1px solid rgba(245,215,110,.25);animation:roFade .5s ease both .15s}
+
+.rover-dice{display:flex;gap:22px;perspective:1400px}
+
+.rover-die{position:relative;display:grid;place-items:center;width:min(140px,30vw,30vh);height:min(140px,30vw,30vh);border-radius:22px;
+  background:linear-gradient(160deg,#fffef8 0%,#f7efe0 70%,#e8dcc4 100%);
+  color:#b01c1c;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(48px,12vw,72px);line-height:1;
+  border:3px solid #d4b76a;
+  box-shadow:inset 0 0 0 4px #e6c875,inset 0 3px 10px rgba(255,255,255,.95),inset 0 -8px 14px rgba(160,115,30,.3),0 10px 0 #b9821a,0 18px 30px rgba(0,0,0,.6);
+  opacity:0;will-change:transform,opacity;
+  transform-style:preserve-3d;
+  backface-visibility:visible;
+}
+.rover-die::after{content:"";position:absolute;inset:9px;border-radius:15px;border:2px solid rgba(180,140,50,.35);pointer-events:none}
+.rover.win .rover-die{color:#15803d}
+.rover-die.go{animation:roDieDrop 2.1s cubic-bezier(.22,.9,.28,1) both}
+.rover-die.go:last-child{animation-delay:.12s}
+.rover-die.settled{animation:none;opacity:1;transform:none}
+.rover-die.settled::before{content:"";position:absolute;inset:-16px;border-radius:30px;background:radial-gradient(circle,rgba(245,215,110,.7),transparent 70%);animation:roImpact .65s ease-out both;pointer-events:none;z-index:-1}
+.rover.win .rover-die.settled::before{background:radial-gradient(circle,rgba(111,227,163,.8),transparent 70%)}
+.rover.lose .rover-die.settled::before{background:radial-gradient(circle,rgba(255,138,107,.7),transparent 70%)}
+
+@keyframes roDieDrop{
+  0%{opacity:0;transform:translateY(-130vh) rotateX(2160deg) rotateY(1440deg) rotateZ(720deg) scale(.25)}
+  12%{opacity:1}
+  62%{transform:translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.18)}
+  74%{transform:translateY(-24px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(.94)}
+  86%{transform:translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.05)}
+  100%{opacity:1;transform:translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)}
+}
+@keyframes roImpact{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
 @keyframes roFade{from{opacity:0}to{opacity:1}}
-@keyframes roStatus{from{opacity:0;transform:scale(.55) translateY(12px)}to{opacity:1;transform:none}}
+
+.rover-status{display:grid;justify-items:center;gap:6px;padding:18px 34px;border-radius:24px;opacity:0;min-width:min(300px,84vw);max-width:92vw;transform-origin:center}
+.rover-status.show{animation:roStatus .6s cubic-bezier(.2,1.5,.4,1) both}
+.rover-status.win{color:#0d2a1a;background:linear-gradient(180deg,#8af0b8,#2fae72 55%,#1e8a5a);box-shadow:0 8px 0 -2px #146843,0 14px 30px -8px rgba(30,138,90,.85),inset 0 1px 0 rgba(255,255,255,.6)}
+.rover-status.lose{color:#fff;background:linear-gradient(180deg,#f08a6a,#d9503a 55%,#b91c1c);box-shadow:0 8px 0 -2px #8a1212,0 14px 30px -8px rgba(185,28,28,.85),inset 0 1px 0 rgba(255,255,255,.4)}
+.rover-status.neutral{color:#f5d76e;background:rgba(245,215,110,.14);border:1.5px solid rgba(245,215,110,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px -10px rgba(0,0,0,.6)}
+.rover-status-icon{font-size:48px;line-height:1}
+.rover-status-main{font-size:clamp(24px,7vw,34px);font-weight:900;letter-spacing:1px;line-height:1;text-transform:uppercase}
+.rover-status-sub{font-size:14.5px;font-weight:800;letter-spacing:.3px;opacity:.95;line-height:1.35}
+@keyframes roStatus{
+  0%{opacity:0;transform:scale(.3) translateY(40px)}
+  55%{opacity:1;transform:scale(1.1) translateY(0)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+
 @media (prefers-reduced-motion:reduce){
-  .rover-die.go,.rover-status,.rover-label,.rover-bd{animation-duration:.01ms!important}
-  .rover-die{opacity:1;transform:none}
+  .rover-die.go{animation-duration:.01ms!important;opacity:1;transform:none}
+  .rover-status.show{animation-duration:.01ms!important;opacity:1;transform:none}
+  .rover.shake .rover-inner{animation:none!important}
+  .rover-label,.rover-bd{animation-duration:.01ms!important}
 }
 </style>
 </head>
@@ -2323,31 +2357,82 @@ function showResultOverlay(r, n, state, win) {
   if (!el) return;
   const s = String(n).padStart(2, "0");
   el.className = "rover on " + state;
-  $("roverD1").textContent = s[0];
-  $("roverD2").textContent = s[1];
-  $("roverLabel").textContent = "Hasil undian " + label(r);
-  const stEl = $("roverStatus");
-  if (state === "win") {
-    stEl.innerHTML = `<small>Kamu menang</small>+${fmt(win || 0)} Rupiah`;
-  } else if (state === "lose") {
-    stEl.innerHTML = `<small>Belum beruntung</small>Kalah`;
-  } else {
-    stEl.innerHTML = `<small>Tidak ikut taruhan</small>—`;
-  }
+  
   const d1 = $("roverD1"), d2 = $("roverD2");
-  [d1, d2].forEach(d => { d.classList.remove("go"); void d.offsetWidth; });
+  d1.classList.remove("go", "settled");
+  d2.classList.remove("go", "settled");
+  d1.textContent = "?";
+  d2.textContent = "?";
+  
+  $("roverLabel").textContent = "Hasil undian " + label(r);
+  
+  const stEl = $("roverStatus");
+  stEl.className = "rover-status";
+  stEl.innerHTML = "";
+  
   el.hidden = false;
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    [d1, d2].forEach(d => d.classList.add("go"));
-  }));
+  void el.offsetWidth;
+  void d1.offsetWidth;
+  
+  clearInterval(showResultOverlay.cycle);
+  clearTimeout(showResultOverlay.settleTimer);
+  clearTimeout(showResultOverlay.statusTimer);
+  clearTimeout(showResultOverlay.shakeTimer);
   clearTimeout(showResultOverlay.t);
-  showResultOverlay.t = setTimeout(hideResultOverlay, 4600);
+  
+  requestAnimationFrame(() => {
+    d1.classList.add("go");
+    d2.classList.add("go");
+    
+    const start = Date.now();
+    const animDur = 2100;
+    showResultOverlay.cycle = setInterval(() => {
+      const elapsed = Date.now() - start;
+      if (elapsed >= animDur - 120) return;
+      d1.textContent = Math.floor(Math.random() * 10);
+      d2.textContent = Math.floor(Math.random() * 10);
+    }, 70);
+    
+    showResultOverlay.settleTimer = setTimeout(() => {
+      clearInterval(showResultOverlay.cycle);
+      d1.textContent = s[0];
+      d2.textContent = s[1];
+      d1.classList.remove("go");
+      d2.classList.remove("go");
+      d1.classList.add("settled");
+      d2.classList.add("settled");
+      
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+      showResultOverlay.shakeTimer = setTimeout(() => el.classList.remove("shake"), 600);
+      
+      showResultOverlay.statusTimer = setTimeout(() => {
+        if (state === "win") {
+          stEl.className = "rover-status win show";
+          stEl.innerHTML = `<div class="rover-status-icon">🏆</div><div class="rover-status-main">MENANG!</div><div class="rover-status-sub">+${fmt(win || 0)} Rupiah</div>`;
+        } else if (state === "lose") {
+          stEl.className = "rover-status lose show";
+          stEl.innerHTML = `<div class="rover-status-icon">😔</div><div class="rover-status-main">KALAH</div><div class="rover-status-sub">Hasil ${s} · Coba lagi putaran berikutnya</div>`;
+        } else {
+          stEl.className = "rover-status neutral show";
+          stEl.innerHTML = `<div class="rover-status-icon">👀</div><div class="rover-status-main">TIDAK IKUT</div><div class="rover-status-sub">Kamu tidak memasang taruhan di putaran ini</div>`;
+        }
+      }, 200);
+    }, 2250);
+  });
+  
+  showResultOverlay.t = setTimeout(hideResultOverlay, 6000);
 }
 
 function hideResultOverlay() {
   const el = $("rover");
   if (!el) return;
   clearTimeout(showResultOverlay.t);
+  clearTimeout(showResultOverlay.settleTimer);
+  clearTimeout(showResultOverlay.statusTimer);
+  clearTimeout(showResultOverlay.shakeTimer);
+  clearInterval(showResultOverlay.cycle);
   el.hidden = true;
   el.className = "rover";
 }
