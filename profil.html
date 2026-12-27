@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil - NEV Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-card: rgba(10, 46, 10, 0.85);
+            --border-color: rgba(239, 178, 44, 0.20);
+            --text-primary: #ffffff;
+            --text-secondary: #b8d9b8;
+            --accent-gold: #efb22c;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f3b0f;
+            background-image:
+                repeating-linear-gradient(90deg,
+                    rgba(34, 120, 34, 0.45) 0px, rgba(34, 120, 34, 0.45) 55px,
+                    rgba(20, 80, 20, 0.45) 55px, rgba(20, 80, 20, 0.45) 110px),
+                linear-gradient(180deg, #0f3b0f 0%, #0a2a0a 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        .page { padding: 22px 18px 40px; max-width: 720px; margin: 0 auto; }
+        h1 { font-size: 1.6rem; font-weight: 900; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+        h1 i { color: var(--accent-gold); }
+        .sub { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 22px; }
+
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 22px; margin-bottom: 16px;
+        }
+        .profile-head { display: flex; align-items: center; gap: 16px; }
+        .avatar {
+            width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(239, 178, 44, 0.15); color: var(--accent-gold); font-size: 1.8rem;
+            border: 1px solid var(--border-color);
+        }
+        .profile-head .name { font-size: 1.15rem; font-weight: 800; }
+        .profile-head .did { font-family: monospace; font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; word-break: break-all; }
+
+        label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+        input {
+            width: 100%; padding: 11px 14px; border-radius: 12px; font-family: inherit; font-size: 0.95rem;
+            background: rgba(5, 20, 5, 0.6); color: var(--text-primary);
+            border: 1px solid var(--border-color); outline: none; margin-bottom: 14px;
+        }
+        input:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(239, 178, 44, 0.15); }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 22px; border-radius: 60px; font-weight: 700; font-size: 0.9rem;
+            border: none; cursor: pointer; background: var(--accent-gold); color: #0a2a0a;
+        }
+        .btn:hover { opacity: 0.92; }
+        .saved { color: #10b981; font-size: 0.85rem; margin-left: 12px; display: none; }
+        .saved.show { display: inline; }
+
+        .menu a {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 4px; color: var(--text-primary); text-decoration: none;
+            border-bottom: 1px solid var(--border-color); font-weight: 600;
+        }
+        .menu a:last-child { border-bottom: none; }
+        .menu a span { display: flex; align-items: center; gap: 12px; }
+        .menu a i.lead { color: var(--accent-gold); width: 18px; text-align: center; }
+        .menu a i.chev { color: var(--text-secondary); font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1><i class="fas fa-user"></i> Profil</h1>
+        <p class="sub">Kelola data dan akses cepat ke aktivitasmu.</p>
+
+        <div class="card">
+            <div class="profile-head">
+                <div class="avatar"><i class="fas fa-user"></i></div>
+                <div>
+                    <div class="name" id="nameDisplay">Pengguna</div>
+                    <div class="did" id="deviceId">ID perangkat: -</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <label for="nameInput">Nama tampilan</label>
+            <input type="text" id="nameInput" placeholder="Masukkan nama kamu" maxlength="40" />
+            <label for="emailInput">Email (opsional)</label>
+            <input type="email" id="emailInput" placeholder="nama@email.com" />
+            <button class="btn" id="saveBtn"><i class="fas fa-save"></i> Simpan</button>
+            <span class="saved" id="savedMsg"><i class="fas fa-check-circle"></i> Tersimpan</span>
+        </div>
+
+        <div class="card menu">
+            <a href="riwayat.html"><span><i class="fas fa-receipt lead"></i> Riwayat pembelian</span><i class="fas fa-chevron-right chev"></i></a>
+            <a href="produk.html"><span><i class="fas fa-box-open lead"></i> Jelajahi produk</span><i class="fas fa-chevron-right chev"></i></a>
+            <a href="jasa.html"><span><i class="fas fa-handshake lead"></i> Jelajahi jasa</span><i class="fas fa-chevron-right chev"></i></a>
+            <a href="home.html#tentang"><span><i class="fas fa-info-circle lead"></i> Tentang NEV Market</span><i class="fas fa-chevron-right chev"></i></a>
+        </div>
+    </div>
+
+    <script>
+        const deviceId = localStorage.getItem('logoShop_deviceId') || 'Belum terdaftar';
+        document.getElementById('deviceId').textContent = 'ID perangkat: ' + deviceId;
+
+        const nameInput = document.getElementById('nameInput');
+        const emailInput = document.getElementById('emailInput');
+        nameInput.value = localStorage.getItem('profile_name') || '';
+        emailInput.value = localStorage.getItem('profile_email') || '';
+        document.getElementById('nameDisplay').textContent = nameInput.value || 'Pengguna';
+
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            localStorage.setItem('profile_name', nameInput.value.trim());
+            localStorage.setItem('profile_email', emailInput.value.trim());
+            document.getElementById('nameDisplay').textContent = nameInput.value.trim() || 'Pengguna';
+            const msg = document.getElementById('savedMsg');
+            msg.classList.add('show');
+            setTimeout(() => msg.classList.remove('show'), 2000);
+        });
+    </script>
+</body>
+</html>
