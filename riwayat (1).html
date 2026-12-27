@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat - NEV Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="importmap">
+        { "imports": {
+            "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+            "firebase-database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js",
+            "firebase-auth": "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js" } }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --ink:#0e1a24; --surface:#15242f; --surface-2:#1b2e3c; --line:rgba(230,201,138,.14); --text:#f2ece0; --muted:#98a6b3; --sand:#e6c98a; --amber:#d9a441; --rust:#c9674a; --green:#7fb69a; --dl:#2f9e62; --dl-hi:#3aae70; }
+        body { font-family:'Inter',sans-serif; background:var(--ink); color:var(--text); line-height:1.55; min-height:100%; }
+        .wrap { max-width: 720px; margin: 0 auto; padding: 22px 16px 40px; }
+        h1 { font-family:'Fraunces',serif; font-size: 1.7rem; font-weight: 800; }
+        .sub { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+
+        .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .refresh {
+            display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+            padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+            background: var(--surface); color: var(--text); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;
+        }
+        .refresh:hover { border-color: var(--sand); }
+        .refresh i { display: inline-block; }
+        .refresh.loading i { animation: spin .8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .updated { font-size: .74rem; color: var(--muted); margin: 10px 0 18px; }
+
+        .list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+        .row { padding: 16px 2px; border-bottom: 1px solid var(--line); }
+        .row-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .left { min-width: 0; }
+        .row h3 { font-size: .95rem; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .meta { font-size: .76rem; color: var(--muted); margin-top: 3px; }
+        .right { text-align: right; flex-shrink: 0; }
+        .price { font-family:'Fraunces',serif; font-weight: 800; color: var(--sand); font-size: .98rem; }
+        .status { display: inline-block; margin-top: 4px; font-size: .7rem; font-weight: 600; padding: 2px 9px; border-radius: 6px; }
+        .status.completed { background: rgba(127,182,154,.15); color: var(--green); }
+        .status.pending { background: rgba(217,164,65,.15); color: var(--amber); }
+        .status.cancelled { background: rgba(201,103,74,.15); color: var(--rust); }
+        .hint { font-size: .76rem; color: var(--sand); margin-top: 6px; }
+
+        .dl {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+            padding: 9px 16px; border-radius: 10px; background: var(--dl); color: #fff;
+            text-decoration: none; font-size: .82rem; font-weight: 700; transition: background .2s ease, transform .15s ease;
+        }
+        .dl:hover { background: var(--dl-hi); }
+        .dl:active { transform: scale(.97); }
+
+        /* Rating */
+        .rate { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+        .rate .title { font-size: .84rem; font-weight: 600; margin-bottom: 8px; }
+        .stars { display: flex; gap: 4px; }
+        .stars button {
+            background: none; border: none; cursor: pointer; font-size: 1.6rem; line-height: 1; color: rgba(230,201,138,.25);
+            transition: transform .15s ease, color .15s ease; padding: 2px;
+        }
+        .stars button.on { color: var(--sand); }
+        .stars button:active { transform: scale(.9); }
+        .rate textarea {
+            width: 100%; margin-top: 10px; min-height: 60px; padding: 10px 12px; resize: vertical;
+            background: var(--ink); color: var(--text); border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: .88rem; outline: none;
+        }
+        .rate textarea:focus { border-color: var(--sand); }
+        .rate .send {
+            margin-top: 10px; padding: 9px 16px; border-radius: 10px; border: none; cursor: pointer;
+            background: var(--sand); color: var(--ink); font: inherit; font-size: .84rem; font-weight: 700;
+        }
+        .rate .send:disabled { opacity: .5; cursor: not-allowed; }
+        .given { font-size: .84rem; color: var(--muted); margin-top: 10px; }
+        .given .s { color: var(--sand); letter-spacing: 1px; }
+        .given .c { color: var(--text); margin-top: 4px; font-size: .86rem; }
+
+        .state { text-align: center; padding: 56px 16px; color: var(--muted); }
+        .state a { color: var(--sand); }
+
+        .toast {
+            position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50;
+            background: var(--surface-2); border: 1px solid var(--line); padding: 10px 18px; border-radius: 10px;
+            font-size: .88rem; display: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); white-space: nowrap;
+        }
+        .toast.show { display: block; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="head">
+        <div>
+            <h1>Riwayat pembelian</h1>
+            <p class="sub">Pesanan dari akun Google yang sedang masuk.</p>
+        </div>
+        <button class="refresh" id="refreshBtn" type="button"><i>&#x21bb;</i> Refresh</button>
+    </div>
+    <div class="updated" id="updatedAt">Memuat...</div>
+    <div class="list" id="list"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+    import { initializeApp } from "firebase-app";
+    import { getDatabase, ref, get, set } from "firebase-database";
+    import { getAuth, onAuthStateChanged } from "firebase-auth";
+
+    const app = initializeApp({
+        apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
+        authDomain: "mybro-9ba5f.firebaseapp.com",
+        databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
+        projectId: "mybro-9ba5f"
+    });
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+
+    const list = document.getElementById('list');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const updatedAt = document.getElementById('updatedAt');
+    const toast = document.getElementById('toast');
+    const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const STATUS = { completed: 'Selesai', pending: 'Menunggu', cancelled: 'Dibatalkan' };
+    const AUTO_MS = 30000;
+
+    let currentUser = null;
+    let timer = null;
+    let picked = {};
+
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function message(html) {
+        list.innerHTML = `<div class="state">${html}</div>`;
+    }
+
+    function starsText(n) {
+        return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+
+    function orderHtml(key, o, product, rating) {
+        const st = o.status || 'pending';
+        const date = o.createdAt ? new Date(o.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        const name = esc(o.productName || product.name || 'Produk');
+        let extra = '';
+
+        if (st === 'pending') extra = '<div class="hint">Menunggu konfirmasi pembayaran</div>';
+        if (st === 'completed' && product.downloadLink) {
+            extra += `<a class="dl" href="${esc(product.downloadLink)}" target="_blank" rel="noopener">&darr; Unduh produk</a>`;
+        } else if (st === 'completed') {
+            extra += '<div class="hint">Link unduhan belum diatur untuk produk ini</div>';
+        }
+
+        let ratingBox = '';
+        if (st === 'completed') {
+            if (rating) {
+                ratingBox = `<div class="given">Rating kamu
+                    <div class="s">${starsText(Number(rating.stars) || 0)}</div>
+                    ${rating.comment ? `<div class="c">“${esc(rating.comment)}”</div>` : ''}
+                </div>`;
+            } else {
+                ratingBox = `
+                <div class="rate" data-key="${esc(key)}" data-product="${esc(o.productId || '')}">
+                    <div class="title">Beri rating untuk produk ini</div>
+                    <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-v="${n}" aria-label="${n} bintang">★</button>`).join('')}</div>
+                    <textarea maxlength="300" placeholder="Tulis ulasan singkat (opsional)"></textarea>
+                    <button class="send" type="button" disabled>Kirim rating</button>
+                </div>`;
+            }
+        }
+
+        return `
+            <div class="row">
+                <div class="row-top">
+                    <div class="left">
+                        <h3>${name}</h3>
+                        <div class="meta">${esc(date)}${o.orderId ? ' · ' + esc(o.orderId) : ''}</div>
+                    </div>
+                    <div class="right">
+                        <div class="price">Rp ${fmt(o.price ?? product.price)}</div>
+                        <span class="status ${esc(st)}">${STATUS[st] || esc(st)}</span>
+                    </div>
+                </div>
+                ${extra}
+                ${ratingBox}
+            </div>`;
+    }
+
+    async function load() {
+        if (!currentUser) {
+            message('Login dengan Google di halaman <a href="profil.html">Profil</a> untuk melihat riwayat pembelian.');
+            updatedAt.textContent = '';
+            return;
+        }
+        try {
+            const [ordSnap, prodSnap, ratSnap] = await Promise.all([
+                get(ref(db, 'logo-shop/orders')),
+                get(ref(db, 'logo-shop/products')),
+                get(ref(db, 'logo-shop/ratings'))
+            ]);
+            const products = prodSnap.exists() ? prodSnap.val() : {};
+            const ratings = ratSnap.exists() ? ratSnap.val() : {};
+            const entries = ordSnap.exists() ? Object.entries(ordSnap.val()) : [];
+            const mine = entries
+                .filter(([, o]) => o.uid === currentUser.uid)
+                .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+            if (!mine.length) {
+                message('Belum ada riwayat pembelian untuk akun ini.');
+            } else {
+                list.innerHTML = mine.map(([key, o]) => orderHtml(key, o, products[o.productId] || {}, ratings[key])).join('');
+            }
+            const t = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            updatedAt.textContent = 'Diperbarui ' + t + ' · otomatis setiap 30 detik';
+        } catch (e) {
+            console.error(e);
+            message('Gagal memuat riwayat.');
+        }
+    }
+
+    async function refreshNow() {
+        refreshBtn.classList.add('loading');
+        refreshBtn.disabled = true;
+        await load();
+        refreshBtn.classList.remove('loading');
+        refreshBtn.disabled = false;
+    }
+
+    // Pilih bintang
+    list.addEventListener('click', async (e) => {
+        const star = e.target.closest('.stars button');
+        if (star) {
+            const box = star.closest('.rate');
+            const v = Number(star.dataset.v);
+            picked[box.dataset.key] = v;
+            box.querySelectorAll('.stars button').forEach(b => b.classList.toggle('on', Number(b.dataset.v) <= v));
+            box.querySelector('.send').disabled = false;
+            return;
+        }
+
+        const send = e.target.closest('.rate .send');
+        if (!send) return;
+        const box = send.closest('.rate');
+        const key = box.dataset.key;
+        const stars = picked[key];
+        if (!stars) return showToast('Pilih bintang dulu');
+        if (!currentUser) return showToast('Login dulu untuk memberi rating');
+
+        send.disabled = true;
+        send.textContent = 'Mengirim...';
+        try {
+            await set(ref(db, `logo-shop/ratings/${key}`), {
+                orderId: key,
+                productId: box.dataset.product,
+                uid: currentUser.uid,
+                stars,
+                comment: box.querySelector('textarea').value.trim(),
+                createdAt: Date.now()
+            });
+            showToast('Terima kasih atas ratingnya!');
+            refreshNow();
+        } catch (err) {
+            console.error(err);
+            send.disabled = false;
+            send.textContent = 'Kirim rating';
+            showToast('Gagal mengirim rating');
+        }
+    });
+
+    refreshBtn.addEventListener('click', refreshNow);
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && currentUser) refreshNow();
+    });
+
+    onAuthStateChanged(auth, (u) => {
+        currentUser = u;
+        refreshNow();
+    });
+
+    timer = setInterval(() => { if (!document.hidden && currentUser) refreshNow(); }, AUTO_MS);
+</script>
+</body>
+</html>
