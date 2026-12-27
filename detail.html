@@ -25,6 +25,7 @@
             --sand: #e6c98a;
             --copper: #d9824b;
             --copper-hi: #e8955c;
+            --green: #7fb69a;
         }
         body {
             font-family: 'Inter', sans-serif;
@@ -38,151 +39,162 @@
         /* ===== Bar atas ===== */
         .topbar {
             position: sticky; top: 0; z-index: 20;
-            display: flex; align-items: center;
+            display: flex; align-items: center; gap: 12px;
             height: 56px; padding: 0 16px;
-            background: var(--ink);
-            border-bottom: 1px solid var(--line);
+            background: var(--ink); border-bottom: 1px solid var(--line);
         }
-        .back-btn {
+        .back {
             display: inline-flex; align-items: center; gap: 8px;
             height: 36px; padding: 0 14px 0 10px;
             border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
-            color: var(--text); text-decoration: none; font-size: 0.86rem; font-weight: 600;
-            transition: border-color 0.2s ease, color 0.2s ease;
+            color: var(--text); text-decoration: none; font-size: .86rem; font-weight: 600; cursor: pointer;
         }
-        .back-btn svg { width: 18px; height: 18px; stroke: var(--sand); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-        .back-btn:hover { border-color: var(--sand); }
+        .back svg { width: 18px; height: 18px; stroke: var(--sand); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .back:hover { border-color: var(--sand); }
+        .topbar .title { font-size: .9rem; color: var(--muted); font-weight: 500; }
 
-        /* ===== Gambar (rasio asli) ===== */
-        .media { background: #0b141c; }
-        .media img {
-            display: block; width: 100%; height: auto;
+        /* ===== Susunan ===== */
+        .page { max-width: 1080px; margin: 0 auto; }
+        .state { margin: 60px 20px; text-align: center; color: var(--muted); }
+
+        /* ===== Gambar ===== */
+        .media {
+            background: #0b141c;
+            display: flex; align-items: center; justify-content: center;
         }
+        .media img { display: block; width: 100%; height: auto; }
 
+        /* ===== Info ===== */
         .info { padding: 22px 20px 0; }
         .tag {
-            display: inline-block; font-size: 0.72rem; font-weight: 600;
+            display: inline-block; font-size: .72rem; font-weight: 600;
             color: var(--ink); background: var(--sand); padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
         }
-        h1 {
-            font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.3px;
-        }
+        h1 { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.7rem; line-height: 1.18; letter-spacing: -.3px; }
 
-        .store-row {
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
-            margin-top: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+        .store {
+            display: flex; align-items: center; gap: 10px; margin-top: 14px;
         }
-        .store { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .store .dot {
             width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
             background: var(--surface-2); border: 1px solid var(--line);
             display: flex; align-items: center; justify-content: center;
             font-family: 'Fraunces', serif; font-weight: 800; color: var(--sand);
         }
-        .store .name { font-weight: 600; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .store .label { font-size: 0.74rem; color: var(--muted); }
-        .rating-pill {
-            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-            font-size: 0.84rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
-            background: var(--surface); border: 1px solid var(--line);
+        .store .name { font-weight: 600; font-size: .92rem; }
+        .store .label { font-size: .74rem; color: var(--muted); }
+
+        .price { margin-top: 18px; }
+        .price .label { font-size: .78rem; color: var(--muted); }
+        .price .amount { font-family: 'Fraunces', serif; font-weight: 800; font-size: 2.2rem; line-height: 1.1; color: var(--sand); margin-top: 2px; }
+
+        /* Statistik dalam satu kartu */
+        .stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            margin-top: 20px; background: var(--surface);
+            border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
         }
-        .rating-pill .star { color: var(--sand); }
+        .stat { padding: 14px 8px; text-align: center; }
+        .stat + .stat { border-left: 1px solid var(--line); }
+        .stat strong { display: block; font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 800; }
+        .stat span { font-size: .74rem; color: var(--muted); }
+        .stat .star { color: var(--sand); }
 
-        .price-block { margin: 20px 0 0; }
-        .price-block .label { font-size: 0.78rem; color: var(--muted); }
-        .price-block .amount {
-            font-family: 'Fraunces', serif; font-weight: 800; font-size: 2.2rem; line-height: 1.1; color: var(--sand); margin-top: 2px;
-        }
+        /* Bagian teks */
+        .block { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+        .block h2 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; }
+        .desc { color: var(--muted); font-size: .95rem; white-space: pre-line; }
 
-        .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 26px; }
-        .fact {
-            background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 10px; text-align: center;
-        }
-        .fact strong { display: block; font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 800; }
-        .fact span { font-size: 0.74rem; color: var(--muted); }
+        /* Ulasan */
+        .review { padding: 14px 0; border-bottom: 1px solid var(--line); }
+        .review:last-child { border-bottom: none; }
+        .review .s { color: var(--sand); letter-spacing: 1px; font-size: .9rem; }
+        .review .c { color: var(--text); font-size: .9rem; margin-top: 4px; }
+        .review .by { color: var(--muted); font-size: .76rem; margin-top: 4px; }
+        .empty-rev { color: var(--muted); font-size: .9rem; }
 
-        .about h2 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
-        .about p { color: var(--muted); font-size: 0.96rem; white-space: pre-line; }
-        .product-id { margin-top: 24px; font-size: 0.74rem; color: var(--muted); opacity: 0.65; font-family: ui-monospace, monospace; }
+        .product-id { margin-top: 26px; font-size: .74rem; color: var(--muted); opacity: .65; font-family: ui-monospace, monospace; }
 
-        /* ===== Bar beli (ponsel) ===== */
+        /* Kartu beli (desktop) */
+        .buycard { display: none; }
+
+        /* Bar beli (ponsel) */
         .buybar {
             position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-            display: none; align-items: center; justify-content: space-between; gap: 14px;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
             padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
-            background: rgba(21, 36, 47, 0.97); border-top: 1px solid var(--line);
+            background: rgba(21, 36, 47, .97); border-top: 1px solid var(--line);
         }
-        .buybar .label { font-size: 0.72rem; color: var(--muted); }
+        .buybar .label { font-size: .72rem; color: var(--muted); }
         .buybar .amt { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.25rem; color: var(--sand); }
 
         .buy {
             padding: 14px 26px; border: none; border-radius: 12px; cursor: pointer;
-            background: var(--copper); color: #fff; font: inherit; font-weight: 700; font-size: 0.95rem;
-            transition: background 0.2s ease;
+            background: var(--copper); color: #fff; font: inherit; font-weight: 700; font-size: .95rem;
+            transition: background .2s ease;
         }
         .buy:hover { background: var(--copper-hi); }
-        .buy:disabled { opacity: 0.45; cursor: not-allowed; }
-
-        .buycard { display: none; }
-        .state { margin: 60px 20px; text-align: center; color: var(--muted); }
+        .buy:disabled { opacity: .45; cursor: not-allowed; }
 
         .toast {
             position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 60;
             background: var(--surface-2); border: 1px solid var(--line); padding: 10px 18px; border-radius: 10px;
-            font-size: 0.88rem; display: none; white-space: nowrap; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+            font-size: .88rem; display: none; white-space: nowrap; box-shadow: 0 14px 34px rgba(0,0,0,.45);
         }
         .toast.show { display: block; }
 
-        /* ===== Layar lebar ===== */
+        /* ===== Layar lebar: dua kolom ===== */
         @media (min-width: 900px) {
             body { padding-bottom: 0; }
             .topbar { height: 60px; padding: 0 32px; }
             .page {
-                max-width: 1120px; margin: 0 auto; padding: 36px 32px 72px;
-                display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start;
+                display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px;
+                padding: 40px 32px 80px; align-items: start;
             }
             .media {
-                position: sticky; top: 92px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
+                position: sticky; top: 100px;
+                border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
             }
             .info { padding: 0; }
-            h1 { font-size: 2.4rem; }
-            .price-block { margin-top: 22px; }
-            .price-block .amount { font-size: 2.6rem; }
+            h1 { font-size: 2.3rem; }
+            .price .amount { font-size: 2.6rem; }
             .buycard {
-                display: block; position: sticky; top: 92px; margin-top: 0;
-                background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+                display: block; position: sticky; top: 100px; margin-top: 26px;
+                background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
             }
-            .buycard .label { font-size: 0.8rem; color: var(--muted); }
-            .buycard .amount { font-family: 'Fraunces', serif; font-weight: 800; font-size: 2.4rem; color: var(--sand); margin: 4px 0 18px; }
+            .buycard .label { font-size: .8rem; color: var(--muted); }
+            .buycard .amount { font-family: 'Fraunces', serif; font-weight: 800; font-size: 2.2rem; color: var(--sand); margin: 4px 0 16px; }
             .buycard .buy { width: 100%; padding: 15px; font-size: 1rem; }
-            .buycard .note { margin-top: 12px; font-size: 0.8rem; color: var(--muted); text-align: center; }
+            .buycard .note { margin-top: 12px; font-size: .8rem; color: var(--muted); text-align: center; }
             .buybar { display: none !important; }
-            .about h2 { font-size: 1.35rem; }
+            .block h2 { font-size: 1.3rem; }
         }
         @media (max-width: 899px) {
             .buybar { display: flex; }
-            .price-block { display: none; }
+            .price { display: block; }
         }
     </style>
 </head>
 <body>
+
 <div class="topbar">
-    <a class="back-btn" id="backBtn" href="produk.html" aria-label="Kembali">
+    <a class="back" id="backBtn" href="produk.html" aria-label="Kembali">
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
         Kembali
     </a>
+    <span class="title">Detail produk</span>
 </div>
 
 <div class="page" id="page">
     <div class="state">Memuat detail...</div>
 </div>
 
-<div class="buybar" id="buybar">
+<div class="buybar" id="buybar" style="display:none;">
     <div>
         <div class="label">Harga</div>
         <div class="amt" id="barAmt">Rp 0</div>
     </div>
-    <button class="buy" id="buyMobile">Beli sekarang</button>
+    <button class="buy" id="buyMobile">Login untuk membeli</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -202,6 +214,7 @@
     const auth = getAuth(app);
 
     const page = document.getElementById('page');
+    const buybar = document.getElementById('buybar');
     const barAmt = document.getElementById('barAmt');
     const toast = document.getElementById('toast');
     const productId = new URLSearchParams(location.search).get('productId');
@@ -209,11 +222,11 @@
     const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const FALLBACK = 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=900&q=80';
+
     let shopOpen = true;
     let currentUser = null;
     let currentProduct = null;
 
-    // Tombol kembali memakai riwayat browser jika ada
     document.getElementById('backBtn').addEventListener('click', (e) => {
         if (history.length > 1) { e.preventDefault(); history.back(); }
     });
@@ -237,14 +250,34 @@
         location.href = 'payment_produk.html';
     }
 
-    function notFound(msg) {
-        page.innerHTML = `<div class="state">${esc(msg)}</div>`;
+    function updateBuyState() {
+        const label = currentUser ? 'Beli sekarang' : 'Login untuk membeli';
+        document.querySelectorAll('.buy').forEach(b => { b.textContent = label; b.disabled = !shopOpen && !!currentUser; });
     }
 
-    function render(p, store, sold) {
+    function notFound(msg) {
+        page.innerHTML = `<div class="state" style="grid-column:1/-1">${esc(msg)}</div>`;
+    }
+
+    function starsText(n) {
+        const v = Math.round(Number(n) || 0);
+        return '★'.repeat(v) + '☆'.repeat(5 - v);
+    }
+
+    function render(p, store, sold, reviews) {
         const name = esc(p.name || 'Produk');
         const rating = Number(p.rating || 0).toFixed(1);
+        const count = p.totalRatings || 0;
         const initial = esc((store || 'T').trim().charAt(0).toUpperCase());
+
+        const reviewsHtml = reviews.length
+            ? reviews.map(r => `
+                <div class="review">
+                    <div class="s">${starsText(r.stars)}</div>
+                    ${r.comment ? `<div class="c">${esc(r.comment)}</div>` : ''}
+                    <div class="by">Pembeli terverifikasi</div>
+                </div>`).join('')
+            : '<p class="empty-rev">Belum ada ulasan untuk produk ini.</p>';
 
         page.innerHTML = `
             <div>
@@ -257,36 +290,38 @@
                 <span class="tag">Produk digital</span>
                 <h1>${name}</h1>
 
-                <div class="store-row">
-                    <div class="store">
-                        <div class="dot">${initial}</div>
-                        <div style="min-width:0">
-                            <div class="name">${esc(store)}</div>
-                            <div class="label">Penjual</div>
-                        </div>
+                <div class="store">
+                    <div class="dot">${initial}</div>
+                    <div>
+                        <div class="name">${esc(store)}</div>
+                        <div class="label">Penjual</div>
                     </div>
-                    <span class="rating-pill"><span class="star">★</span> ${rating} · ${p.totalRatings || 0} rating</span>
                 </div>
 
-                <div class="price-block">
+                <div class="price">
                     <div class="label">Harga</div>
                     <div class="amount">Rp ${fmt(p.price)}</div>
                 </div>
 
-                <div class="facts">
-                    <div class="fact"><strong>${rating}</strong><span>rating</span></div>
-                    <div class="fact"><strong>${sold}</strong><span>terjual</span></div>
-                    <div class="fact"><strong>${p.totalRatings || 0}</strong><span>ulasan</span></div>
+                <div class="stats">
+                    <div class="stat"><strong><span class="star">★</span> ${rating}</strong><span>${count} rating</span></div>
+                    <div class="stat"><strong>${sold}</strong><span>terjual</span></div>
+                    <div class="stat"><strong>${count}</strong><span>ulasan</span></div>
                 </div>
 
-                <div class="about">
+                <div class="block">
                     <h2>Tentang produk</h2>
-                    <p>${esc(p.description || 'Deskripsi produk belum tersedia.')}</p>
+                    <p class="desc">${esc(p.description || 'Deskripsi produk belum tersedia.')}</p>
+                </div>
+
+                <div class="block">
+                    <h2>Ulasan pembeli</h2>
+                    ${reviewsHtml}
                 </div>
 
                 <div class="product-id">ID ${esc(p.shortId || p.key.slice(0, 6))}</div>
 
-                <aside class="buycard" style="margin-top:28px">
+                <aside class="buycard">
                     <div class="label">Harga</div>
                     <div class="amount">Rp ${fmt(p.price)}</div>
                     <button class="buy" id="buyDesktop">Beli sekarang</button>
@@ -296,19 +331,10 @@
         `;
 
         barAmt.textContent = 'Rp ' + fmt(p.price);
+        buybar.style.display = 'flex';
         document.getElementById('buyDesktop').addEventListener('click', buy);
         document.getElementById('buyMobile').addEventListener('click', buy);
         updateBuyState();
-    }
-
-    onAuthStateChanged(auth, (u) => {
-        currentUser = u;
-        updateBuyState();
-    });
-
-    function updateBuyState() {
-        const label = currentUser ? 'Beli sekarang' : 'Login untuk membeli';
-        document.querySelectorAll('.buy').forEach(b => { b.disabled = !shopOpen; b.textContent = label; });
     }
 
     async function load() {
@@ -325,23 +351,25 @@
             const p = { key: productId, ...prodSnap.val() };
             if (p.isJasa === true) return notFound('Produk ini tidak tersedia.');
 
-            // Rata-rata rating dari semua ulasan produk ini
-            const allRatings = ratSnap.exists() ? Object.values(ratSnap.val()) : [];
-            const mineRatings = allRatings.filter(r => r.productId === p.key);
-            if (mineRatings.length) {
-                p.totalRatings = mineRatings.length;
-                p.rating = mineRatings.reduce((sum, r) => sum + (Number(r.stars) || 0), 0) / mineRatings.length;
-            }
-
             const sellers = sellerSnap.exists() ? sellerSnap.val() : {};
             const store = (sellers[p.sellerId] || {}).storeName || 'Toko Tidak Diketahui';
             const sold = ordSnap.exists()
                 ? Object.values(ordSnap.val()).filter(o => o.productId === p.key && o.status === 'completed').length
                 : 0;
 
+            // Rata-rata dan ulasan dari node ratings
+            const allRatings = ratSnap.exists() ? Object.values(ratSnap.val()) : [];
+            const mine = allRatings
+                .filter(r => r.productId === p.key)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (mine.length) {
+                p.totalRatings = mine.length;
+                p.rating = mine.reduce((sum, r) => sum + (Number(r.stars) || 0), 0) / mine.length;
+            }
+
             currentProduct = p;
             document.title = `${p.name || 'Detail'} - NEV Market`;
-            render(p, store, sold);
+            render(p, store, sold, mine.filter(r => r.comment || r.stars).slice(0, 5));
         } catch (e) {
             console.error(e);
             notFound('Gagal memuat detail. Coba lagi nanti.');
@@ -350,6 +378,11 @@
 
     onValue(ref(db, 'logo-shop/settings/shopOpen'), (snap) => {
         shopOpen = snap.val() !== false;
+        updateBuyState();
+    });
+
+    onAuthStateChanged(auth, (u) => {
+        currentUser = u;
         updateBuyState();
     });
 
