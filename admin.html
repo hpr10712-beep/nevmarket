@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - NEV Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="importmap">
+        { "imports": {
+            "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+            "firebase-database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js",
+            "firebase-auth": "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js" } }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ink: #0e1a24;
+            --surface: #15242f;
+            --surface-2: #1b2e3c;
+            --line: rgba(230, 201, 138, 0.14);
+            --text: #f2ece0;
+            --muted: #98a6b3;
+            --sand: #e6c98a;
+            --copper: #d9824b;
+            --copper-hi: #e8955c;
+            --green: #7fb69a;
+            --rust: #c9674a;
+            --amber: #d9a441;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--ink); color: var(--text); line-height: 1.5; min-height: 100vh; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+
+        /* ===== Login ===== */
+        .login {
+            position: fixed; inset: 0; z-index: 100; background: var(--ink);
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .login.hide { display: none; }
+        .login-card {
+            width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line);
+            border-radius: 16px; padding: 26px; text-align: center;
+        }
+        .google-btn {
+            width: 100%; margin-top: 18px; padding: 12px 16px; border-radius: 12px; cursor: pointer;
+            background: #fff; color: #1f1f1f; border: none; font-weight: 600; font-size: 0.95rem;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+        .google-btn:hover { background: #f1f1f1; }
+        .google-btn:active { transform: scale(0.98); }
+        .google-btn:disabled { opacity: 0.6; cursor: wait; }
+        .google-btn svg { width: 20px; height: 20px; }
+        .login form {
+            width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line);
+            border-radius: 16px; padding: 26px;
+        }
+        .login h1 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+        .login p.sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+        .login .err { color: #e9a58f; font-size: 0.82rem; margin-top: 10px; min-height: 1em; }
+
+        /* ===== Header ===== */
+        .top {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--ink);
+            position: sticky; top: 0; z-index: 20;
+        }
+        .top .brand { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.2rem; }
+        .top .brand span { color: var(--sand); font-weight: 500; font-size: 0.9rem; margin-left: 6px; }
+        .ghost {
+            padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: transparent;
+            color: var(--muted); cursor: pointer; font-size: 0.84rem; font-weight: 600;
+        }
+        .ghost:hover { color: var(--text); border-color: var(--sand); }
+
+        .wrap { max-width: 980px; margin: 0 auto; padding: 20px 18px 60px; }
+
+        /* ===== Kartu ===== */
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+        .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .card-head h2 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 800; }
+
+        /* ===== Statistik ===== */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+        .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+        .stat .k { font-size: 0.74rem; color: var(--muted); }
+        .stat .v { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.35rem; margin-top: 2px; }
+        .stat .v.sand { color: var(--sand); }
+        .stat .v.green { color: var(--green); }
+        .stat .v.amber { color: var(--amber); }
+
+        /* ===== Status toko ===== */
+        .shop-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+        .shop-row .lbl { font-weight: 600; }
+        .shop-row .hint { font-size: 0.8rem; color: var(--muted); }
+        .switch { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .switch .slider {
+            position: absolute; inset: 0; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); cursor: pointer; transition: background 0.25s ease;
+        }
+        .switch .slider::before {
+            content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%;
+            background: var(--muted); transition: transform 0.25s ease, background 0.25s ease;
+        }
+        .switch input:checked + .slider { background: rgba(127, 182, 154, 0.25); border-color: rgba(127, 182, 154, 0.5); }
+        .switch input:checked + .slider::before { transform: translateX(22px); background: var(--green); }
+
+        /* ===== Tab ===== */
+        .tabs { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; }
+        .tab {
+            padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+            color: var(--muted); cursor: pointer; font-size: 0.86rem; font-weight: 600; white-space: nowrap;
+        }
+        .tab.active { background: var(--sand); color: var(--ink); border-color: var(--sand); }
+        .section { display: none; }
+        .section.active { display: block; animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== Filter ===== */
+        .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+        .chip {
+            padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+            color: var(--muted); cursor: pointer; font-size: 0.78rem; font-weight: 600;
+        }
+        .chip.active { background: var(--surface-2); color: var(--text); border-color: var(--sand); }
+
+        /* ===== Daftar pesanan ===== */
+        .orders { display: flex; flex-direction: column; gap: 10px; }
+        .order {
+            background: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+            display: grid; grid-template-columns: 1fr auto; gap: 8px 14px;
+        }
+        .order .name { font-weight: 600; font-size: 0.95rem; }
+        .order .meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+        .order .price { font-family: 'Fraunces', serif; font-weight: 800; color: var(--sand); text-align: right; }
+        .pill {
+            display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-top: 4px;
+        }
+        .pill.pending { background: rgba(217, 164, 65, 0.16); color: var(--amber); }
+        .pill.completed { background: rgba(127, 182, 154, 0.16); color: var(--green); }
+        .pill.cancelled { background: rgba(201, 103, 74, 0.16); color: var(--rust); }
+        .order .actions { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; }
+        .act {
+            padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent;
+            color: var(--text); cursor: pointer; font-size: 0.8rem; font-weight: 600;
+        }
+        .act:hover { border-color: var(--sand); }
+        .act.ok { background: var(--green); border-color: transparent; color: #0a1a12; }
+        .act.ok:hover { background: #95c9ab; }
+        .act.warn { color: #e9a58f; }
+        .act.danger { color: #e9a58f; border-color: rgba(201, 103, 74, 0.4); }
+
+        .empty { text-align: center; color: var(--muted); padding: 30px 10px; font-size: 0.9rem; }
+
+        /* ===== Produk ===== */
+        .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+        .pcard { background: var(--ink); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+        .pcard img { width: 100%; display: block; background: var(--surface-2); }
+        .pcard .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+        .pcard .name { font-weight: 600; font-size: 0.92rem; line-height: 1.3; }
+        .pcard .price { color: var(--sand); font-weight: 700; }
+        .pcard .link { font-size: 0.76rem; color: var(--muted); word-break: break-all; }
+        .pcard .actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+
+        .btn-primary {
+            padding: 10px 18px; border-radius: 10px; border: none; cursor: pointer;
+            background: var(--copper); color: #fff; font-weight: 700; font-size: 0.88rem;
+        }
+        .btn-primary:hover { background: var(--copper-hi); }
+
+        /* ===== Form ===== */
+        .form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form .full { grid-column: 1 / -1; }
+        .form label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+        .form input, .form select, .form textarea {
+            width: 100%; padding: 11px 12px; border-radius: 10px; background: var(--ink); border: 1px solid var(--line); outline: none; font-size: 0.92rem;
+        }
+        .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--sand); }
+        .form textarea { min-height: 80px; resize: vertical; }
+        .form .submit-row { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+        /* ===== Modal ===== */
+        .modal-bg {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+        }
+        .modal-bg.show { display: flex; }
+        .modal { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .modal-head h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 800; }
+        .x { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99;
+            background: var(--surface-2); border: 1px solid var(--line); padding: 10px 18px; border-radius: 10px;
+            font-size: 0.88rem; display: none; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+        }
+        .toast.show { display: block; }
+
+        @media (max-width: 720px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .form { grid-template-columns: 1fr; }
+            .order { grid-template-columns: 1fr; }
+            .order .price { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="loginOverlay">
+    <div class="login-card">
+        <h1>Admin NEV</h1>
+        <p class="sub">Masuk dengan akun Google yang sudah terdaftar sebagai admin.</p>
+        <button class="google-btn" id="googleLoginBtn" type="button">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 36 26.7 37 24 37c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.6 44 30.2 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            Masuk dengan Google
+        </button>
+        <div class="err" id="loginErr"></div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="top">
+    <div class="brand">NEV<span>Admin</span></div>
+    <button class="ghost" id="logoutBtn">Keluar</button>
+</header>
+
+<main class="wrap">
+
+    <!-- STATISTIK -->
+    <div class="stats">
+        <div class="stat"><div class="k">Total pesanan</div><div class="v" id="sTotal">0</div></div>
+        <div class="stat"><div class="k">Menunggu</div><div class="v amber" id="sPending">0</div></div>
+        <div class="stat"><div class="k">Selesai</div><div class="v green" id="sDone">0</div></div>
+        <div class="stat"><div class="k">Pendapatan</div><div class="v sand" id="sRevenue">Rp 0</div></div>
+    </div>
+
+    <!-- STATUS TOKO -->
+    <div class="card">
+        <div class="shop-row">
+            <div>
+                <div class="lbl">Status toko</div>
+                <div class="hint" id="shopHint">Memuat...</div>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="shopToggle" />
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <!-- TAB -->
+    <div class="tabs">
+        <button class="tab active" data-tab="orders">Pesanan</button>
+        <button class="tab" data-tab="products">Produk</button>
+        <button class="tab" data-tab="manual">Tambah pesanan</button>
+    </div>
+
+    <!-- PESANAN -->
+    <section class="section active" id="tab-orders">
+        <div class="card">
+            <div class="card-head">
+                <h2>Daftar pesanan</h2>
+                <div class="filters" id="filters">
+                    <button class="chip active" data-f="all">Semua</button>
+                    <button class="chip" data-f="pending">Menunggu</button>
+                    <button class="chip" data-f="completed">Selesai</button>
+                    <button class="chip" data-f="cancelled">Dibatalkan</button>
+                </div>
+            </div>
+            <div class="orders" id="ordersList"><div class="empty">Memuat pesanan...</div></div>
+        </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="section" id="tab-products">
+        <div class="card">
+            <div class="card-head">
+                <h2>Produk digital</h2>
+                <button class="btn-primary" id="addProductBtn">+ Tambah produk</button>
+            </div>
+            <div class="products" id="productsList"><div class="empty">Memuat produk...</div></div>
+        </div>
+    </section>
+
+    <!-- TAMBAH PESANAN MANUAL -->
+    <section class="section" id="tab-manual">
+        <div class="card">
+            <div class="card-head"><h2>Tambah pesanan manual</h2></div>
+            <form class="form" id="manualForm">
+                <div class="full">
+                    <label for="mProduct">Produk</label>
+                    <select id="mProduct" required></select>
+                </div>
+                <div>
+                    <label for="mBuyer">Nama pembeli</label>
+                    <input id="mBuyer" required maxlength="60" />
+                </div>
+                <div>
+                    <label for="mPrice">Harga (Rp)</label>
+                    <input id="mPrice" type="number" min="0" required />
+                </div>
+                <div class="full">
+                    <label for="mDevice">ID perangkat pembeli</label>
+                    <input id="mDevice" placeholder="Salin dari halaman Profil pembeli, contoh dev_xxxx" required />
+                </div>
+                <div>
+                    <label for="mMethod">Metode</label>
+                    <select id="mMethod">
+                        <option>QRIS</option><option>DANA</option><option>GoPay</option><option>ShopeePay</option><option>SeaBank</option><option>Manual</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="mStatus">Status</label>
+                    <select id="mStatus">
+                        <option value="completed">Selesai</option>
+                        <option value="pending">Menunggu</option>
+                    </select>
+                </div>
+                <div class="full">
+                    <label for="mNote">Catatan (opsional)</label>
+                    <textarea id="mNote" maxlength="200"></textarea>
+                </div>
+                <div class="submit-row">
+                    <button class="btn-primary" type="submit">Simpan pesanan</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- MODAL PRODUK -->
+<div class="modal-bg" id="productModal">
+    <div class="modal">
+        <div class="modal-head">
+            <h3 id="productModalTitle">Tambah produk</h3>
+            <button class="x" id="productModalClose">&times;</button>
+        </div>
+        <form class="form" id="productForm">
+            <div class="full"><label for="pName">Nama produk *</label><input id="pName" required maxlength="120" /></div>
+            <div><label for="pPrice">Harga (Rp) *</label><input id="pPrice" type="number" min="0" required /></div>
+            <div><label for="pImage">URL gambar</label><input id="pImage" type="url" placeholder="https://..." /></div>
+            <div class="full"><label for="pLink">Link unduhan *</label><input id="pLink" type="url" required placeholder="https://..." /></div>
+            <div class="full"><label for="pDesc">Deskripsi</label><textarea id="pDesc"></textarea></div>
+            <div class="submit-row">
+                <button class="ghost" type="button" id="productCancel">Batal</button>
+                <button class="btn-primary" type="submit">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+    import { initializeApp } from "firebase-app";
+    import { getDatabase, ref, set, push, update, remove, onValue } from "firebase-database";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "firebase-auth";
+
+    const app = initializeApp({
+        apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
+        authDomain: "mybro-9ba5f.firebaseapp.com",
+        databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
+        projectId: "mybro-9ba5f"
+    });
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const FALLBACK = 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=400&q=80';
+    const STATUS = { pending: 'Menunggu', completed: 'Selesai', cancelled: 'Dibatalkan' };
+    const fmtDate = (t) => t ? new Date(t).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+
+    let products = {};
+    let orders = {};
+    let filter = 'all';
+    let editingKey = null;
+    let started = false;
+
+    function toast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // ===== LOGIN =====
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    $('googleLoginBtn').addEventListener('click', async () => {
+        const btn = $('googleLoginBtn');
+        $('loginErr').textContent = '';
+        btn.disabled = true;
+        try {
+            await signInWithPopup(auth, provider);
+        } catch (err) {
+            if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+                await signInWithRedirect(auth, provider);
+                return;
+            }
+            if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
+                $('loginErr').textContent = 'Login gagal: ' + err.code;
+            }
+            btn.disabled = false;
+        }
+    });
+
+    // Hasil dari login redirect (untuk perangkat yang memblokir popup)
+    getRedirectResult(auth).catch((err) => {
+        $('loginErr').textContent = 'Login gagal: ' + err.code;
+    });
+    $('logoutBtn').addEventListener('click', () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+        $('loginOverlay').classList.toggle('hide', !!user);
+        if (user) start();
+    });
+
+    // ===== DATA =====
+    function start() {
+        if (started) return;
+        started = true;
+        onValue(ref(db, 'logo-shop/products'), (snap) => {
+            products = snap.val() || {};
+            renderProducts();
+            fillProductSelect();
+            renderOrders();
+            renderStats();
+        }, (err) => toast('Gagal memuat produk: ' + err.code));
+
+        onValue(ref(db, 'logo-shop/orders'), (snap) => {
+            orders = snap.val() || {};
+            renderOrders();
+            renderStats();
+        }, (err) => toast('Gagal memuat pesanan: ' + err.code));
+
+        onValue(ref(db, 'logo-shop/settings/shopOpen'), (snap) => {
+            const open = snap.val() !== false;
+            $('shopToggle').checked = open;
+            $('shopHint').textContent = open ? 'Toko sedang buka' : 'Toko sedang tutup sementara';
+        });
+    }
+
+    $('shopToggle').addEventListener('change', async (e) => {
+        try {
+            await set(ref(db, 'logo-shop/settings/shopOpen'), e.target.checked);
+            toast(e.target.checked ? 'Toko dibuka' : 'Toko ditutup');
+        } catch (err) {
+            e.target.checked = !e.target.checked;
+            toast('Gagal mengubah status toko');
+        }
+    });
+
+    // ===== STATISTIK =====
+    function renderStats() {
+        const list = Object.values(orders);
+        const pending = list.filter(o => o.status === 'pending').length;
+        const done = list.filter(o => o.status === 'completed');
+        const revenue = done.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+        $('sTotal').textContent = list.length;
+        $('sPending').textContent = pending;
+        $('sDone').textContent = done.length;
+        $('sRevenue').textContent = 'Rp ' + fmt(revenue);
+    }
+
+    // ===== PESANAN =====
+    document.querySelectorAll('#filters .chip').forEach(btn => btn.addEventListener('click', () => {
+        filter = btn.dataset.f;
+        document.querySelectorAll('#filters .chip').forEach(b => b.classList.toggle('active', b === btn));
+        renderOrders();
+    }));
+
+    function renderOrders() {
+        const box = $('ordersList');
+        const entries = Object.entries(orders)
+            .filter(([, o]) => filter === 'all' || (o.status || 'pending') === filter)
+            .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+        if (!entries.length) {
+            box.innerHTML = `<div class="empty">Tidak ada pesanan${filter === 'all' ? '' : ' dengan status ini'}.</div>`;
+            return;
+        }
+
+        box.innerHTML = entries.map(([key, o]) => {
+            const st = o.status || 'pending';
+            const name = o.productName || (products[o.productId] || {}).name || 'Produk';
+            const dev = o.deviceId ? esc(o.deviceId) : '-';
+            return `
+                <div class="order">
+                    <div>
+                        <div class="name">${esc(name)}</div>
+                        <div class="meta">${esc(o.buyerName || '-')} · ${esc(o.method || '-')} · ${fmtDate(o.createdAt)}</div>
+                        <div class="meta">ID: ${esc(o.orderId || key)} · Perangkat: ${dev}</div>
+                        ${o.note ? `<div class="meta">Catatan: ${esc(o.note)}</div>` : ''}
+                        <span class="pill ${st}">${STATUS[st] || esc(st)}</span>
+                    </div>
+                    <div class="price">Rp ${fmt(o.price)}</div>
+                    <div class="actions">
+                        ${st !== 'completed' ? `<button class="act ok" data-act="complete" data-key="${esc(key)}">Konfirmasi selesai</button>` : ''}
+                        ${st !== 'cancelled' ? `<button class="act warn" data-act="cancel" data-key="${esc(key)}">Batalkan</button>` : ''}
+                        ${st !== 'pending' ? `<button class="act" data-act="pending" data-key="${esc(key)}">Kembalikan ke menunggu</button>` : ''}
+                        <button class="act danger" data-act="delete" data-key="${esc(key)}">Hapus</button>
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    $('ordersList').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const key = btn.dataset.key;
+        const act = btn.dataset.act;
+        try {
+            if (act === 'delete') {
+                if (!confirm('Hapus pesanan ini? Tindakan tidak bisa dibatalkan.')) return;
+                await remove(ref(db, `logo-shop/orders/${key}`));
+                toast('Pesanan dihapus');
+                return;
+            }
+            const status = act === 'complete' ? 'completed' : act === 'cancel' ? 'cancelled' : 'pending';
+            await update(ref(db, `logo-shop/orders/${key}`), { status });
+            toast(`Status diubah ke ${STATUS[status]}`);
+        } catch (err) {
+            toast('Gagal: ' + err.code);
+        }
+    });
+
+    // ===== PRODUK =====
+    function productEntries() {
+        return Object.entries(products)
+            .filter(([, p]) => p.isJasa !== true)
+            .sort((a, b) => (a[1].name || '').localeCompare(b[1].name || ''));
+    }
+
+    function renderProducts() {
+        const box = $('productsList');
+        const items = productEntries();
+        if (!items.length) {
+            box.innerHTML = `<div class="empty" style="grid-column:1/-1">Belum ada produk. Klik "Tambah produk".</div>`;
+            return;
+        }
+        box.innerHTML = items.map(([key, p]) => `
+            <div class="pcard">
+                <img src="${esc(p.image || FALLBACK)}" alt="${esc(p.name)}" style="aspect-ratio:4/3;object-fit:cover;" />
+                <div class="body">
+                    <div class="name">${esc(p.name || 'Tanpa nama')}</div>
+                    <div class="price">Rp ${fmt(p.price)}</div>
+                    <div class="link">${esc(p.downloadLink || 'Belum ada link unduhan')}</div>
+                    <div class="actions">
+                        <button class="act" data-edit="${esc(key)}">Edit</button>
+                        <button class="act danger" data-del="${esc(key)}">Hapus</button>
+                    </div>
+                </div>
+            </div>`).join('');
+    }
+
+    $('productsList').addEventListener('click', async (e) => {
+        const edit = e.target.closest('[data-edit]');
+        const del = e.target.closest('[data-del]');
+        if (edit) openProductModal(edit.dataset.edit);
+        if (del) {
+            const key = del.dataset.del;
+            if (!confirm(`Hapus produk "${products[key]?.name}"?`)) return;
+            try {
+                await remove(ref(db, `logo-shop/products/${key}`));
+                toast('Produk dihapus');
+            } catch (err) { toast('Gagal: ' + err.code); }
+        }
+    });
+
+    function openProductModal(key = null) {
+        editingKey = key;
+        const p = key ? (products[key] || {}) : {};
+        $('productModalTitle').textContent = key ? 'Edit produk' : 'Tambah produk';
+        $('pName').value = p.name || '';
+        $('pPrice').value = p.price ?? '';
+        $('pImage').value = p.image || '';
+        $('pLink').value = p.downloadLink || '';
+        $('pDesc').value = p.description || '';
+        $('productModal').classList.add('show');
+    }
+
+    function closeProductModal() {
+        $('productModal').classList.remove('show');
+        editingKey = null;
+    }
+
+    $('addProductBtn').addEventListener('click', () => openProductModal());
+    $('productModalClose').addEventListener('click', closeProductModal);
+    $('productCancel').addEventListener('click', closeProductModal);
+    $('productModal').addEventListener('click', (e) => { if (e.target.id === 'productModal') closeProductModal(); });
+
+    $('productForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            name: $('pName').value.trim(),
+            price: Number($('pPrice').value) || 0,
+            image: $('pImage').value.trim(),
+            downloadLink: $('pLink').value.trim(),
+            description: $('pDesc').value.trim(),
+            isJasa: false,
+            sellerId: 'admin'
+        };
+        if (!data.name || !data.downloadLink) return toast('Nama dan link unduhan wajib diisi');
+        try {
+            if (editingKey) {
+                await update(ref(db, `logo-shop/products/${editingKey}`), data);
+                toast('Produk diperbarui');
+            } else {
+                const newRef = push(ref(db, 'logo-shop/products'));
+                await set(newRef, data);
+                toast('Produk ditambahkan');
+            }
+            closeProductModal();
+        } catch (err) {
+            toast('Gagal menyimpan: ' + err.code);
+        }
+    });
+
+    // ===== TAMBAH PESANAN MANUAL =====
+    function fillProductSelect() {
+        const sel = $('mProduct');
+        const current = sel.value;
+        const items = productEntries();
+        sel.innerHTML = items.length
+            ? items.map(([key, p]) => `<option value="${esc(key)}" data-price="${Number(p.price) || 0}">${esc(p.name)} — Rp ${fmt(p.price)}</option>`).join('')
+            : '<option value="">Belum ada produk</option>';
+        if (current && items.some(([k]) => k === current)) sel.value = current;
+        syncPrice();
+    }
+
+    function syncPrice() {
+        const opt = $('mProduct').selectedOptions[0];
+        if (opt && opt.dataset.price) $('mPrice').value = opt.dataset.price;
+    }
+    $('mProduct').addEventListener('change', syncPrice);
+
+    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + btn.dataset.tab));
+    }));
+
+    $('manualForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const productId = $('mProduct').value;
+        const product = products[productId];
+        if (!product) return toast('Pilih produk dulu');
+
+        const orderId = 'ORD-' + Date.now().toString(36).toUpperCase();
+        const data = {
+            orderId,
+            productId,
+            productName: product.name || '',
+            price: Number($('mPrice').value) || 0,
+            deviceId: $('mDevice').value.trim(),
+            buyerName: $('mBuyer').value.trim(),
+            note: $('mNote').value.trim(),
+            method: $('mMethod').value,
+            status: $('mStatus').value,
+            createdAt: Date.now(),
+            source: 'manual'
+        };
+        try {
+            await set(ref(db, 'logo-shop/orders/' + orderId), data);
+            toast('Pesanan manual tersimpan');
+            e.target.reset();
+            syncPrice();
+        } catch (err) {
+            toast('Gagal menyimpan: ' + err.code);
+        }
+    });
+</script>
+</body>
+</html>
