@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Detail Produk - NEV Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="importmap">
+        { "imports": {
+            "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+            "firebase-database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js" } }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --ink:#0e1a24; --surface:#15242f; --line:rgba(230,201,138,.14); --text:#f2ece0; --muted:#98a6b3; --sand:#e6c98a; --copper:#d9824b; }
+        body { font-family:'Inter',sans-serif; background:var(--ink); color:var(--text); line-height:1.6; min-height:100%; }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 0 130px; }
+
+        .media { position: relative; aspect-ratio: 4 / 3; background: #0b141c; }
+        .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .back {
+            position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; text-decoration: none;
+            background: rgba(14,26,36,.75); color: var(--text); border: 1px solid var(--line); font-size: 1rem; cursor: pointer;
+        }
+
+        .info { padding: 22px 20px 0; }
+        .kicker { font-size: .78rem; color: var(--sand); font-weight: 600; }
+        h1 { font-family:'Fraunces',serif; font-size: 1.75rem; font-weight: 800; line-height: 1.18; letter-spacing: -.3px; margin-top: 6px; }
+        .store { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+        .price { font-family:'Fraunces',serif; font-size: 2rem; font-weight: 800; color: var(--sand); margin-top: 18px; }
+
+        .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .fact { padding: 14px 6px; text-align: center; }
+        .fact + .fact { border-left: 1px solid var(--line); }
+        .fact strong { display: block; font-size: 1rem; font-weight: 700; }
+        .fact span { font-size: .74rem; color: var(--muted); }
+
+        h2 { font-family:'Fraunces',serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+        .desc { color: var(--muted); font-size: .95rem; white-space: pre-line; }
+        .id { margin-top: 22px; font-size: .75rem; color: var(--muted); opacity: .7; }
+
+        .buybar {
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+            background: var(--surface); border-top: 1px solid var(--line);
+        }
+        .buybar .lbl { font-size: .72rem; color: var(--muted); }
+        .buybar .amt { font-family:'Fraunces',serif; font-size: 1.2rem; font-weight: 800; color: var(--sand); }
+        .buy {
+            padding: 13px 28px; border-radius: 10px; border: none; cursor: pointer;
+            background: var(--copper); color: #fff; font: inherit; font-weight: 700; font-size: .95rem;
+        }
+        .buy:disabled { opacity: .45; cursor: not-allowed; }
+
+        .state { margin: 60px 20px; text-align: center; color: var(--muted); }
+        .toast {
+            position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 50;
+            background: var(--surface); border: 1px solid var(--line); padding: 10px 18px; border-radius: 10px;
+            font-size: .88rem; display: none; white-space: nowrap; box-shadow: 0 12px 30px rgba(0,0,0,.45);
+        }
+        .toast.show { display: block; }
+
+        @media (min-width: 860px) {
+            .wrap { padding: 40px 32px 120px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: start; }
+            .media { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); position: sticky; top: 24px; }
+            .back { display: none; }
+            .info { padding: 0; }
+            h1 { font-size: 2.3rem; }
+            .buybar { padding-left: max(32px, calc(50% - 480px + 32px)); padding-right: max(32px, calc(50% - 480px + 32px)); }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap" id="content"><div class="state">Memuat detail...</div></div>
+<div class="buybar" id="buybar" style="display:none;">
+    <div><div class="lbl">Harga</div><div class="amt" id="barAmt">Rp 0</div></div>
+    <button class="buy" id="buyBtn">Beli sekarang</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+    import { initializeApp } from "firebase-app";
+    import { getDatabase, ref, get, onValue } from "firebase-database";
+
+    const db = getDatabase(initializeApp({
+        apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
+        authDomain: "mybro-9ba5f.firebaseapp.com",
+        databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
+        projectId: "mybro-9ba5f"
+    }));
+
+    const content = document.getElementById('content');
+    const buybar = document.getElementById('buybar');
+    const buyBtn = document.getElementById('buyBtn');
+    const barAmt = document.getElementById('barAmt');
+    const toast = document.getElementById('toast');
+    const productId = new URLSearchParams(location.search).get('productId');
+
+    const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const FALLBACK = 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=900&q=80';
+    let shopOpen = true;
+
+    function showToast(msg) {
+        toast.textContent = msg; toast.classList.add('show');
+        clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+    const backHtml = `<a class="back" href="produk.html" onclick="if(history.length>1){history.back();return false;}" aria-label="Kembali">&larr;</a>`;
+
+    function notFound(msg) {
+        content.innerHTML = `<div class="state">${esc(msg)}</div>`;
+    }
+
+    async function load() {
+        if (!productId) return notFound('Produk tidak ditemukan.');
+        try {
+            const [prodSnap, sellerSnap, ordSnap] = await Promise.all([
+                get(ref(db, `logo-shop/products/${productId}`)),
+                get(ref(db, 'logo-shop/sellers')),
+                get(ref(db, 'logo-shop/orders'))
+            ]);
+            if (!prodSnap.exists()) return notFound('Produk tidak ditemukan atau sudah dihapus.');
+
+            const p = { key: productId, ...prodSnap.val() };
+            if (p.isJasa === true) return notFound('Produk ini tidak tersedia.');
+
+            const sellers = sellerSnap.exists() ? sellerSnap.val() : {};
+            const store = (sellers[p.sellerId] || {}).storeName || 'Toko Tidak Diketahui';
+            const sold = ordSnap.exists() ? Object.values(ordSnap.val()).filter(o => o.productId === p.key && o.status === 'completed').length : 0;
+            const rating = Number(p.rating || 0).toFixed(1);
+
+            document.title = `${p.name || 'Detail'} - NEV Market`;
+            content.innerHTML = `
+                <div class="media">
+                    ${backHtml}
+                    <img src="${esc(p.image || FALLBACK)}" alt="${esc(p.name || '')}" />
+                </div>
+                <div class="info">
+                    <div class="kicker">Produk digital</div>
+                    <h1>${esc(p.name || 'Produk')}</h1>
+                    <div class="store">${esc(store)}</div>
+                    <div class="price">Rp ${fmt(p.price)}</div>
+                    <div class="facts">
+                        <div class="fact"><strong>${rating}</strong><span>${p.totalRatings || 0} rating</span></div>
+                        <div class="fact"><strong>${sold}</strong><span>terjual</span></div>
+                        <div class="fact"><strong>Digital</strong><span>jenis</span></div>
+                    </div>
+                    <h2>Tentang produk</h2>
+                    <p class="desc">${esc(p.description || 'Deskripsi produk.')}</p>
+                    <div class="id">ID ${esc(p.shortId || p.key.slice(0, 6))}</div>
+                </div>`;
+
+            barAmt.textContent = 'Rp ' + fmt(p.price);
+            buybar.style.display = 'flex';
+            buyBtn.disabled = !shopOpen;
+            buyBtn.onclick = () => {
+                if (!shopOpen) return showToast('Toko sedang tutup sementara.');
+                localStorage.setItem('payment_product', JSON.stringify(p));
+                location.href = 'payment_produk.html';
+            };
+        } catch (e) {
+            console.error(e);
+            notFound('Gagal memuat detail. Coba lagi nanti.');
+        }
+    }
+
+    onValue(ref(db, 'logo-shop/settings/shopOpen'), (snap) => {
+        shopOpen = snap.val() !== false;
+        buyBtn.disabled = !shopOpen;
+    });
+    load();
+</script>
+</body>
+</html>
