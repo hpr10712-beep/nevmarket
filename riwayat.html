@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat - NEV Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="importmap">
+        { "imports": {
+            "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+            "firebase-database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js" } }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --ink:#0e1a24; --surface:#15242f; --line:rgba(230,201,138,.14); --text:#f2ece0; --muted:#98a6b3; --sand:#e6c98a; --green:#7fb69a; --amber:#d9a441; --rust:#c9674a; }
+        body { font-family:'Inter',sans-serif; background:var(--ink); color:var(--text); line-height:1.55; min-height:100%; }
+        .wrap { max-width: 720px; margin: 0 auto; padding: 22px 16px 40px; }
+        h1 { font-family:'Fraunces',serif; font-size: 1.7rem; font-weight: 800; }
+        .sub { color: var(--muted); font-size: .9rem; margin: 4px 0 20px; }
+
+        .list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+        .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 2px; border-bottom: 1px solid var(--line); }
+        .row .left { min-width: 0; }
+        .row h3 { font-size: .95rem; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .row .meta { font-size: .76rem; color: var(--muted); margin-top: 3px; }
+        .right { text-align: right; flex-shrink: 0; }
+        .right .price { font-family:'Fraunces',serif; font-weight: 800; color: var(--sand); font-size: .98rem; }
+        .status { display: inline-block; margin-top: 4px; font-size: .7rem; font-weight: 600; padding: 2px 9px; border-radius: 6px; }
+        .status.completed { background: rgba(127,182,154,.15); color: var(--green); }
+        .status.pending { background: rgba(217,164,65,.15); color: var(--amber); }
+        .status.cancelled { background: rgba(201,103,74,.15); color: var(--rust); }
+
+        .state { text-align: center; padding: 56px 16px; color: var(--muted); }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Riwayat pembelian</h1>
+    <p class="sub">Semua pesanan yang dibuat dari perangkat ini.</p>
+    <div class="list" id="list"><div class="state">Memuat riwayat...</div></div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "firebase-app";
+    import { getDatabase, ref, get } from "firebase-database";
+
+    const db = getDatabase(initializeApp({
+        apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
+        authDomain: "mybro-9ba5f.firebaseapp.com",
+        databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
+        projectId: "mybro-9ba5f"
+    }));
+
+    const list = document.getElementById('list');
+    const deviceId = localStorage.getItem('logoShop_deviceId');
+    const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const STATUS = { completed: 'Selesai', pending: 'Menunggu', cancelled: 'Dibatalkan' };
+
+    const empty = (msg) => { list.innerHTML = `<div class="state">${msg}</div>`; };
+
+    async function load() {
+        if (!deviceId) return empty('Belum ada riwayat pembelian.');
+        try {
+            const [ordSnap, prodSnap] = await Promise.all([get(ref(db, 'logo-shop/orders')), get(ref(db, 'logo-shop/products'))]);
+            const products = prodSnap.exists() ? prodSnap.val() : {};
+            const orders = ordSnap.exists() ? Object.values(ordSnap.val()) : [];
+            const mine = orders.filter(o => o.deviceId === deviceId).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (!mine.length) return empty('Belum ada riwayat pembelian.');
+
+            list.innerHTML = mine.map(o => {
+                const p = products[o.productId] || {};
+                const st = o.status || 'pending';
+                const date = o.createdAt ? new Date(o.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+                return `
+                    <div class="row">
+                        <div class="left">
+                            <h3>${esc(p.name || 'Produk')}</h3>
+                            <div class="meta">${esc(date)}${o.orderId ? ' · ' + esc(o.orderId) : ''}</div>
+                        </div>
+                        <div class="right">
+                            <div class="price">Rp ${fmt(o.price ?? p.price)}</div>
+                            <span class="status ${esc(st)}">${STATUS[st] || esc(st)}</span>
+                        </div>
+                    </div>`;
+            }).join('');
+        } catch (e) {
+            console.error(e);
+            empty('Gagal memuat riwayat.');
+        }
+    }
+    load();
+</script>
+</body>
+</html>
