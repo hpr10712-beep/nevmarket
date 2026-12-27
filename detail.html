@@ -194,7 +194,7 @@
         <div class="label">Harga</div>
         <div class="amt" id="barAmt">Rp 0</div>
     </div>
-    <button class="buy" id="buyMobile">Login untuk membeli</button>
+    <button class="buy" id="buyMobile">Beli sekarang</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -239,11 +239,6 @@
     }
 
     function buy() {
-        if (!currentUser) {
-            showToast('Login dulu untuk membeli.');
-            setTimeout(() => { location.href = 'profil.html'; }, 900);
-            return;
-        }
         if (!shopOpen) return showToast('Toko sedang tutup sementara.');
         if (!currentProduct) return;
         localStorage.setItem('payment_product', JSON.stringify(currentProduct));
@@ -251,7 +246,7 @@
     }
 
     function updateBuyState() {
-        const label = currentUser ? 'Beli sekarang' : 'Login untuk membeli';
+        const label = 'Beli sekarang';
         document.querySelectorAll('.buy').forEach(b => { b.textContent = label; b.disabled = !shopOpen && !!currentUser; });
     }
 
