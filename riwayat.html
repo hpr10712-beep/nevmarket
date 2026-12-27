@@ -34,21 +34,39 @@
 
         .state { text-align: center; padding: 56px 16px; color: var(--muted); }
         .hint { font-size: 0.76rem; color: var(--sand); margin-top: 6px; }
+        .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+        .refresh {
+            display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+            padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+            background: var(--surface); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+        .refresh:hover { border-color: var(--sand); }
+        .refresh i { transition: transform 0.6s ease; }
+        .refresh.loading i { animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .updated { font-size: 0.74rem; color: var(--muted); margin-bottom: 18px; }
         .dl {
             display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
-            padding: 9px 16px; border-radius: 10px; background: var(--copper); color: #fff;
+            padding: 9px 16px; border-radius: 10px; background: #2f9e62; color: #fff;
             text-decoration: none; font-size: 0.82rem; font-weight: 700;
             transition: background 0.2s ease, transform 0.15s ease;
         }
-        .dl:hover { background: #e8955c; }
+        .dl:hover { background: #3aae70; }
         .dl:active { transform: scale(0.97); }
         .dl-icon { font-style: normal; font-size: 0.95rem; }
     </style>
 </head>
 <body>
 <div class="wrap">
-    <h1>Riwayat pembelian</h1>
-    <p class="sub">Semua pesanan yang dibuat dari perangkat ini.</p>
+    <div class="head">
+        <div>
+            <h1>Riwayat pembelian</h1>
+            <p class="sub">Semua pesanan yang dibuat dari perangkat ini.</p>
+        </div>
+        <button class="refresh" id="refreshBtn" type="button"><i>&#x21bb;</i> Refresh</button>
+    </div>
+    <div class="updated" id="updatedAt">Memuat...</div>
     <div class="list" id="list"><div class="state">Memuat riwayat...</div></div>
 </div>
 
@@ -106,7 +124,30 @@
             empty('Gagal memuat riwayat.');
         }
     }
-    load();
+    const refreshBtn = document.getElementById('refreshBtn');
+    const updatedAt = document.getElementById('updatedAt');
+    const AUTO_MS = 30000;
+    let timer = null;
+
+    async function refreshNow() {
+        refreshBtn.classList.add('loading');
+        refreshBtn.disabled = true;
+        await load();
+        refreshBtn.classList.remove('loading');
+        refreshBtn.disabled = false;
+        const t = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        updatedAt.textContent = 'Diperbarui ' + t + ' · otomatis setiap 30 detik';
+    }
+
+    refreshBtn.addEventListener('click', refreshNow);
+
+    // Pause saat halaman disembunyikan, lanjut dan muat ulang saat kembali dibuka
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshNow();
+    });
+
+    refreshNow();
+    timer = setInterval(() => { if (!document.hidden) refreshNow(); }, AUTO_MS);
 </script>
 </body>
 </html>
