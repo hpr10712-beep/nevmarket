@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Detail - NEV Market</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,135 +19,155 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg-secondary: rgba(5, 20, 5, 0.88);
-            --bg-card: rgba(10, 46, 10, 0.85);
-            --border-color: rgba(239, 178, 44, 0.20);
-            --text-primary: #ffffff;
-            --text-secondary: #b8d9b8;
-            --accent-gold: #efb22c;
-            --accent-blue: #2563eb;
-            --accent-purple: #8b5cf6;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-            --radius-lg: 20px;
-            --radius-md: 14px;
+            --card: rgba(8, 38, 8, 0.82);
+            --line: rgba(239, 178, 44, 0.18);
+            --text: #ffffff;
+            --muted: #b8d9b8;
+            --gold: #efb22c;
+            --gold-soft: #f7d875;
+            --green: #10b981;
+            --blue: #2563eb;
+            --red: #ef4444;
         }
+        html, body { min-height: 100%; }
         body {
             font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
             background-color: #0f3b0f;
             background-image:
                 repeating-linear-gradient(90deg,
                     rgba(34, 120, 34, 0.45) 0px, rgba(34, 120, 34, 0.45) 55px,
                     rgba(20, 80, 20, 0.45) 55px, rgba(20, 80, 20, 0.45) 110px),
                 linear-gradient(180deg, #0f3b0f 0%, #0a2a0a 100%);
-            min-height: 100vh;
-            color: var(--text-primary);
-            line-height: 1.6;
+            background-attachment: fixed;
         }
-        .page { max-width: 960px; margin: 0 auto; padding: 18px 18px 120px; }
 
-        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-        .back-btn {
-            display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 60px;
-            background: var(--bg-secondary); border: 1px solid var(--border-color);
-            color: var(--text-secondary); font-weight: 700; font-size: 0.85rem; cursor: pointer;
-            text-decoration: none; font-family: inherit;
-        }
-        .back-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
-        .topbar .title { font-weight: 800; font-size: 1rem; color: var(--text-secondary); }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 0 140px; }
 
-        .detail {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start;
+        /* Gambar utama */
+        .hero {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #06200a;
+            overflow: hidden;
         }
-        .media {
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 1 / 1;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(10, 42, 10, 0) 45%, rgba(10, 42, 10, 0.95) 100%);
         }
-        .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .back {
+            position: absolute; top: 14px; left: 14px; z-index: 2;
+            width: 42px; height: 42px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(5, 20, 5, 0.6); backdrop-filter: blur(10px);
+            border: 1px solid var(--line); color: var(--text); cursor: pointer; font-size: 0.95rem;
+        }
+        .back:hover { border-color: var(--gold); color: var(--gold); }
 
-        .info { display: flex; flex-direction: column; gap: 12px; }
-        .badge {
-            align-self: flex-start; font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
-            padding: 3px 12px; border-radius: 40px; color: #fff;
+        /* Konten */
+        .body { padding: 0 20px; margin-top: -54px; position: relative; z-index: 1; }
+        .chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+        .chip {
+            font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 40px;
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--muted);
         }
-        .badge.digital { background: var(--accent-green); }
-        .badge.jasa { background: var(--accent-blue); }
-        h1 { font-size: 1.7rem; font-weight: 900; line-height: 1.25; }
-        .store { color: var(--text-secondary); font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
-        .store i { color: var(--accent-gold); }
-        .price { font-size: 1.8rem; font-weight: 900; color: var(--accent-gold); }
-        .price small { font-size: 0.8rem; font-weight: 400; color: var(--text-secondary); }
-        .stats { display: flex; gap: 10px; flex-wrap: wrap; }
-        .stat {
-            display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-secondary);
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            padding: 6px 14px; border-radius: 40px;
-        }
-        .stat i { color: var(--accent-gold); }
-        .id { font-family: monospace; font-size: 0.72rem; color: var(--text-secondary); opacity: 0.7; }
+        .chip.digital { background: var(--green); border-color: transparent; color: #fff; }
+        .chip.jasa { background: var(--blue); border-color: transparent; color: #fff; }
 
-        .desc-card {
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: var(--radius-md); padding: 18px; margin-top: 8px;
+        h1 { font-size: 1.65rem; font-weight: 900; line-height: 1.22; letter-spacing: -0.2px; }
+        .store {
+            display: flex; align-items: center; gap: 8px; margin-top: 8px;
+            color: var(--muted); font-size: 0.9rem; font-weight: 600;
         }
-        .desc-card h2 { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; color: var(--accent-gold); }
-        .desc-card p { color: var(--text-secondary); font-size: 0.92rem; white-space: pre-line; }
+        .store i { color: var(--gold); }
 
+        .price-row { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 4px; }
+        .price { font-size: 2rem; font-weight: 900; color: var(--gold); }
+        .price-unit { font-size: 0.85rem; color: var(--muted); }
+
+        /* Statistik */
+        .stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            margin: 18px 0; border: 1px solid var(--line); border-radius: 16px;
+            background: var(--card); overflow: hidden;
+        }
+        .stat { padding: 14px 10px; text-align: center; }
+        .stat + .stat { border-left: 1px solid var(--line); }
+        .stat i { color: var(--gold); font-size: 1rem; }
+        .stat strong { display: block; font-size: 1.05rem; font-weight: 800; margin-top: 4px; }
+        .stat span { font-size: 0.74rem; color: var(--muted); }
+
+        /* Deskripsi */
+        .section-title { font-size: 1.05rem; font-weight: 800; margin: 8px 0 10px; }
+        .desc { color: var(--muted); font-size: 0.95rem; white-space: pre-line; }
+        .meta-line { margin-top: 18px; font-family: monospace; font-size: 0.75rem; color: var(--muted); opacity: 0.6; }
+
+        /* Bar beli */
         .buy-bar {
             position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
-            background: var(--bg-secondary); backdrop-filter: blur(16px);
-            border-top: 1px solid var(--border-color);
-            padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+            background: rgba(5, 22, 5, 0.94); backdrop-filter: blur(16px);
+            border-top: 1px solid var(--line);
         }
-        .buy-bar .mini { font-size: 0.75rem; color: var(--text-secondary); }
-        .buy-bar .mini b { display: block; color: var(--accent-gold); font-size: 1.05rem; }
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 12px 28px; border-radius: 60px; font-weight: 700; font-size: 0.95rem;
-            border: none; cursor: pointer; color: #fff; background: #10b981;
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3); font-family: inherit;
+        .buy-bar .lbl { font-size: 0.72rem; color: var(--muted); }
+        .buy-bar .amt { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+        .buy-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 13px 30px; border-radius: 60px; border: none; cursor: pointer;
+            background: var(--gold); color: #0a2a0a; font-weight: 800; font-size: 0.98rem;
+            font-family: inherit; box-shadow: 0 8px 22px rgba(239, 178, 44, 0.3);
         }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .buy-btn:hover { background: var(--gold-soft); }
+        .buy-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
         .state {
-            text-align: center; padding: 60px 20px; color: var(--text-secondary);
-            background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+            margin: 60px 20px; text-align: center; color: var(--muted);
+            padding: 48px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card);
         }
-        .state i { font-size: 2.2rem; opacity: 0.5; display: block; margin-bottom: 12px; }
+        .state i { font-size: 2rem; color: var(--gold); margin-bottom: 12px; display: block; }
 
         .toast {
             position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%);
-            background: var(--bg-secondary); border: 1px solid var(--border-color);
-            padding: 10px 22px; border-radius: 60px; font-size: 0.88rem; z-index: 200;
-            display: none; align-items: center; gap: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            background: rgba(5, 22, 5, 0.96); border: 1px solid var(--line);
+            padding: 10px 20px; border-radius: 60px; font-size: 0.88rem; z-index: 200;
+            display: none; align-items: center; gap: 8px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
         }
         .toast.show { display: flex; }
-        .toast.error i { color: var(--accent-red); }
-        .toast.info i { color: var(--accent-gold); }
+        .toast.error i { color: var(--red); }
+        .toast.info i { color: var(--gold); }
 
-        @media (max-width: 760px) {
-            .detail { grid-template-columns: 1fr; gap: 20px; }
-            h1 { font-size: 1.4rem; }
+        /* Layar lebar: dua kolom */
+        @media (min-width: 860px) {
+            .wrap { padding: 40px 32px 140px; }
+            .detail { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; }
+            .hero { border-radius: 22px; border: 1px solid var(--line); position: sticky; top: 24px; }
+            .hero::after { display: none; }
+            .back { display: none; }
+            .body { padding: 0; margin-top: 0; }
+            h1 { font-size: 2rem; }
+            .buy-bar { padding-left: calc(50% - 480px + 32px); padding-right: calc(50% - 480px + 32px); }
         }
     </style>
 </head>
 <body>
-    <div class="page">
-        <div class="topbar">
-            <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Kembali</button>
-            <span class="title">Detail</span>
-        </div>
-
+    <div class="wrap">
         <div id="content">
-            <div class="state"><i class="fas fa-spinner fa-spin"></i> Memuat detail...</div>
+            <div class="state"><i class="fas fa-spinner fa-spin"></i>Memuat detail...</div>
         </div>
     </div>
 
     <div class="buy-bar" id="buyBar" style="display:none;">
-        <div class="mini">Harga<b id="barPrice">Rp 0</b></div>
-        <button class="btn" id="buyBtn"><i class="fas fa-shopping-cart"></i> Beli</button>
+        <div>
+            <div class="lbl">Total harga</div>
+            <div class="amt" id="barPrice">Rp 0</div>
+        </div>
+        <button class="buy-btn" id="buyBtn"><i class="fas fa-shopping-bag"></i> Beli sekarang</button>
     </div>
 
     <div class="toast" id="toast"><i class="fas fa-info-circle"></i><span id="toastMsg"></span></div>
@@ -169,17 +189,13 @@
         const buyBtn = document.getElementById('buyBtn');
         const barPrice = document.getElementById('barPrice');
         const toast = document.getElementById('toast');
-        const params = new URLSearchParams(location.search);
-        const productId = params.get('productId');
+        const productId = new URLSearchParams(location.search).get('productId');
 
         const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const FALLBACK_IMG = 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80';
 
-        document.getElementById('backBtn').addEventListener('click', () => {
-            if (history.length > 1) history.back();
-            else location.href = 'produk.html';
-        });
+        let shopOpen = true;
 
         function showToast(msg, type = 'info') {
             toast.className = 'toast show ' + type;
@@ -189,8 +205,12 @@
             toast._hide = setTimeout(() => toast.classList.remove('show'), 3500);
         }
 
+        function backButton() {
+            return `<button class="back" aria-label="Kembali" onclick="history.length > 1 ? history.back() : location.href='produk.html'"><i class="fas fa-arrow-left"></i></button>`;
+        }
+
         function notFound(msg) {
-            content.innerHTML = `<div class="state"><i class="fas fa-box-open"></i>${esc(msg)}</div>`;
+            content.innerHTML = `${backButton()}<div class="state"><i class="fas fa-box-open"></i>${esc(msg)}</div>`;
         }
 
         async function load() {
@@ -215,34 +235,42 @@
                 }
 
                 const isJasa = p.isJasa === true;
-                const rating = Number(p.rating || 0);
+                const label = isJasa ? 'jasa' : 'produk';
+                const rating = Number(p.rating || 0).toFixed(1);
                 const totalRatings = p.totalRatings || 0;
                 const shortId = p.shortId || p.key.slice(0, 6);
-                const label = isJasa ? 'jasa' : 'produk';
 
                 document.title = `${p.name || 'Detail'} - NEV Market`;
                 content.innerHTML = `
                     <div class="detail">
-                        <div class="media"><img src="${esc(p.image || FALLBACK_IMG)}" alt="${esc(p.name || '')}" /></div>
-                        <div class="info">
-                            <span class="badge ${isJasa ? 'jasa' : 'digital'}">${isJasa ? 'Jasa' : 'Digital'}</span>
+                        <div class="hero">
+                            ${backButton()}
+                            <img src="${esc(p.image || FALLBACK_IMG)}" alt="${esc(p.name || '')}" />
+                        </div>
+                        <div class="body">
+                            <div class="chips">
+                                <span class="chip ${isJasa ? 'jasa' : 'digital'}">${isJasa ? 'Jasa' : 'Digital'}</span>
+                                <span class="chip">ID ${esc(shortId)}</span>
+                            </div>
                             <h1>${esc(p.name || 'Nama ' + (isJasa ? 'Jasa' : 'Produk'))}</h1>
-                            <div class="store"><i class="fas fa-store"></i> ${esc(storeName)}</div>
-                            <div class="price">Rp ${fmt(p.price)} <small>/ ${label}</small></div>
+                            <div class="store"><i class="fas fa-store"></i>${esc(storeName)}</div>
+                            <div class="price-row">
+                                <span class="price">Rp ${fmt(p.price)}</span>
+                                <span class="price-unit">/ ${label}</span>
+                            </div>
                             <div class="stats">
-                                <span class="stat"><i class="fas fa-star"></i> ${rating.toFixed(1)} (${totalRatings} rating)</span>
-                                <span class="stat"><i class="fas fa-shopping-cart"></i> ${terjual} terjual</span>
+                                <div class="stat"><i class="fas fa-star"></i><strong>${rating}</strong><span>${totalRatings} rating</span></div>
+                                <div class="stat"><i class="fas fa-shopping-bag"></i><strong>${terjual}</strong><span>terjual</span></div>
+                                <div class="stat"><i class="fas fa-tag"></i><strong>${isJasa ? 'Jasa' : 'Digital'}</strong><span>jenis</span></div>
                             </div>
-                            <div class="id">ID: ${esc(shortId)}</div>
-                            <div class="desc-card">
-                                <h2>Deskripsi</h2>
-                                <p>${esc(p.description || ('Deskripsi ' + label + '.'))}</p>
-                            </div>
+                            <div class="section-title">Deskripsi</div>
+                            <p class="desc">${esc(p.description || ('Deskripsi ' + label + '.'))}</p>
                         </div>
                     </div>`;
 
                 barPrice.textContent = 'Rp ' + fmt(p.price);
                 buyBar.style.display = 'flex';
+                buyBtn.disabled = !shopOpen;
 
                 buyBtn.onclick = () => {
                     if (!shopOpen) return showToast('Toko sedang tutup sementara.', 'error');
@@ -255,8 +283,6 @@
             }
         }
 
-        // Status toko (ikut seperti halaman produk dan jasa)
-        let shopOpen = true;
         onValue(ref(db, 'logo-shop/settings/shopOpen'), (snap) => {
             shopOpen = snap.val() !== false;
             buyBtn.disabled = !shopOpen;
