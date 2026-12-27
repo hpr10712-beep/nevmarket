@@ -27,15 +27,6 @@
         a { color: inherit; }
         .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
 
-        /* ===== Ticker pembayaran ===== */
-        .ticker {
-            overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--line);
-            background: var(--ink-2); padding: 10px 0;
-        }
-        .ticker-track { display: inline-flex; gap: 36px; animation: slide 28s linear infinite; padding-left: 36px; }
-        .ticker span { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-        .ticker span i { color: var(--sand); font-style: normal; margin-right: 10px; }
-        @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
         /* ===== Hero ===== */
         .hero {
@@ -186,11 +177,6 @@
 </head>
 <body>
 
-<div class="ticker">
-    <div class="ticker-track" id="ticker">
-        <span><i>●</i>Memuat pembelian terbaru...</span>
-    </div>
-</div>
 
 <div class="wrap">
 
@@ -340,47 +326,6 @@
             spotWrap.innerHTML = '';
         }
     }
-    // Pembelian terbaru dari pesanan yang sudah selesai, nama disamarkan
-    const track = document.getElementById('ticker');
-    function maskName(n) {
-        const t = String(n || '').trim();
-        if (!t) return 'Pembeli';
-        return t.slice(0, 3) + '***';
-    }
-    // Mode simulasi: hanya aktif dengan ?simulasi=1, untuk melihat tampilan saja
-    const SIMULASI = new URLSearchParams(location.search).get('simulasi') === '1';
-    const DEMO = [
-        ['Riz***', 'Produk xxx'], ['user9***', 'Produk xxx'], ['Dan***', 'Template Undangan'],
-        ['Aul***', 'Aplikasi Keuangan'], ['Bim***', 'File Desain Logo'], ['Sit***', 'Script Toko Online']
-    ];
-
-    async function loadTicker() {
-        if (SIMULASI) {
-            const demo = DEMO.map(([n, p]) =>
-                `<span><i>●</i>[Simulasi] ${esc(n)} membeli ${esc(p)}</span>`).join('');
-            track.innerHTML = demo + demo;
-            return;
-        }
-        try {
-            const snap = await get(ref(db, 'logo-shop/orders'));
-            const done = snap.exists()
-                ? Object.values(snap.val()).filter(o => o.status === 'completed')
-                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 10)
-                : [];
-            if (!done.length) {
-                track.innerHTML = '<span><i>●</i>Belum ada pembelian</span>';
-                return;
-            }
-            const items = done.map(o =>
-                `<span><i>●</i>${esc(maskName(o.buyerName))} membeli ${esc(o.productName || 'produk')}</span>`
-            ).join('');
-            track.innerHTML = items + items; // digandakan agar animasi berulang mulus
-        } catch (e) {
-            track.innerHTML = '<span><i>●</i>Pembelian terbaru tidak tersedia</span>';
-        }
-    }
-    loadTicker();
-
     load();
 </script>
 </body>
