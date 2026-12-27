@@ -33,6 +33,16 @@
         .status.cancelled { background: rgba(201,103,74,.15); color: var(--rust); }
 
         .state { text-align: center; padding: 56px 16px; color: var(--muted); }
+        .hint { font-size: 0.76rem; color: var(--sand); margin-top: 6px; }
+        .dl {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+            padding: 9px 16px; border-radius: 10px; background: var(--copper); color: #fff;
+            text-decoration: none; font-size: 0.82rem; font-weight: 700;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+        .dl:hover { background: #e8955c; }
+        .dl:active { transform: scale(0.97); }
+        .dl-icon { font-style: normal; font-size: 0.95rem; }
     </style>
 </head>
 <body>
@@ -79,6 +89,10 @@
                         <div class="left">
                             <h3>${esc(p.name || 'Produk')}</h3>
                             <div class="meta">${esc(date)}${o.orderId ? ' · ' + esc(o.orderId) : ''}</div>
+                            ${st === 'pending' ? '<div class="hint">Menunggu konfirmasi pembayaran</div>' : ''}
+                            ${st === 'completed' && p.downloadLink
+                                ? `<a class="dl" href="${esc(p.downloadLink)}" target="_blank" rel="noopener"><i class="dl-icon">&darr;</i> Unduh produk</a>`
+                                : ''}
                         </div>
                         <div class="right">
                             <div class="price">Rp ${fmt(o.price ?? p.price)}</div>
