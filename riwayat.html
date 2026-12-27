@@ -80,6 +80,7 @@
             const mine = orders.filter(o => o.deviceId === deviceId).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             if (!mine.length) return empty('Belum ada riwayat pembelian.');
 
+            console.log('Riwayat:', mine.map(o => ({ id: o.orderId, status: o.status, productId: o.productId, ada_link: !!(products[o.productId] || {}).downloadLink })));
             list.innerHTML = mine.map(o => {
                 const p = products[o.productId] || {};
                 const st = o.status || 'pending';
@@ -92,7 +93,7 @@
                             ${st === 'pending' ? '<div class="hint">Menunggu konfirmasi pembayaran</div>' : ''}
                             ${st === 'completed' && p.downloadLink
                                 ? `<a class="dl" href="${esc(p.downloadLink)}" target="_blank" rel="noopener"><i class="dl-icon">&darr;</i> Unduh produk</a>`
-                                : ''}
+                                : (st === 'completed' ? '<div class="hint">Link unduhan belum diatur untuk produk ini</div>' : '')}
                         </div>
                         <div class="right">
                             <div class="price">Rp ${fmt(o.price ?? p.price)}</div>
