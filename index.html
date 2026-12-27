@@ -5,37 +5,101 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0e1a24" />
     <title>NEV Market</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co.com/cSGJZ0z8/file-000000000f889211916985a8b28286b5.png" />
+    <link rel="apple-touch-icon" href="https://i.ibb.co.com/cSGJZ0z8/file-000000000f889211916985a8b28286b5.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="importmap">
+        { "imports": {
+            "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+            "firebase-database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js" } }
+    </script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
             --ink: #0e1a24;
+            --ink-2: #0a141d;
             --surface: #15242f;
             --line: rgba(230, 201, 138, 0.14);
             --text: #f2ece0;
             --muted: #98a6b3;
             --sand: #e6c98a;
-            --copper: #d9824b;
-            --nav-h: 68px;
+            --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
         }
         html, body { height: 100%; overflow: hidden; background: var(--ink); color: var(--text); font-family: 'Inter', sans-serif; }
 
         .app { width: 100%; height: 100%; display: flex; flex-direction: column; background: var(--ink); }
 
         .app-header {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 12px;
-            border-bottom: 1px solid var(--line); background: var(--ink); flex-shrink: 0;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: calc(10px + env(safe-area-inset-top, 0px)) 20px 10px;
+            flex-shrink: 0; position: relative;
+            background: linear-gradient(180deg, #132431 0%, var(--ink) 100%);
         }
-        .brand { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.2px; }
-        .brand span { color: var(--sand); }
-        .page-name { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+        .app-header::after {
+            content: ''; position: absolute; left: 20px; right: 20px; bottom: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--line) 20%, rgba(230, 201, 138, 0.32) 50%, var(--line) 80%, transparent);
+        }
+        .brand {
+            display: flex; align-items: center; gap: 10px; min-width: 0;
+            font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.2px; white-space: nowrap;
+        }
+        .brand-mark {
+            width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(145deg, #f2d895 0%, var(--sand) 45%, var(--copper) 100%);
+            color: var(--ink); font-size: 1rem; font-weight: 800;
+            box-shadow: 0 6px 16px rgba(217, 130, 75, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+        img.brand-mark { background: none; object-fit: cover; padding: 0; }
+        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .sep { width: 1px; height: 18px; background: rgba(230, 201, 138, 0.3); flex-shrink: 0; }
+        .page-info {
+            font-size: 0.9rem; font-weight: 600; color: var(--sand); white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis; min-width: 0;
+            animation: infoIn 0.35s var(--ease);
+        }
+        .header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .header-right .page-info { max-width: 92px; font-size: 0.82rem; }
+        .shop-status {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-size: 0.76rem; font-weight: 600; white-space: nowrap;
+            padding: 6px 12px 6px 10px; border-radius: 999px;
+            color: #9fd4b6; background: rgba(127, 182, 154, 0.12);
+            transition: color 0.4s ease, background 0.4s ease;
+        }
+        .shop-status .dot {
+            position: relative; width: 7px; height: 7px; border-radius: 50%;
+            background: #7fb69a; flex-shrink: 0;
+        }
+        .shop-status .dot::after {
+            content: ''; position: absolute; inset: -4px; border-radius: 50%;
+            border: 1.5px solid rgba(127, 182, 154, 0.5);
+            animation: ping 1.8s ease-out infinite;
+        }
+        @keyframes ping {
+            0% { transform: scale(0.5); opacity: 0.9; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .shop-status.closed { color: #e9a58f; background: rgba(201, 103, 74, 0.14); }
+        .shop-status.closed .dot { background: #c9674a; }
+        .shop-status.closed .dot::after { display: none; }
+        @keyframes infoIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+        .brand-text b { font-weight: 800; }
+        .brand-text { color: var(--text); }
+        .brand-text em { font-style: normal; color: var(--sand); font-weight: 500; }
 
         .content { flex: 1; position: relative; overflow: hidden; }
-        .frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: none; background: var(--ink); }
-        .frame.active { display: block; }
+        .frame {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            border: none; display: none; background: var(--ink);
+        }
+        .frame.active { display: block; animation: frameIn 0.4s var(--ease); }
+        @keyframes frameIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         .loader {
             position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -48,29 +112,60 @@
         }
         @keyframes pulse { 0%, 100% { transform: scale(0.6); opacity: 0.4; } 50% { transform: scale(1.2); opacity: 1; } }
 
+        /* ===== Navigasi bawah: pill melayang ===== */
+        .nav-wrap {
+            flex-shrink: 0;
+            display: flex; justify-content: center;
+            padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+            background: var(--ink);
+        }
         .bottom-nav {
-            flex-shrink: 0; display: grid; grid-template-columns: repeat(4, 1fr);
-            padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-            background: var(--surface); border-top: 1px solid var(--line);
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+            width: auto; max-width: 100%;
+            padding: 6px;
+            background: var(--ink-2);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
         }
         .nav-item {
-            position: relative; background: none; border: none; color: var(--muted);
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-            height: var(--nav-h); font-family: inherit; font-size: 0.7rem; font-weight: 500; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+            height: 52px; padding: 0 17px;
+            background: transparent; border: none; border-radius: 999px;
+            color: var(--muted); font-family: inherit; cursor: pointer;
+            transition: background 0.45s var(--ease), color 0.3s ease, padding 0.45s var(--ease), transform 0.2s ease;
         }
-        .nav-item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        .nav-item.active { color: var(--sand); font-weight: 600; }
-        .nav-item.active::before {
-            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-            width: 28px; height: 2px; border-radius: 2px; background: var(--copper);
+        .nav-item svg {
+            width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: currentColor;
+            stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+            transition: transform 0.45s var(--ease);
         }
+        .nav-label {
+            max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+            margin-left: 0; font-size: 0.93rem; font-weight: 600;
+            transition: max-width 0.45s var(--ease), opacity 0.3s ease, margin-left 0.45s var(--ease);
+        }
+        .nav-item:not(.active):hover { color: var(--text); }
+        .nav-item:not(.active):hover svg { transform: translateY(-2px); }
+        .nav-item:active { transform: scale(0.94); }
+
+        .nav-item.active {
+            background: var(--sand); color: var(--ink); padding: 0 20px 0 16px;
+        }
+        .nav-item.active svg { transform: scale(1.04); }
+        .nav-item.active .nav-label { max-width: 120px; opacity: 1; margin-left: 8px; }
     </style>
 </head>
 <body>
 <div class="app">
     <header class="app-header">
-        <div class="brand">NEV<span>.</span> Market</div>
-        <span class="page-name" id="pageName">Beranda</span>
+        <div class="header-left">
+            <div class="brand"><img class="brand-mark" src="https://i.ibb.co.com/cSGJZ0z8/file-000000000f889211916985a8b28286b5.png" alt="Logo NEV Market" /><span class="brand-text"><b>NEV</b> <em>Market</em></span></div>
+        </div>
+        <div class="header-right">
+            <span class="page-info" id="pageName">Beranda</span>
+            <span class="shop-status" id="shopStatus"><i class="dot"></i><span id="shopStatusText">Buka</span></span>
+        </div>
     </header>
 
     <main class="content">
@@ -81,24 +176,26 @@
         <iframe class="frame" id="frame-profil" data-src="profil.html" title="Profil"></iframe>
     </main>
 
-    <nav class="bottom-nav">
-        <button class="nav-item active" data-tab="home">
-            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-            Beranda
-        </button>
-        <button class="nav-item" data-tab="produk">
-            <svg viewBox="0 0 24 24"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
-            Produk
-        </button>
-        <button class="nav-item" data-tab="riwayat">
-            <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
-            Riwayat
-        </button>
-        <button class="nav-item" data-tab="profil">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-            Profil
-        </button>
-    </nav>
+    <div class="nav-wrap">
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="home" aria-label="Beranda">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+                <span class="nav-label">Beranda</span>
+            </button>
+            <button class="nav-item" data-tab="produk" aria-label="Produk">
+                <svg viewBox="0 0 24 24"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+                <span class="nav-label">Produk</span>
+            </button>
+            <button class="nav-item" data-tab="riwayat" aria-label="Riwayat">
+                <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+                <span class="nav-label">Riwayat</span>
+            </button>
+            <button class="nav-item" data-tab="profil" aria-label="Profil">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+                <span class="nav-label">Profil</span>
+            </button>
+        </nav>
+    </div>
 </div>
 
 <script>
@@ -111,7 +208,6 @@
     const pageLinks = { 'home.html': 'home', 'index.html': 'home', 'produk.html': 'produk', 'riwayat.html': 'riwayat', 'profil.html': 'profil' };
     const loaded = new Set(['frame-home']);
     const loader = document.getElementById('loader');
-    const pageName = document.getElementById('pageName');
 
     function tidyFrame(frame) {
         try {
@@ -131,7 +227,11 @@
         if (!tab) return;
         document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === key));
         document.querySelectorAll('.frame').forEach(f => f.classList.toggle('active', f.id === tab.frame));
-        pageName.textContent = tab.name;
+        const info = document.getElementById('pageName');
+        info.textContent = tab.name;
+        info.style.animation = 'none';
+        void info.offsetWidth;
+        info.style.animation = '';
         const frame = document.getElementById(tab.frame);
         if (!loaded.has(tab.frame)) {
             loaded.add(tab.frame);
@@ -146,6 +246,25 @@
         loader.classList.add('hide');
     });
     setTimeout(() => loader.classList.add('hide'), 2500);
+</script>
+<script type="module">
+    import { initializeApp } from "firebase-app";
+    import { getDatabase, ref, onValue } from "firebase-database";
+
+    const db = getDatabase(initializeApp({
+        apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
+        authDomain: "mybro-9ba5f.firebaseapp.com",
+        databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
+        projectId: "mybro-9ba5f"
+    }));
+
+    const statusEl = document.getElementById('shopStatus');
+    const statusText = document.getElementById('shopStatusText');
+    onValue(ref(db, 'logo-shop/settings/shopOpen'), (snap) => {
+        const open = snap.val() !== false;
+        statusEl.classList.toggle('closed', !open);
+        statusText.textContent = open ? 'Buka' : 'Tutup';
+    });
 </script>
 </body>
 </html>
