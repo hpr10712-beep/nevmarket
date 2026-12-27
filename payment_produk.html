@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pembayaran - NEV Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="importmap">
+        { "imports": {
+            "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+            "firebase-database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js" } }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ink: #0e1a24;
+            --surface: #15242f;
+            --surface-2: #1b2e3c;
+            --line: rgba(230, 201, 138, 0.14);
+            --text: #f2ece0;
+            --muted: #98a6b3;
+            --sand: #e6c98a;
+            --copper: #d9824b;
+            --copper-hi: #e8955c;
+            --green: #7fb69a;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--ink); color: var(--text); line-height: 1.55; min-height: 100vh; }
+
+        .topbar {
+            position: sticky; top: 0; z-index: 20; height: 56px; padding: 0 16px;
+            display: flex; align-items: center; gap: 12px;
+            background: var(--ink); border-bottom: 1px solid var(--line);
+        }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px;
+            border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+            color: var(--text); text-decoration: none; font-size: 0.86rem; font-weight: 600;
+        }
+        .back-btn svg { width: 18px; height: 18px; stroke: var(--sand); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .topbar .title { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.05rem; }
+
+        .wrap { max-width: 720px; margin: 0 auto; padding: 22px 18px 60px; }
+
+        .summary {
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+            background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+        }
+        .summary .label { font-size: 0.76rem; color: var(--muted); }
+        .summary .product { font-weight: 600; font-size: 0.98rem; margin-top: 2px; }
+        .summary .total { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.5rem; color: var(--sand); text-align: right; white-space: nowrap; }
+
+        h2 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 800; margin: 30px 0 4px; }
+        .hint { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+
+        .methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .method {
+            position: relative; text-align: left; cursor: pointer; font: inherit; color: var(--text);
+            background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 13px;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+        }
+        .method:hover { border-color: rgba(230, 201, 138, 0.4); }
+        .method:active { transform: scale(0.98); }
+        .method.selected { border-color: var(--sand); background: var(--surface-2); box-shadow: 0 0 0 1px var(--sand) inset; }
+        .method .name { font-weight: 700; font-size: 0.95rem; }
+        .method .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+        .method .badge {
+            position: absolute; top: 10px; right: 10px; font-size: 0.64rem; font-weight: 700;
+            color: var(--ink); background: var(--sand); padding: 3px 8px; border-radius: 6px;
+        }
+
+        .detail {
+            margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+            display: none;
+        }
+        .detail.show { display: block; animation: fadeUp 0.3s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .qris { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .qris img { width: 100%; max-width: 300px; height: auto; border-radius: 12px; background: #fff; padding: 10px; }
+        .qris p { font-size: 0.86rem; color: var(--muted); text-align: center; }
+
+        .account .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .account .number { font-family: ui-monospace, monospace; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5px; word-break: break-all; }
+        .account .holder { margin-top: 6px; font-size: 0.86rem; color: var(--muted); }
+        .copy {
+            flex-shrink: 0; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line);
+            background: transparent; color: var(--sand); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+        }
+        .copy:hover { border-color: var(--sand); }
+
+        .confirm {
+            margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+        }
+        .confirm .steps { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+        label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 6px; }
+        input, textarea {
+            width: 100%; font: inherit; font-size: 0.95rem; color: var(--text);
+            background: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; outline: none;
+        }
+        input:focus, textarea:focus { border-color: var(--sand); }
+        textarea { min-height: 76px; resize: vertical; }
+        .chosen { font-size: 0.86rem; margin-top: 4px; color: var(--sand); font-weight: 600; }
+
+        .submit {
+            width: 100%; margin-top: 18px; padding: 15px; border: none; border-radius: 12px; cursor: pointer;
+            background: var(--copper); color: #fff; font: inherit; font-weight: 700; font-size: 0.98rem;
+            transition: background 0.2s ease;
+        }
+        .submit:hover { background: var(--copper-hi); }
+        .submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .done {
+            display: none; margin-top: 14px; padding: 16px; border-radius: 14px;
+            background: rgba(127, 182, 154, 0.12); border: 1px solid rgba(127, 182, 154, 0.35); color: #cfe9da; font-size: 0.9rem;
+        }
+        .done.show { display: block; animation: fadeUp 0.3s ease; }
+        .done strong { color: var(--green); }
+
+        .state { text-align: center; padding: 60px 20px; color: var(--muted); }
+        .state a { color: var(--sand); }
+
+        .toast {
+            position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 60;
+            background: var(--surface-2); border: 1px solid var(--line); padding: 10px 18px; border-radius: 10px;
+            font-size: 0.88rem; display: none; white-space: nowrap; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        }
+        .toast.show { display: block; }
+
+        @media (max-width: 420px) {
+            .methods { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <a class="back-btn" href="produk.html" id="backBtn" aria-label="Kembali">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        Kembali
+    </a>
+    <span class="title">Pembayaran</span>
+</div>
+
+<div class="wrap" id="wrap"></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+    import { initializeApp } from "firebase-app";
+    import { getDatabase, ref, set } from "firebase-database";
+
+    const db = getDatabase(initializeApp({
+        apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
+        authDomain: "mybro-9ba5f.firebaseapp.com",
+        databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
+        projectId: "mybro-9ba5f"
+    }));
+
+    const wrap = document.getElementById('wrap');
+    const toast = document.getElementById('toast');
+    const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    document.getElementById('backBtn').addEventListener('click', (e) => {
+        if (history.length > 1) { e.preventDefault(); history.back(); }
+    });
+
+    function showToast(msg) {
+        toast.textContent = msg; toast.classList.add('show');
+        clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    const METHODS = [
+        { id: 'qris', name: 'QRIS', sub: 'Scan dengan aplikasi apa pun', badge: 'Disarankan' },
+        { id: 'dana', name: 'DANA', sub: '089603266259', number: '089603266259', holder: 'Atas nama JunXXXX' },
+        { id: 'gopay', name: 'GoPay', sub: '08993360673', number: '08993360673', holder: 'Atas nama RadXXXX' },
+        { id: 'shopeepay', name: 'ShopeePay', sub: '08993360673', number: '08993360673', holder: 'Atas nama JunXXXX' },
+        { id: 'seabank', name: 'SeaBank', sub: '901658360604', number: '901658360604', holder: 'Atas nama JunXXXX' }
+    ];
+
+    let product = null;
+    let selected = 'qris';
+
+    function renderDetail() {
+        const m = METHODS.find(x => x.id === selected);
+        const box = document.getElementById('detail');
+        if (m.id === 'qris') {
+            box.innerHTML = `
+                <div class="qris">
+                    <img src="qris.jpg" alt="QRIS NEV Market" />
+                    <p>Scan QR di atas menggunakan aplikasi e-wallet atau mobile banking Anda, lalu lakukan pembayaran sebesar <strong>Rp ${fmt(product.price)}</strong>.</p>
+                </div>`;
+        } else {
+            box.innerHTML = `
+                <div class="account">
+                    <div class="row">
+                        <div class="number" id="accNum">${esc(m.number)}</div>
+                        <button class="copy" data-copy="${esc(m.number)}">Salin nomor</button>
+                    </div>
+                    <div class="holder">${esc(m.holder)}</div>
+                    <p class="holder" style="margin-top:12px">Transfer sebesar <strong style="color:var(--sand)">Rp ${fmt(product.price)}</strong> ke nomor di atas.</p>
+                </div>`;
+            box.querySelector('.copy').addEventListener('click', async (e) => {
+                try { await navigator.clipboard.writeText(e.currentTarget.dataset.copy); showToast('Nomor disalin.'); }
+                catch { showToast('Gagal menyalin, salin manual.'); }
+            });
+        }
+        box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+        document.getElementById('chosen').textContent = 'Metode dipilih: ' + m.name;
+    }
+
+    function render() {
+        const price = product.price;
+        wrap.innerHTML = `
+            <div class="summary">
+                <div>
+                    <div class="label">Produk</div>
+                    <div class="product">${esc(product.name || 'Produk')}</div>
+                </div>
+                <div class="total">Rp ${fmt(price)}</div>
+            </div>
+
+            <h2>Pilih metode pembayaran</h2>
+            <p class="hint">Pilih satu metode, lalu ikuti instruksinya.</p>
+            <div class="methods" id="methods">
+                ${METHODS.map(m => `
+                    <button class="method ${m.id === selected ? 'selected' : ''}" data-id="${m.id}">
+                        ${m.badge ? `<span class="badge">${m.badge}</span>` : ''}
+                        <div class="name">${m.name}</div>
+                        <div class="sub">${esc(m.sub)}</div>
+                    </button>`).join('')}
+            </div>
+
+            <div class="detail" id="detail"></div>
+
+            <div class="confirm">
+                <h2 style="margin-top:0">Konfirmasi manual</h2>
+                <p class="steps">Setelah membayar, isi data di bawah lalu tekan tombol konfirmasi. Pesanan akan diproses setelah pembayaran kami cek.</p>
+                <div class="chosen" id="chosen"></div>
+                <label for="buyerName">Nama pengirim</label>
+                <input id="buyerName" placeholder="Nama sesuai rekening atau e-wallet" maxlength="60" />
+                <label for="buyerNote">Catatan (opsional)</label>
+                <textarea id="buyerNote" placeholder="Misal: sudah transfer jam 14.00" maxlength="200"></textarea>
+                <button class="submit" id="submitBtn">Saya sudah membayar</button>
+                <div class="done" id="done"></div>
+            </div>
+        `;
+
+        document.querySelectorAll('.method').forEach(btn => btn.addEventListener('click', () => {
+            selected = btn.dataset.id;
+            document.querySelectorAll('.method').forEach(b => b.classList.toggle('selected', b === btn));
+            renderDetail();
+        }));
+        document.getElementById('submitBtn').addEventListener('click', submitOrder);
+        renderDetail();
+    }
+
+    async function submitOrder() {
+        const btn = document.getElementById('submitBtn');
+        const name = document.getElementById('buyerName').value.trim();
+        if (!name) return showToast('Isi nama pengirim dulu.');
+
+        const deviceId = localStorage.getItem('logoShop_deviceId') || ('dev_' + Date.now().toString(36));
+        localStorage.setItem('logoShop_deviceId', deviceId);
+        const method = METHODS.find(m => m.id === selected);
+        const orderId = 'ORD-' + Date.now().toString(36).toUpperCase();
+
+        btn.disabled = true;
+        btn.textContent = 'Mengirim...';
+        try {
+            await set(ref(db, 'logo-shop/orders/' + orderId), {
+                orderId,
+                productId: product.key,
+                productName: product.name || '',
+                price: product.price,
+                deviceId,
+                buyerName: name,
+                note: document.getElementById('buyerNote').value.trim(),
+                method: method.name,
+                status: 'pending',
+                createdAt: Date.now()
+            });
+            const done = document.getElementById('done');
+            done.innerHTML = `Pesanan <strong>${orderId}</strong> berhasil dikirim. Status pesanan bisa dilihat di halaman Riwayat.`;
+            done.classList.add('show');
+            btn.textContent = 'Terkirim';
+            showToast('Konfirmasi terkirim.');
+        } catch (e) {
+            console.error(e);
+            btn.disabled = false;
+            btn.textContent = 'Saya sudah membayar';
+            showToast('Gagal mengirim. Coba lagi.');
+        }
+    }
+
+    const raw = localStorage.getItem('payment_product');
+    if (!raw) {
+        wrap.innerHTML = `<div class="state">Belum ada produk dipilih.<br><br><a href="produk.html">Kembali ke daftar produk</a></div>`;
+    } else {
+        try {
+            product = JSON.parse(raw);
+            render();
+        } catch (e) {
+            wrap.innerHTML = `<div class="state">Data pembayaran rusak. <a href="produk.html">Pilih produk lagi</a></div>`;
+        }
+    }
+</script>
+</body>
+</html>
