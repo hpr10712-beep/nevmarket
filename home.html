@@ -6,7 +6,7 @@
     <title>Beranda - NEV Market</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script type="importmap">
         { "imports": {
             "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
@@ -14,75 +14,254 @@
     </script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --ink:#0e1a24; --surface:#15242f; --line:rgba(230,201,138,.14); --text:#f2ece0; --muted:#98a6b3; --sand:#e6c98a; --copper:#d9824b; }
-        body { font-family:'Inter',sans-serif; background:var(--ink); color:var(--text); line-height:1.6; min-height:100%; }
-        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 0 40px; }
-
-        .intro { padding: 34px 20px 28px; border-bottom: 1px solid var(--line); }
-        .eyebrow { font-size: .78rem; color: var(--sand); font-weight: 600; margin-bottom: 10px; }
-        h1 { font-family:'Fraunces',serif; font-weight: 800; font-size: 2.1rem; line-height: 1.12; letter-spacing: -.4px; max-width: 16ch; }
-        .intro p { color: var(--muted); margin-top: 12px; max-width: 46ch; font-size: .95rem; }
-        .intro .cta {
-            display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
-            padding: 11px 20px; border-radius: 10px; background: var(--copper); color: #fff;
-            text-decoration: none; font-weight: 600; font-size: .9rem;
+        :root {
+            --ink: #0e1a24; --ink-2: #0a141d; --surface: #15242f; --surface-2: #1b2e3c;
+            --line: rgba(230, 201, 138, .14); --text: #f2ece0; --muted: #98a6b3;
+            --sand: #e6c98a; --copper: #d9824b; --copper-hi: #e8955c; --green: #7fb69a;
+            --ease: cubic-bezier(.2, .8, .2, 1);
         }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif; background: var(--ink); color: var(--text); line-height: 1.55; min-height: 100vh; overflow-x: hidden;
+        }
+        a { color: inherit; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
 
-        .section { padding: 28px 20px 0; }
-        .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
-        .section-head h2 { font-family:'Fraunces',serif; font-size: 1.3rem; font-weight: 800; }
-        .section-head a { color: var(--sand); font-size: .85rem; font-weight: 600; text-decoration: none; }
+        /* ===== Ticker pembayaran ===== */
+        .ticker {
+            overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--line);
+            background: var(--ink-2); padding: 10px 0;
+        }
+        .ticker-track { display: inline-flex; gap: 36px; animation: slide 28s linear infinite; padding-left: 36px; }
+        .ticker span { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .ticker span i { color: var(--sand); font-style: normal; margin-right: 10px; }
+        @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        /* ===== Hero ===== */
+        .hero {
+            position: relative; display: grid; gap: 40px; align-items: center;
+            padding: 48px 0 56px;
+        }
+        .hero::before {
+            content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+            right: -160px; top: -120px; pointer-events: none;
+            background: radial-gradient(circle, rgba(217, 130, 75, .18), transparent 65%);
+        }
+        .kicker {
+            display: inline-flex; align-items: center; gap: 10px; font-size: .8rem; font-weight: 600; color: var(--sand);
+        }
+        .kicker::before { content: ''; width: 28px; height: 1px; background: var(--sand); }
+        .hero h1 {
+            font-family: 'Fraunces', serif; font-weight: 800; font-size: 2.9rem; line-height: 1.04; letter-spacing: -.8px;
+            margin-top: 16px;
+        }
+        .hero h1 em { font-style: italic; font-weight: 500; color: var(--sand); }
+        .hero p { color: var(--muted); font-size: 1rem; margin-top: 18px; max-width: 44ch; }
+        .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px;
+            text-decoration: none; font-weight: 600; font-size: .92rem; border: 1px solid transparent;
+            transition: transform .2s var(--ease), background .2s ease, border-color .2s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn.primary { background: var(--copper); color: #fff; box-shadow: 0 10px 30px rgba(217, 130, 75, .25); }
+        .btn.primary:hover { background: var(--copper-hi); }
+        .btn.ghost { border-color: var(--line); color: var(--text); }
+        .btn.ghost:hover { border-color: var(--sand); }
+
+        /* Sorotan produk */
+        .spot {
+            position: relative; display: block; text-decoration: none; border-radius: 22px;
+            background: var(--surface); border: 1px solid var(--line); overflow: hidden;
+            transform: rotate(-1.2deg); transition: transform .4s var(--ease), box-shadow .4s ease;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6);
+        }
+        .spot:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 40px 70px -20px rgba(0, 0, 0, .7); }
+        .spot .img { aspect-ratio: 4 / 3; background: #0b141c; }
+        .spot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .spot .body { padding: 18px 20px 20px; }
+        .spot .tag {
+            display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+            background: var(--sand); color: var(--ink); padding: 4px 10px; border-radius: 6px;
+        }
+        .spot .name { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.3rem; line-height: 1.22; margin-top: 10px; }
+        .spot .row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+        .spot .price { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.2rem; color: var(--sand); }
+        .spot .store { font-size: .78rem; color: var(--muted); }
+
+        /* ===== Statistik ===== */
+        .stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        }
+        .stat { padding: 22px 8px; text-align: center; }
+        .stat + .stat { border-left: 1px solid var(--line); }
+        .stat strong { display: block; font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.8rem; color: var(--sand); }
+        .stat span { font-size: .8rem; color: var(--muted); }
+
+        /* ===== Bagian ===== */
+        section.block { padding-top: 56px; }
+        .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+        .head .sup { font-size: .76rem; font-weight: 600; color: var(--sand); letter-spacing: .06em; text-transform: uppercase; }
+        .head h2 { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.9rem; line-height: 1.1; margin-top: 6px; }
+        .head a { font-size: .86rem; font-weight: 600; color: var(--sand); text-decoration: none; white-space: nowrap; }
+        .head a:hover { text-decoration: underline; }
+
+        /* Grid produk: kartu pertama lebih besar */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .card {
-            display: block; text-decoration: none; color: inherit;
-            background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+            display: flex; flex-direction: column; text-decoration: none; background: var(--surface);
+            border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+            transition: transform .3s var(--ease), border-color .3s ease;
         }
-        .card .img { aspect-ratio: 4 / 3; background: #0b141c; }
-        .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .card .body { padding: 12px 14px 14px; }
-        .card .name { font-size: .92rem; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .card .price { margin-top: 6px; color: var(--sand); font-weight: 700; font-size: .95rem; }
-        .card .store { margin-top: 2px; color: var(--muted); font-size: .76rem; }
+        .card:hover { transform: translateY(-4px); border-color: rgba(230, 201, 138, .4); }
+        .card .img { aspect-ratio: 4 / 3; background: #0b141c; overflow: hidden; }
+        .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+        .card:hover img { transform: scale(1.04); }
+        .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+        .card .name {
+            font-size: .95rem; font-weight: 600; line-height: 1.35;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .card .store { font-size: .76rem; color: var(--muted); }
+        .card .price { color: var(--sand); font-weight: 700; margin-top: auto; padding-top: 8px; font-size: .98rem; }
+        .card.lead .name { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 800; -webkit-line-clamp: 3; }
 
-        .note { margin: 34px 20px 0; padding: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
-        .note h3 { font-family:'Fraunces',serif; font-size: 1.05rem; margin-bottom: 6px; }
-        .note p { color: var(--muted); font-size: .88rem; }
+        .state {
+            grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); font-size: .92rem;
+            border: 1px dashed var(--line); border-radius: 16px;
+        }
 
-        .state { grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--muted); font-size: .92rem; }
+        /* ===== Cara membeli ===== */
+        .flow { position: relative; display: grid; gap: 14px; }
+        .flow::before {
+            content: ''; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 1px;
+            background: linear-gradient(var(--sand), transparent);
+        }
+        .step { position: relative; display: flex; gap: 18px; align-items: flex-start; }
+        .step .num {
+            position: relative; z-index: 1; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--ink); border: 1px solid var(--sand);
+            font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.05rem; color: var(--sand);
+        }
+        .step .box {
+            flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+        }
+        .step h3 { font-size: 1rem; font-weight: 600; }
+        .step p { font-size: .88rem; color: var(--muted); margin-top: 3px; }
 
-        @media (min-width: 720px) {
-            .intro { padding: 56px 32px 44px; }
-            h1 { font-size: 3rem; }
-            .section { padding: 40px 32px 0; }
-            .grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-            .note { margin: 44px 32px 0; }
+        /* ===== Animasi muncul ===== */
+        .reveal { animation: rise .8s var(--ease) both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+        /* Kerangka placeholder saat data dimuat */
+        .skel {
+            background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+            background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 16px; border: 1px solid var(--line);
+        }
+        .skel.tall { aspect-ratio: 4 / 5; }
+        @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+        /* ===== Layar lebar ===== */
+        @media (min-width: 820px) {
+            .wrap { padding: 0 40px 80px; }
+            .hero { grid-template-columns: 1.05fr .95fr; gap: 64px; padding: 80px 0 72px; }
+            .hero h1 { font-size: 4.2rem; }
+            .hero p { font-size: 1.05rem; }
+            .spot { transform: rotate(-2deg); }
+            .stat strong { font-size: 2.2rem; }
+            .grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+            .card.lead { grid-column: span 2; grid-row: span 2; }
+            .card.lead .img { aspect-ratio: auto; flex: 1; min-height: 260px; }
+            .card.lead .body { padding: 22px 24px 24px; }
+            .card.lead .name { font-size: 1.7rem; }
+            .flow { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+            .flow::before { display: none; }
+            .step { flex-direction: column; gap: 14px; }
+            .step .box { width: 100%; }
+            .head h2 { font-size: 2.4rem; }
+            section.block { padding-top: 72px; }
         }
     </style>
 </head>
 <body>
+
+<div class="ticker">
+    <div class="ticker-track" id="ticker">
+        <span><i>●</i>Memuat pembelian terbaru...</span>
+    </div>
+</div>
+
 <div class="wrap">
-    <section class="intro">
-        <div class="eyebrow">Produk digital pilihan</div>
-        <h1>File, template, dan aplikasi siap pakai.</h1>
-        <p>Dipilih dari toko-toko terpercaya. Beli sekali, langsung bisa dipakai.</p>
-        <a class="cta" href="produk.html">Lihat semua produk</a>
+
+    <section class="hero">
+        <div class="reveal">
+            <div class="kicker">Marketplace produk digital</div>
+            <h1>File dan aplikasi yang <em>langsung</em> bisa dipakai.</h1>
+            <p>Pilih produk, bayar lewat QRIS atau e-wallet, lalu unduh dari riwayat setelah pembayaranmu dikonfirmasi.</p>
+            <div class="cta-row">
+                <a class="btn primary" href="produk.html">Jelajahi produk →</a>
+                <a class="btn ghost" href="profil.html">Masuk akun</a>
+            </div>
+        </div>
+        <div class="reveal" id="spotWrap">
+            <div class="skel tall"></div>
+        </div>
     </section>
 
-    <section class="section">
-        <div class="section-head">
-            <h2>Pilihan terbaru</h2>
-            <a href="produk.html">Semua</a>
+    <div class="stats reveal" id="stats">
+        <div class="stat"><strong id="statProducts">–</strong><span>produk</span></div>
+        <div class="stat"><strong>5</strong><span>metode pembayaran</span></div>
+        <div class="stat"><strong>★</strong><span>ulasan pembeli</span></div>
+    </div>
+
+    <section class="block">
+        <div class="head reveal">
+            <div>
+                <div class="sup">Baru masuk</div>
+                <h2>Pilihan terbaru</h2>
+            </div>
+            <a href="produk.html">Lihat semua →</a>
         </div>
         <div class="grid" id="featured">
-            <div class="state">Memuat produk...</div>
+            <div class="skel" style="aspect-ratio:4/3"></div>
+            <div class="skel" style="aspect-ratio:4/3"></div>
+            <div class="skel" style="aspect-ratio:4/3"></div>
         </div>
     </section>
 
-    <section class="note">
-        <h3>Kenapa NEV Market?</h3>
-        <p>Pembayaran sederhana, produk langsung tersedia setelah pembelian, dan riwayat pembelianmu selalu bisa dilihat kembali.</p>
+    <section class="block">
+        <div class="head reveal">
+            <div>
+                <div class="sup">Cara kerja</div>
+                <h2>Tiga langkah saja</h2>
+            </div>
+        </div>
+        <div class="flow">
+            <div class="step reveal">
+                <div class="num">1</div>
+                <div class="box">
+                    <h3>Pilih produk</h3>
+                    <p>Cari yang kamu butuhkan, lihat detail dan ulasan pembeli lain.</p>
+                </div>
+            </div>
+            <div class="step reveal">
+                <div class="num">2</div>
+                <div class="box">
+                    <h3>Bayar dan konfirmasi</h3>
+                    <p>Transfer lewat QRIS, DANA, GoPay, ShopeePay, atau SeaBank, lalu kirim konfirmasi.</p>
+                </div>
+            </div>
+            <div class="step reveal">
+                <div class="num">3</div>
+                <div class="box">
+                    <h3>Unduh di riwayat</h3>
+                    <p>Setelah pembayaran dikonfirmasi, tombol unduh muncul di riwayat pembelianmu.</p>
+                </div>
+            </div>
+        </div>
     </section>
+
 </div>
 
 <script type="module">
@@ -98,34 +277,110 @@
 
     const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const FALLBACK = 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=600&q=80';
-    const grid = document.getElementById('featured');
+    const FALLBACK = 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&q=80';
+    const featured = document.getElementById('featured');
+    const spotWrap = document.getElementById('spotWrap');
+
+    function spotHtml(p, store) {
+        return `
+            <a class="spot" href="detail.html?productId=${esc(p.key)}">
+                <div class="img"><img src="${esc(p.image || FALLBACK)}" alt="${esc(p.name)}" /></div>
+                <div class="body">
+                    <span class="tag">Pilihan hari ini</span>
+                    <div class="name">${esc(p.name || 'Produk')}</div>
+                    <div class="row">
+                        <span class="price">Rp ${fmt(p.price)}</span>
+                        <span class="store">${esc(store)}</span>
+                    </div>
+                </div>
+            </a>`;
+    }
+
+    function cardHtml(p, store, lead = false) {
+        return `
+            <a class="card${lead ? ' lead' : ''}" href="detail.html?productId=${esc(p.key)}">
+                <div class="img"><img src="${esc(p.image || FALLBACK)}" alt="${esc(p.name)}" loading="lazy" /></div>
+                <div class="body">
+                    <div class="name">${esc(p.name || 'Produk')}</div>
+                    <div class="store">${esc(store)}</div>
+                    <div class="price">Rp ${fmt(p.price)}</div>
+                </div>
+            </a>`;
+    }
+
 
     async function load() {
         try {
             const [prodSnap, sellerSnap] = await Promise.all([get(ref(db, 'logo-shop/products')), get(ref(db, 'logo-shop/sellers'))]);
             const sellers = sellerSnap.exists() ? sellerSnap.val() : {};
             const items = prodSnap.exists()
-                ? Object.entries(prodSnap.val()).map(([key, v]) => ({ key, ...v }))
-                    .filter(p => p.downloadLink && p.isJasa !== true)
+                ? Object.entries(prodSnap.val()).map(([key, v]) => ({ key, ...v })).filter(p => p.isJasa !== true)
                 : [];
+
+            document.getElementById('statProducts').textContent = items.length;
+
+            if (!items.length) {
+                spotWrap.innerHTML = '<div class="state" style="margin:0">Belum ada produk.</div>';
+                featured.innerHTML = '<div class="state">Belum ada produk.</div>';
+                return;
+            }
+
             for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
-            const pick = items.slice(0, 6);
-            if (!pick.length) { grid.innerHTML = '<div class="state">Belum ada produk.</div>'; return; }
-            grid.innerHTML = pick.map(p => `
-                <a class="card" href="detail.html?productId=${esc(p.key)}">
-                    <div class="img"><img src="${esc(p.image || FALLBACK)}" alt="${esc(p.name)}" loading="lazy" /></div>
-                    <div class="body">
-                        <div class="name">${esc(p.name || 'Produk')}</div>
-                        <div class="price">Rp ${fmt(p.price)}</div>
-                        <div class="store">${esc((sellers[p.sellerId] || {}).storeName || 'Toko')}</div>
-                    </div>
-                </a>`).join('');
+            const storeOf = (p) => (sellers[p.sellerId] || {}).storeName || 'Toko';
+
+            spotWrap.innerHTML = spotHtml(items[0], storeOf(items[0]));
+            const rest = items.slice(1, 7);
+            featured.innerHTML = rest.length
+                ? rest.map((p, i) => cardHtml(p, storeOf(p), i === 0 && rest.length >= 3)).join('')
+                : '<div class="state">Belum ada produk lain.</div>';
         } catch (e) {
             console.error(e);
-            grid.innerHTML = '<div class="state">Gagal memuat produk.</div>';
+            const why = e && e.code ? ' (' + e.code + ')' : '';
+            featured.innerHTML = '<div class="state">Gagal memuat produk' + esc(why) + '. Coba muat ulang halaman.</div>';
+            spotWrap.innerHTML = '';
         }
     }
+    // Pembelian terbaru dari pesanan yang sudah selesai, nama disamarkan
+    const track = document.getElementById('ticker');
+    function maskName(n) {
+        const t = String(n || '').trim();
+        if (!t) return 'Pembeli';
+        return t.slice(0, 3) + '***';
+    }
+    // Mode simulasi: hanya aktif dengan ?simulasi=1, untuk melihat tampilan saja
+    const SIMULASI = new URLSearchParams(location.search).get('simulasi') === '1';
+    const DEMO = [
+        ['Riz***', 'Produk xxx'], ['user9***', 'Produk xxx'], ['Dan***', 'Template Undangan'],
+        ['Aul***', 'Aplikasi Keuangan'], ['Bim***', 'File Desain Logo'], ['Sit***', 'Script Toko Online']
+    ];
+
+    async function loadTicker() {
+        if (SIMULASI) {
+            const demo = DEMO.map(([n, p]) =>
+                `<span><i>●</i>[Simulasi] ${esc(n)} membeli ${esc(p)}</span>`).join('');
+            track.innerHTML = demo + demo;
+            return;
+        }
+        try {
+            const snap = await get(ref(db, 'logo-shop/orders'));
+            const done = snap.exists()
+                ? Object.values(snap.val()).filter(o => o.status === 'completed')
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 10)
+                : [];
+            if (!done.length) {
+                track.innerHTML = '<span><i>●</i>Belum ada pembelian</span>';
+                return;
+            }
+            const items = done.map(o =>
+                `<span><i>●</i>${esc(maskName(o.buyerName))} membeli ${esc(o.productName || 'produk')}</span>`
+            ).join('');
+            track.innerHTML = items + items; // digandakan agar animasi berulang mulus
+        } catch (e) {
+            track.innerHTML = '<span><i>●</i>Pembelian terbaru tidak tersedia</span>';
+        }
+    }
+    loadTicker();
+
     load();
 </script>
 </body>
