@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail - NEV Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+                "firebase-database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-secondary: rgba(5, 20, 5, 0.88);
+            --bg-card: rgba(10, 46, 10, 0.85);
+            --border-color: rgba(239, 178, 44, 0.20);
+            --text-primary: #ffffff;
+            --text-secondary: #b8d9b8;
+            --accent-gold: #efb22c;
+            --accent-blue: #2563eb;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f3b0f;
+            background-image:
+                repeating-linear-gradient(90deg,
+                    rgba(34, 120, 34, 0.45) 0px, rgba(34, 120, 34, 0.45) 55px,
+                    rgba(20, 80, 20, 0.45) 55px, rgba(20, 80, 20, 0.45) 110px),
+                linear-gradient(180deg, #0f3b0f 0%, #0a2a0a 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        .page { max-width: 960px; margin: 0 auto; padding: 18px 18px 120px; }
+
+        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 60px;
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            color: var(--text-secondary); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+            text-decoration: none; font-family: inherit;
+        }
+        .back-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+        .topbar .title { font-weight: 800; font-size: 1rem; color: var(--text-secondary); }
+
+        .detail {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start;
+        }
+        .media {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 1 / 1;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .info { display: flex; flex-direction: column; gap: 12px; }
+        .badge {
+            align-self: flex-start; font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+            padding: 3px 12px; border-radius: 40px; color: #fff;
+        }
+        .badge.digital { background: var(--accent-green); }
+        .badge.jasa { background: var(--accent-blue); }
+        h1 { font-size: 1.7rem; font-weight: 900; line-height: 1.25; }
+        .store { color: var(--text-secondary); font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+        .store i { color: var(--accent-gold); }
+        .price { font-size: 1.8rem; font-weight: 900; color: var(--accent-gold); }
+        .price small { font-size: 0.8rem; font-weight: 400; color: var(--text-secondary); }
+        .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+        .stat {
+            display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-secondary);
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 6px 14px; border-radius: 40px;
+        }
+        .stat i { color: var(--accent-gold); }
+        .id { font-family: monospace; font-size: 0.72rem; color: var(--text-secondary); opacity: 0.7; }
+
+        .desc-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); padding: 18px; margin-top: 8px;
+        }
+        .desc-card h2 { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; color: var(--accent-gold); }
+        .desc-card p { color: var(--text-secondary); font-size: 0.92rem; white-space: pre-line; }
+
+        .buy-bar {
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+            background: var(--bg-secondary); backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border-color);
+            padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .buy-bar .mini { font-size: 0.75rem; color: var(--text-secondary); }
+        .buy-bar .mini b { display: block; color: var(--accent-gold); font-size: 1.05rem; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 28px; border-radius: 60px; font-weight: 700; font-size: 0.95rem;
+            border: none; cursor: pointer; color: #fff; background: #10b981;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3); font-family: inherit;
+        }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .state {
+            text-align: center; padding: 60px 20px; color: var(--text-secondary);
+            background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+        }
+        .state i { font-size: 2.2rem; opacity: 0.5; display: block; margin-bottom: 12px; }
+
+        .toast {
+            position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%);
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            padding: 10px 22px; border-radius: 60px; font-size: 0.88rem; z-index: 200;
+            display: none; align-items: center; gap: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .toast.show { display: flex; }
+        .toast.error i { color: var(--accent-red); }
+        .toast.info i { color: var(--accent-gold); }
+
+        @media (max-width: 760px) {
+            .detail { grid-template-columns: 1fr; gap: 20px; }
+            h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="topbar">
+            <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Kembali</button>
+            <span class="title">Detail</span>
+        </div>
+
+        <div id="content">
+            <div class="state"><i class="fas fa-spinner fa-spin"></i> Memuat detail...</div>
+        </div>
+    </div>
+
+    <div class="buy-bar" id="buyBar" style="display:none;">
+        <div class="mini">Harga<b id="barPrice">Rp 0</b></div>
+        <button class="btn" id="buyBtn"><i class="fas fa-shopping-cart"></i> Beli</button>
+    </div>
+
+    <div class="toast" id="toast"><i class="fas fa-info-circle"></i><span id="toastMsg"></span></div>
+
+    <script type="module">
+        import { initializeApp } from "firebase-app";
+        import { getDatabase, ref, get, onValue } from "firebase-database";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
+            authDomain: "mybro-9ba5f.firebaseapp.com",
+            databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
+            projectId: "mybro-9ba5f"
+        };
+        const db = getDatabase(initializeApp(firebaseConfig));
+
+        const content = document.getElementById('content');
+        const buyBar = document.getElementById('buyBar');
+        const buyBtn = document.getElementById('buyBtn');
+        const barPrice = document.getElementById('barPrice');
+        const toast = document.getElementById('toast');
+        const params = new URLSearchParams(location.search);
+        const productId = params.get('productId');
+
+        const fmt = (n) => new Intl.NumberFormat('id-ID').format(n || 0);
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const FALLBACK_IMG = 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80';
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            if (history.length > 1) history.back();
+            else location.href = 'produk.html';
+        });
+
+        function showToast(msg, type = 'info') {
+            toast.className = 'toast show ' + type;
+            toast.querySelector('i').className = 'fas fa-' + (type === 'error' ? 'exclamation-circle' : 'info-circle');
+            document.getElementById('toastMsg').textContent = msg;
+            clearTimeout(toast._hide);
+            toast._hide = setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function notFound(msg) {
+            content.innerHTML = `<div class="state"><i class="fas fa-box-open"></i>${esc(msg)}</div>`;
+        }
+
+        async function load() {
+            if (!productId) return notFound('Produk tidak ditemukan.');
+            try {
+                const [prodSnap, sellerSnap, ordSnap] = await Promise.all([
+                    get(ref(db, `logo-shop/products/${productId}`)),
+                    get(ref(db, 'logo-shop/sellers')),
+                    get(ref(db, 'logo-shop/orders'))
+                ]);
+                if (!prodSnap.exists()) return notFound('Produk tidak ditemukan atau sudah dihapus.');
+
+                const p = { key: productId, ...prodSnap.val() };
+                const sellers = sellerSnap.exists() ? sellerSnap.val() : {};
+                const storeName = (sellers[p.sellerId] && sellers[p.sellerId].storeName) || 'Toko Tidak Diketahui';
+
+                let terjual = 0;
+                if (ordSnap.exists()) {
+                    for (const o of Object.values(ordSnap.val())) {
+                        if (o.productId === p.key && o.status === 'completed') terjual++;
+                    }
+                }
+
+                const isJasa = p.isJasa === true;
+                const rating = Number(p.rating || 0);
+                const totalRatings = p.totalRatings || 0;
+                const shortId = p.shortId || p.key.slice(0, 6);
+                const label = isJasa ? 'jasa' : 'produk';
+
+                document.title = `${p.name || 'Detail'} - NEV Market`;
+                content.innerHTML = `
+                    <div class="detail">
+                        <div class="media"><img src="${esc(p.image || FALLBACK_IMG)}" alt="${esc(p.name || '')}" /></div>
+                        <div class="info">
+                            <span class="badge ${isJasa ? 'jasa' : 'digital'}">${isJasa ? 'Jasa' : 'Digital'}</span>
+                            <h1>${esc(p.name || 'Nama ' + (isJasa ? 'Jasa' : 'Produk'))}</h1>
+                            <div class="store"><i class="fas fa-store"></i> ${esc(storeName)}</div>
+                            <div class="price">Rp ${fmt(p.price)} <small>/ ${label}</small></div>
+                            <div class="stats">
+                                <span class="stat"><i class="fas fa-star"></i> ${rating.toFixed(1)} (${totalRatings} rating)</span>
+                                <span class="stat"><i class="fas fa-shopping-cart"></i> ${terjual} terjual</span>
+                            </div>
+                            <div class="id">ID: ${esc(shortId)}</div>
+                            <div class="desc-card">
+                                <h2>Deskripsi</h2>
+                                <p>${esc(p.description || ('Deskripsi ' + label + '.'))}</p>
+                            </div>
+                        </div>
+                    </div>`;
+
+                barPrice.textContent = 'Rp ' + fmt(p.price);
+                buyBar.style.display = 'flex';
+
+                buyBtn.onclick = () => {
+                    if (!shopOpen) return showToast('Toko sedang tutup sementara.', 'error');
+                    localStorage.setItem(isJasa ? 'payment_jasa' : 'payment_product', JSON.stringify(p));
+                    location.href = isJasa ? 'payment_jasa.html' : 'payment_produk.html';
+                };
+            } catch (err) {
+                console.error(err);
+                notFound('Gagal memuat detail. Coba lagi nanti.');
+            }
+        }
+
+        // Status toko (ikut seperti halaman produk dan jasa)
+        let shopOpen = true;
+        onValue(ref(db, 'logo-shop/settings/shopOpen'), (snap) => {
+            shopOpen = snap.val() !== false;
+            buyBtn.disabled = !shopOpen;
+        });
+
+        load();
+    </script>
+</body>
+</html>
