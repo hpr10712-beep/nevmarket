@@ -151,7 +151,7 @@
                         <div class="price">Rp ${fmt(p.price)}</div>
                         <div class="actions">
                             <a href="detail.html?productId=${esc(p.key)}">Detail</a>
-                            <button class="buy" data-id="${esc(p.key)}" ${shopOpen ? '' : 'disabled'}>${currentUser ? 'Beli' : 'Login untuk beli'}</button>
+                            <button class="buy" data-id="${esc(p.key)}" ${shopOpen ? '' : 'disabled'}>Beli</button>
                         </div>
                     </div>
                 </article>`;
@@ -161,11 +161,6 @@
     grid.addEventListener('click', (e) => {
         const btn = e.target.closest('.buy');
         if (!btn) return;
-        if (!currentUser) {
-            showToast('Login dulu untuk membeli.');
-            setTimeout(() => { location.href = 'profil.html'; }, 900);
-            return;
-        }
         if (!shopOpen) return showToast('Toko sedang tutup sementara.');
         const p = all.find(x => x.key === btn.dataset.id);
         if (!p) return;
@@ -184,7 +179,7 @@
 
     onAuthStateChanged(auth, (u) => {
         currentUser = u;
-        document.getElementById('authHint').textContent = u ? '' : 'Login dengan Google di halaman Profil untuk membeli produk.';
+        document.getElementById('authHint').textContent = '';
         render();
     });
 
