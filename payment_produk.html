@@ -274,7 +274,6 @@
         const btn = document.getElementById('submitBtn');
         const name = document.getElementById('buyerName').value.trim();
         if (!name) return showToast('Isi nama pengirim dulu.');
-        if (!currentUser) return showToast('Login dulu di halaman Profil.');
         if (product.missing) return showToast('Pilih produk dulu dari halaman Produk.');
 
         const deviceId = localStorage.getItem('logoShop_deviceId') || ('dev_' + Date.now().toString(36));
@@ -287,8 +286,7 @@
         try {
             await set(ref(db, 'logo-shop/orders/' + orderId), {
                 orderId,
-                uid: currentUser.uid,
-                email: currentUser.email || '',
+                ...(currentUser ? { uid: currentUser.uid, email: currentUser.email || '' } : {}),
                 productId: product.key,
                 productName: product.name || '',
                 price: product.price,
@@ -315,15 +313,8 @@
     const raw = localStorage.getItem('payment_product');
     onAuthStateChanged(auth, (u) => {
         currentUser = u;
-        const btn = document.getElementById('submitBtn');
-        if (btn && !btn.textContent.includes('Terkirim')) {
-            btn.disabled = !u;
-            btn.textContent = u ? 'Saya sudah membayar' : 'Login dulu untuk konfirmasi';
-        }
         const bn = document.getElementById('buyerName');
         if (bn && u && !bn.value) bn.value = u.displayName || '';
-        const note = document.getElementById('authNote');
-        if (note) note.style.display = u ? 'none' : 'block';
     });
 
     try {
