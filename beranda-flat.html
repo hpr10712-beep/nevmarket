@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beranda - NEV Merchant</title>
+<meta name="theme-color" content="#f6f5f9">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-size:15px;font-weight:500;line-height:1.5;padding:28px 18px 110px}
+.page{max-width:520px;margin:0 auto}
+[hidden]{display:none!important}
+a{text-decoration:none;color:inherit}
+button{font:inherit;font-weight:700;border:0;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:8px}
+.hero-name{font-size:2rem;font-weight:800;line-height:1.15}
+.status{display:inline-flex;align-items:center;margin-left:auto;padding:7px 14px;border-radius:99px;font-size:.8rem;font-weight:700}
+.status::before{content:'';width:8px;height:8px;border-radius:50%;margin-right:8px;background:#1fae65}
+.status.closed::before{background:#e5533d}
+.status .txt{display:inline-grid;white-space:nowrap}
+.status .txt::before{content:attr(data-w);grid-area:1/1;visibility:hidden}
+.status .txt>span{grid-area:1/1}
+.caret{width:2px;height:1em;margin-left:3px;background:currentColor;animation:kedip .8s step-end infinite}
+@keyframes kedip{50%{opacity:0}}
+.hero-desc{color:var(--muted)}
+.hero-desc:empty{display:none}
+.primary{display:flex;justify-content:center;align-items:center;gap:10px;min-height:56px;margin:18px 0 16px;font-weight:700}
+svg.ic{width:24px;height:24px;fill:currentColor}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;font-weight:700;font-size:.85rem}
+.card{padding:20px;margin-bottom:16px}
+.qr{text-align:center}
+.qr .label{font-size:1.1rem;font-weight:800;margin-bottom:16px}
+.qr img{display:block;width:100%;max-width:320px;margin:0 auto;background:#fff;border-radius:16px;padding:10px}
+.qr-gate{display:flex;justify-content:center}
+.show-qr{width:100%;max-width:320px;min-height:52px}
+.dl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 24px;font-weight:700}
+.dl::before{content:'↓'}
+.qr-loading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 0}
+.spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--track);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qr img.reveal{animation:reveal .45s ease both}
+@keyframes reveal{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.card.closed{text-align:center}
+.closed-title{font-size:1.3rem;font-weight:800;margin-bottom:8px}
+.card.closed p{white-space:pre-line}
+.notice{padding:14px 16px;margin-bottom:18px;font-size:.92rem}
+.sec-title{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.steps{list-style:none}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center;padding:11px 0}
+.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.step-text b{display:block}
+.step-text small,.help small{display:block;font-size:.86rem;font-weight:500;color:var(--muted)}
+.help{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.help i{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.help svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.help span{flex:1;font-weight:700;line-height:1.35}
+.help::after{content:'›';font-size:1.5rem;color:var(--muted)}
+#boot{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .35s,visibility .35s}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+#bootAnim{width:150px;height:150px}
+#bootAnim path[stroke]{stroke:var(--accent)}
+.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,16,28,.55)}
+.modal-box{width:100%;max-width:360px;padding:24px 20px;text-align:center}
+.modal-title{font-size:1.3rem;font-weight:800;margin-bottom:10px}
+.modal-text{margin-bottom:20px}
+.modal-actions{display:flex;gap:12px}
+.modal-actions button{flex:1;padding:13px 10px}
+@media (prefers-reduced-motion:reduce){.qr img.reveal{animation:none}}
+/* Flat design: blok warna polos, tanpa bayangan dan gradasi */
+:root{color-scheme:light;--bg:#f6f5f9;--text:#1f2030;--muted:#66677a;--accent:#a347bd;--track:#fff}
+body{font-family:Figtree,system-ui,sans-serif}
+.status{background:#fff}
+.primary,.show-qr,.dl,.modal-actions button{border-radius:99px}
+.primary,.show-qr,.dl{background:#1f2030;color:#fff}
+.quick a{border-radius:18px;background:#e7c1f1}
+.quick a:nth-child(2){background:#b9e5fa}
+.quick a:nth-child(3){background:#ffe4a3}
+.card,.notice,.modal-box{border-radius:20px;background:#fff}
+.card.qr{background:#e7c1f1}
+.card.closed{background:#ffd6cf;color:#7a1f12}
+.notice{background:#b9e5fa}
+.card.guide-card{background:#1f2030;color:#fff}
+.guide-card .step-text small{color:#bfc0d0}
+.steps li+li{border-top:1px solid #3a3b4f}
+.num{background:#e7c1f1;color:#1f2030}
+.help i{background:#1fae5a;color:#fff}
+.modal-actions .btn-ghost{background:#efeef3}
+.modal-actions .btn-main{background:#e7c1f1}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>window.NEV_LOADING = {
+  "v": "5.7.4",
+  "fr": 30,
+  "ip": 0,
+  "op": 60,
+  "w": 200,
+  "h": 200,
+  "nm": "NEV Loading",
+  "ddd": 0,
+  "assets": [],
+  "layers": [
+    {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Cincin",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 1,
+          "k": [
+            {
+              "t": 0,
+              "s": [
+                0
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 30,
+              "s": [
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                0
+              ]
+            }
+          ]
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 0,
+          "k": [
+            100,
+            100
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 1,
+          "k": [
+            {
+              "t": 0,
+              "s": [
+                40,
+                40
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 30,
+              "s": [
+                100,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                40,
+                40
+              ]
+            }
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "Grup",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "nm": "Elips",
+              "s": {
+                "a": 0,
+                "k": [
+                  160,
+                  160
+                ]
+              },
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "ty": "st",
+              "nm": "Garis",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.851,
+                  0.51,
+                  0.294,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "w": {
+                "a": 0,
+                "k": 4
+              },
+              "lc": 2,
+              "lj": 2
+            },
+            {
+              "ty": "tr",
+              "nm": "Transformasi",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "sk": {
+                "a": 0,
+                "k": 0
+              },
+              "sa": {
+                "a": 0,
+                "k": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 4,
+      "nm": "Titik 1",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 1,
+          "k": [
+            {
+              "t": 0,
+              "s": [
+                70,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 14,
+              "s": [
+                70,
+                70
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 28,
+              "s": [
+                70,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                70,
+                100
+              ]
+            }
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "Grup",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "nm": "Elips",
+              "s": {
+                "a": 0,
+                "k": [
+                  22,
+                  22
+                ]
+              },
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "ty": "fl",
+              "nm": "Isi",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.902,
+                  0.788,
+                  0.541,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "nm": "Transformasi",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "sk": {
+                "a": 0,
+                "k": 0
+              },
+              "sa": {
+                "a": 0,
+                "k": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 3,
+      "ty": 4,
+      "nm": "Titik 2",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 1,
+          "k": [
+            {
+              "t": 6,
+              "s": [
+                100,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 20,
+              "s": [
+                100,
+                70
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 34,
+              "s": [
+                100,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                100,
+                100
+              ]
+            }
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "Grup",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "nm": "Elips",
+              "s": {
+                "a": 0,
+                "k": [
+                  22,
+                  22
+                ]
+              },
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "ty": "fl",
+              "nm": "Isi",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.851,
+                  0.51,
+                  0.294,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "nm": "Transformasi",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "sk": {
+                "a": 0,
+                "k": 0
+              },
+              "sa": {
+                "a": 0,
+                "k": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 4,
+      "ty": 4,
+      "nm": "Titik 3",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 1,
+          "k": [
+            {
+              "t": 12,
+              "s": [
+                130,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 26,
+              "s": [
+                130,
+                70
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 40,
+              "s": [
+                130,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                130,
+                100
+              ]
+            }
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "Grup",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "nm": "Elips",
+              "s": {
+                "a": 0,
+                "k": [
+                  22,
+                  22
+                ]
+              },
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "ty": "fl",
+              "nm": "Isi",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.902,
+                  0.788,
+                  0.541,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "nm": "Transformasi",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "sk": {
+                "a": 0,
+                "k": 0
+              },
+              "sa": {
+                "a": 0,
+                "k": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    }
+  ]
+};</script>
+</head>
+<body>
+<div id="boot" aria-label="Memuat"><div id="bootAnim"></div></div>
+<div class="page">
+  <div class="head">
+    <div class="hero-name" id="mName">NEV Merchant</div>
+    <span class="status open" id="status"><span class="txt" data-w="Merchant Sedang Tutup"><span id="statusTxt"></span></span><span class="caret"></span></span>
+  </div>
+  <div class="hero-desc" id="mDesc"></div>
+
+  <a class="primary" href="withdraw.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a2 2 0 0 0 1-2V9a2 2 0 0 0-1-2zm-1 8h-7V9h7zM5 19V5h14v2h-6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h6v2zm11-8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>Cek saldo dan tarik</a>
+  <div class="quick">
+    <a href="bayar.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14V6a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-9-1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm13-6v11a2 2 0 0 1-2 2H4v-2h17V7z"/></svg>Bayar</a>
+    <a href="riwayat.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2 5l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8z"/></svg>Riwayat</a>
+    <a href="profil.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>Profil</a>
+  </div>
+
+  <section class="card qr" id="qrCard">
+    <div class="label">Scan QRIS untuk membayar</div>
+    <div class="qr-gate" id="qrGate">
+      <button type="button" class="show-qr" id="showQrBtn">Tampilkan QRIS</button>
+    </div>
+    <div class="qr-loading" id="qrLoading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Memuat QRIS…</span>
+    </div>
+    <img id="mQris" alt="QRIS" hidden />
+    <a class="dl" id="qrDl" href="#" download="QRIS-NEV-Merchant.jpg" hidden>Unduh QRIS</a>
+  </section>
+
+  <section class="card closed" id="closedCard" hidden>
+    <div class="closed-title">Merchant sedang tutup</div>
+    <p id="closedText"></p>
+  </section>
+
+  <div class="notice"><strong>Penting:</strong> setelah membayar, buka menu <strong>Bayar</strong> dan unggah bukti transfer. Transaksi tanpa bukti tidak akan diproses.</div>
+
+  <section class="card guide-card">
+    <h2 class="sec-title">Cara Membayar</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><div class="step-text"><b>Scan QRIS</b><small>Scan kode QRIS dan transfer sesuai nominal.</small></div></li>
+      <li><span class="num">2</span><div class="step-text"><b>Simpan bukti</b><small>Simpan tangkapan layar bukti transfer.</small></div></li>
+      <li><span class="num">3</span><div class="step-text"><b>Kirim bukti</b><small>Unggah bukti lewat menu Bayar.</small></div></li>
+      <li><span class="num">4</span><div class="step-text"><b>Pantau status</b><small>Cek perkembangan transaksi di Riwayat.</small></div></li>
+    </ol>
+  </section>
+
+  <a class="card help" href="https://wa.me/628993360673" target="_blank" rel="noopener">
+    <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2.5-1.2-1 1c-1.3-.6-2.2-1.5-2.8-2.8l1-1L10 7z"/></svg></i>
+    <span>Butuh bantuan?<small>Chat admin lewat WhatsApp</small></span>
+  </a>
+</div>
+
+<div class="modal" id="qrWarn" hidden role="dialog" aria-modal="true" aria-labelledby="qrWarnTitle">
+  <div class="modal-box">
+    <div class="modal-title" id="qrWarnTitle">Perhatian</div>
+    <p class="modal-text">Setelah Transfer Harap Upload Bukti Transfer, Batas Upload 5 Menit Setelah Transfer</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="qrWarnCancel">Batal</button>
+      <button type="button" class="btn-main" id="qrWarnOk">Saya Mengerti</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
+  authDomain: "mybro-9ba5f.firebaseapp.com",
+  databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
+  projectId: "mybro-9ba5f"
+});
+const db = getDatabase(app);
+const $ = (id) => document.getElementById(id);
+const DEFAULT_INFO = { name: 'NEV Merchant', desc: '', qrisUrl: 'qris.jpg', open: true, closedReason: '' };
+const DEFAULT_CLOSED = 'Mohon maaf, merchant sedang tutup. Silakan coba lagi nanti.';
+
+// Efek mengetik berulang: ketik pelan-pelan, diam sebentar, hapus, lalu ketik lagi.
+let typeTimer = null, currentText = null;
+function typeLoop(text) {
+  if (text === currentText) return;
+  currentText = text;
+  clearTimeout(typeTimer);
+  const el = $('statusTxt');
+  let i = 0, deleting = false;
+  const step = () => {
+    if (!deleting) {
+      el.textContent = text.slice(0, ++i);
+      if (i >= text.length) { deleting = true; typeTimer = setTimeout(step, 1800); return; }
+      typeTimer = setTimeout(step, 85);
+    } else {
+      el.textContent = text.slice(0, --i);
+      if (i <= 0) { deleting = false; typeTimer = setTimeout(step, 450); return; }
+      typeTimer = setTimeout(step, 40);
+    }
+  };
+  step();
+}
+
+// Animasi langsung jalan saat halaman dibuka, tidak menunggu data Firebase.
+typeLoop('Merchant Sedang Buka');
+
+// Unduh QRIS: ambil file lalu simpan. Kalau gagal (mis. beda domain), buka di tab baru.
+$('qrDl').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const a = e.currentTarget;
+  try {
+    const res = await fetch(a.href);
+    if (!res.ok) throw new Error('gagal');
+    const url = URL.createObjectURL(await res.blob());
+    const tmp = document.createElement('a');
+    tmp.href = url;
+    tmp.download = 'QRIS-NEV-Merchant.jpg';
+    document.body.appendChild(tmp);
+    tmp.click();
+    tmp.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch {
+    window.open(a.href, '_blank', 'noopener');
+  }
+});
+
+// Loading halaman: tampil sampai info merchant siap, lalu hilang.
+let bootPending = null, bootStarted = 0, bootAnim = null, bootFinished = false;
+function bootStart(keys) {
+  bootStarted = Date.now(); bootFinished = false; bootPending = new Set(keys);
+  if (!bootPending.size) finishBoot();
+}
+function bootDone(k) {
+  if (!bootPending || bootFinished) return;
+  bootPending.delete(k);
+  if (!bootPending.size) finishBoot();
+}
+function finishBoot() {
+  if (bootFinished) return;
+  bootFinished = true; bootPending = null;
+  const wait = Math.max(0, 700 - (Date.now() - bootStarted));
+  setTimeout(() => {
+    $('boot').classList.add('done');
+    setTimeout(() => { bootAnim?.destroy(); bootAnim = null; }, 400);
+  }, wait);
+}
+try {
+  if (window.lottie && window.NEV_LOADING) {
+    bootAnim = lottie.loadAnimation({ container: $('bootAnim'), renderer: 'svg', loop: true, autoplay: true, animationData: window.NEV_LOADING });
+  }
+} catch (e) { /* tanpa animasi, halaman tetap siap */ }
+bootStart(['info']);
+setTimeout(() => { if (!bootFinished) finishBoot(); }, 8000);
+
+// QRIS: gambar TIDAK dimuat sampai pengunjung menekan "Tampilkan QRIS" dan menyetujui peringatan.
+let qrisSrc = 'qris.jpg';
+
+function openWarning() {
+  $('qrWarn').hidden = false;
+  $('qrWarnOk').focus();
+}
+function closeWarning() {
+  $('qrWarn').hidden = true;
+}
+function loadQris() {
+  const img = $('mQris');
+  $('qrGate').hidden = true;
+  $('qrLoading').hidden = false;
+  img.hidden = true;
+  img.classList.remove('reveal');
+
+  img.onload = () => {
+    $('qrLoading').hidden = true;
+    img.hidden = false;
+    img.classList.add('reveal');
+    $('qrDl').href = qrisSrc;
+    $('qrDl').hidden = false;
+  };
+  img.onerror = () => {
+    $('qrLoading').hidden = true;
+    $('qrGate').hidden = false;
+    $('showQrBtn').textContent = 'Coba lagi';
+  };
+  img.src = qrisSrc;
+}
+
+$('showQrBtn').addEventListener('click', openWarning);
+$('qrWarnCancel').addEventListener('click', closeWarning);
+$('qrWarnOk').addEventListener('click', () => { closeWarning(); loadQris(); });
+$('qrWarn').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeWarning(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWarning(); });
+
+onValue(ref(db, 'merchant/info'), (snap) => {
+  const info = { ...DEFAULT_INFO, ...(snap.val() || {}) };
+  const open = info.open !== false;
+
+  $('mName').textContent = info.name;
+  $('mDesc').textContent = info.desc || '';
+  qrisSrc = info.qrisUrl || 'qris.jpg';
+
+  typeLoop(open ? 'Merchant Sedang Buka' : 'Merchant Sedang Tutup');
+  $('status').className = 'status ' + (open ? 'open' : 'closed');
+
+  // Saat tutup, QRIS disembunyikan dan diganti pengumuman dari admin.
+  $('qrCard').hidden = !open;
+  if (!open) closeWarning();
+  $('closedCard').hidden = open;
+  $('closedText').textContent = info.closedReason || DEFAULT_CLOSED;
+  bootDone('info');
+}, () => {
+  $('closedCard').hidden = true;
+  typeLoop('Merchant Sedang Buka');
+  bootDone('info');
+});
+</script>
+<script>setTimeout(function(){var b=document.getElementById('boot');if(b)b.classList.add('done');},10000);</script>
+</body>
+</html>
