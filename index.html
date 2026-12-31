@@ -4,24 +4,24 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Beranda - NEV Merchant</title>
-<meta name="theme-color" content="#2a1f22">
+<meta name="theme-color" content="#0d1230">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Glassmorphism */
-:root{color-scheme:dark;--muted:rgba(255,255,255,.76);--glass:rgba(255,255,255,.10);--glass-2:rgba(255,255,255,.16);--edge:rgba(255,255,255,.2);--gold:#f8e2ae;--ink:#2a1c17}
-html{background:#2a1f22}
+:root{color-scheme:dark;--muted:rgba(255,255,255,.76);--glass:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.07));--glass-2:rgba(255,255,255,.16);--edge:rgba(255,255,255,.2);--gold:#f8e2ae;--ink:#141a3c}
+html{background:#0d1230}
 body{color:#fff;font:500 15px/1.5 Urbanist,system-ui,sans-serif;padding:28px 16px 110px}
-body::before{content:'';position:fixed;inset:0;z-index:-1;background:
-radial-gradient(circle at 88% 9%,#ff8a3d 0 90px,transparent 92px),
-radial-gradient(circle at 0 40%,#e0b86a 0 85px,transparent 87px),
-radial-gradient(circle at 96% 68%,#c8503c 0 130px,transparent 132px),
-radial-gradient(circle at 12% 96%,#4f7a8f 0 150px,transparent 152px),
-linear-gradient(160deg,#6e5560,#3a2a2c 45%,#241b22)}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;transform:translateZ(0);background:
+radial-gradient(120% 60% at 100% 0,rgba(128,96,255,.8),transparent 62%),
+radial-gradient(110% 55% at 0 28%,rgba(28,170,214,.55),transparent 62%),
+radial-gradient(120% 60% at 100% 68%,rgba(224,92,170,.5),transparent 62%),
+radial-gradient(130% 60% at 0 100%,rgba(52,104,255,.6),transparent 65%),
+#0d1230}
 .page{max-width:520px;margin:0 auto}
 [hidden]{display:none!important}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.card,.quick,.notice,.modal-box,.status{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 32px rgba(20,10,8,.28)}
+.card,.quick,.notice,.status{background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 24px rgba(4,6,24,.22)}
 
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:8px}
 .hero-name{font-size:2.1rem;font-weight:600;line-height:1.15}
@@ -78,18 +78,17 @@ svg.ic{width:22px;height:22px;fill:currentColor}
 .help span{flex:1;font-weight:700;line-height:1.35}
 .help::after{content:'›';font-size:1.5rem;color:var(--muted)}
 
-#boot{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#2a1f22;transition:opacity .35s,visibility .35s}
+#boot{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#0d1230;transition:opacity .35s,visibility .35s}
 #boot.done{opacity:0;visibility:hidden;pointer-events:none}
 #bootAnim{width:150px;height:150px}
 #bootAnim path[stroke]{stroke:var(--gold)}
-.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,10,8,.5)}
-.modal-box{width:100%;max-width:360px;padding:24px 20px;border-radius:24px;text-align:center;background:var(--glass-2)}
+.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,8,24,.55)}
+.modal-box{width:100%;max-width:360px;padding:24px 20px;border-radius:24px;text-align:center;background:rgba(44,48,96,.78);border:1px solid var(--edge);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .modal-title{font-size:1.3rem;font-weight:700;color:var(--gold);margin-bottom:10px}
 .modal-text{margin-bottom:20px}
 .modal-actions{display:flex;gap:10px}
 .modal-actions button{flex:1;padding:12px 10px}
 .modal-actions .btn-ghost{background:var(--glass);color:#fff;border:1px solid var(--edge)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(82,64,66,.92);--glass-2:rgba(96,76,78,.96)}}
 @media (prefers-reduced-motion:reduce){.qr img.reveal{animation:none}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
