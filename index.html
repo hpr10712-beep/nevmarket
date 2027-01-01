@@ -2,1068 +2,209 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Beranda - NEV Merchant</title>
-<meta name="theme-color" content="#01270d">
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Pengumuman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-/* Glassmorphism */
-:root{color-scheme:dark;--muted:rgba(255,255,255,.84);--glass:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.04));--glass-2:rgba(255,226,154,.16);--edge:rgba(255,226,154,.34);--gold:#ffe29a;--ink:#01270d}
-html{background:#01270d}
-body{color:#fff;font:500 15px/1.5 Urbanist,system-ui,sans-serif;padding:28px 16px 110px}
-.page{max-width:520px;margin:0 auto}
+:root{
+  --ink:#01270d;
+  --surface:#12351d;
+  --edge:rgba(255,226,154,.34);
+  --line:rgba(255,226,154,.18);
+  --text:#fff;
+  --muted:rgba(255,255,255,.76);
+  --sand:#ffe29a;
+  --gold:linear-gradient(135deg,#fff0b8 0%,#e6c98a 45%,#d7a93f 100%);
+  --ok:#7fce9f;
+  --rust:#f08a7a;
+}
+html,body{min-height:100%;background:var(--ink);color:var(--text);font-family:'Urbanist',sans-serif}
+body{
+  min-height:100vh;
+  padding:22px 16px 120px;
+  background:
+    radial-gradient(ellipse at 85% -5%, rgba(230,201,138,.20), transparent 55%),
+    radial-gradient(ellipse at 0% 35%, rgba(18,53,29,.9), transparent 60%),
+    var(--ink);
+}
 [hidden]{display:none!important}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.card,.quick,.notice,.status{background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 24px rgba(0,18,5,.3)}
 
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:8px}
-.hero-name{font-size:2.1rem;font-weight:600;line-height:1.15}
-.status{display:inline-flex;align-items:center;margin-left:auto;padding:7px 14px;border-radius:99px;font-size:.8rem;font-weight:700}
-.status::before{content:'';width:8px;height:8px;border-radius:50%;margin-right:8px;background:#6ff0a8;box-shadow:0 0 10px #6ff0a8}
-.status.closed::before{background:#ff8b7b;box-shadow:0 0 10px #ff8b7b}
-.status .txt{display:inline-grid;white-space:nowrap}
-.status .txt::before{content:attr(data-w);grid-area:1/1;visibility:hidden}
-.status .txt>span{grid-area:1/1}
-.caret{width:2px;height:1em;margin-left:3px;background:currentColor;animation:kedip .8s step-end infinite}
-@keyframes kedip{50%{opacity:0}}
-.hero-desc{color:var(--muted);margin-bottom:8px}
-.hero-desc:empty{display:none}
+/* Judul */
+.top{margin-bottom:18px}
+.eyebrow{font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,226,154,.75)}
+h1{font-weight:800;font-size:1.9rem;line-height:1.1;margin-top:4px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-.primary,.show-qr,.dl,.modal-actions button{border:0;border-radius:14px;font:inherit;font-weight:700;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
-.primary,.quick a,.show-qr,.dl,.help,.modal-actions button{transition:transform .15s}
-.primary:active,.quick a:active,.show-qr:active,.dl:active,.help:active,.modal-actions button:active{transform:scale(.98)}
-.primary{display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;margin:16px 0 12px}
-svg.ic{width:22px;height:22px;fill:currentColor}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);border-radius:20px;padding:6px;margin-bottom:14px}
-.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;color:#fff;text-decoration:none;font-size:.85rem;font-weight:600}
-.quick a:hover{background:var(--glass-2)}
-.quick svg.ic{color:var(--gold)}
+/* Kartu utama */
+.card{
+  position:relative;overflow:hidden;
+  border-radius:28px;
+  padding:22px;
+  background:linear-gradient(180deg,#12351d,#0a2f16);
+  border:1px solid var(--edge);
+  border-top:3px solid var(--sand);
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.card::after{
+  content:'';position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,154,.22),transparent 70%);pointer-events:none;
+}
+.card.closed{border-top-color:var(--rust)}
+.card.closed::after{background:radial-gradient(circle,rgba(240,138,122,.25),transparent 70%)}
 
-.card{border-radius:24px;padding:20px;margin-bottom:14px}
-.qr{text-align:center}
-.qr .label{font-size:1.1rem;font-weight:700;margin-bottom:16px}
-.qr img{display:block;width:100%;max-width:320px;margin:0 auto;background:#fff;border-radius:18px;padding:10px}
-.qr-gate{display:flex;justify-content:center}
-.show-qr{width:100%;max-width:320px;min-height:52px}
-.dl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 24px}
-.dl::before{content:'↓'}
-.qr-loading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 0;color:var(--muted)}
-.spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--edge);border-top-color:#fff;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.qr img.reveal{animation:reveal .45s ease both}
-@keyframes reveal{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.card.closed{text-align:center;background:rgba(200,70,55,.24);border-color:rgba(255,139,123,.6)}
-.closed-title{font-size:1.3rem;font-weight:700;margin-bottom:8px}
-.card.closed p{white-space:pre-line}
-.notice{border-radius:20px;padding:14px 16px;margin-bottom:14px;font-size:.92rem}
-.notice strong{color:var(--gold)}
+.who{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.avatar{
+  flex:none;width:64px;height:64px;border-radius:20px;
+  display:grid;place-items:center;
+  background:var(--gold);color:var(--ink);
+  font-weight:800;font-size:1.8rem;
+  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.who-text{min-width:0}
+.name{font-weight:800;font-size:1.35rem;line-height:1.2;overflow-wrap:anywhere}
 
-.sec-title{font-size:1.3rem;font-weight:700;margin-bottom:6px}
-.steps{list-style:none}
-.steps li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--edge)}
-.steps li:first-child{border-top:0}
-.num{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--glass-2);border:1px solid var(--edge);color:var(--gold);font-weight:700}
-.step-text b{display:block;font-weight:700}
-.step-text small,.help small{display:block;color:var(--muted);font-size:.86rem;font-weight:500}
-.help{display:flex;align-items:center;gap:14px;padding:14px 16px;color:#fff;text-decoration:none}
-.help i{flex:0 0 44px;height:44px;border-radius:14px;background:#1faf57;display:grid;place-items:center}
-.help svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.help span{flex:1;font-weight:700;line-height:1.35}
-.help::after{content:'›';font-size:1.5rem;color:var(--muted)}
+.status{
+  margin-top:8px;display:inline-flex;align-items:center;gap:8px;
+  padding:5px 12px;border-radius:99px;
+  font-weight:800;font-size:.86rem;
+  color:var(--ok);background:rgba(127,206,159,.12);border:1px solid rgba(127,206,159,.4);
+}
+.status.closed{color:var(--rust);background:rgba(240,138,122,.12);border-color:rgba(240,138,122,.4)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
 
-#boot{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#01270d;transition:opacity .35s,visibility .35s}
-#boot.done{opacity:0;visibility:hidden;pointer-events:none}
-#bootAnim{width:150px;height:150px}
-#bootAnim path[stroke]{stroke:var(--gold)}
-.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,8,24,.55)}
-.modal-box{width:100%;max-width:360px;padding:24px 20px;border-radius:24px;text-align:center;background:rgba(44,48,96,.78);border:1px solid var(--edge);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.modal-title{font-size:1.3rem;font-weight:700;color:var(--gold);margin-bottom:10px}
-.modal-text{margin-bottom:20px}
-.modal-actions{display:flex;gap:10px}
-.modal-actions button{flex:1;padding:12px 10px}
-.modal-actions .btn-ghost{background:var(--glass);color:#fff;border:1px solid var(--edge)}
-@media (prefers-reduced-motion:reduce){.qr img.reveal{animation:none}}
-/* aksen emas */
-.primary,.show-qr,.dl,.modal-actions .btn-main,.help i{background:linear-gradient(135deg,#fff0b8,#d7a93f)}
-.hero-name{background:linear-gradient(90deg,#fff6d2,#e9bd52);-webkit-background-clip:text;background-clip:text;color:transparent}
-.help svg{stroke:var(--ink)}
-.modal{background:rgba(0,20,6,.6)}
-.modal-box{background:rgba(1,57,20,.94)}
+.desc{
+  position:relative;z-index:1;
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);line-height:1.6;white-space:pre-line;
+}
+
+/* Pengumuman */
+.notice{
+  margin-top:14px;padding:20px;border-radius:24px;
+  background:linear-gradient(135deg,rgba(215,169,63,.20),rgba(230,201,138,.05));
+  border:1px solid rgba(215,169,63,.45);
+}
+.notice-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.notice-ico{
+  width:38px;height:38px;border-radius:13px;flex:none;
+  display:grid;place-items:center;background:var(--gold);
+  box-shadow:0 6px 14px rgba(0,0,0,.3);
+}
+.notice-ico svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.notice-label{font-weight:800;font-size:1rem;color:var(--sand)}
+.notice-text{line-height:1.7;white-space:pre-line;font-size:1rem}
+.notice-img{display:block;width:100%;height:auto;border-radius:18px;margin-bottom:14px;border:1px solid var(--line);background:rgba(0,0,0,.2)}
+
+/* Tombol WhatsApp */
+.cta{
+  position:relative;overflow:hidden;
+  margin-top:14px;min-height:56px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--gold);color:var(--ink);
+  font-weight:800;font-size:1.02rem;text-decoration:none;
+  box-shadow:0 14px 28px rgba(0,0,0,.38);
+  transition:transform .15s;
+}
+.cta:active{transform:scale(.98)}
+.cta svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cta::after{
+  content:'';position:absolute;top:0;bottom:0;left:-60%;width:50%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  animation:kilau 3.2s ease-in-out infinite;
+}
+@keyframes kilau{0%,60%{left:-60%}100%{left:130%}}
+
+.foot{margin-top:18px;text-align:center;color:rgba(255,255,255,.55);font-size:.8rem}
+
+/* Loading (placeholder) */
+.skel{
+  border-radius:28px;height:220px;
+  background:linear-gradient(90deg,rgba(255,226,154,.06) 0%,rgba(255,226,154,.18) 50%,rgba(255,226,154,.06) 100%);
+  background-size:200% 100%;
+  animation:shimmer 1.2s linear infinite;
+  border:1px solid var(--line);
+}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* Kartu muncul dengan blur + pantulan */
+.reveal{animation:blurBounce .9s cubic-bezier(.3,1.4,.5,1) both}
+.reveal.d1{animation-delay:.08s}
+.reveal.d2{animation-delay:.16s}
+.reveal.d3{animation-delay:.24s}
+@keyframes blurBounce{
+  0%{opacity:0;filter:blur(12px);transform:translateY(14px) scale(.96)}
+  55%{opacity:1;filter:blur(0);transform:translateY(-5px) scale(1.02)}
+  75%{transform:translateY(2px) scale(.995)}
+  100%{opacity:1;filter:blur(0);transform:none}
+}
+
+/* Kartu kosong/gagal */
+.empty{text-align:center;padding:30px 20px;color:var(--muted);line-height:1.6}
+.empty b{display:block;color:var(--sand);font-size:1.1rem;margin-bottom:6px}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal,.dot,.cta::after,.skel{animation:none!important}
+}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-<script>window.NEV_LOADING = {
-  "v": "5.7.4",
-  "fr": 30,
-  "ip": 0,
-  "op": 60,
-  "w": 200,
-  "h": 200,
-  "nm": "NEV Loading",
-  "ddd": 0,
-  "assets": [],
-  "layers": [
-    {
-      "ddd": 0,
-      "ind": 1,
-      "ty": 4,
-      "nm": "Cincin",
-      "sr": 1,
-      "ks": {
-        "o": {
-          "a": 1,
-          "k": [
-            {
-              "t": 0,
-              "s": [
-                0
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 30,
-              "s": [
-                100
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 60,
-              "s": [
-                0
-              ]
-            }
-          ]
-        },
-        "r": {
-          "a": 0,
-          "k": 0
-        },
-        "p": {
-          "a": 0,
-          "k": [
-            100,
-            100
-          ]
-        },
-        "a": {
-          "a": 0,
-          "k": [
-            0,
-            0
-          ]
-        },
-        "s": {
-          "a": 1,
-          "k": [
-            {
-              "t": 0,
-              "s": [
-                40,
-                40
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 30,
-              "s": [
-                100,
-                100
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 60,
-              "s": [
-                40,
-                40
-              ]
-            }
-          ]
-        }
-      },
-      "ao": 0,
-      "shapes": [
-        {
-          "ty": "gr",
-          "nm": "Grup",
-          "it": [
-            {
-              "d": 1,
-              "ty": "el",
-              "nm": "Elips",
-              "s": {
-                "a": 0,
-                "k": [
-                  160,
-                  160
-                ]
-              },
-              "p": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "ty": "st",
-              "nm": "Garis",
-              "c": {
-                "a": 0,
-                "k": [
-                  0.851,
-                  0.51,
-                  0.294,
-                  1
-                ]
-              },
-              "o": {
-                "a": 0,
-                "k": 100
-              },
-              "w": {
-                "a": 0,
-                "k": 4
-              },
-              "lc": 2,
-              "lj": 2
-            },
-            {
-              "ty": "tr",
-              "nm": "Transformasi",
-              "p": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              },
-              "a": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              },
-              "s": {
-                "a": 0,
-                "k": [
-                  100,
-                  100
-                ]
-              },
-              "r": {
-                "a": 0,
-                "k": 0
-              },
-              "o": {
-                "a": 0,
-                "k": 100
-              },
-              "sk": {
-                "a": 0,
-                "k": 0
-              },
-              "sa": {
-                "a": 0,
-                "k": 0
-              }
-            }
-          ]
-        }
-      ],
-      "ip": 0,
-      "op": 60,
-      "st": 0,
-      "bm": 0
-    },
-    {
-      "ddd": 0,
-      "ind": 2,
-      "ty": 4,
-      "nm": "Titik 1",
-      "sr": 1,
-      "ks": {
-        "o": {
-          "a": 0,
-          "k": 100
-        },
-        "r": {
-          "a": 0,
-          "k": 0
-        },
-        "p": {
-          "a": 1,
-          "k": [
-            {
-              "t": 0,
-              "s": [
-                70,
-                100
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 14,
-              "s": [
-                70,
-                70
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 28,
-              "s": [
-                70,
-                100
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 60,
-              "s": [
-                70,
-                100
-              ]
-            }
-          ]
-        },
-        "a": {
-          "a": 0,
-          "k": [
-            0,
-            0
-          ]
-        },
-        "s": {
-          "a": 0,
-          "k": [
-            100,
-            100
-          ]
-        }
-      },
-      "ao": 0,
-      "shapes": [
-        {
-          "ty": "gr",
-          "nm": "Grup",
-          "it": [
-            {
-              "d": 1,
-              "ty": "el",
-              "nm": "Elips",
-              "s": {
-                "a": 0,
-                "k": [
-                  22,
-                  22
-                ]
-              },
-              "p": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "ty": "fl",
-              "nm": "Isi",
-              "c": {
-                "a": 0,
-                "k": [
-                  0.902,
-                  0.788,
-                  0.541,
-                  1
-                ]
-              },
-              "o": {
-                "a": 0,
-                "k": 100
-              },
-              "r": 1
-            },
-            {
-              "ty": "tr",
-              "nm": "Transformasi",
-              "p": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              },
-              "a": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              },
-              "s": {
-                "a": 0,
-                "k": [
-                  100,
-                  100
-                ]
-              },
-              "r": {
-                "a": 0,
-                "k": 0
-              },
-              "o": {
-                "a": 0,
-                "k": 100
-              },
-              "sk": {
-                "a": 0,
-                "k": 0
-              },
-              "sa": {
-                "a": 0,
-                "k": 0
-              }
-            }
-          ]
-        }
-      ],
-      "ip": 0,
-      "op": 60,
-      "st": 0,
-      "bm": 0
-    },
-    {
-      "ddd": 0,
-      "ind": 3,
-      "ty": 4,
-      "nm": "Titik 2",
-      "sr": 1,
-      "ks": {
-        "o": {
-          "a": 0,
-          "k": 100
-        },
-        "r": {
-          "a": 0,
-          "k": 0
-        },
-        "p": {
-          "a": 1,
-          "k": [
-            {
-              "t": 6,
-              "s": [
-                100,
-                100
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 20,
-              "s": [
-                100,
-                70
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 34,
-              "s": [
-                100,
-                100
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 60,
-              "s": [
-                100,
-                100
-              ]
-            }
-          ]
-        },
-        "a": {
-          "a": 0,
-          "k": [
-            0,
-            0
-          ]
-        },
-        "s": {
-          "a": 0,
-          "k": [
-            100,
-            100
-          ]
-        }
-      },
-      "ao": 0,
-      "shapes": [
-        {
-          "ty": "gr",
-          "nm": "Grup",
-          "it": [
-            {
-              "d": 1,
-              "ty": "el",
-              "nm": "Elips",
-              "s": {
-                "a": 0,
-                "k": [
-                  22,
-                  22
-                ]
-              },
-              "p": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "ty": "fl",
-              "nm": "Isi",
-              "c": {
-                "a": 0,
-                "k": [
-                  0.851,
-                  0.51,
-                  0.294,
-                  1
-                ]
-              },
-              "o": {
-                "a": 0,
-                "k": 100
-              },
-              "r": 1
-            },
-            {
-              "ty": "tr",
-              "nm": "Transformasi",
-              "p": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              },
-              "a": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              },
-              "s": {
-                "a": 0,
-                "k": [
-                  100,
-                  100
-                ]
-              },
-              "r": {
-                "a": 0,
-                "k": 0
-              },
-              "o": {
-                "a": 0,
-                "k": 100
-              },
-              "sk": {
-                "a": 0,
-                "k": 0
-              },
-              "sa": {
-                "a": 0,
-                "k": 0
-              }
-            }
-          ]
-        }
-      ],
-      "ip": 0,
-      "op": 60,
-      "st": 0,
-      "bm": 0
-    },
-    {
-      "ddd": 0,
-      "ind": 4,
-      "ty": 4,
-      "nm": "Titik 3",
-      "sr": 1,
-      "ks": {
-        "o": {
-          "a": 0,
-          "k": 100
-        },
-        "r": {
-          "a": 0,
-          "k": 0
-        },
-        "p": {
-          "a": 1,
-          "k": [
-            {
-              "t": 12,
-              "s": [
-                130,
-                100
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 26,
-              "s": [
-                130,
-                70
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 40,
-              "s": [
-                130,
-                100
-              ],
-              "i": {
-                "x": [
-                  0.42,
-                  0.42
-                ],
-                "y": [
-                  1,
-                  1
-                ]
-              },
-              "o": {
-                "x": [
-                  0.58,
-                  0.58
-                ],
-                "y": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "t": 60,
-              "s": [
-                130,
-                100
-              ]
-            }
-          ]
-        },
-        "a": {
-          "a": 0,
-          "k": [
-            0,
-            0
-          ]
-        },
-        "s": {
-          "a": 0,
-          "k": [
-            100,
-            100
-          ]
-        }
-      },
-      "ao": 0,
-      "shapes": [
-        {
-          "ty": "gr",
-          "nm": "Grup",
-          "it": [
-            {
-              "d": 1,
-              "ty": "el",
-              "nm": "Elips",
-              "s": {
-                "a": 0,
-                "k": [
-                  22,
-                  22
-                ]
-              },
-              "p": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              }
-            },
-            {
-              "ty": "fl",
-              "nm": "Isi",
-              "c": {
-                "a": 0,
-                "k": [
-                  0.902,
-                  0.788,
-                  0.541,
-                  1
-                ]
-              },
-              "o": {
-                "a": 0,
-                "k": 100
-              },
-              "r": 1
-            },
-            {
-              "ty": "tr",
-              "nm": "Transformasi",
-              "p": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              },
-              "a": {
-                "a": 0,
-                "k": [
-                  0,
-                  0
-                ]
-              },
-              "s": {
-                "a": 0,
-                "k": [
-                  100,
-                  100
-                ]
-              },
-              "r": {
-                "a": 0,
-                "k": 0
-              },
-              "o": {
-                "a": 0,
-                "k": 100
-              },
-              "sk": {
-                "a": 0,
-                "k": 0
-              },
-              "sa": {
-                "a": 0,
-                "k": 0
-              }
-            }
-          ]
-        }
-      ],
-      "ip": 0,
-      "op": 60,
-      "st": 0,
-      "bm": 0
-    }
-  ]
-};</script>
 </head>
 <body>
-<div id="boot" aria-label="Memuat"><div id="bootAnim"></div></div>
-<div class="page">
-  <div class="head">
-    <div class="hero-name" id="mName">NEV Merchant</div>
-    <span class="status open" id="status"><span class="txt" data-w="Merchant Sedang Tutup"><span id="statusTxt"></span></span><span class="caret"></span></span>
-  </div>
-  <div class="hero-desc" id="mDesc"></div>
 
-  <a class="primary" href="withdraw.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a2 2 0 0 0 1-2V9a2 2 0 0 0-1-2zm-1 8h-7V9h7zM5 19V5h14v2h-6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h6v2zm11-8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>Cek saldo dan tarik</a>
-  <div class="quick">
-    <a href="bayar.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14V6a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-9-1a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm13-6v11a2 2 0 0 1-2 2H4v-2h17V7z"/></svg>Bayar</a>
-    <a href="riwayat.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2 5l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8z"/></svg>Riwayat</a>
-    <a href="profil.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>Profil</a>
-  </div>
-
-  <section class="card qr" id="qrCard">
-    <div class="label">Scan QRIS untuk membayar</div>
-    <div class="qr-gate" id="qrGate">
-      <button type="button" class="show-qr" id="showQrBtn">Tampilkan QRIS</button>
-    </div>
-    <div class="qr-loading" id="qrLoading" hidden>
-      <div class="spinner" aria-hidden="true"></div>
-      <span>Memuat QRIS…</span>
-    </div>
-    <img id="mQris" alt="QRIS" hidden />
-    <a class="dl" id="qrDl" href="#" download="QRIS-NEV-Merchant.jpg" hidden>Unduh QRIS</a>
-  </section>
-
-  <section class="card closed" id="closedCard" hidden>
-    <div class="closed-title">Merchant sedang tutup</div>
-    <p id="closedText"></p>
-  </section>
-
-  <div class="notice"><strong>Penting:</strong> setelah membayar, buka menu <strong>Bayar</strong> dan unggah bukti transfer. Transaksi tanpa bukti tidak akan diproses.</div>
-
-  <section class="card guide-card">
-    <h2 class="sec-title">Cara Membayar</h2>
-    <ol class="steps">
-      <li><span class="num">1</span><div class="step-text"><b>Scan QRIS</b><small>Scan kode QRIS dan transfer sesuai nominal.</small></div></li>
-      <li><span class="num">2</span><div class="step-text"><b>Simpan bukti</b><small>Simpan tangkapan layar bukti transfer.</small></div></li>
-      <li><span class="num">3</span><div class="step-text"><b>Kirim bukti</b><small>Unggah bukti lewat menu Bayar.</small></div></li>
-      <li><span class="num">4</span><div class="step-text"><b>Pantau status</b><small>Cek perkembangan transaksi di Riwayat.</small></div></li>
-    </ol>
-  </section>
-
-  <a class="card help" href="https://wa.me/628993360673" target="_blank" rel="noopener">
-    <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2.5-1.2-1 1c-1.3-.6-2.2-1.5-2.8-2.8l1-1L10 7z"/></svg></i>
-    <span>Butuh bantuan?<small>Chat admin lewat WhatsApp</small></span>
-  </a>
+<div class="top">
+  <div class="eyebrow">Informasi merchant</div>
+  <h1>Pengumuman</h1>
 </div>
 
-<div class="modal" id="qrWarn" hidden role="dialog" aria-modal="true" aria-labelledby="qrWarnTitle">
-  <div class="modal-box">
-    <div class="modal-title" id="qrWarnTitle">Perhatian</div>
-    <p class="modal-text">Setelah Transfer Harap Upload Bukti Transfer, Batas Upload 5 Menit Setelah Transfer</p>
-    <div class="modal-actions">
-      <button type="button" class="btn-ghost" id="qrWarnCancel">Batal</button>
-      <button type="button" class="btn-main" id="qrWarnOk">Saya Mengerti</button>
-    </div>
+<div id="loading" class="skel" aria-label="Memuat"></div>
+
+<div id="error" class="card" hidden>
+  <div class="empty">
+    <b>Belum bisa dimuat</b>
+    Periksa koneksi lalu tekan tombol refresh.
   </div>
+</div>
+
+<div id="content" hidden>
+  <section id="hero" class="card reveal">
+    <div class="who">
+      <div id="avatar" class="avatar">M</div>
+      <div class="who-text">
+        <div id="name" class="name">Merchant</div>
+        <span id="status" class="status"><i class="dot"></i><span id="statusText">Buka</span></span>
+      </div>
+    </div>
+    <div id="desc" class="desc"></div>
+  </section>
+
+  <section id="annCard" class="notice reveal d1" hidden>
+    <div class="notice-head">
+      <div class="notice-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      </div>
+      <div class="notice-label">Pengumuman</div>
+    </div>
+    <img id="annImg" class="notice-img" alt="Gambar pengumuman" hidden />
+    <div id="annText" class="notice-text"></div>
+  </section>
+
+  <section id="reasonCard" class="notice reveal d1" hidden>
+    <div class="notice-head">
+      <div class="notice-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5M12 16h.01"/></svg>
+      </div>
+      <div class="notice-label">Alasan tutup</div>
+    </div>
+    <div id="reasonText" class="notice-text"></div>
+  </section>
+
+  <a id="waBtn" class="cta reveal d2" target="_blank" rel="noopener" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+    Hubungi admin lewat WhatsApp
+  </a>
+
+  <p id="updated" class="foot reveal d3"></p>
 </div>
 
 <script type="module">
@@ -1078,143 +219,55 @@ const app = initializeApp({
 });
 const db = getDatabase(app);
 const $ = (id) => document.getElementById(id);
-const DEFAULT_INFO = { name: 'NEV Merchant', desc: '', qrisUrl: 'qris.jpg', open: true, closedReason: '' };
-const DEFAULT_CLOSED = 'Mohon maaf, merchant sedang tutup. Silakan coba lagi nanti.';
+const fmt = (ms) => ms ? new Date(ms).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '';
 
-// Efek mengetik berulang: ketik pelan-pelan, diam sebentar, hapus, lalu ketik lagi.
-let typeTimer = null, currentText = null;
-function typeLoop(text) {
-  if (text === currentText) return;
-  currentText = text;
-  clearTimeout(typeTimer);
-  const el = $('statusTxt');
-  let i = 0, deleting = false;
-  const step = () => {
-    if (!deleting) {
-      el.textContent = text.slice(0, ++i);
-      if (i >= text.length) { deleting = true; typeTimer = setTimeout(step, 1800); return; }
-      typeTimer = setTimeout(step, 85);
-    } else {
-      el.textContent = text.slice(0, --i);
-      if (i <= 0) { deleting = false; typeTimer = setTimeout(step, 450); return; }
-      typeTimer = setTimeout(step, 40);
-    }
-  };
-  step();
-}
-
-// Animasi langsung jalan saat halaman dibuka, tidak menunggu data Firebase.
-typeLoop('Merchant Sedang Buka');
-
-// Unduh QRIS: ambil file lalu simpan. Kalau gagal (mis. beda domain), buka di tab baru.
-$('qrDl').addEventListener('click', async (e) => {
-  e.preventDefault();
-  const a = e.currentTarget;
-  try {
-    const res = await fetch(a.href);
-    if (!res.ok) throw new Error('gagal');
-    const url = URL.createObjectURL(await res.blob());
-    const tmp = document.createElement('a');
-    tmp.href = url;
-    tmp.download = 'QRIS-NEV-Merchant.jpg';
-    document.body.appendChild(tmp);
-    tmp.click();
-    tmp.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } catch {
-    window.open(a.href, '_blank', 'noopener');
-  }
+// Gambar pengumuman disimpan terpisah (merchant/announcementImage) agar data info tetap ringan.
+let annImgSrc = '';
+onValue(ref(db, 'merchant/announcementImage'), (snap) => {
+  annImgSrc = snap.val() || '';
+  $('annImg').src = annImgSrc;
+  $('annImg').hidden = !annImgSrc;
+  $('annCard').hidden = !annImgSrc && !($('annText').textContent || '').trim();
 });
 
-// Loading halaman: tampil sampai info merchant siap, lalu hilang.
-let bootPending = null, bootStarted = 0, bootAnim = null, bootFinished = false;
-function bootStart(keys) {
-  bootStarted = Date.now(); bootFinished = false; bootPending = new Set(keys);
-  if (!bootPending.size) finishBoot();
-}
-function bootDone(k) {
-  if (!bootPending || bootFinished) return;
-  bootPending.delete(k);
-  if (!bootPending.size) finishBoot();
-}
-function finishBoot() {
-  if (bootFinished) return;
-  bootFinished = true; bootPending = null;
-  const wait = Math.max(0, 700 - (Date.now() - bootStarted));
-  setTimeout(() => {
-    $('boot').classList.add('done');
-    setTimeout(() => { bootAnim?.destroy(); bootAnim = null; }, 400);
-  }, wait);
-}
-try {
-  if (window.lottie && window.NEV_LOADING) {
-    bootAnim = lottie.loadAnimation({ container: $('bootAnim'), renderer: 'svg', loop: true, autoplay: true, animationData: window.NEV_LOADING });
-  }
-} catch (e) { /* tanpa animasi, halaman tetap siap */ }
-bootStart(['info']);
-setTimeout(() => { if (!bootFinished) finishBoot(); }, 8000);
-
-// QRIS: gambar TIDAK dimuat sampai pengunjung menekan "Tampilkan QRIS" dan menyetujui peringatan.
-let qrisSrc = 'qris.jpg';
-
-function openWarning() {
-  $('qrWarn').hidden = false;
-  $('qrWarnOk').focus();
-}
-function closeWarning() {
-  $('qrWarn').hidden = true;
-}
-function loadQris() {
-  const img = $('mQris');
-  $('qrGate').hidden = true;
-  $('qrLoading').hidden = false;
-  img.hidden = true;
-  img.classList.remove('reveal');
-
-  img.onload = () => {
-    $('qrLoading').hidden = true;
-    img.hidden = false;
-    img.classList.add('reveal');
-    $('qrDl').href = qrisSrc;
-    $('qrDl').hidden = false;
-  };
-  img.onerror = () => {
-    $('qrLoading').hidden = true;
-    $('qrGate').hidden = false;
-    $('showQrBtn').textContent = 'Coba lagi';
-  };
-  img.src = qrisSrc;
-}
-
-$('showQrBtn').addEventListener('click', openWarning);
-$('qrWarnCancel').addEventListener('click', closeWarning);
-$('qrWarnOk').addEventListener('click', () => { closeWarning(); loadQris(); });
-$('qrWarn').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeWarning(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWarning(); });
-
+// merchant/info dapat dibaca publik, jadi halaman ini tidak perlu login.
 onValue(ref(db, 'merchant/info'), (snap) => {
-  const info = { ...DEFAULT_INFO, ...(snap.val() || {}) };
-  const open = info.open !== false;
+  const i = snap.val();
+  $('loading').hidden = true;
+  if (!i) { $('error').hidden = false; return; }
+  $('error').hidden = true;
+  $('content').hidden = false;
 
-  $('mName').textContent = info.name;
-  $('mDesc').textContent = info.desc || '';
-  qrisSrc = info.qrisUrl || 'qris.jpg';
+  const open = i.open !== false;
+  $('hero').classList.toggle('closed', !open);
+  $('status').classList.toggle('closed', !open);
+  $('statusText').textContent = open ? 'Buka' : 'Tutup';
 
-  typeLoop(open ? 'Merchant Sedang Buka' : 'Merchant Sedang Tutup');
-  $('status').className = 'status ' + (open ? 'open' : 'closed');
+  const name = i.name || 'Merchant';
+  $('name').textContent = name;
+  $('avatar').textContent = name.trim()[0].toUpperCase();
+  $('desc').textContent = i.desc || '';
+  $('desc').hidden = !i.desc;
 
-  // Saat tutup, QRIS disembunyikan dan diganti pengumuman dari admin.
-  $('qrCard').hidden = !open;
-  if (!open) closeWarning();
-  $('closedCard').hidden = open;
-  $('closedText').textContent = info.closedReason || DEFAULT_CLOSED;
-  bootDone('info');
+  // Pengumuman dari admin (teks) dan alasan tutup, ditampilkan terpisah.
+  const text = (i.announcement || '').trim();
+  $('annCard').hidden = !text && !annImgSrc;
+  $('annText').textContent = text;
+  $('annText').hidden = !text;
+
+  const reason = (i.closedReason || '').trim();
+  $('reasonCard').hidden = open || !reason;
+  $('reasonText').textContent = reason;
+
+  const wa = String(i.whatsapp || '').replace(/\D/g, '').replace(/^0/, '');
+  $('waBtn').hidden = !wa;
+  if (wa) $('waBtn').href = 'https://wa.me/62' + wa;
+
+  $('updated').textContent = i.updatedAt ? 'Terakhir diperbarui: ' + fmt(i.updatedAt) : '';
 }, () => {
-  $('closedCard').hidden = true;
-  typeLoop('Merchant Sedang Buka');
-  bootDone('info');
+  $('loading').hidden = true;
+  $('error').hidden = false;
 });
 </script>
-<script>setTimeout(function(){var b=document.getElementById('boot');if(b)b.classList.add('done');},10000);</script>
 </body>
 </html>
