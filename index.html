@@ -177,7 +177,7 @@ button,.btn,.chip,.acts button,.nominal button{border-radius:14px}
 .help svg{stroke:var(--ink)}
 #bootAnim path[stroke]{stroke:var(--sand)}
 /* Paket langganan: carousel, geser atau ketuk kartu untuk pindah */
-#plans{display:block;position:relative;height:360px;margin:8px -22px 0;padding:0;overflow:hidden;scroll-snap-type:none;perspective:1000px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#plans{display:block;position:relative;height:272px;margin:8px -22px 0;padding:0;overflow:hidden;scroll-snap-type:none;perspective:1000px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .plan{position:absolute;left:50%;top:50%;flex:none;max-width:none;margin:0;scroll-snap-align:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease,width .3s ease;cursor:pointer;box-shadow:0 14px 30px rgba(0,12,4,.35)}
 .plan.is-active{cursor:default}
 .car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
@@ -188,6 +188,11 @@ button,.btn,.chip,.acts button,.nominal button{border-radius:14px}
 .car-dot.on{width:22px;background:var(--sand)}
 #account .tier.elite{background:#8ee6ae}
 #account .tier.pro{background:#98d1ff}
+/* Tanpa efek kaca: kartu hijau solid seperti sebelumnya */
+#subs{background:linear-gradient(160deg,#17492a,#12351d 70%);box-shadow:0 10px 26px rgba(0,12,4,.35)}
+#subs .plan:not(.vvip):not(.supreme){background:linear-gradient(160deg,#17492a,#12351d 70%);box-shadow:0 12px 26px rgba(0,12,4,.38);padding:12px}
+#subs .plan:not(.vvip):not(.supreme) .plan-price{font-size:1.25rem}
+#subs .plan li{font-size:.74rem}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 <script>window.NEV_LOADING = {
@@ -1264,7 +1269,7 @@ let carIdx = 0, carDrag = null, carMoved = false;
 $('carDots').innerHTML = PLANS_UI.map((p, i) => `<button type="button" class="car-dot" data-go="${i}" aria-label="Paket ${p.label}"></button>`).join('');
 // Kartu tengah aktif; kartu di kiri dan kanan tampil mengecil, sisanya disembunyikan.
 function carLayout() {
-  const W = stage.clientWidth, cw = Math.min(W * 0.64, 270), step = W * 0.36;
+  const W = stage.clientWidth, cw = Math.min(W * 0.58, 232), step = W * 0.34;
   cards.forEach((el, i) => {
     const off = i - carIdx, a = Math.abs(off);
     el.style.width = cw + 'px';
@@ -1291,6 +1296,23 @@ stage.addEventListener('pointerup', (e) => {
   if (Math.abs(dx) > 40) carGo(carIdx + (dx < 0 ? 1 : -1));
 });
 window.addEventListener('resize', carLayout);
+// Awal buka: kartu muncul dari tengah lalu menyebar ke posisinya.
+let introDone = false;
+function carIntro() {
+  if (introDone) return; introDone = true;
+  const cw = Math.min(stage.clientWidth * 0.58, 232);
+  cards.forEach((el, i) => {
+    el.style.transition = 'none';
+    el.style.width = cw + 'px';
+    el.style.opacity = 0;
+    el.style.transform = 'translate(-50%,-50%) scale(.5)';
+  });
+  void stage.offsetWidth;
+  cards.forEach((el, i) => { el.style.transition = ''; el.style.transitionDelay = (i * 70) + 'ms'; });
+  carLayout();
+  setTimeout(() => cards.forEach(el => { el.style.transitionDelay = ''; }), 1200);
+}
+new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { carIntro(); ob.disconnect(); } }, { threshold: 0.3 }).observe(stage);
 carLayout();
 stage.addEventListener('click', async (e) => {
   const card = e.target.closest('.plan'); if (!card) return;
