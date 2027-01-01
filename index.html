@@ -2,214 +2,1208 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Pengumuman</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profil - NEV Merchant</title>
+<meta name="theme-color" content="#01270d">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<script type="importmap">
+{ "imports": {
+  "firebase-app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+  "firebase-database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js",
+  "firebase-auth": "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js" } }
+</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --ink:#01270d;
-  --surface:#12351d;
-  --edge:rgba(255,226,154,.34);
-  --line:rgba(255,226,154,.18);
-  --text:#fff;
-  --muted:rgba(255,255,255,.76);
-  --sand:#ffe29a;
-  --gold:linear-gradient(135deg,#fff0b8 0%,#e6c98a 45%,#d7a93f 100%);
-  --ok:#7fce9f;
-  --rust:#f08a7a;
-}
-html,body{min-height:100%;background:var(--ink);color:var(--text);font-family:'Urbanist',sans-serif}
-body{
-  min-height:100vh;
-  padding:22px 16px 120px;
-  background:
-    radial-gradient(ellipse at 85% -5%, rgba(230,201,138,.20), transparent 55%),
-    radial-gradient(ellipse at 0% 35%, rgba(18,53,29,.9), transparent 60%),
-    var(--ink);
-}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:dark;--ink:#01270d;--surface:#12351d;--line:rgba(230,201,138,.14);--text:#f2ece0;--muted:#98a6b3;--sand:#e6c98a;--copper:#d9824b}
+body{background:var(--ink);color:var(--text);font:400 15px/1.6 Urbanist,sans-serif;padding:28px 18px 60px}
+main{max-width:520px;margin:0 auto}
 [hidden]{display:none!important}
-
-/* Judul */
-.top{margin-bottom:18px}
-.eyebrow{font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,226,154,.75)}
-h1{font-weight:800;font-size:1.9rem;line-height:1.1;margin-top:4px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* Kartu utama */
-.card{
-  position:relative;overflow:hidden;
-  border-radius:28px;
-  padding:22px;
-  background:linear-gradient(180deg,#12351d,#0a2f16);
-  border:1px solid var(--edge);
-  border-top:3px solid var(--sand);
-  box-shadow:0 24px 60px rgba(0,0,0,.4);
-}
-.card::after{
-  content:'';position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,226,154,.22),transparent 70%);pointer-events:none;
-}
-.card.closed{border-top-color:var(--rust)}
-.card.closed::after{background:radial-gradient(circle,rgba(240,138,122,.25),transparent 70%)}
-
-.who{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
-.avatar{
-  flex:none;width:64px;height:64px;border-radius:20px;
-  display:grid;place-items:center;
-  background:var(--gold);color:var(--ink);
-  font-weight:800;font-size:1.8rem;
-  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
-}
-.who-text{min-width:0}
-.name{font-weight:800;font-size:1.35rem;line-height:1.2;overflow-wrap:anywhere}
-
-.status{
-  margin-top:8px;display:inline-flex;align-items:center;gap:8px;
-  padding:5px 12px;border-radius:99px;
-  font-weight:800;font-size:.86rem;
-  color:var(--ok);background:rgba(127,206,159,.12);border:1px solid rgba(127,206,159,.4);
-}
-.status.closed{color:var(--rust);background:rgba(240,138,122,.12);border-color:rgba(240,138,122,.4)}
-.dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:blink 1.6s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
-
-.desc{
-  position:relative;z-index:1;
-  margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
-  color:var(--muted);line-height:1.6;white-space:pre-line;
-}
-
-/* Pengumuman */
-.notice{
-  margin-top:14px;padding:20px;border-radius:24px;
-  background:linear-gradient(135deg,rgba(215,169,63,.20),rgba(230,201,138,.05));
-  border:1px solid rgba(215,169,63,.45);
-}
-.notice-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.notice-ico{
-  width:38px;height:38px;border-radius:13px;flex:none;
-  display:grid;place-items:center;background:var(--gold);
-  box-shadow:0 6px 14px rgba(0,0,0,.3);
-}
-.notice-ico svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.notice-label{font-weight:800;font-size:1rem;color:var(--sand)}
-.notice-text{line-height:1.7;white-space:pre-line;font-size:1rem}
-.notice-img{display:block;width:100%;height:auto;border-radius:18px;margin-bottom:14px;border:1px solid var(--line);background:rgba(0,0,0,.2)}
-
-/* Tombol WhatsApp */
-.cta{
-  position:relative;overflow:hidden;
-  margin-top:14px;min-height:56px;border-radius:18px;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  background:var(--gold);color:var(--ink);
-  font-weight:800;font-size:1.02rem;text-decoration:none;
-  box-shadow:0 14px 28px rgba(0,0,0,.38);
-  transition:transform .15s;
-}
-.cta:active{transform:scale(.98)}
-.cta svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cta::after{
-  content:'';position:absolute;top:0;bottom:0;left:-60%;width:50%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
-  animation:kilau 3.2s ease-in-out infinite;
-}
-@keyframes kilau{0%,60%{left:-60%}100%{left:130%}}
-
-.foot{margin-top:18px;text-align:center;color:rgba(255,255,255,.55);font-size:.8rem}
-
-/* Loading (placeholder) */
-.skel{
-  border-radius:28px;height:220px;
-  background:linear-gradient(90deg,rgba(255,226,154,.06) 0%,rgba(255,226,154,.18) 50%,rgba(255,226,154,.06) 100%);
-  background-size:200% 100%;
-  animation:shimmer 1.2s linear infinite;
-  border:1px solid var(--line);
-}
-@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
-
-/* Kartu muncul dengan blur + pantulan */
-.reveal{animation:blurBounce .9s cubic-bezier(.3,1.4,.5,1) both}
-.reveal.d1{animation-delay:.08s}
-.reveal.d2{animation-delay:.16s}
-.reveal.d3{animation-delay:.24s}
-@keyframes blurBounce{
-  0%{opacity:0;filter:blur(12px);transform:translateY(14px) scale(.96)}
-  55%{opacity:1;filter:blur(0);transform:translateY(-5px) scale(1.02)}
-  75%{transform:translateY(2px) scale(.995)}
-  100%{opacity:1;filter:blur(0);transform:none}
-}
-
-/* Kartu kosong/gagal */
-.empty{text-align:center;padding:30px 20px;color:var(--muted);line-height:1.6}
-.empty b{display:block;color:var(--sand);font-size:1.1rem;margin-bottom:6px}
-
-@media (prefers-reduced-motion: reduce){
-  .reveal,.dot,.cta::after,.skel{animation:none!important}
-}
+h1,h2{font-family:Urbanist,sans-serif;font-weight:800;line-height:1.2}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:14px}
+.center{text-align:center}
+.av{width:88px;height:88px;border-radius:50%;border:2px solid var(--sand);margin:0 auto 12px;display:grid;place-items:center;overflow:hidden;font:800 2rem Urbanist,sans-serif;color:var(--sand)}
+.av img{width:100%;height:100%;object-fit:cover}
+.muted{color:var(--muted);overflow-wrap:anywhere}
+.role{display:inline-block;margin-top:10px;padding:3px 14px;border:1px solid var(--sand);border-radius:99px;color:var(--sand);font-size:.8rem;font-weight:600}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px}
+button{width:100%;min-height:48px;margin-top:18px;border-radius:12px;border:1px solid transparent;background:var(--copper);color:#fff;font:700 .95rem Urbanist,sans-serif;cursor:pointer}
+button.ghost{background:none;border-color:var(--line);color:var(--text)}
+#msg{color:var(--sand);text-align:center;margin-top:12px;font-size:.88rem}
+a{color:var(--sand)}
+.menu{padding:6px 18px}
+.menu a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;color:var(--text);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+.menu a:last-child{border:0}
+.menu a::after{content:'›';color:var(--sand);font-size:1.3rem}
+.menu small{display:block;color:var(--muted);font-weight:400;overflow-wrap:anywhere}
+h3{font-size:1rem;margin:20px 0 8px;font-family:Urbanist,sans-serif}
+.total{font:800 2rem Urbanist,sans-serif;color:var(--sand)}
+#chart{display:block;width:100%;height:140px;margin-top:14px;fill:var(--copper);border-bottom:1px solid var(--line)}
+#chart rect{cursor:pointer}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
+/* Kartu profil */
+#account{position:relative;padding:50px 22px 26px;background:repeating-linear-gradient(45deg,rgba(230,201,138,.07) 0 2px,transparent 2px 12px) top/100% 92px no-repeat,linear-gradient(180deg,#1f6b34 0,#17492a 92px,#12351d 92px,#0a2a15 100%);border-color:rgba(230,201,138,.28)}
+#account::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--sand),transparent)}
+#account .av{width:100px;height:100px;margin:0 auto 12px;font-size:2.4rem;border:3px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from 200deg,#f3dba0,#b8892e,#e6c98a,#f3dba0) border-box;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+#account h2{font-size:1.55rem;margin-top:8px}
+#account .muted{font-size:.85rem;display:inline-block;margin-top:4px;padding:4px 14px;border-radius:99px;background:var(--ink);border:1px solid var(--line)}
+#account .role{margin-top:14px;padding:4px 18px;border:0;background:linear-gradient(135deg,#f3dba0 0%,#e6c98a 50%,#b8892e 100%);color:var(--ink);font-weight:700;font-size:.8rem}
+#account #logout{width:auto;margin-top:22px;padding:0 28px;min-height:40px;font-size:.88rem;border-radius:99px;border-color:rgba(230,201,138,.4);color:var(--sand)}
+/* Daftar menu */
+.menu{padding:6px 8px}
+.menu a{justify-content:space-between;padding:15px 12px;margin:2px 0;border-bottom:0;border-radius:12px;font-size:.98rem;transition:background .15s}
+.menu a span{flex:1;min-width:0}
+.menu small{margin-top:2px;font-size:.8rem}
+.menu a:hover,.menu a:active{background:var(--ink)}
+/* Grafik dana */
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.legend span{display:block;color:var(--muted);font-size:.8rem}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:#6fcf97}
+.legend div+div span::before{background:var(--copper)}
+.legend b{font:800 1.25rem Urbanist,sans-serif;overflow-wrap:anywhere}
+#chart .in{fill:#6fcf97}#chart .out{fill:var(--copper)}#chart .hit{fill:transparent}
+/* Perapian */
+#account{display:flex;flex-direction:column;align-items:center;padding:28px 20px 22px;background-size:100% 78px;background:linear-gradient(180deg,#1f6b34 0,#17492a 78px,var(--surface) 78px)}
+#account .av{width:96px;height:96px;margin:0}
+#account h2{margin-top:12px}
+#account .muted{background:none;border:0;padding:0;margin:2px 0 0}
+#account .role{margin-top:10px}
+#account #logout{align-self:stretch;margin-top:18px;min-height:44px}
+#chartTitle{font-size:1.2rem;margin-bottom:8px}
+#chart{height:130px;margin-top:18px}
+.axis{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;margin-top:6px}
+#day{font-size:.82rem;text-align:center;margin-top:8px}
+.tier{display:inline-block;margin-top:8px;padding:3px 14px;border-radius:99px;background:linear-gradient(135deg,#f3dba0 0%,#e6c98a 50%,#b8892e 100%);color:var(--ink);font-weight:800;font-size:.75rem;letter-spacing:.06em}
+#subs h2{font-size:1.1rem;margin-bottom:6px}
+#subs .muted{font-size:.88rem}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sec-actions button{flex:1;width:auto;min-height:40px;padding:0 14px}
+.sec-h3{font-size:.95rem;margin:16px 0 6px}
+/* Paket digeser ke kiri/kanan */
+#plans{display:flex;gap:12px;margin:12px -22px 0;padding:4px 22px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#plans::-webkit-scrollbar{display:none}
+.plan{flex:0 0 76%;max-width:280px;scroll-snap-align:center;position:relative;overflow:hidden;text-align:left;border-radius:16px;padding:14px;border:1px solid var(--line);background:linear-gradient(160deg,#17492a,#12351d 70%);--tc:#b9c7d3}
+.plan::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--tc)}
+.plan.vvip,.plan.supreme{--tc:#01270d;background:linear-gradient(150deg,#f8e7a6,#e6c98a 50%,#b8892e);border-color:rgba(243,219,160,.8)}
+.plan.supreme{box-shadow:0 12px 30px rgba(184,137,46,.25)}
+.plan.vvip .plan-price,.plan.supreme .plan-price{color:#01270d}
+.plan.vvip .plan-price small,.plan.supreme .plan-price small{color:rgba(1,39,13,.75)}
+.plan.vvip li,.plan.supreme li{color:#01270d}
+.plan.vvip::before,.plan.supreme::before{background:#01270d}
+.plan.vvip button,.plan.supreme button{background:#01270d;color:#f3dba0;box-shadow:none}
+.plan-name{display:block;font:800 1.05rem Urbanist,sans-serif;letter-spacing:.04em;color:var(--tc)}
+.plan.vip .plan-name{color:#b9c7d3}
+.plan-top{display:flex;justify-content:space-between;align-items:center}
+.plan-off{background:#a8321c;color:#fff;border-radius:20px;padding:3px 10px;font:800 .72rem Urbanist,sans-serif}
+.plan.vvip .plan-off,.plan.supreme .plan-off{background:#01270d;color:#f3dba0}
+.plan-was{font:500 .8rem Urbanist,sans-serif;color:var(--muted);text-decoration:line-through;margin-top:6px}
+.plan-price{font:800 1.4rem Urbanist,sans-serif;color:var(--text);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.plan-price small{font:500 .74rem Urbanist,sans-serif;color:var(--muted);margin-left:5px}
+.plan ul{list-style:none;margin:8px 0 0;padding:0}
+.plan li{display:flex;gap:6px;font-size:.78rem;line-height:1.35;padding:3px 0}
+.plan li::before{content:'✓';color:var(--tc);font-weight:800}
+.plan button{margin-top:12px;min-height:40px;border-radius:12px;border:0;background:linear-gradient(135deg,#f8e7a6 0%,#e6c98a 45%,#b8892e 100%);color:var(--ink);font:800 .82rem Urbanist,sans-serif;letter-spacing:.02em;box-shadow:0 8px 18px rgba(184,137,46,.3);cursor:pointer}
+.plan button:active{transform:scale(.98)}
+.plan button:disabled{opacity:.5}
+/* Kartu profil */
+#account{padding:0 22px 22px;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:var(--surface);border-color:rgba(230,201,138,.22)}
+#account .cover{align-self:stretch;height:92px;margin:0 -22px;background:radial-gradient(120% 140% at 50% 0%,#1f6b34 0%,#17492a 55%,#12351d 100%);position:relative}
+#account .cover::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--sand),transparent)}
+#account .avatar-wrap{position:relative;width:96px;height:96px;margin-top:-46px}
+#account .avatar{position:relative;display:block;cursor:pointer;width:96px;height:96px}
+#account .av{width:96px;height:96px;margin:0;font-size:2.1rem;border:3px solid var(--surface);background:linear-gradient(135deg,#f8e7a6,#b8892e);color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.35);overflow:hidden}
+#account .av img{width:100%;height:100%;object-fit:cover}
+#account .cam{position:absolute;right:-2px;bottom:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sand);border:3px solid var(--surface)}
+#account .cam svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+#account h2{font-size:1.35rem;margin-top:12px}
+#account #mail{display:block;margin-top:2px;font-size:.84rem;background:none;border:0;padding:0}
+#account .badges{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+#account .role{margin:0;padding:4px 14px;border:1px solid rgba(230,201,138,.45);background:none;color:var(--sand);font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+#account .tier{margin:0;padding:4px 14px;border:0;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);background:#98a6b3}
+#account .tier.vip{background:#b9c7d3}
+#account .tier.vvip{background:linear-gradient(135deg,#f3dba0,#e6c98a 50%,#c9a05a)}
+#account .tier.supreme{background:linear-gradient(135deg,#fff3cf,#e6c98a 45%,#b8892e);box-shadow:0 0 14px rgba(230,201,138,.22)}
+#account .acct-actions{display:flex;gap:10px;width:100%;margin-top:18px}
+#account .acct-actions button{width:auto;flex:1;margin:0;min-height:42px;border-radius:99px;font-size:.86rem}
+#account #removePhoto[hidden]{display:none}
+#account #removePhoto{position:absolute;left:-2px;bottom:2px;width:30px;height:30px;min-height:0;margin:0;padding:0;border-radius:50%;background:#c0453a;border:3px solid var(--surface);display:grid;place-items:center;cursor:pointer;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+#account #removePhoto svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Menu dan Bantuan: kartu geser kiri-kanan */
+.help-row::-webkit-scrollbar{display:none}
+.help-row svg{width:26px;height:26px;flex-shrink:0;fill:none;stroke:var(--sand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.help-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px 0 0;padding:4px 0 10px;background:none;border:0;box-shadow:none}
+.help-row a{flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:80px;padding:14px 16px;margin:0;background:linear-gradient(160deg,#17492a,#12351d 70%);border:1px solid var(--line);border-radius:16px;color:var(--text);font:700 .95rem Urbanist,sans-serif;text-align:left;text-decoration:none}
+.help-row a::after{content:none}
+.help-row a span{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;flex:1}
+.help-row .cta{display:inline-block;white-space:nowrap;padding:7px 12px;border-radius:10px;background:linear-gradient(135deg,#f8e7a6 0%,#e6c98a 45%,#b8892e 100%);color:#01270d;font:800 .76rem Urbanist,sans-serif;font-style:normal}
+#waList{list-style:none;padding:0;margin:8px 0 0}
+#waList li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+#waList a{color:var(--sand);font-weight:700;text-decoration:none}
+.wa-field{display:flex;align-items:center;gap:0;margin:8px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);overflow:hidden}
+.wa-field .wa-pre{padding:0 12px;height:46px;display:flex;align-items:center;font-weight:800;color:var(--sand);border-right:1px solid var(--line);background:rgba(230,201,138,.08)}
+.wa-field input{flex:1;min-width:0;border:0;background:transparent;height:46px;padding:0 12px;font:inherit;color:var(--text);outline:none}
+.wa-field.locked{opacity:.75}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal-box{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.modal-box h3{margin:0 0 10px;font:800 1.1rem Urbanist,sans-serif}
+.wa-num{font:800 1.25rem Urbanist,sans-serif;color:var(--sand);margin:6px 0 10px}
+.modal-acts{display:flex;gap:10px;margin-top:16px}
+.modal-acts button{flex:1}
+#waMsg{margin-top:8px}
+#boot{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--ink);transition:opacity .35s ease,visibility .35s}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+#bootAnim{width:150px;height:150px}
+.channel-card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: linear-gradient(160deg, #17492a, #12351d 70%); border: 1px solid var(--line); margin-top: 8px; }
+.channel-card > svg { width: 28px; height: 28px; flex-shrink: 0; fill: none; stroke: var(--sand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.channel-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.channel-text b { font-size: .95rem; }
+.channel-text span { font-size: .8rem; color: var(--muted); }
+.channel-btn { flex-shrink: 0; padding: 10px 18px; border-radius: 12px; background: linear-gradient(135deg, #f8e7a6 0%, #e6c98a 45%, #b8892e 100%); color: #01270d; font: 800 .86rem Urbanist,sans-serif; text-decoration: none; }
+/* Bantuan: kartu disusun ke bawah, tidak ada kartu terpotong di kanan */
+.help-row { flex-direction: column; overflow: visible; gap: 10px; margin-top: 8px; padding: 0 0 4px; }
+.help-row a { flex: none; width: 100%; box-sizing: border-box; }
+/* Tema kaca hijau-emas, sama dengan beranda */
+:root{--ink:#01270d;--surface:#12351d;--surface-2:#021f0b;--line:rgba(255,226,154,.26);--edge:rgba(255,226,154,.34);--text:#fff;--muted:rgba(255,255,255,.76);--sand:#ffe29a;--wait:#ffe29a;--ok:#8ee6ae;--rust:#ff9d8c;--glass:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.04));--gold:linear-gradient(135deg,#fff0b8,#d7a93f)}
+body{font-weight:500}
+h1{background:linear-gradient(90deg,#fff6d2,#e9bd52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.help,.channel-card,.help-row a,.plan:not(.vvip):not(.supreme){background:var(--glass);border:1px solid var(--edge);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 24px rgba(0,18,5,.3)}
+.card.hero{background:linear-gradient(150deg,rgba(255,226,154,.2),rgba(255,255,255,.04) 70%)}
+#account,.modal-box,dialog{border-color:var(--edge)}
+input,textarea,select{border-radius:14px}
+button,.btn,.chip.on{background:var(--gold);color:var(--ink)}
+button,.btn,.chip,.acts button,.nominal button{border-radius:14px}
+.help i{background:var(--gold)}
+.help svg{stroke:var(--ink)}
+#bootAnim path[stroke]{stroke:var(--sand)}
+/* Paket langganan: carousel, geser atau ketuk kartu untuk pindah */
+#plans{display:block;position:relative;height:360px;margin:8px -22px 0;padding:0;overflow:hidden;scroll-snap-type:none;perspective:1000px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.plan{position:absolute;left:50%;top:50%;flex:none;max-width:none;margin:0;scroll-snap-align:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease,width .3s ease;cursor:pointer;box-shadow:0 14px 30px rgba(0,12,4,.35)}
+.plan.is-active{cursor:default}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.car-arrow{width:44px;min-height:44px;height:44px;margin:0;padding:0;border-radius:50%;font-size:1.4rem;line-height:1;flex:none}
+.car-arrow:disabled{opacity:.35}
+.car-dots{display:flex;align-items:center;gap:7px}
+.car-dot{width:8px;min-height:8px;height:8px;margin:0;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.35);transition:width .3s ease,background .3s ease}
+.car-dot.on{width:22px;background:var(--sand)}
+#account .tier.elite{background:#8ee6ae}
+#account .tier.pro{background:#98d1ff}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>window.NEV_LOADING = {
+  "v": "5.7.4",
+  "fr": 30,
+  "ip": 0,
+  "op": 60,
+  "w": 200,
+  "h": 200,
+  "nm": "NEV Loading",
+  "ddd": 0,
+  "assets": [],
+  "layers": [
+    {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Cincin",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 1,
+          "k": [
+            {
+              "t": 0,
+              "s": [
+                0
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 30,
+              "s": [
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                0
+              ]
+            }
+          ]
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 0,
+          "k": [
+            100,
+            100
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 1,
+          "k": [
+            {
+              "t": 0,
+              "s": [
+                40,
+                40
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 30,
+              "s": [
+                100,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                40,
+                40
+              ]
+            }
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "Grup",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "nm": "Elips",
+              "s": {
+                "a": 0,
+                "k": [
+                  160,
+                  160
+                ]
+              },
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "ty": "st",
+              "nm": "Garis",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.851,
+                  0.51,
+                  0.294,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "w": {
+                "a": 0,
+                "k": 4
+              },
+              "lc": 2,
+              "lj": 2
+            },
+            {
+              "ty": "tr",
+              "nm": "Transformasi",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "sk": {
+                "a": 0,
+                "k": 0
+              },
+              "sa": {
+                "a": 0,
+                "k": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 4,
+      "nm": "Titik 1",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 1,
+          "k": [
+            {
+              "t": 0,
+              "s": [
+                70,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 14,
+              "s": [
+                70,
+                70
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 28,
+              "s": [
+                70,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                70,
+                100
+              ]
+            }
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "Grup",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "nm": "Elips",
+              "s": {
+                "a": 0,
+                "k": [
+                  22,
+                  22
+                ]
+              },
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "ty": "fl",
+              "nm": "Isi",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.902,
+                  0.788,
+                  0.541,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "nm": "Transformasi",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "sk": {
+                "a": 0,
+                "k": 0
+              },
+              "sa": {
+                "a": 0,
+                "k": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 3,
+      "ty": 4,
+      "nm": "Titik 2",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 1,
+          "k": [
+            {
+              "t": 6,
+              "s": [
+                100,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 20,
+              "s": [
+                100,
+                70
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 34,
+              "s": [
+                100,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                100,
+                100
+              ]
+            }
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "Grup",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "nm": "Elips",
+              "s": {
+                "a": 0,
+                "k": [
+                  22,
+                  22
+                ]
+              },
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "ty": "fl",
+              "nm": "Isi",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.851,
+                  0.51,
+                  0.294,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "nm": "Transformasi",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "sk": {
+                "a": 0,
+                "k": 0
+              },
+              "sa": {
+                "a": 0,
+                "k": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    },
+    {
+      "ddd": 0,
+      "ind": 4,
+      "ty": 4,
+      "nm": "Titik 3",
+      "sr": 1,
+      "ks": {
+        "o": {
+          "a": 0,
+          "k": 100
+        },
+        "r": {
+          "a": 0,
+          "k": 0
+        },
+        "p": {
+          "a": 1,
+          "k": [
+            {
+              "t": 12,
+              "s": [
+                130,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 26,
+              "s": [
+                130,
+                70
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 40,
+              "s": [
+                130,
+                100
+              ],
+              "i": {
+                "x": [
+                  0.42,
+                  0.42
+                ],
+                "y": [
+                  1,
+                  1
+                ]
+              },
+              "o": {
+                "x": [
+                  0.58,
+                  0.58
+                ],
+                "y": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "t": 60,
+              "s": [
+                130,
+                100
+              ]
+            }
+          ]
+        },
+        "a": {
+          "a": 0,
+          "k": [
+            0,
+            0
+          ]
+        },
+        "s": {
+          "a": 0,
+          "k": [
+            100,
+            100
+          ]
+        }
+      },
+      "ao": 0,
+      "shapes": [
+        {
+          "ty": "gr",
+          "nm": "Grup",
+          "it": [
+            {
+              "d": 1,
+              "ty": "el",
+              "nm": "Elips",
+              "s": {
+                "a": 0,
+                "k": [
+                  22,
+                  22
+                ]
+              },
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "ty": "fl",
+              "nm": "Isi",
+              "c": {
+                "a": 0,
+                "k": [
+                  0.902,
+                  0.788,
+                  0.541,
+                  1
+                ]
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "nm": "Transformasi",
+              "p": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "a": {
+                "a": 0,
+                "k": [
+                  0,
+                  0
+                ]
+              },
+              "s": {
+                "a": 0,
+                "k": [
+                  100,
+                  100
+                ]
+              },
+              "r": {
+                "a": 0,
+                "k": 0
+              },
+              "o": {
+                "a": 0,
+                "k": 100
+              },
+              "sk": {
+                "a": 0,
+                "k": 0
+              },
+              "sa": {
+                "a": 0,
+                "k": 0
+              }
+            }
+          ]
+        }
+      ],
+      "ip": 0,
+      "op": 60,
+      "st": 0,
+      "bm": 0
+    }
+  ]
+};</script>
 </head>
 <body>
-
-<div class="top">
-  <div class="eyebrow">Informasi merchant</div>
-  <h1>Pengumuman</h1>
-</div>
-
-<div id="loading" class="skel" aria-label="Memuat"></div>
-
-<div id="error" class="card" hidden>
-  <div class="empty">
-    <b>Belum bisa dimuat</b>
-    Periksa koneksi lalu tekan tombol refresh.
+<div id="boot" aria-label="Memuat"><div id="bootAnim"></div></div>
+<main>
+  <p id="back" hidden><a href="index.html">Kembali ke aplikasi</a></p>
+  <section class="card center" id="guest">
+    <div class="av">?</div>
+    <h1>Profil</h1>
+    <p class="muted">Masuk dengan akun Google kamu.</p>
+    <button id="login" type="button">Masuk dengan Google</button>
+  </section>
+  <section class="card center" id="account" hidden>
+    <div class="cover"></div>
+    <div class="avatar-wrap">
+      <label class="avatar" title="Ganti foto profil">
+        <div class="av" id="av"></div>
+        <span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span>
+        <input type="file" id="photoIn" accept="image/*" hidden />
+      </label>
+      <button type="button" id="removePhoto" title="Hapus foto profil" aria-label="Hapus foto profil" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.8h6V7M6.5 7l1 12.2h9l1-12.2"/></svg></button>
+    </div>
+    <h2 id="name"></h2>
+    <p class="muted" id="mail"></p>
+    <div class="badges">
+      <span class="role" id="role"></span>
+      <span class="tier" id="tier" hidden></span>
+    </div>
+    <div class="acct-actions">
+      <button class="ghost" id="logout" type="button">Keluar</button>
+    </div>
+  </section>
+  <section class="card" id="subs" hidden>
+    <h2>Langganan</h2>
+    <p class="muted">Bebas biaya admin penarikan dan badge di profil.</p>
+    <p class="muted" id="subStatus">Memuat...</p>
+    <p class="muted" style="font-size:.76rem;margin-top:12px">Geser ke kiri atau kanan untuk melihat paket.</p>
+    <div id="plans" aria-live="polite"></div>
+    <div class="car-nav">
+      <button type="button" class="car-arrow" id="carPrev" aria-label="Paket sebelumnya">‹</button>
+      <div class="car-dots" id="carDots"></div>
+      <button type="button" class="car-arrow" id="carNext" aria-label="Paket berikutnya">›</button>
+    </div>
+    <p id="subMsg" class="muted" style="margin-top:8px;text-align:center"></p>
+  </section>
+  <section class="card" id="income" hidden>
+    <h2 id="chartTitle">Dana bulan ini</h2>
+    <div class="legend"><div><span>Berhasil masuk</span><b id="total">Rp 0</b></div><div><span>Dana ditarik</span><b id="totalOut">Rp 0</b></div></div>
+    <svg id="chart" viewBox="0 0 310 100" preserveAspectRatio="none" role="img" aria-label="Grafik mingguan dana masuk dan ditarik"></svg>
+    <div class="axis" id="axis"></div>
+    <p class="muted" id="day">Per tanggal. Ketuk batang untuk melihat angkanya.</p>
+  </section>
+  <section class="card" id="waBox" hidden>
+    <h2>Nomor WhatsApp kamu</h2>
+    <p class="muted" id="waHint">Admin akan menghubungi nomor ini jika ada masalah.</p>
+    <div class="wa-field" id="waField">
+      <span class="wa-pre">+62</span>
+      <input id="myWa" inputmode="numeric" maxlength="13" placeholder="8xxxxxxxxxx" autocomplete="tel-national" />
+    </div>
+    <button id="saveWa" type="button">Simpan nomor</button>
+    <p id="waMsg" class="muted"></p>
+  </section>
+  <h3>Saluran WhatsApp</h3>
+  <section class="channel-card">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19.2z"/><path d="M9 9.5c0 2.5 2.5 5 5 5l1-1-1.5-1-.8.8c-1-.5-1.8-1.3-2.3-2.3l.8-.8-1-1.5z"/></svg>
+    <div class="channel-text"><b>Ikuti saluran kami</b><span>Informasi dan bocoran update ada di sini.</span></div>
+    <a class="channel-btn" href="https://whatsapp.com/channel/0029VbEZ4c3BFLgT0CgUhZ1c" target="_blank" rel="noopener">Ikuti</a>
+  </section>
+  <h3>Bantuan</h3>
+  <nav class="help-row">
+    <a href="mailto:hpr10712@gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Gmail<em class="cta">Klik untuk menghubungi</em></span></a>
+    <a href="https://wa.me/628993360673" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19.2z"/><path d="M9 9.5c0 2.5 2.5 5 5 5l1-1-1.5-1-.8.8c-1-.5-1.8-1.3-2.3-2.3l.8-.8-1-1.5z"/></svg><span>WhatsApp<em class="cta">Klik untuk menghubungi</em></span></a>
+  </nav>
+  <div id="waModal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="waQ">
+      <h3 id="waQ">Apakah nomor sudah benar?</h3>
+      <p class="wa-num" id="waConfirmNum"></p>
+      <p class="muted">Setelah dikonfirmasi, nomor tidak bisa diubah. Untuk mengubahnya, hubungi admin.</p>
+      <div class="modal-acts">
+        <button type="button" class="ghost" id="waNo">Periksa lagi</button>
+        <button type="button" id="waYes">Ya, sudah benar</button>
+      </div>
+    </div>
   </div>
-</div>
-
-<div id="content" hidden>
-  <section id="hero" class="card reveal">
-    <div class="who">
-      <div id="avatar" class="avatar">M</div>
-      <div class="who-text">
-        <div id="name" class="name">Merchant</div>
-        <span id="status" class="status"><i class="dot"></i><span id="statusText">Buka</span></span>
-      </div>
-    </div>
-    <div id="desc" class="desc"></div>
+  <section class="card" id="admin" hidden>
+    <h2>Pengaturan merchant</h2>
+    <label for="sName">Nama merchant</label><input id="sName" maxlength="60" />
+    <label for="sDesc">Deskripsi</label><textarea id="sDesc" maxlength="300"></textarea>
+    <label for="sWa">WhatsApp</label><input id="sWa" inputmode="tel" />
+    <label for="sQris">Link gambar QRIS</label><input id="sQris" placeholder="qris.jpg" />
+    <button id="save" type="button">Simpan pengaturan</button>
   </section>
-
-  <section id="annCard" class="notice reveal d1" hidden>
-    <div class="notice-head">
-      <div class="notice-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-      </div>
-      <div class="notice-label">Pengumuman</div>
-    </div>
-    <img id="annImg" class="notice-img" alt="Gambar pengumuman" hidden />
-    <div id="annText" class="notice-text"></div>
+  <section class="card" id="adminWa" hidden>
+    <h2>Nomor WhatsApp user</h2>
+    <p class="muted">Dipakai admin untuk menghubungi user jika ada masalah.</p>
+    <button id="reloadWa" type="button">Muat ulang</button>
+    <ul id="waList" class="logins"></ul>
+    <p id="waListMsg" class="muted"></p>
   </section>
-
-  <section id="reasonCard" class="notice reveal d1" hidden>
-    <div class="notice-head">
-      <div class="notice-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5M12 16h.01"/></svg>
-      </div>
-      <div class="notice-label">Alasan tutup</div>
-    </div>
-    <div id="reasonText" class="notice-text"></div>
-  </section>
-
-  <a id="waBtn" class="cta reveal d2" target="_blank" rel="noopener" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-    Hubungi admin lewat WhatsApp
-  </a>
-
-  <p id="updated" class="foot reveal d3"></p>
-</div>
-
+  <p id="msg" role="status"></p>
+</main>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { initializeApp } from "firebase-app";
+import { getDatabase, ref, get, set, update, onValue, query, orderByChild, equalTo } from "firebase-database";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "firebase-auth";
 
 const app = initializeApp({
   apiKey: "AIzaSyCHr0eemIkfHNFDUkSaFDklp_c1OgmSnl8",
@@ -217,57 +1211,368 @@ const app = initializeApp({
   databaseURL: "https://mybro-9ba5f-default-rtdb.firebaseio.com/",
   projectId: "mybro-9ba5f"
 });
-const db = getDatabase(app);
+const db = getDatabase(app), auth = getAuth(app);
 const $ = (id) => document.getElementById(id);
-const fmt = (ms) => ms ? new Date(ms).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+const say = (t) => { $('msg').textContent = t; };
+const FIELDS = { name: 'sName', desc: 'sDesc', whatsapp: 'sWa', qrisUrl: 'sQris' };
+$('back').hidden = window !== window.top;
 
-// Gambar pengumuman disimpan terpisah (merchant/announcementImage) agar data info tetap ringan.
-let annImgSrc = '';
-onValue(ref(db, 'merchant/announcementImage'), (snap) => {
-  annImgSrc = snap.val() || '';
-  $('annImg').src = annImgSrc;
-  $('annImg').hidden = !annImgSrc;
-  $('annCard').hidden = !annImgSrc && !($('annText').textContent || '').trim();
+$('login').onclick = async () => {
+  say('');
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { say('Gagal masuk: ' + e.code); }
+};
+$('logout').onclick = () => signOut(auth);
+
+const rp = (n) => 'Rp ' + new Intl.NumberFormat('id-ID').format(n || 0);
+
+
+// Langganan: pembelian memotong saldo lalu menunggu persetujuan admin.
+const PLANS_UI = [
+  { key: 'elite', label: 'ELITE', price: 3500, days: 7, dur: '1 minggu', perks: ['Bebas biaya admin untuk e-wallet (tidak berlaku untuk bank)', 'Proses isi saldo dan tarik lebih cepat dari user biasa'] },
+  { key: 'pro', label: 'PRO', price: 7123, days: 14, dur: '14 hari', perks: ['Bebas biaya admin untuk e-wallet (tidak berlaku untuk bank)', 'Proses isi saldo dan tarik lebih cepat dari user biasa'] },
+  { key: 'vip', label: 'VIP', price: 9999, days: 30, dur: '1 bulan', perks: ['Bebas biaya admin (bank dan e-wallet)', 'Proses penarikan dan isi saldo lebih diprioritaskan'] },
+  { key: 'vvip', label: 'VVIP', price: 15555, days: 60, dur: '2 bulan', perks: ['Bebas biaya admin (bank dan e-wallet)', 'Proses penarikan dan isi saldo lebih diprioritaskan'] },
+  { key: 'supreme', label: 'SUPREME', price: 99999, days: 365, dur: '1 tahun', perks: ['Bebas biaya admin (bank dan e-wallet)', 'Proses penarikan dan isi saldo lebih diprioritaskan'] },
+];
+let subStop = null, subInfo = null, subTimer = null;
+const subMsg = (t) => { $('subMsg').textContent = t; };
+const fmtDate = (ms) => new Date(ms).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+function remainingText(exp) {
+  const ms = exp - Date.now();
+  const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000);
+  return d ? `${d} hari ${h} jam` : h ? `${h} jam ${m} menit` : `${m} menit`;
+}
+function renderSub() {
+  const active = !!subInfo && subInfo.expiresAt > Date.now();
+  $('tier').hidden = !active;
+  if (active) { $('tier').textContent = subInfo.label; $('tier').className = 'tier ' + subInfo.plan; }
+  $('subStatus').textContent = active
+    ? `Aktif: ${subInfo.label}. Sisa ${remainingText(subInfo.expiresAt)}, berakhir ${fmtDate(subInfo.expiresAt)}.`
+    : 'Belum ada langganan aktif.';
+}
+const stage = $('plans');
+stage.innerHTML = PLANS_UI.map(p => `
+  <div class="plan ${p.key}">
+    <div class="plan-top"><span class="plan-name">${p.label}</span></div>
+    <div class="plan-price">${rp(p.price)}<small>/ ${p.dur}</small></div>
+    <ul>${p.perks.map(x => `<li>${x}</li>`).join('')}</ul>
+    <button type="button" data-plan="${p.key}">Beli ${p.label}</button>
+  </div>`).join('');
+const cards = [...stage.querySelectorAll('.plan')];
+let carIdx = 0, carDrag = null, carMoved = false;
+$('carDots').innerHTML = PLANS_UI.map((p, i) => `<button type="button" class="car-dot" data-go="${i}" aria-label="Paket ${p.label}"></button>`).join('');
+// Kartu tengah aktif; kartu di kiri dan kanan tampil mengecil, sisanya disembunyikan.
+function carLayout() {
+  const W = stage.clientWidth, cw = Math.min(W * 0.64, 270), step = W * 0.36;
+  cards.forEach((el, i) => {
+    const off = i - carIdx, a = Math.abs(off);
+    el.style.width = cw + 'px';
+    el.style.zIndex = 10 - a;
+    el.style.opacity = a === 0 ? 1 : a === 1 ? 0.6 : a === 2 ? 0.3 : 0;
+    el.style.pointerEvents = a <= 1 ? 'auto' : 'none';
+    el.style.transform = `translate(-50%,-50%) translateX(${off * step}px) scale(${a === 0 ? 1 : a === 1 ? 0.86 : 0.74}) rotateY(${-off * 12}deg)`;
+    el.classList.toggle('is-active', a === 0);
+    el.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
+  });
+  [...$('carDots').children].forEach((d, i) => d.classList.toggle('on', i === carIdx));
+  $('carPrev').disabled = carIdx === 0;
+  $('carNext').disabled = carIdx === cards.length - 1;
+}
+function carGo(i) { carIdx = Math.max(0, Math.min(cards.length - 1, i)); carLayout(); }
+$('carPrev').onclick = () => carGo(carIdx - 1);
+$('carNext').onclick = () => carGo(carIdx + 1);
+$('carDots').onclick = (e) => { const d = e.target.closest('[data-go]'); if (d) carGo(+d.dataset.go); };
+stage.addEventListener('pointerdown', (e) => { carDrag = e.clientX; carMoved = false; });
+stage.addEventListener('pointermove', (e) => { if (carDrag !== null && Math.abs(e.clientX - carDrag) > 8) carMoved = true; });
+stage.addEventListener('pointerup', (e) => {
+  if (carDrag === null) return;
+  const dx = e.clientX - carDrag; carDrag = null;
+  if (Math.abs(dx) > 40) carGo(carIdx + (dx < 0 ? 1 : -1));
+});
+window.addEventListener('resize', carLayout);
+carLayout();
+stage.addEventListener('click', async (e) => {
+  const card = e.target.closest('.plan'); if (!card) return;
+  if (carMoved) { carMoved = false; return; }
+  const i = cards.indexOf(card);
+  if (i !== carIdx) { carGo(i); return; }
+  const b = e.target.closest('button[data-plan]'); if (!b || !auth.currentUser) return;
+  const plan = PLANS_UI.find(p => p.key === b.dataset.plan);
+  if (!confirm(`Beli ${plan.label} seharga ${rp(plan.price)}? Saldo NEV Merchant akan dipotong.`)) return;
+  subMsg('Memproses...');
+  try {
+    const uid = auth.currentUser.uid;
+    // Saldo dihitung ulang dari data terbaru sebelum memotong.
+    const [txS, wdS, subS] = await Promise.all([
+      get(ref(db, 'merchant/transactions')),
+      get(query(ref(db, 'merchant/withdrawals'), orderByChild('uid'), equalTo(uid))),
+      get(query(ref(db, 'merchant/subscriptions'), orderByChild('uid'), equalTo(uid))),
+    ]);
+    const sum = (snap, ok) => Object.values(snap.val() || {}).filter(ok).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const earned = sum(txS, t => t.uid === uid && t.status === 'confirmed');
+    const spent = sum(wdS, w => w.status !== 'rejected') + sum(subS, s => s.status !== 'rejected');
+    if (earned - spent < plan.price) throw new Error('saldo tidak cukup untuk paket ini');
+    const id = 'SUB' + Date.now().toString(36).toUpperCase();
+    await set(ref(db, 'merchant/subscriptions/' + id), {
+      id, uid, plan: plan.key, label: plan.label, days: plan.days, amount: plan.price,
+      status: 'pending', createdAt: Date.now(),
+    });
+    subMsg(`Pembelian ${plan.label} dikirim. Langganan aktif setelah admin menyetujui.`);
+  } catch (err) { subMsg('Gagal: ' + err.message); }
 });
 
-// merchant/info dapat dibaca publik, jadi halaman ini tidak perlu login.
-onValue(ref(db, 'merchant/info'), (snap) => {
-  const i = snap.val();
-  $('loading').hidden = true;
-  if (!i) { $('error').hidden = false; return; }
-  $('error').hidden = true;
-  $('content').hidden = false;
-
-  const open = i.open !== false;
-  $('hero').classList.toggle('closed', !open);
-  $('status').classList.toggle('closed', !open);
-  $('statusText').textContent = open ? 'Buka' : 'Tutup';
-
-  const name = i.name || 'Merchant';
-  $('name').textContent = name;
-  $('avatar').textContent = name.trim()[0].toUpperCase();
-  $('desc').textContent = i.desc || '';
-  $('desc').hidden = !i.desc;
-
-  // Pengumuman dari admin (teks) dan alasan tutup, ditampilkan terpisah.
-  const text = (i.announcement || '').trim();
-  $('annCard').hidden = !text && !annImgSrc;
-  $('annText').textContent = text;
-  $('annText').hidden = !text;
-
-  const reason = (i.closedReason || '').trim();
-  $('reasonCard').hidden = open || !reason;
-  $('reasonText').textContent = reason;
-
-  const wa = String(i.whatsapp || '').replace(/\D/g, '').replace(/^0/, '');
-  $('waBtn').hidden = !wa;
-  if (wa) $('waBtn').href = 'https://wa.me/62' + wa;
-
-  $('updated').textContent = i.updatedAt ? 'Terakhir diperbarui: ' + fmt(i.updatedAt) : '';
-}, () => {
-  $('loading').hidden = true;
-  $('error').hidden = false;
+// Foto profil: disimpan di localStorage per akun (hanya di perangkat ini).
+const photoKey = (uid) => 'merchant_profile_photo_' + uid;
+function renderAvatar(u) {
+  const av = $('av');
+  const saved = localStorage.getItem(photoKey(u.uid));
+  av.textContent = (u.displayName || u.email || '?')[0].toUpperCase();
+  $('removePhoto').hidden = !saved;
+  const src = saved || u.photoURL;
+  if (!src) return;
+  const img = new Image();
+  img.referrerPolicy = 'no-referrer'; img.alt = '';
+  img.onload = () => av.replaceChildren(img);
+  img.src = src;
+}
+// Perkecil foto ke kotak 256px agar tidak memenuhi penyimpanan.
+function resizePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const size = 256, c = document.createElement('canvas');
+        c.width = c.height = size;
+        const s = Math.min(img.width, img.height);
+        c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+        resolve(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+$('photoIn').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  if (!file || !auth.currentUser) return;
+  try {
+    const dataUrl = await resizePhoto(file);
+    localStorage.setItem(photoKey(auth.currentUser.uid), dataUrl);
+    renderAvatar(auth.currentUser);
+    say('Foto profil diperbarui.');
+  } catch (err) { say('Foto tidak bisa diproses. Coba foto lain.'); }
 });
+$('removePhoto').addEventListener('click', () => {
+  if (!auth.currentUser) return;
+  localStorage.removeItem(photoKey(auth.currentUser.uid));
+  renderAvatar(auth.currentUser);
+  say('Foto profil dihapus.');
+});
+
+
+let stops = [], txData = null, wdData = null;
+function drawChart(uid) {
+  if (txData && wdData) bootDone('funds');
+  if (!txData || !wdData) return;
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  const len = new Date(y, m + 1, 0).getDate();
+  const perDay = (data, status, time) => {
+    const days = Array(len).fill(0);
+    for (const x of Object.values(data)) {
+      const d = new Date(time(x));
+      if (x.status !== status || (uid && x.uid !== uid) || d.getFullYear() !== y || d.getMonth() !== m) continue;
+      days[d.getDate() - 1] += Number(x.amount) || 0;
+    }
+    return days;
+  };
+  const masuk = perDay(txData, 'confirmed', t => t.createdAt);
+  const keluar = perDay(wdData, 'done', w => w.doneAt || w.createdAt);
+  const add = (a) => a.reduce((x, z) => x + z, 0);
+  const week = (days) => Array.from({ length: Math.ceil(len / 7) }, (_, i) => add(days.slice(i * 7, i * 7 + 7)));
+  const inW = week(masuk), outW = week(keluar);
+  const names = inW.map((_, i) => `${i * 7 + 1}–${Math.min(i * 7 + 7, len)}`);
+  const max = Math.max(...inW, ...outW, 1), w = 310 / inW.length;
+  $('total').textContent = rp(add(masuk));
+  $('totalOut').textContent = rp(add(keluar));
+  $('axis').replaceChildren(...names.map(n => Object.assign(document.createElement('span'), { textContent: n })));
+  const rect = (cls, x, width, h) => {
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    for (const [k, v] of Object.entries({ class: cls, x, y: 100 - h, width, height: h })) r.setAttribute(k, v);
+    return r;
+  };
+  const bar = (v) => v ? Math.max(4, v / max * 96) : 0;
+  $('chart').replaceChildren(...inW.flatMap((v, i) => {
+    const hit = rect('hit', i * w, w, 100);
+    hit.onclick = () => { $('day').textContent = `Tanggal ${names[i]}: masuk ${rp(v)}, ditarik ${rp(outW[i])}`; };
+    const x = i * w + w / 2;
+    return [rect('in', x - 17, 16, bar(v)), rect('out', x + 1, 16, bar(outW[i])), hit];
+  }));
+}
+
+function watchFunds(uid) {
+  const fail = (e) => { bootDone('funds'); say('Grafik gagal dimuat: ' + e.message); };
+  const wdRef = ref(db, 'merchant/withdrawals');
+  stops = [
+    onValue(ref(db, 'merchant/transactions'), s => { txData = s.val() || {}; drawChart(uid); }, fail),
+    onValue(uid ? query(wdRef, orderByChild('uid'), equalTo(uid)) : wdRef, s => { wdData = s.val() || {}; drawChart(uid); }, fail)
+  ];
+  $('income').hidden = false;
+}
+
+// Nomor WhatsApp pengguna: diisi, dikonfirmasi lewat pop up, lalu dikunci.
+// Nomor disimpan tanpa angka 0 di depan (tampilan +62), lalu ditulis sebagai 08xxxxxxxxxx.
+function parseWa(raw) {
+  let n = (raw || '').replace(/\D/g, '');
+  if (n.startsWith('62')) n = n.slice(2);
+  if (n.startsWith('0')) n = n.slice(1);
+  return /^8\d{7,12}$/.test(n) ? '0' + n : null;
+}
+function showWaLocked(num) {
+  $('myWa').value = num.slice(1);
+  $('myWa').disabled = true;
+  $('waField').classList.add('locked');
+  $('saveWa').hidden = true;
+  $('waHint').textContent = 'Nomor sudah dikonfirmasi. Untuk mengubah, hubungi admin.';
+  $('waMsg').textContent = '';
+}
+function showWaOpen() {
+  $('myWa').disabled = false;
+  $('waField').classList.remove('locked');
+  $('saveWa').hidden = false;
+  $('waHint').textContent = 'Admin akan menghubungi nomor ini jika ada masalah.';
+}
+async function loadWa(uid) {
+  try {
+    const snap = await get(ref(db, 'users/' + uid + '/whatsapp'));
+    if (snap.exists() && snap.val()) { showWaLocked(String(snap.val())); }
+    else { $('myWa').value = ''; showWaOpen(); }
+  } catch (e) { $('waMsg').textContent = 'Nomor gagal dimuat.'; }
+  finally { bootDone('wa'); }
+}
+let pendingWa = null;
+$('saveWa').addEventListener('click', () => {
+  const n = parseWa($('myWa').value);
+  if (!n) { $('waMsg').textContent = 'Nomor tidak valid. Contoh: 8993360673 (tanpa 0 di depan).'; return; }
+  pendingWa = n;
+  $('waConfirmNum').textContent = '+62 ' + n.slice(1);
+  $('waModal').hidden = false;
+});
+$('waNo').addEventListener('click', () => { $('waModal').hidden = true; pendingWa = null; });
+$('waYes').addEventListener('click', async () => {
+  const u = auth.currentUser;
+  if (!u || !pendingWa) return;
+  $('waYes').disabled = true;
+  try {
+    await set(ref(db, 'users/' + u.uid + '/whatsapp'), pendingWa);
+    $('waModal').hidden = true;
+    showWaLocked(pendingWa);
+    $('waMsg').textContent = 'Nomor tersimpan.';
+  } catch (e) {
+    $('waModal').hidden = true;
+    $('waMsg').textContent = 'Gagal menyimpan nomor. Coba lagi.';
+  } finally { $('waYes').disabled = false; pendingWa = null; }
+});
+
+// Loading: tampil sampai halaman siap sepenuhnya (auth + data utama), lalu hilang.
+let bootPending = null, bootStarted = 0, bootAnim = null, bootFinished = false;
+function bootStart(keys) {
+  bootStarted = Date.now(); bootFinished = false; bootPending = new Set(keys);
+  if (!bootPending.size) finishBoot();
+}
+function bootDone(k) {
+  if (!bootPending || bootFinished) return;
+  bootPending.delete(k);
+  if (!bootPending.size) finishBoot();
+}
+function finishBoot() {
+  if (bootFinished) return;
+  bootFinished = true; bootPending = null;
+  const wait = Math.max(0, 700 - (Date.now() - bootStarted));
+  setTimeout(() => {
+    $('boot').classList.add('done');
+    setTimeout(() => { bootAnim?.destroy(); bootAnim = null; }, 400);
+  }, wait);
+}
+try {
+  if (window.lottie && window.NEV_LOADING) {
+    bootAnim = lottie.loadAnimation({ container: $('bootAnim'), renderer: 'svg', loop: true, autoplay: true, animationData: window.NEV_LOADING });
+  }
+} catch (e) { /* tanpa animasi, halaman tetap siap */ }
+bootStart(['auth']);
+setTimeout(() => { if (!bootFinished) finishBoot(); }, 8000);
+
+onAuthStateChanged(auth, async (u) => {
+  bootStart(u ? ['sub', 'wa', 'funds'] : []);
+  stops.forEach(f => f()); stops = []; txData = wdData = null;
+  say('');
+  $('income').hidden = true;
+  $('guest').hidden = !!u;
+  $('account').hidden = !u;
+  $('waBox').hidden = !u;
+  if (u) loadWa(u.uid);
+  bootDone('auth');
+  $('admin').hidden = true;
+  subStop?.(); subStop = null; subInfo = null;
+  $('subs').hidden = !u;  if (u) subStop = onValue(ref(db, 'users/' + u.uid + '/subscription'), s => { subInfo = s.val(); renderSub(); bootDone('sub'); }, () => { bootDone('sub'); $('subStatus').textContent = 'Langganan gagal dimuat.'; });
+  clearInterval(subTimer); subTimer = setInterval(renderSub, 60000);
+  if (!u) return;
+  $('name').textContent = u.displayName || 'Pengguna';
+  $('mail').textContent = u.email || '';
+  $('role').textContent = 'Pelanggan';
+  renderAvatar(u);
+  // Admin = akun yang diizinkan rules membaca data withdraw.
+  let admin = true;
+  try { await get(ref(db, 'merchant/withdrawals')); } catch { admin = false; }
+  if (auth.currentUser?.uid !== u.uid) return;
+  $('chartTitle').textContent = admin ? 'Dana usaha bulan ini' : 'Dana kamu bulan ini';
+  watchFunds(admin ? null : u.uid);
+  if (!admin) return;
+  $('role').textContent = 'Admin merchant';
+  try {
+    const info = (await get(ref(db, 'merchant/info'))).val() || {};
+    for (const [k, id] of Object.entries(FIELDS)) $(id).value = info[k] || '';
+    $('admin').hidden = false;
+    $('adminWa').hidden = false;
+    loadAdminWa();
+  } catch (e) { say('Pengaturan gagal dimuat: ' + e.message); }
+});
+
+async function loadAdminWa() {
+  const list = $('waList'), msg = $('waListMsg');
+  list.replaceChildren(); msg.textContent = 'Memuat...';
+  try {
+    const val = (await get(ref(db, 'users'))).val() || {};
+    const rows = Object.entries(val).filter(([, d]) => d && d.whatsapp);
+    if (!rows.length) { msg.textContent = 'Belum ada user yang menyimpan nomor WhatsApp.'; return; }
+    for (const [uid, d] of rows) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.textContent = String(d.whatsapp);
+      const a = document.createElement('a');
+      a.href = 'https://wa.me/62' + String(d.whatsapp).replace(/^0/, '');
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Chat';
+      a.title = 'uid: ' + uid;
+      li.append(left, a);
+      list.append(li);
+    }
+    msg.textContent = rows.length + ' user.';
+  } catch (e) { msg.textContent = 'Gagal memuat nomor: ' + e.message; }
+}
+$('reloadWa').onclick = loadAdminWa;
+
+$('save').onclick = async () => {
+  const data = Object.fromEntries(Object.entries(FIELDS).map(([k, id]) => [k, $(id).value.trim()]));
+  if (!data.name) return say('Nama merchant wajib diisi.');
+  data.qrisUrl ||= 'qris.jpg';
+  try { await set(ref(db, 'merchant/info'), data); say('Pengaturan tersimpan.'); }
+  catch (e) { say('Gagal menyimpan: ' + e.message); }
+};
 </script>
+<script>setTimeout(function(){var b=document.getElementById('boot');if(b)b.classList.add('done');},10000);</script>
 </body>
 </html>
